@@ -3279,6 +3279,8 @@ function visible(d) { return d && d.max > d.min && d.label !== "-"; }
 /* a matrix destination E1..E8 by the engine's label of that parameter (as the device shows it) */
 function modDst(d, txt) {
   if (d && /^DST\d$/.test(d.label) && dev && (dev.info.engines || [])[dev.dump.engine] === "GRAIN") {
+    if (txt === "CUT" || txt === "FLT") return "CUTOFF";
+    if (txt === "RESON") return "RESONANCE";
     const type = dev.dump.p[103] | 0;
     const labels = {"PERS B":["DRIFT","HOLD","RATE","INTERVAL"], "PERS C":["WIDTH","MOTION","GATE","HARMONICS"], "EFFECT":["SPREAD","DRIFT","CHAOS","SPARKLE"]};
     if (labels[txt]) return labels[txt][type >= 0 && type < 4 ? type : 0];

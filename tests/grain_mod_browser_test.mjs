@@ -6,7 +6,8 @@ const browser=JSON.parse('['+html.match(/const MDST = \[([^\]]+)\]/)[1]+']');ass
 const context={dev:{info:{engines:['GRAIN']},dump:{engine:0,p:Array(119).fill(0)},pdesc:[]}};vm.createContext(context);
 vm.runInContext(html.slice(html.indexOf('function modDst('),html.indexOf('function buildGroups(')),context);
 for(let t=0;t<4;t++){context.dev.dump.p[103]=t;for(const [name,labels]of Object.entries({'PERS B':['DRIFT','HOLD','RATE','INTERVAL'],'PERS C':['WIDTH','MOTION','GATE','HARMONICS'],'EFFECT':['SPREAD','DRIFT','CHAOS','SPARKLE']}))assert.equal(context.modDst({label:'DST1'},name),labels[t]);}
-context.dev.info.engines=['ANALOG'];assert.equal(context.modDst({label:'DST1'},'EFFECT'),'EFFECT');
+assert.equal(context.modDst({label:'DST1'},'CUT'),'CUTOFF');assert.equal(context.modDst({label:'DST1'},'FLT'),'CUTOFF');assert.equal(context.modDst({label:'DST1'},'RESON'),'RESONANCE');
+context.dev.info.engines=['ANALOG'];assert.equal(context.modDst({label:'DST1'},'CUT'),'CUT');assert.equal(context.modDst({label:'DST1'},'EFFECT'),'EFFECT');
 // Descriptor names remain a bounded, variable-length tail. Old parsers ignore appended strings.
 assert.match(html,/i <= o.max - o.min && i < 32/);assert.match(fs.readFileSync('firmware/src/editor.c','utf8'),/i < 32u/);
 console.log('Browser matrix: exact 30-entry firmware/mock parity, stable old IDs, all personality labels and bounded enum transport passed');
