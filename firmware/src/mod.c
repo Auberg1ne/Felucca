@@ -374,6 +374,7 @@ static const char *mod_dst_name(const track_t *t, int32_t v)
 {
     v = clamp(v, 0, MD_N - 1);
     if(v==MD_CUT && t->eng_req%NENGINES==ENGI_GRAIN)return "CUTOFF";
+    if(v==MD_SPRD && t->eng_req%NENGINES==ENGI_GRAIN)return "V-SPRD";
     if(v>=MD_GA) {
         if(t->eng_req%NENGINES!=ENGI_GRAIN)return "-";
         return v==MD_GRC?grain_effect_label(t):track_desc(t,mod_param(v))->label;

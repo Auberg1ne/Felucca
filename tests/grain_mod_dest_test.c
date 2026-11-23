@@ -44,6 +44,14 @@ int main(void){
   t->engine=t->eng_req=ENGI_PHYS;CHECK(!mod_begin(t)&&t->p[id]==base);t->engine=t->eng_req=ENGI_GRAIN;
  }
  ui_power_on();press(B_SCL);CHECK(matrix_visuals_page());
+ CHECK(!strcmp(mod_dst_name(TSEL,17),"SPRD")&&!strcmp(mod_dst_name(TSEL,29),"V-SPRD"));
+ for(unsigned slot=0;slot<4;slot++){
+  mod_ui_slot=slot;TSEL->p[P_M1DST+3*slot]=17;ui.force=1;draw_matrix_visuals();
+  TSEL->p[P_M1DST+3*slot]=29;ui.force=0;draw_matrix_visuals();
+  CHECK(grain_grid.sig[3*slot+1]==29+64&&grain_grid.row==slot);
+  CHECK(text_w(&AF_S,mod_dst_name(TSEL,17))<=65&&text_w(&AF_S,mod_dst_name(TSEL,29))<=65);
+ }
+ mod_ui_slot=0;
  for(unsigned type=0;type<4;type++){
   TSEL->p[P_GTYPE]=type;
   for(unsigned d=MD_GA;d<MD_N;d++){
