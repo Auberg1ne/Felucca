@@ -894,6 +894,8 @@ static void gr_stutter_gate(int32_t *acc, uint32_t n, uint32_t start,
 #include "grain_stereo_integrated.h"
 #endif
 
+/* Matrix-owned runtime slew, defined in mod.c after the engines. No ABI change. */
+static void gr_matrix_filter_targets(track_t*,voice_t*,int32_t*,int32_t*);
 static void grain_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const vmod_t *m)
 {
     gr_part_t *P = gr_of(t);
@@ -1012,7 +1014,11 @@ static void grain_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const
 #endif
     gr_tone(v, acc, n, gr_tone_coef(p[P_E7]));
 
-    gr_filter(v, acc, out, n, m, cutoff, p[P_GRES]);
+    int32_t resonance=p[P_GRES];
+#if !FELUCCA_GRAIN_STEREO_INTEGRATION
+    gr_matrix_filter_targets(t,v,&cutoff,&resonance);
+#endif
+    gr_filter(v, acc, out, n, m, cutoff, resonance);
 }
 
 static const preset_t GRAIN_PRESETS[] = {

@@ -85,8 +85,13 @@ static const param_desc_t *mod_block_desc(const track_t*t,uint32_t id)
     return id>=P_E0 && id<=P_E7?&ENGINES[t->engine]->edit[id-P_E0]:&TP[id];
 }
 
+enum {MOD_ACTIVE=1u,MOD_FILTER_CUT=2u,MOD_FILTER_RES=4u,MOD_PAN=8u};
+/* Audio-owned only; per GRAIN voice, keyed by allocator age. Q8 control
+ * targets, not filter signal histories. No source, RNG or decoder state. */
+typedef struct {int32_t cut,res,tc,tr;uint32_t age;uint8_t lc,lr,active,pad;} mod_filter_slew_t;
+_Static_assert(sizeof(mod_filter_slew_t)==24,"bounded filter target state");
 typedef struct {                 /* a part's, while mix_part renders it (one per part: two cores render at once, fx.c mix_block) */
-    uint8_t on;                  /* a slot is active: track_render calls mod_voice */
+    uint8_t on;                  /* MOD_ACTIVE / filter-request flags; nonzero calls mod_voice */
     uint8_t amp;                 /* an AMP slot: the voice gain applies */
     uint8_t nv, nk;              /* voice terms, per-block parameters held */
     int32_t pit, cut, shp, gain; /* per voice, from the per-track sources (gain Q15) */
@@ -103,7 +108,20 @@ static modw_t mod_w[NTRK];
 static modw_t mod;               /* (one core: the one of 1.6, the same code) */
 #define MOD(t) mod
 #endif
-#define MOD_W_CLEAR() memset(&MOD(&trk[0]), 0, C1_NP * sizeof(modw_t))   /* (the host tests: every part's) */
+/* Histories must stay per-track even when one scratch modw_t is reused by
+ * the single-core profile. */
+static mod_filter_slew_t mod_filter[NTRK][GR_POLY];
+typedef struct {int32_t value,target;int16_t raw;uint8_t left,active,overridden,pad[3];uint32_t epoch;} mod_pan_slew_t;
+_Static_assert(sizeof(mod_pan_slew_t)==20,"owned block-rate PAN slew");
+static mod_pan_slew_t mod_pan[NTRK];
+static uint32_t mod_reset_epoch[NTRK];
+static void mod_request_reset(const track_t*t)
+{
+    uintptr_t p=(uintptr_t)t,base=(uintptr_t)trk;
+    if(p>=base&&p<base+sizeof trk&&(p-base)%sizeof(track_t)==0)mod_reset_epoch[(p-base)/sizeof(track_t)]++;
+}
+#define MOD_FILTER(t) (mod_filter[(uint32_t)((t)-trk)%NTRK])
+#define MOD_W_CLEAR() do { memset(&MOD(&trk[0]),0,C1_NP*sizeof(modw_t));memset(mod_filter,0,sizeof mod_filter);memset(mod_pan,0,sizeof mod_pan); } while(0)   /* (the host tests: every part's) */
 
 static uint32_t mod_seed = 0x2545F491u;
 static int16_t mod_rand(void)    /* RAND of a note-on: xorshift32, bipolar */
@@ -183,6 +201,21 @@ static __attribute__((noinline)) int32_t mod_depth(const track_t *t, int32_t lfo
     return g;
 }
 
+/* Retire dead voices/engine ownership before the normal no-route fast path. */
+static int mod_filter_pending(track_t*t)
+{
+    unsigned part=(unsigned)(t-trk)%NTRK;
+    if(mod_pan[part].epoch!=mod_reset_epoch[part]){
+        memset(MOD_FILTER(t),0,sizeof mod_filter[0]);memset(&mod_pan[part],0,sizeof mod_pan[part]);mod_pan[part].epoch=mod_reset_epoch[part];
+    }
+    int pending=0;
+    for(unsigned i=0;i<GR_POLY;i++)if(MOD_FILTER(t)[i].active){
+        if(t->engine!=ENGI_GRAIN || eng_idx(t->eng_req)!=ENGI_GRAIN || !t->v[i].active || MOD_FILTER(t)[i].age!=t->v[i].age)
+            memset(&MOD_FILTER(t)[i],0,sizeof MOD_FILTER(t)[i]);
+        else pending=1;
+    }
+    return pending;
+}
 /* before a part's block (fx.c mix_part): the per-track offsets, the per-block destinations into t->p.
  * 0 = no slot active (then nothing changed) */
 static __attribute__((noinline)) int mod_begin(track_t *t)
@@ -192,13 +225,13 @@ static __attribute__((noinline)) int mod_begin(track_t *t)
     uint32_t k, j;
     modw_t *mw = &MOD(t);
     mw->on = 0;
+    int drain=mod_filter_pending(t);
     for (k = 0; k < NMSLOT; k++)                        /* (VEL and TIME: at the notes, not here) */
         if (p[P_M1SRC + 3u * k] && p[P_M1DST + 3u * k] && p[P_M1AMT + 3u * k] && (p[P_M1DST + 3u * k] < MD_VEL || mod_grain_dst(t,p[P_M1DST + 3u * k])))
             break;
-    if (k == NMSLOT)
-        return 0;
+    if (k == NMSLOT) { if(!drain)return 0;k=0; }
     lfo = mulq15(t->lfo_val, t->lfo_fade);              /* (the LFO of the block before: track_render ticks it) */
-    mw->on = 1;
+    mw->on = MOD_ACTIVE;
     mw->amp = 0;
     mw->nv = mw->nk = 0;
     mw->pit = mw->cut = mw->shp = 0;
@@ -211,6 +244,9 @@ static __attribute__((noinline)) int mod_begin(track_t *t)
         int32_t a = p[P_M1AMT + 3u * k], x;
         if (!s || !d || !a || s >= MS_N || (d >= MD_DEPTH && !mod_grain_dst(t,d)))
             continue;
+        if(d==MD_PAN)mw->on|=MOD_PAN;
+        if(d==MD_CUT)mw->on|=MOD_FILTER_CUT;
+        if(d==MD_GRES)mw->on|=MOD_FILTER_RES;
         if (d <= MD_AMP) {                              /* per voice */
             mw->amp |= d == MD_AMP;
             if (MS_VOICE(s)) {
@@ -295,6 +331,73 @@ static __attribute__((noinline)) int mod_has(const track_t *t, uint32_t d)
             p[P_M1SRC + 3u * k] < MS_N)
             return 1;
     return 0;
+}
+
+/* Eight control ticks (~5.8 ms), exact landing. Division is once per
+ * controlled target/block, never per output sample. Retarget from current. */
+static void mod_filter_tick(int32_t *value,int32_t *last,uint8_t *left,int32_t target)
+{
+    target*=256;
+    if(target!=*last){*last=target;*left=8;}
+    if(*left){*value+=(*last-*value)/(int32_t)*left;if(!--*left)*value=*last;}
+}
+/* One common effective PAN feeds the established mono, V-SPRD and CLOUD
+ * side laws. No duplicated pan implementation and no extra per-sample work. */
+static void mod_pan_begin(track_t*t)
+{
+#if !FELUCCA_GRAIN_STEREO_INTEGRATION
+    mod_pan_slew_t*s=&mod_pan[(unsigned)(t-trk)%NTRK];modw_t*mw=&MOD(t);
+    if(t->engine!=ENGI_GRAIN||eng_idx(t->eng_req)!=ENGI_GRAIN){s->active=s->overridden=s->left=0;return;}
+    int requested=mw->on&MOD_PAN;if(!requested&&!s->active)return;
+    int target=clamp(t->p[P_PAN],-64,63);
+    if(!s->active){int base=target;for(unsigned j=0;j<mw->nk;j++)if(mw->kid[j]==P_PAN)base=mw->keep[j];s->value=s->target=clamp(base,-64,63)*256;s->left=0;s->active=1;}
+    s->raw=t->p[P_PAN];s->overridden=1;
+    mod_filter_tick(&s->value,&s->target,&s->left,target);t->p[P_PAN]=(int16_t)(s->value/256);
+    if(!requested&&!s->left)s->active=0;
+#else
+    (void)t;
+#endif
+}
+static void mod_pan_end(track_t*t)
+{
+    mod_pan_slew_t*s=&mod_pan[(unsigned)(t-trk)%NTRK];
+    if(s->overridden){t->p[P_PAN]=s->raw;s->overridden=0;}
+}
+static void gr_matrix_filter_targets(track_t*t,voice_t*v,int32_t*cut,int32_t*res)
+{
+    unsigned vi=(unsigned)(v-t->v);if(vi>=GR_POLY || t->engine!=ENGI_GRAIN || eng_idx(t->eng_req)!=ENGI_GRAIN)return;
+    modw_t*mw=&MOD(t);mod_filter_slew_t*s=&MOD_FILTER(t)[vi];
+    if(!mw->on&&!s->active)return;
+    int hascut=mw->on&MOD_FILTER_CUT,hasres=mw->on&MOD_FILTER_RES;
+    if(v->s[7]<0) {
+        memset(s,0,sizeof *s); /* fresh engine note also covers reset/age wrap */
+        if(!hascut&&!hasres)return;
+    }
+    if(!hascut&&!hasres&&!s->active)return;
+    *cut=clamp(*cut,-50,50);*res=clamp(*res,0,127);
+    if(!s->active || s->age!=v->age){
+        memset(s,0,sizeof *s);s->age=v->age;s->active=(uint8_t)(hascut|hasres);
+        int base=*res;for(unsigned j=0;j<mw->nk;j++)if(mw->kid[j]==P_GRES)base=mw->keep[j];
+        /* New notes retain their existing initialization. Held notes start
+         * from the audible running cutoff and current unmodulated resonance. */
+        int prior=v->s[7]>0?clamp((int)((uint32_t)v->s[7]>>9)-50,-50,50):0;
+        base=clamp(base,0,127);
+        s->cut=s->tc=(v->s[7]<0?*cut:prior)*256;
+        s->res=s->tr=(v->s[7]<0?*res:base)*256;
+    }
+    s->active|=(uint8_t)(hascut|hasres);
+    if(s->active&MOD_FILTER_CUT){
+        /* Bypass/polarity already own the exact256-frame bridge. */
+        if(!*cut || !s->cut || ((*cut<0)!=(s->cut<0))){s->cut=s->tc=*cut*256;s->lc=0;}
+        else mod_filter_tick(&s->cut,&s->tc,&s->lc,*cut);
+        *cut=s->cut/256;
+        if(!hascut&&!s->lc)s->active&=(uint8_t)~MOD_FILTER_CUT;
+    }else{s->cut=s->tc=*cut*256;s->lc=0;}
+    if(s->active&MOD_FILTER_RES){
+        mod_filter_tick(&s->res,&s->tr,&s->lr,*res);*res=s->res/256;
+        if(!hasres&&!s->lr)s->active&=(uint8_t)~MOD_FILTER_RES;
+    }else{s->res=s->tr=*res*256;s->lr=0;}
+    if(!s->active)memset(s,0,sizeof *s);
 }
 
 /* 1.5.6 (#213): the slots on destination d (VEL, TIME) at a note of velocity vel, RAND rnd: VEL its offset (AMT 64 at

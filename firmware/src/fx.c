@@ -961,7 +961,7 @@ static void mix_part(track_t *t, uint32_t n SM_DECL)
 #if FELUCCA_CPU2
     uint32_t nr;
 #endif
-    mod_begin(t);                                       /* the matrix's per-block values into t->p (mod.c) */
+    mod_begin(t);mod_pan_begin(t);                       /* the matrix's per-block values into t->p (mod.c) */
     T_SPREAD(t) = t->p[P_SPRD] > 0 && (trk_vmode(t) == V_POLY || trk_vmode(t) == V_UNISON);   /* (SPREAD, mix_spread) */
 #if FELUCCA_CPU2
     nr = track_render(t, b, n);
@@ -980,6 +980,7 @@ static void mix_part(track_t *t, uint32_t n SM_DECL)
         slicer_track(t, 0, n);                          /* (the SLICER's step clock runs on) */
         if (t->ins_run && !t->p[P_ITYPE])
             ins_rest(t);                                /* TYPE OFF while silent: no fade-out left for the next note */
+        mod_pan_end(t);
         if (MOD(t).on)
             mod_end(t);
         return;
@@ -1045,6 +1046,7 @@ static void mix_part(track_t *t, uint32_t n SM_DECL)
     }
     if (pf.thr)
         perf_throw(t, b, SM(d), SM(v), n);              /* perform.c: REV / ECHO THROW (1.5.1), the sends towards full */
+    mod_pan_end(t);
     if (MOD(t).on)
         mod_end(t);                                     /* the stored values back */
 }

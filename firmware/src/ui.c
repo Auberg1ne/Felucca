@@ -1033,7 +1033,8 @@ static void load_end(track_t *t)
 {
     if (--undo_depth)
         return;
-    if (load_mo & 1u) {                           /* a sound load: the motion on the common parameters stays */
+    if (load_mo & 1u) {
+        mod_request_reset(t);                      /* a sound load: the motion on the common parameters stays */
         (void)motion_sound_loaded(t, load_from, t->eng_req);
         if ((load_mo & 2u) && motion_count(t))
             motion_set_enabled(t, 1);
@@ -1126,6 +1127,7 @@ static void undo_swap(void)
     undo.motion_backup = current_motion;
     fm1_irq_off();                                /* the audio ISR must not see half a sound */
     if (undo.what & UNDO_SOUND) {
+        mod_request_reset(t);
         uint8_t e = t->eng_req, pr = t->preset, u = t->user;
         panic_req |= (uint8_t)(1u << trk_index(t));
         t->eng_req = undo.eng;
@@ -1553,6 +1555,7 @@ static void midi_pc_poll(void)                       /* main loop (ui_input) */
 
 static void track_defaults(track_t *t)
 {
+    mod_request_reset(t);
 #if FELUCCA_GRAIN_CLOUD_WIDTH
     cloud_width_request_reset(t);
 #endif
