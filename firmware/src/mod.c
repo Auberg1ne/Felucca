@@ -27,6 +27,10 @@
  *   per track, once per block: PAN, DIST CHO DLY REV (the sends), RATE (LFO rate), VIB (LFO DEST PIT, the
  *     vibrato depth), E1..E8 (the engine's parameters P_E0..P_E7, named by the engine): AMT 64 at a full
  *     source = the parameter's whole range; the sum is clamped to its range
+ *   appended GRAIN-only per-block destinations: personality A/B (hardware B/C),
+ *     effect118 (hardware D), RESON, STRETCH, WIN and V-SPRD. Descriptor ranges
+ *     scale signed depths; TYPE/voice allocation stay unmodulated. WIN latches
+ *     at spawn; the existing per-personality smoothing/latching stays authoritative.
  *   DEPTH (#132, per track): the depth of the track LFO, a gain <= 1 on it as AMP is on the voice (AMT > 0 the source
  *     opens it, AMT 64: none at 0, full at 1; AMT < 0 closes it; several DEPTH slots multiply): it scales the LFO
  *     wherever it goes, the four LFO DEST routings and the matrix's LFO source (not S&H / SLEW). With RATE (the LFO's
@@ -52,7 +56,8 @@
  * Nothing active (every slot with SRC, DST or AMT at 0): no work, and the sound is bit-identical. */
 enum { MS_OFF, MS_LFO, MS_ENV, MS_VEL, MS_KEY, MS_RAND, MS_MODW, MS_AT, MS_EXPR, MS_SH, MS_SLEW, MS_N };
 enum { MD_OFF, MD_PITCH, MD_CUT, MD_SHP, MD_AMP, MD_PAN, MD_DIST, MD_CHO, MD_DLY, MD_REV, MD_RATE, MD_VIB, MD_E1,
-       MD_DEPTH = MD_E1 + 8, MD_VEL, MD_TIME, MD_N };   /* (append-only: the stored values keep their meaning) */
+       MD_DEPTH = MD_E1 + 8, MD_VEL, MD_TIME, MD_GA, MD_GB, MD_GRC, MD_GRES, MD_STRETCH, MD_WIN, MD_SPRD, MD_N };   /* (append-only: the stored values keep their meaning) */
+_Static_assert(MD_TIME==22 && MD_GA==23 && MD_N==30 && P_GRC<256, "append-only destinations and byte parameter IDs");
 _Static_assert(NELEM(N_MSRC) == MS_N && NELEM(N_MDST) == MD_N, "N_MSRC / N_MDST == MS_* / MD_*");
 _Static_assert(P_M2SRC == P_M1SRC + 3 && P_M4AMT == P_M1SRC + 11 && P_M4AMT + 1 == P_FM1_ATK, "matrix slots: 3 ids each");
 #define NMSLOT 4u
@@ -65,7 +70,19 @@ static uint32_t mod_param(uint32_t d)
 {
     static const uint8_t ID[MD_E1] = {[MD_PAN] = P_PAN, [MD_DIST] = P_DIST, [MD_CHO] = P_CHOR, [MD_DLY] = P_DLY,
                                       [MD_REV] = P_REV, [MD_RATE] = P_LRATE, [MD_VIB] = P_LD_PIT};
-    return MD_ENGINE(d) ? P_E0 + d - MD_E1 : ID[d];
+    static const uint8_t grain[] = {P_GA,P_GB,P_GRC,P_GRES,P_GFILTER_RSVD1,P_GWIN,P_SPRD};
+    if(d>=MD_GA && d<MD_N)return grain[d-MD_GA];
+    return MD_ENGINE(d) ? P_E0 + d - MD_E1 : d<MD_E1?ID[d]:0;
+}
+/* Appended destinations are GRAIN-only. Old IDs and their scaling stay exact. */
+static int mod_grain_dst(const track_t*t,uint32_t d)
+{
+    return d>=MD_GA && d<MD_N && t->engine==ENGI_GRAIN && eng_idx(t->eng_req)==ENGI_GRAIN;
+}
+static const param_desc_t *mod_block_desc(const track_t*t,uint32_t id)
+{
+    if(id==P_GRC || id==P_GWIN || id==P_GFILTER_RSVD1)return param_desc_of(ENGI_GRAIN,id);
+    return id>=P_E0 && id<=P_E7?&ENGINES[t->engine]->edit[id-P_E0]:&TP[id];
 }
 
 typedef struct {                 /* a part's, while mix_part renders it (one per part: two cores render at once, fx.c mix_block) */
@@ -176,7 +193,7 @@ static __attribute__((noinline)) int mod_begin(track_t *t)
     modw_t *mw = &MOD(t);
     mw->on = 0;
     for (k = 0; k < NMSLOT; k++)                        /* (VEL and TIME: at the notes, not here) */
-        if (p[P_M1SRC + 3u * k] && p[P_M1DST + 3u * k] && p[P_M1AMT + 3u * k] && p[P_M1DST + 3u * k] < MD_VEL)
+        if (p[P_M1SRC + 3u * k] && p[P_M1DST + 3u * k] && p[P_M1AMT + 3u * k] && (p[P_M1DST + 3u * k] < MD_VEL || mod_grain_dst(t,p[P_M1DST + 3u * k])))
             break;
     if (k == NMSLOT)
         return 0;
@@ -192,7 +209,7 @@ static __attribute__((noinline)) int mod_begin(track_t *t)
     for (; k < NMSLOT; k++) {
         uint32_t s = (uint32_t)p[P_M1SRC + 3u * k], d = (uint32_t)p[P_M1DST + 3u * k];
         int32_t a = p[P_M1AMT + 3u * k], x;
-        if (!s || !d || !a || s >= MS_N || d >= MD_DEPTH)
+        if (!s || !d || !a || s >= MS_N || (d >= MD_DEPTH && !mod_grain_dst(t,d)))
             continue;
         if (d <= MD_AMP) {                              /* per voice */
             mw->amp |= d == MD_AMP;
@@ -208,7 +225,7 @@ static __attribute__((noinline)) int mod_begin(track_t *t)
         }
         {                                               /* per block: AMT 64 = the whole range */
             uint32_t id = mod_param(d);
-            const param_desc_t *pd = id >= P_E0 ? &ENGINES[t->engine]->edit[id - P_E0] : &TP[id];
+            const param_desc_t *pd = mod_block_desc(t,id);
             x = mod_tsrc(t, s, lfo);
             for (j = 0; j < mw->nk && mw->kid[j] != id; j++)
                 ;
@@ -223,7 +240,7 @@ static __attribute__((noinline)) int mod_begin(track_t *t)
     }
     for (j = 0; j < mw->nk; j++) {
         uint32_t id = mw->kid[j];
-        const param_desc_t *pd = id >= P_E0 ? &ENGINES[t->engine]->edit[id - P_E0] : &TP[id];
+        const param_desc_t *pd = mod_block_desc(t,id);
         t->p[id] = (int16_t)clamp(mw->keep[j] + off[j], pd->min, pd->max);
     }
     return 1;
@@ -356,6 +373,10 @@ static __attribute__((noinline)) void mod_midi(track_t *t, uint32_t st, uint32_t
 static const char *mod_dst_name(const track_t *t, int32_t v)
 {
     v = clamp(v, 0, MD_N - 1);
+    if(v>=MD_GA) {
+        if(t->eng_req%NENGINES!=ENGI_GRAIN)return "-";
+        return v==MD_GRC?grain_effect_label(t):track_desc(t,mod_param(v))->label;
+    }
     if (MD_ENGINE(v)) {
         const char *l = track_desc(t, P_E0 + (uint32_t)(v - MD_E1))->label;
         if (l && l[0] && l[0] != '-')

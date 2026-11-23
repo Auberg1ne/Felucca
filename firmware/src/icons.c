@@ -232,6 +232,7 @@ static uint32_t mod_dst_icon(const track_t *t, int32_t d)
                                      ICON_CHORUS, ICON_DELAY, ICON_REVERB, ICON_RATE, ICON_VIBRATO};
     uint32_t id;
     d = clamp(d, 0, MD_N - 1);
+    if (d >= MD_GA) { id=mod_param(d); return param_icon(track_desc(t,id),t->p[id]); }
     if (d == MD_DEPTH)
         return ICON_LFO_WAVE;
     if (d >= MD_VEL)                                   /* (1.5.6: VEL, TIME) */

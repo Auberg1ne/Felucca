@@ -28,6 +28,15 @@ static const param_desc_t GRAIN_PERSONALITY_DESC[4][2] = {
     {{"RATE", F_PCT, 0, 127, 64, 0, 0}, {"GATE", F_PCT, 0, 127, 64, 0, 0}},
     {{"INTERVAL", F_INT, 0, 127, 80, 0, 0}, {"HARMONICS", F_PCT, 0, 127, 64, 0, 0}},
 };
+/* Hardware row A=TYPE, B=personality A, C=personality B, D=internal C/118.
+ * Keep the canonical editor/storage name unchanged. */
+static const char *grain_effect_label(const track_t *t)
+{
+    static const char *const labels[]={"SPREAD","DRIFT","CHAOS","SPARKLE"};
+    unsigned type=(unsigned)t->p[P_GTYPE];
+    return labels[type<4?type:0];
+}
+
 /* ENV SYNC (1.5, #175; voice.c esync_coef): ATK DEC REL as note values of the tempo, shortest first. 0..127 split
  * evenly over these 25 (param_format's F_INT name list: value v is ESYNC_NAMES[v * 25 / 128]); ESYNC_UNITS: each in
  * 1/384 of a bar of 4/4 (a quarter 96), 0 = the shortest time ATK / DEC / REL 0 has. 0-terminated (param_format) */
@@ -77,7 +86,7 @@ static const char *const N_IRATE[] = {"689", "919", "1.1k", "1.4k", "1.8k", "2.2
  * (1.5.6, #213: at the note) after DEPTH */
 static const char *const N_MSRC[] = {"OFF", "LFO", "ENV", "VEL", "KEY", "RAND", "MODW", "AT", "EXPR", "S&H", "SLEW"};
 static const char *const N_MDST[] = {"OFF", "PITCH", "CUT", "SHP", "AMP", "PAN", "DIST", "CHO", "DLY", "REV", "RATE",
-                                     "VIB", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "DEPTH", "VEL", "TIME"};
+                                     "VIB", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "DEPTH", "VEL", "TIME", "PERS B", "PERS C", "EFFECT", "RESON", "STRETCH", "WIN", "V-SPRD"};
 static const char *const N_ENGNAME[] = {"ANALOG", FELUCCA_FM4 ? "DIGITAL" : "-", "PHASE", "LOFI", "SAMPLE", "VOICE", "TRIO", "WHEEL", "GRAIN", "PHYS",
                                              "DRUM", "NOISE", "FM6",
 #if FELUCCA_SLICE

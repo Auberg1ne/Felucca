@@ -567,7 +567,7 @@ const parse = {
   [CMD.DESC](a) {
     const r = new Reader(a);
     const o = { scope: r.b(), id: r.b(), fmt: r.b(), min: r.v(), max: r.v(), def: r.v(), label: r.s(), unit: r.s(), names: [] };
-    if (o.fmt === F.ENUM) for (let i = 0; i <= o.max - o.min && i < 24; i++) o.names.push(r.s());
+    if (o.fmt === F.ENUM) for (let i = 0; i <= o.max - o.min && i < 32; i++) o.names.push(r.s());
     return o;
   },
   [CMD.STEP_GET](a) {
@@ -1799,7 +1799,7 @@ function makeMockDevice(opt = {}) {
   const D = (label, fmt, min, max, def, names = null, unit = "") => ({ label, fmt, min, max, def, names, unit });
   const E = (label, names, def) => D(label, F.ENUM, 0, names.length - 1, def, names);
   const MSRC = ["OFF", "LFO", "ENV", "VEL", "KEY", "RAND", "MODW", "AT", "EXPR", "S&H", "SLEW"];   /* (append-only: S&H SLEW, #132) */
-  const MDST = ["OFF", "PITCH", "CUT", "SHP", "AMP", "PAN", "DIST", "CHO", "DLY", "REV", "RATE", "VIB", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "DEPTH", "VEL", "TIME"];   /* (DEPTH: #132; VEL TIME: 1.5.6, #213) */
+  const MDST = ["OFF", "PITCH", "CUT", "SHP", "AMP", "PAN", "DIST", "CHO", "DLY", "REV", "RATE", "VIB", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "DEPTH", "VEL", "TIME", "PERS B", "PERS C", "EFFECT", "RESON", "STRETCH", "WIN", "V-SPRD"];   /* (DEPTH: #132; VEL TIME: 1.5.6, #213) */
   const TP = [
     D("LVL", F.DB, 0, 127, 104),
     D("ATK", F.TIME, 0, 127, 10), D("DEC", F.TIME, 0, 127, 70), D("SUS", F.PCT, 0, 127, 90), D("REL", F.TIME, 0, 127, 60),
@@ -2272,7 +2272,7 @@ function makeMockDevice(opt = {}) {
         const d = desc(a[0], a[1]);
         if (!d) return null;
         b(a[0]); b(a[1]); b(d.fmt); v(d.min); v(d.max); v(d.def); s(d.label); s(d.unit || "");
-        if (d.fmt === F.ENUM && d.names) for (let i = 0; i <= d.max - d.min && i < 24; i++) s(d.names[i]);
+        if (d.fmt === F.ENUM && d.names) for (let i = 0; i <= d.max - d.min && i < 32; i++) s(d.names[i]);
         break;
       }
       case CMD.STEP_GET: case CMD.STEP_SET: {
@@ -3278,6 +3278,11 @@ function updateBrowser() {
 function visible(d) { return d && d.max > d.min && d.label !== "-"; }
 /* a matrix destination E1..E8 by the engine's label of that parameter (as the device shows it) */
 function modDst(d, txt) {
+  if (d && /^DST\d$/.test(d.label) && dev && (dev.info.engines || [])[dev.dump.engine] === "GRAIN") {
+    const type = dev.dump.p[103] | 0;
+    const labels = {"PERS B":["DRIFT","HOLD","RATE","INTERVAL"], "PERS C":["WIDTH","MOTION","GATE","HARMONICS"], "EFFECT":["SPREAD","DRIFT","CHAOS","SPARKLE"]};
+    if (labels[txt]) return labels[txt][type >= 0 && type < 4 ? type : 0];
+  }
   const m = d && /^DST\d$/.test(d.label) && /^E([1-8])$/.exec(txt);
   const e = m && dev && dev.pdesc[dev.info.pe0 + +m[1] - 1];
   return e && visible(e) ? e.label : txt;
@@ -3384,6 +3389,10 @@ function showValue(k, v, force) {
   if (!c || v == null) return;
   const [txt0, unit] = fmtValue(c.desc, v), txt = modDst(c.desc, txt0);
   c.out.textContent = unit ? `${txt} ${unit}` : txt;
+  if (/^DST\d$/.test(c.desc.label) && c.input.options) for (const option of c.input.options) {
+    const label = modDst(c.desc, c.desc.names[+option.value - c.desc.min] ?? option.value);
+    if (option.textContent !== label) option.textContent = label;
+  }
   if (force || !touched(k)) c.input.value = String(v);
 }
 /* the user is working on this control: polling and pushes must not move it */

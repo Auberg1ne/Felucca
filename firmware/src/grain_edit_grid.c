@@ -1,12 +1,4 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Hardware row A=TYPE, B=personality A, C=personality B, D=internal C/118.
- * Keep the canonical editor/storage name unchanged. */
-static const char *grain_effect_label(const track_t *t)
-{
-    static const char *const labels[]={"SPREAD","DRIFT","CHAOS","SPARKLE"};
-    unsigned type=(unsigned)t->p[P_GTYPE];
-    return labels[type<4?type:0];
-}
 static int grain_grid_active(void)
 {
     return !ui.home && !ui.menu && !ui.layer && !ui.confirm && !ui.uboot &&
@@ -107,8 +99,8 @@ static int matrix_visuals_page(void)
 }
 static void draw_matrix_visuals(void)
 {
-    unsigned ch=song.sel&3u,slot=mod_ui_slot;uint16_t accent=GRAIN_ACCENT[ch];
-    int full=ui.force || !grain_grid.valid || grain_grid.page!=4 || grain_grid.channel!=ch || grain_grid.row!=slot;
+    unsigned ch=song.sel&3u,slot=mod_ui_slot,key=ch|((unsigned)clamp(TSEL->p[P_GTYPE],0,3)<<2);uint16_t accent=GRAIN_ACCENT[ch];
+    int full=ui.force || !grain_grid.valid || grain_grid.page!=4 || grain_grid.channel!=key || grain_grid.row!=slot;
     int top=full;cv_oy=cv_scroll=cv_flip=0;
     if(full){memset(ui.roll,0,sizeof ui.roll);lcd_fill(0,24,240,Y_FOOT-24,0);}
     for(unsigned row=0;row<4;row++) {
@@ -121,7 +113,11 @@ static void draw_matrix_visuals(void)
         cv_text_on(6,7,&AF_S,b,0xffff,bg);
         cv_text_in(21,7,55,&AF_S,N_MSRC[clamp(p[0],0,MS_N-1)],0xffff,bg);
         cv_line(79,12,91,12,accent);cv_line(87,8,91,12,accent);cv_line(87,16,91,12,accent);
-        cv_text_in(98,7,65,&AF_S,mod_dst_name(TSEL,p[1]),0xffff,bg);
+        const char *dst=mod_dst_name(TSEL,p[1]);
+        if(text_w(&AF_S,dst)>65){
+            char first[16];unsigned split=(str_len(dst)+1u)/2u;str_cpy(first,dst,split+1u);
+            cv_text_in(98,2,65,&AF_S,first,0xffff,bg);cv_text_in(98,13,65,&AF_S,dst+split,0xffff,bg);
+        }else cv_text_in(98,7,65,&AF_S,dst,0xffff,bg);
         param_format(&TP[P_M1AMT],p[2],b,&unit);str_cpy(b+str_len(b),unit,sizeof b-str_len(b));
         cv_text_r(228,7,&AF_S,b,0xffff,bg);cv_blit(3,82+29*row);fmt_named=0;
     }
@@ -133,7 +129,13 @@ static void draw_matrix_visuals(void)
         else{param_format(&TP[P_M1AMT],TSEL->p[id+2],b,&unit);str_cpy(b+str_len(b),unit,sizeof b-str_len(b));}
         cv_begin(57,44,0);cv_rrect(0,0,57,44,-7,accent,0);cv_rrect(1,1,55,42,-6,0x18c4,accent);
         cv_text_in(2,3,53,&AF_S,(col==0?"SLOT":col==1?"SRC":col==2?"DST":"AMT"),0xffff,0x18c4);cv_rect(7,16,43,1,GRAIN_COFFEE);
-        cv_text_in(3,23,51,&AF_S,value,0xffff,0x18c4);cv_blit(3+59*col,28);fmt_named=0;
+        if(col==2 && text_w(&AF_S,value)>51) {
+            char first[16];unsigned split=(str_len(value)+1u)/2u;
+            str_cpy(first,value,split+1u);
+            cv_text_in(3,18,51,&AF_S,first,0xffff,0x18c4);
+            cv_text_in(3,29,51,&AF_S,value+split,0xffff,0x18c4);
+        } else cv_text_in(3,23,51,&AF_S,value,0xffff,0x18c4);
+        cv_blit(3+59*col,28);fmt_named=0;
     }
-    grain_grid.valid=1;grain_grid.page=4;grain_grid.channel=ch;grain_grid.row=slot;
+    grain_grid.valid=1;grain_grid.page=4;grain_grid.channel=key;grain_grid.row=slot;
 }
