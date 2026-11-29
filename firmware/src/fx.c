@@ -1159,8 +1159,10 @@ static void mix_block(int32_t *out, uint32_t n)
             mix_part(&trk[i], n, &mx[0]);
     if (m) {
         const mixsum_t *sm = &mx[1];
-        if (C1_WAIT())                                  /* it stopped answering (held from now on): its parts here */
+        if (C1_WAIT()) {                                /* it stopped answering (held from now on): its parts here */
+            VL_FALLBACK(m);
             c1_parts(m | n << 8);
+        }
         for (i = 0; i < n; i++) {
             mix_l[i] += sm->l[i];
             mix_r[i] += sm->r[i];
@@ -1175,6 +1177,7 @@ static void mix_block(int32_t *out, uint32_t n)
     for (i = 0; i < NPART; i++)                         /* (one core: as 1.6) */
         mix_part(&trk[i], n);
 #endif
+    VL_RECONCILE();
     VO_RECONCILE(); /* observers only: all C1 writes have joined */
     home_level_publish(n); /* core 0 only, after C1_WAIT and all part writes */
     if (perf)

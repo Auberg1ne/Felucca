@@ -1,4 +1,5 @@
 #include "voice_observer.h"
+#include "voice_lifecycle.h"
 /* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments */
 /* Voice allocation, envelopes, LFO and per-track rendering.
@@ -180,6 +181,7 @@ static uint32_t voice_kills;                            /* voices given up (budg
 static void voice_kill(voice_t *v)                      /* fade out over the next block (env_tick stage 4) */
 {
     VO_KILL(v);
+    VL_KILL(v);
     v->gate = 0;
     v->stage = 4;
     voice_kills++;
@@ -194,7 +196,7 @@ static int voice_room(track_t *t, int soft)
         return 1;
     k = voice_victim(t, soft, &vp);
     if (k == NVOICE) {
-        if(soft) VO_EVENT(t,VO_REFUSED,255,0,2);
+        if(soft) { VO_EVENT(t,VO_REFUSED,255,0,2); VL_PARTIAL(); }
         return !soft; }                                   /* hard: over the budget (cannot happen: each of the
                                                          * NPART < NVOICE parts protects one voice at most) */
     voice_kill(&vp->v[k]);
@@ -319,6 +321,7 @@ static void voice_start(track_t *t, voice_t *v, uint32_t note, uint32_t vel, int
     }                                                   /* sounding: the attack starts from the current level */
     e->note_on(t, v);
     VO_START(t,v,sounding);
+    VL_START(t,v);
     if (sounding && !e->sampled) {                     /* retrigger / steal: keep phases and filter */
         v->ph[0] = ph0;                                 /* states (resetting them clicks) */
         v->ph[1] = ph1;
@@ -361,6 +364,7 @@ static void mono_play(track_t *t, uint32_t note, uint32_t vel, int retrig, int g
                 v->ph[0] += seed;
             }
         } else {                                            /* legato: new pitch, same envelope */
+            VL_RETARGET(t,v,note);
             v->note = (uint8_t)note;
             v->pitch16 = (int32_t)note * 16;
             v->mvel = t->m_vel;
@@ -398,11 +402,11 @@ static void mono_remove(track_t *t, uint32_t note)
     t->nmono = (uint8_t)k;
 }
 
-static void trk_note_on(track_t *t, uint32_t note, uint32_t vel)
+static void trk_note_on_impl(track_t *t, uint32_t note, uint32_t vel)
 {
     uint32_t any = 0, i, mode = trk_vmode(t);
     VO_EVENT(t,VO_REQUEST,255,note,mode);
-    if (t->p[P_MUTE]) { VO_EVENT(t,VO_REFUSED,255,note,1); return; }
+    if (t->p[P_MUTE]) { VO_EVENT(t,VO_REFUSED,255,note,1); VL_REFUSE(); return; }
     if (t->xf_on || t->eng_req != t->engine) {          /* engine switch under way: after the fade */
         for (i = 0; i < t->xp_n && t->xp_note[i] != note; i++)
             ;
@@ -410,6 +414,7 @@ static void trk_note_on(track_t *t, uint32_t note, uint32_t vel)
             t->xp_n++;
         i = i < t->xp_n ? i : t->xp_n - 1u;             /* (full: the last one is replaced) */
         VO_EVENT(t,VO_PENDING,255,note,i);
+        VL_PENDING(t,i);
         t->xp_note[i] = (uint8_t)note;
         t->xp_vel[i] = (uint8_t)vel;
         return;
@@ -439,6 +444,7 @@ static void trk_note_on(track_t *t, uint32_t note, uint32_t vel)
         want = mono_pick(t);
         if (sounding && want == t->mono_note) {
             VO_EVENT(t,VO_COALESCE,255,note,mode);
+            VL_COALESCE();
             return; }                                     /* LOW / HIGH priority: this key does not win */
         if (mode == V_MONO)                             /* MONO: always retrigger, glide when GLIDE is set */
             mono_play(t, want, vel, 1, t->p[P_GLIDE] != 0 || t->slide_glide);
@@ -447,7 +453,17 @@ static void trk_note_on(track_t *t, uint32_t note, uint32_t vel)
     }
 }
 
-static void trk_note_off(track_t *t, uint32_t note)
+#if FELUCCA_VOICE_LIFECYCLE
+static vl_result_t trk_note_on(track_t *t, uint32_t note, uint32_t vel)
+{
+    vl_result_t result; vl_begin(&result,t,VL_ON,note);
+    trk_note_on_impl(t,note,vel); vl_end(&result,t); return result;
+}
+#else
+#define trk_note_on trk_note_on_impl
+#endif
+
+static void trk_note_off_impl(track_t *t, uint32_t note)
 {
     uint32_t i, k = 0, mode = trk_vmode(t);
     for (i = 0; i < t->xp_n; i++)                       /* not sounding yet (engine switch): forget it */
@@ -481,7 +497,17 @@ static void trk_note_off(track_t *t, uint32_t note)
         }
 }
 
-static void trk_all_off(track_t *t)
+#if FELUCCA_VOICE_LIFECYCLE
+static vl_result_t trk_note_off(track_t *t, uint32_t note)
+{
+    vl_result_t result; vl_begin(&result,t,VL_OFF,note);
+    trk_note_off_impl(t,note); vl_end(&result,t); return result;
+}
+#else
+#define trk_note_off trk_note_off_impl
+#endif
+
+static void trk_all_off_impl(track_t *t)
 {
     VO_EVENT(t,VO_ALL_OFF,255,0,0);
     uint32_t i;
@@ -493,6 +519,16 @@ static void trk_all_off(track_t *t)
     t->mono_note = 0;
     t->xp_n = 0;
 }
+
+#if FELUCCA_VOICE_LIFECYCLE
+static vl_result_t trk_all_off(track_t *t)
+{
+    vl_result_t result; vl_begin(&result,t,VL_ALL_OFF,0);
+    trk_all_off_impl(t); vl_end(&result,t); return result;
+}
+#else
+#define trk_all_off trk_all_off_impl
+#endif
 
 /* engine switch, at each block start (events_block), before any note of the block. The UI writes
  * eng_req and the new engine's P_E0..P_E7 together (IRQ off). The part's sounding voices (released by
@@ -520,6 +556,7 @@ static void engine_block(track_t *t)
         for (i = 0; i < NVOICE; i++) {                  /* faded to 0: gone */
             voice_t *v = &t->v[i];
             VO_INVALIDATE(t,v);
+            VL_INVALIDATE(t,v);
             v->active = v->gate = 0;
             v->stage = 0;
             v->env = v->env_out = 0;
@@ -531,9 +568,13 @@ static void engine_block(track_t *t)
         t->mono_note = 0;
         {
             uint32_t n = t->xp_n;
+            VL_REPLAY_PREPARE(t,n);
             t->xp_n = 0;
-            for (i = 0; i < n; i++)
+            for (i = 0; i < n; i++) {
+                VL_REPLAY(t,i);
                 trk_note_on(t, t->xp_note[i], t->xp_vel[i]);
+            }
+            VL_REPLAY_END(t);
         }
     }
     eng_mem_claim(t);                                   /* (an engine set directly: power-on, a test) */
@@ -751,6 +792,7 @@ static uint32_t track_render(track_t *t, int32_t *out, uint32_t n)
                     v->stage = 0;
                     v->env = v->env_out = 0;
                     VO_FINISH(t,v);
+                    VL_FINISH(t,v);
                     continue;
                 }
                 v->env = 1 << 24;                       /* (the ADSR's release never ends it) */
@@ -794,6 +836,7 @@ static uint32_t track_render(track_t *t, int32_t *out, uint32_t n)
         else
             e->render(t, v, T_SPREAD(t) > v->side ? SPREAD_BUF(t) : out, n, &m);   /* (SPREAD: the left ones) */
         VO_FINISH(t,v);
+        VL_FINISH(t,v);
         nr++;
     }
     if (T_SPREAD(t))
