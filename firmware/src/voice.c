@@ -1,5 +1,6 @@
 #include "voice_observer.h"
 #include "voice_lifecycle.h"
+#include "input_observer.h"
 /* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments */
 /* Voice allocation, envelopes, LFO and per-track rendering.

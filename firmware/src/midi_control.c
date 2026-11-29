@@ -83,6 +83,7 @@ static void midi_release(uint32_t ch, uint32_t note)
             midi_ch[ch].targets &= (uint8_t)~(1u << (id - 1u));
     }
     if (id) {
+        IO_BEGIN_(IO_MIDI,&trk[id-1u],ch,note,IO_OFF);
         mchord_t *m = mchord_of(ch, note, id);
         uint8_t nn[CHORD_MAX];
         uint32_t n = 1, i;
@@ -93,9 +94,13 @@ static void midi_release(uint32_t ch, uint32_t note)
                 nn[i] = m->note[i];
             m->id = 0;
         }
-        for (i = 0; i < n; i++)
-            if (!midi_local_held(&trk[id - 1u], nn[i]))
+        for (i = 0; i < n; i++) {
+            if (!midi_local_held(&trk[id - 1u], nn[i])) {
+                IO_COMPONENT_(nn[i],IO_DISPATCH);
                 input_off(&trk[id - 1u], nn[i]);  /* input_off also checks other MIDI owners */
+            } else IO_COMPONENT_(nn[i],IO_SHARED);
+        }
+        IO_END_();
     }
 }
 
@@ -105,16 +110,21 @@ static void midi_play(track_t *t, uint32_t ch, uint32_t note, uint32_t vel)
 {
     uint8_t nn[CHORD_MAX];
     uint32_t n = chord_build(t, note, nn), i, f = 0;
+    IO_BEGIN_(IO_MIDI,t,ch,note,IO_ON);
     if (n > 1u || nn[0] != note)
         for (f = 0; f < MCHORD_N && mchord[f].id; f++)
             ;
     if (f == MCHORD_N) {                          /* no room to keep a chord: the note alone */
+        IO_ROUTE(note,IO_CHORD_FALLBACK,IO_MIDI);
         n = 1;
         nn[0] = (uint8_t)note;
     }
-    for (i = 0; i < n; i++)
-        if (!midi_note_held(t, nn[i]) && !midi_local_held(t, nn[i]))
+    for (i = 0; i < n; i++) {
+        if (!midi_note_held(t, nn[i]) && !midi_local_held(t, nn[i])) {
+            IO_COMPONENT_(nn[i],IO_DISPATCH);
             input_on(t, nn[i], vel);
+        } else IO_COMPONENT_(nn[i],IO_SHARED);
+    }
     if (n > 1u || nn[0] != note) {
         mchord_t *m = &mchord[f];
         m->ch = (uint8_t)ch;
@@ -124,6 +134,7 @@ static void midi_play(track_t *t, uint32_t ch, uint32_t note, uint32_t vel)
             m->note[i] = nn[i];
         m->id = (uint8_t)(trk_index(t) + 1u);
     }
+    IO_END_();
 }
 
 static void midi_note_event(uint32_t ch, uint32_t note, uint32_t vel)
@@ -145,9 +156,11 @@ static void midi_note_event(uint32_t ch, uint32_t note, uint32_t vel)
         midi_owners[trk_index(t)]++;
         c->owned[trk_index(t)]++;
     } else if (id) {
-        if (c->pedal && !drum_track(&trk[id - 1u]))
+        if (c->pedal && !drum_track(&trk[id - 1u])) {
+            IO_BEGIN_(IO_MIDI,&trk[id-1u],ch,note,IO_DEFER);
+            IO_END_();
             midi_notes[ch][note] |= MIDI_PEDAL_NOTE;
-        else
+        } else
             midi_release(ch, note);
     }
 }
@@ -165,6 +178,7 @@ static void midi_pedal_up(uint32_t ch)
  * or note-off cannot release notes subsequently started on another patch. */
 static void __attribute__((noinline)) midi_forget_track(uint32_t track)
 {
+    IO_FORGET(&trk[track],IO_MIDI,120);
     uint32_t ch, note;
     for (ch = 0; ch < 16u; ch++) {
         if (!(midi_ch[ch].targets & (1u << track)))
@@ -306,6 +320,7 @@ static void midi_control(uint32_t ch, uint32_t cc, uint32_t value)
 {
     midi_channel_t *c = midi_channel(ch);
     uint32_t i, mask;
+    IO_NOTICE(midi_track(ch),IO_MIDI,ch,cc,value);
     switch (cc) {
     case 1:
         c->wheel = (uint8_t)value;

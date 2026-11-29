@@ -29,6 +29,12 @@ typedef struct {
  uint64_t tokens[4];
  uint8_t candidate_before[8],candidate_after[8],candidates_before,candidates_after;
 } vl_result_t;
+#ifndef FELUCCA_INPUT_OBSERVER
+#define FELUCCA_INPUT_OBSERVER 0
+#endif
+#if FELUCCA_INPUT_OBSERVER
+static void io_allocator(const vl_result_t *r);
+#endif
 static vl_track_t vl_tracks[NTRK];
 static vl_result_t *vl_tx;
 static uint64_t vl_replay_token;
@@ -83,6 +89,9 @@ static void vl_end(vl_result_t*r,track_t*t)
  r->released&=~gates;
  if(s->fault)r->flags|=VL_FAULT;
  vl_tx=0;VL_RESULT(r);
+#if FELUCCA_INPUT_OBSERVER
+ io_allocator(r);
+#endif
 }
 static void vl_start(track_t*t,voice_t*v)
 {

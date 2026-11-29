@@ -178,8 +178,11 @@ static void arp_add(track_t *t, uint32_t note)
         t->nheld = 0;                               /* new chord replaces the latched one */
     t->arp_phys++;                                  /* every key-down: arp_remove counts every key-up */
     for (i = 0; i < t->nheld; i++)
-        if (t->held[i] == note)
-            return;                                 /* repeated note-on: not a new note */
+        if (t->held[i] == note) {
+            IO_ROUTE(note,IO_SHARED,IO_ARP_IN);
+            return;
+        }                                 /* repeated note-on: not a new note */
+    if (t->nheld >= 16u) IO_ROUTE(note,IO_ARP_FULL,IO_ARP_IN);
     if (t->nheld < 16u) {
         /* #191: a key the track's scale keyboard maps (not the DRUM grid, not an engine's own map) is kept as that
          * key, so TRN, ROOT, SCALE and QNT reach the notes the arp holds (arp_list); the octave stays the one it was
@@ -274,7 +277,7 @@ static __attribute__((noinline)) void arp_chord_off(track_t *t, int rec)   /* th
         if (t->arp_ch[i]) {
             if (rec)
                 rec_release(t, t->arp_ch[i]);
-            trk_note_off(t, t->arp_ch[i]);
+            IO_OFF_(IO_ARP_OUT,t,t->arp_ch[i]);
             t->arp_ch[i] = 0;
         }
 }
@@ -294,7 +297,7 @@ static __attribute__((noinline)) void arp_chord(track_t *t, const uint32_t *list
             t->arp_ch[i - 1u] = (uint8_t)nt;
         if (rec_on(t))
             rec_note(t, nt, 100);
-        trk_note_on(t, nt, 100);
+        IO_ON_(IO_ARP_OUT,t,nt,100);
     }
 }
 
@@ -302,7 +305,7 @@ static void arp_silence(track_t *t)              /* the sounding arp note(s) end
 {
     if (t->arp_ch[0] | t->arp_ch[1] | t->arp_ch[2])
         arp_chord_off(t, 0);
-    trk_note_off(t, t->arp_note);
+    IO_OFF_(IO_ARP_OUT,t,t->arp_note);
     t->arp_note = 0;
 }
 
@@ -310,7 +313,7 @@ static void arp_off(track_t *t)                  /* the sounding arp note(s) end
 {
     if (t->arp_ch[0] | t->arp_ch[1] | t->arp_ch[2])
         arp_chord_off(t, rec_on(t));
-    trk_note_off(t, t->arp_note);
+    IO_OFF_(IO_ARP_OUT,t,t->arp_note);
     if (rec_on(t))
         rec_release(t, t->arp_note);
     t->arp_note = 0;
@@ -449,7 +452,7 @@ static __attribute__((noinline)) void arp_fire(track_t *t, uint32_t period)
         t->arp_note = (uint8_t)list[j];
         if (rec_on(t))
             rec_note(t, t->arp_note, 100);           /* recording: what the arp plays */
-        trk_note_on(t, t->arp_note, 100);
+        IO_ON_(IO_ARP_OUT,t,t->arp_note,100);
     }
 }
 
@@ -674,9 +677,10 @@ static void input_on(track_t *t, uint32_t note, uint32_t vel)
         cin_keep(t, note, vel);
     if (rec_on(t) && !t->p[P_AMODE])               /* (ARP on: arp_tick records its notes) */
         rec_note(t, note, vel);
-    if (t->p[P_AMODE])
+    if (t->p[P_AMODE]) {
+        IO_ROUTE(note,IO_ARP,IO_ARP_IN);
         arp_add(t, note);
-    else
+    } else
         trk_note_on(t, note, vel);
 }
 
@@ -684,8 +688,10 @@ static int midi_note_held(const track_t *t, uint32_t note);
 static int midi_local_held(const track_t *t, uint32_t note);
 static void input_off(track_t *t, uint32_t note)
 {
-    if (midi_note_held(t, note))
+    if (midi_note_held(t, note)) {
+        IO_ROUTE(note,IO_HELD,IO_MIDI);
         return;
+    }
     if (cin_left) {                                 /* a kept note let go before step 1: recorded, then let go */
         uint32_t i = trk_index(t), k;
         for (k = 0; k < cin_n[i]; k++)
@@ -758,32 +764,42 @@ static __attribute__((noinline)) void perf_key_remap(void)
 static void key_on(uint32_t k, track_t *t)
 {
     uint32_t n = chord_build(t, kb_note[k], kb_chord[k]), i, mc = trk_midi_ch(trk_index(t)), vel = kb_vel;
+    IO_LOCAL_BEGIN(t,k,kb_note[k],IO_ON);
     kb_chn[k] = 0;
     in_key = (uint8_t)(k + 1u);                     /* (the arp keeps the key: arp_add) */
     for (i = 0; i < n; i++) {
         uint32_t x = kb_chord[k][i];
-        if (midi_local_held(t, x))
+        if (midi_local_held(t, x)) {
+            IO_COMPONENT_(x,IO_SHARED);
             continue;
+        }
+        IO_COMPONENT_(x,IO_DISPATCH);
         input_on(t, x, vel);
         midi_out_event(0x09u | (0x90u | mc) << 8 | x << 16 | vel << 24);
     }
     in_key = 0;
     kb_chn[k] = (uint8_t)n;
     last_note = kb_note[k];                         /* (step entry, the SAMPLE zone: the key's note) */
+    IO_END_();
 }
 
 /* key k is up: the notes it started end, but those another key still holds */
 static void key_off(uint32_t k, track_t *t)
 {
     uint32_t n = kb_chn[k], i, mc = trk_midi_ch(trk_index(t));
+    IO_LOCAL_BEGIN(t,k,kb_note[k],IO_OFF);
     kb_chn[k] = 0;
     for (i = 0; i < n; i++) {
         uint32_t x = kb_chord[k][i];
-        if (midi_local_held(t, x))
+        if (midi_local_held(t, x)) {
+            IO_COMPONENT_(x,IO_SHARED);
             continue;
+        }
+        IO_COMPONENT_(x,IO_DISPATCH);
         input_off(t, x);
         midi_out_event(0x08u | (0x80u | mc) << 8 | x << 16);
     }
+    IO_END_();
 }
 
 #ifdef FM1_INPUT_LAT
@@ -896,7 +912,7 @@ static void seq_release(track_t *t)
 {
     uint32_t i;
     for (i = 0; i < t->seq_n; i++)
-        trk_note_off(t, t->seq_notes[i]);
+        IO_OFF_(IO_SEQ,t,t->seq_notes[i]);
     t->seq_n = 0;
     t->seq_hold = 0;
     t->slide_glide = 0;                             /* live MONO / LEG keys must not glide after it */
@@ -1028,13 +1044,13 @@ static __attribute__((noinline)) void seq_step(track_t *t, const step_t *s, uint
         seq_release(t);
     for (i = 0; i < m; i++)
         if (!((sk >> i) & 1u))
-            trk_note_on(t, nn[i], vv[i]);
+            IO_ON_(IO_SEQ,t,nn[i],vv[i]);
     if (slide_in)                                   /* release what is not held over */
         for (i = 0; i < t->seq_n; i++) {
             for (j = 0; j < m && nn[j] != t->seq_notes[i]; j++)
                 ;
             if (j == m)
-                trk_note_off(t, t->seq_notes[i]);
+                IO_OFF_(IO_SEQ,t,t->seq_notes[i]);
         }
     t->seq_n = 0;
     for (i = 0; i < m; i++)
@@ -1404,6 +1420,7 @@ static void events_block(uint32_t n)
         if ((pr >> i) & 1u) {
             VO_EVENT(t,VO_PANIC,255,0,0);
             VL_PANIC(t);
+            IO_FORGET(t,IO_INTERNAL,120);
             midi_forget_track(i);
             trk_all_off(t);
             t->nheld = 0;
