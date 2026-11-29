@@ -18,6 +18,13 @@ static uint32_t trk_vmode(const track_t*t){return t->p[1];}
 #include "input_observer.h"
 #include "ownership_shadow.h"
 static unsigned checks,max_pool_visits;
+
+#ifndef OL_PENDING_TOKEN
+#define OL_PENDING_TOKEN(c) ((c)->pending)
+#endif
+#ifndef OL_RETIRED_TOKEN
+#define OL_RETIRED_TOKEN(t,i) ol_state.retired_pending[t][i]
+#endif
 #define Q(x) do{checks++;if(!(x)){fprintf(stderr,"strict shadow %u: %s\n",__LINE__,#x);abort();}}while(0)
 static uint64_t admit(unsigned producer,unsigned track,unsigned ch,unsigned key,unsigned n,const uint8_t*notes,int start)
 {
@@ -99,18 +106,18 @@ int main(void)
   uint8_t note=60+i;io_begin(IO_MIDI,&trk[0],4,note,IO_ON,note);Q(ol_prepare(1,&note));io_component(note,IO_DISPATCH);
   vl_result_t r;vl_begin(&r,&trk[0],VL_ON,note);vl_pending(&trk[0],i);trk[0].xp_n=i+1;trk[0].xp_note[i]=note;vl_end(&r,&trk[0]);io_end();
  }
- ol_cancel(IO_MIDI,0);for(unsigned i=0;i<4;i++)Q(ol_state.retired_pending[0][i]);Q(!used());
+ ol_cancel(IO_MIDI,0);for(unsigned i=0;i<4;i++)Q(OL_RETIRED_TOKEN(0,i));Q(!used());
  VL_REPLAY_PREPARE(&trk[0],4);trk[0].xp_n=0;
  for(unsigned i=0;i<4;i++){
   VL_REPLAY(&trk[0],i);vl_result_t r;vl_begin(&r,&trk[0],VL_ON,60+i);voice_t*v=&trk[0].v[i];v->active=v->gate=1;v->note=60+i;vl_start(&trk[0],v);vl_end(&r,&trk[0]);
  }
- VL_REPLAY_END(&trk[0]);Q(!ol_state.gap_tracks&&!ol_state.orphan_replay&&ol_state.decision.mask==15);for(unsigned i=0;i<4;i++)Q(!ol_state.retired_pending[0][i]);
+ VL_REPLAY_END(&trk[0]);Q(!ol_state.gap_tracks&&!ol_state.orphan_replay&&ol_state.decision.mask==15);for(unsigned i=0;i<4;i++)Q(!OL_RETIRED_TOKEN(0,i));
  clear();uint8_t refused=60;io_begin(IO_MIDI,&trk[0],4,60,IO_ON,60);Q(ol_prepare(1,&refused));io_component(60,IO_DISPATCH);
  vl_result_t qr;vl_begin(&qr,&trk[0],VL_ON,60);vl_pending(&trk[0],0);trk[0].xp_n=1;trk[0].xp_note[0]=60;vl_end(&qr,&trk[0]);io_end();
  VL_REPLAY_PREPARE(&trk[0],1);trk[0].xp_n=0;VL_REPLAY(&trk[0],0);vl_begin(&qr,&trk[0],VL_ON,60);VL_REFUSE();vl_end(&qr,&trk[0]);VL_REPLAY_END(&trk[0]);Q(ol_state.component[0].flags&OL_REFUSED);Q(!ol_state.component[0].pending&&!ol_state.gap_tracks);
  /* Impossible under the current four-entry physical queue: fail closed without
   * overwriting a retirement if a future producer violates that bound. */
- clear();for(unsigned i=0;i<4;i++){vl_tracks[0].pending[i]=i+1;ol_retire_pending(0,i+1);}vl_tracks[0].replay[0]=5;ol_retire_pending(0,5);Q(ol_state.gap_tracks==1);for(unsigned i=0;i<4;i++)Q(ol_state.retired_pending[0][i]==i+1);
+ clear();for(unsigned i=0;i<4;i++){vl_tracks[0].pending[i]=i+1;ol_retire_pending(0,i+1);}vl_tracks[0].replay[0]=5;ol_retire_pending(0,5);Q(ol_state.gap_tracks==1);for(unsigned i=0;i<4;i++)Q(OL_RETIRED_TOKEN(0,i)==i+1);
  printf("max instrumented pool visits/operation=%u (not cycles; fixed slot scans additional)\n",max_pool_visits);
  printf("strict shadow: %u checks, 1000 lifecycle/capacity replays; request=%zu component=%zu group=%zu binding=%zu state=%zu adapter=%zu; no sanitizer exclusions\n",checks,sizeof(ol_request_t),sizeof(ol_component_t),sizeof(ol_group_t),sizeof(ol_binding_t),sizeof ol_state,sizeof io_state);return 0;
 }

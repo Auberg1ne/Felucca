@@ -144,6 +144,7 @@ static void midi_note_event(uint32_t ch, uint32_t note, uint32_t vel)
     uint32_t id = midi_notes[ch][note] & 0x7Fu;
     if (vel) {
         track_t *t = midi_track(ch);
+        AD_MIDI_BEGIN(t,ch,note,id);
         /* Repeated notes replace the previous press, including a pedal-held one. */
         if (id)
             midi_release(ch, note);
@@ -156,6 +157,7 @@ static void midi_note_event(uint32_t ch, uint32_t note, uint32_t vel)
         midi_notes[ch][note] = (uint8_t)(trk_index(t) + 1u);
         midi_owners[trk_index(t)]++;
         c->owned[trk_index(t)]++;
+        AD_END();
     } else if (id) {
         if (c->pedal && !drum_track(&trk[id - 1u])) {
             IO_BEGIN_(IO_MIDI,&trk[id-1u],ch,note,IO_DEFER);

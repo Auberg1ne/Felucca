@@ -5,6 +5,13 @@
 #endif
 #include SHADOW_UI_SOURCE
 _Static_assert(P_COUNT==119&&MS_N==11&&MD_N==30&&NMSLOT==4,"frozen firmware contract");
+
+#ifndef OL_PENDING_TOKEN
+#define OL_PENDING_TOKEN(c) ((c)->pending)
+#endif
+#ifndef OL_RETIRED_TOKEN
+#define OL_RETIRED_TOKEN(t,i) ol_state.retired_pending[t][i]
+#endif
 static unsigned checks;
 #define Q(x) do{checks++;if(!(x)){fprintf(stderr,"shadow %u: %s\n",__LINE__,#x);exit(2);}}while(0)
 static uint64_t signature=14695981039346656037ull;
@@ -17,11 +24,22 @@ static ol_component_t *component(unsigned id,unsigned ordinal){for(unsigned i=0;
 static void valid(void)
 {
  unsigned counts[OL_REQUESTS]={0};
+#ifdef OL_INDEXED_COMPONENTS
+ unsigned indexed=0,requests=0,refs[NTRK][4]={{0}},owners[OL_GROUPS]={0};uint8_t visited[OL_COMPONENTS]={0};
+ for(unsigned i=0;i<OL_REQUESTS;i++){
+  unsigned node=ol_state.head[i],n=0;Q(!!ol_state.request[i].ticket==!!(ol_state.request_bits[i/32]>>(i%32)&1));requests+=!!ol_state.request[i].ticket;
+  while(node&&n<4){Q(node<=OL_COMPONENTS);ol_component_t*c=&ol_state.component[node-1];Q(!visited[node-1]&&c->request==i+1);visited[node-1]=1;indexed++;node=c->next;n++;}Q(!node);
+ }
+ for(unsigned i=0;i<OL_COMPONENTS;i++){ol_component_t*c=&ol_state.component[i];Q(!!c->request==!!visited[i]);Q(!!c->request==!!(ol_state.component_bits[i/32]>>(i%32)&1));if(c->request){if(c->group)owners[c->group-1]++;if(c->pending){Q(c->pending<=4);refs[ol_state.request[c->request-1].track][c->pending-1]++;}}}
+ Q(indexed==ol_state.used_components&&requests==ol_state.used_requests);
+ for(unsigned g=0;g<OL_GROUPS;g++)Q(owners[g]==ol_state.owners[g]);
+ for(unsigned t=0;t<NTRK;t++){unsigned sum=0;for(unsigned i=0;i<4;i++){Q(refs[t][i]==ol_state.pending_refs[t][i]);sum+=refs[t][i];}Q(sum==ol_state.pending_count[t]);}
+#endif
  for(unsigned i=0;i<OL_COMPONENTS;i++){
   ol_component_t*c=&ol_state.component[i];if(!c->request)continue;Q(c->request<=OL_REQUESTS);
   ol_request_t*r=&ol_state.request[c->request-1];Q(r->ticket&&c->ordinal<r->n);counts[c->request-1]++;
   if(c->group){Q(c->group<=OL_GROUPS);ol_group_t*g=&ol_state.group[c->group-1];Q(g->used&&g->mask&&g->track==r->track&&g->pitch==c->pitch);Q(!(c->flags&(OL_LOST|OL_ARP|OL_FULL)));}
-  if(c->pending){unsigned found=0;for(unsigned j=0;j<4;j++)found|=vl_tracks[r->track].pending[j]==c->pending;Q(found&&c->flags&OL_PENDING);}
+  if(c->pending){unsigned found=0;for(unsigned j=0;j<4;j++)found|=vl_tracks[r->track].pending[j]==OL_PENDING_TOKEN(c);Q(found&&c->flags&OL_PENDING);}
  }
  for(unsigned i=0;i<OL_REQUESTS;i++){ol_request_t*r=&ol_state.request[i];Q(counts[i]==(r->ticket?r->n:0));if(!r->ticket)continue;Q(r->n>=1&&r->n<=4&&r->track<NTRK);for(unsigned j=i+1;j<OL_REQUESTS;j++)Q(!ol_state.request[j].ticket||ol_state.request[j].ticket!=r->ticket);}
  for(unsigned g=0;g<OL_GROUPS;g++)if(ol_state.group[g].used){ol_group_t*x=&ol_state.group[g];Q(x->mask);for(unsigned k=0;k<OL_GROUPS;k++)if(x->mask>>k&1){Q(ol_state.slot_group[k]==g+1);Q(vl_tracks[k/NVOICE].slot[k%NVOICE].bound==VL_BOUND);Q(ol_state.binding[k].generation==vl_tracks[k/NVOICE].slot[k%NVOICE].generation);Q(ol_state.binding[k].revision==vl_tracks[k/NVOICE].slot[k%NVOICE].revision);}}
@@ -50,6 +68,9 @@ static void fresh(void)
 #endif
 #if FELUCCA_OWNERSHIP_SHADOW
  memset(&ol_state,0,sizeof ol_state);
+#if FELUCCA_STAGED_INPUT
+ memset(&ad_state,0,sizeof ad_state);
+#endif
 #endif
 }
 static void render(unsigned n)

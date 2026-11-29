@@ -169,6 +169,7 @@ static uint32_t kb_map(const track_t *t, uint32_t k)
 }
 
 #include "chord.c"
+#include "input_admission.h"
 
 /* ------------------------------------------------------------- arp --- */
 static void arp_add(track_t *t, uint32_t note)
@@ -763,6 +764,7 @@ static __attribute__((noinline)) void perf_key_remap(void)
  * holds already sounds: it is not started again (nor sent to MIDI OUT); the key keeps its notes */
 static void key_on(uint32_t k, track_t *t)
 {
+    AD_KEY_BEGIN(k,t);
     uint32_t n = chord_build(t, kb_note[k], kb_chord[k]), i, mc = trk_midi_ch(trk_index(t)), vel = kb_vel;
     IO_LOCAL_BEGIN(t,k,kb_note[k],IO_ON);
     IO_PREPARE(n,kb_chord[k]);
@@ -782,6 +784,7 @@ static void key_on(uint32_t k, track_t *t)
     kb_chn[k] = (uint8_t)n;
     last_note = kb_note[k];                         /* (step entry, the SAMPLE zone: the key's note) */
     IO_END_();
+    AD_END();
 }
 
 /* key k is up: the notes it started end, but those another key still holds */
