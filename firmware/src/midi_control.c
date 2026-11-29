@@ -140,8 +140,13 @@ static void midi_play(track_t *t, uint32_t ch, uint32_t note, uint32_t vel)
 
 static void midi_note_event(uint32_t ch, uint32_t note, uint32_t vel)
 {
-    midi_channel_t *c = midi_channel(ch);
     uint32_t id = midi_notes[ch][note] & 0x7Fu;
+#if FELUCCA_OWNED_INPUT_TEST
+    /* Refusal precedes even lazy channel initialization, expression and old OFF. */
+    if (vel && ot_enabled && !ot_midi_begin(midi_track(ch),ch,note,id))
+        return;
+#endif
+    midi_channel_t *c = midi_channel(ch);
     if (vel) {
         track_t *t = midi_track(ch);
         AD_MIDI_BEGIN(t,ch,note,id);

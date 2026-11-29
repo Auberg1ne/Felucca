@@ -4,6 +4,12 @@
 #ifndef FELUCCA_STAGED_INPUT
 #define FELUCCA_STAGED_INPUT 0
 #endif
+#ifndef FELUCCA_OWNED_INPUT_TEST
+#define FELUCCA_OWNED_INPUT_TEST 0
+#endif
+#if FELUCCA_OWNED_INPUT_TEST && !FELUCCA_STAGED_INPUT
+#error "owned input qualification requires staged input"
+#endif
 #if FELUCCA_STAGED_INPUT
 #if !FELUCCA_OWNERSHIP_SHADOW
 #error "staged input requires shadow ledger"
@@ -51,17 +57,27 @@ static void ad_begin(track_t*t,unsigned producer,unsigned channel,unsigned key,u
  for(unsigned i=0;i<n;i++){unsigned cell=ol_free(bits,OL_COMPONENTS/32,0);if(!cell){ad_refuse(AD_FAULT);return;}ad_state.cells[i]=cell;bits[(cell-1)/32]|=1u<<((cell-1)%32);}
  ad_state.reserved_serial=ol_state.serial;ad_state.status=AD_ACCEPT;
 }
+/* No mutation or input dispatch: usable before repeated-note release. During
+ * normal legacy OFF->ON replay the old ticket may already have been retired. */
+static int ad_reserved(unsigned n,const uint8_t*notes,unsigned require_old)
+{
+ unsigned valid=ad_state.active&&ad_state.status==AD_ACCEPT&&n==ad_state.n&&notes&&ol_state.serial==ad_state.reserved_serial&&!ol_state.fault;
+ if(!valid)return 0;
+ for(unsigned i=0;i<n;i++)valid&=notes[i]==ad_state.notes[i];
+ unsigned old=ad_state.old_idx;
+ if(old&&ol_state.request[old-1].ticket!=ad_state.old_ticket){if(require_old)return 0;old=0;}
+ unsigned slot=ad_state.slot;valid&=slot&&slot<=OL_REQUESTS;
+ if(!valid)return 0;
+ valid&=!ol_state.request[slot-1].ticket||slot==old;
+ for(unsigned i=0;i<n;i++){unsigned cell=ad_state.cells[i];if(!cell||cell>OL_COMPONENTS)return 0;valid&=!ol_state.component[cell-1].request||ol_state.component[cell-1].request==old;}
+ return valid;
+}
 static int ad_precheck(unsigned n,const uint8_t*notes)
 {
  if(!ad_state.active||!io_state.depth)return 1;
  const io_event_t*e=&io_state.stack[io_state.depth-1].e;if(!ad_matches(e)){ad_refuse(AD_BUSY);return 0;}
  if(ad_state.status!=AD_ACCEPT)return 0;
- unsigned valid=n==ad_state.n&&notes&&ol_state.serial==ad_state.reserved_serial&&!ol_state.fault;
- if(valid)for(unsigned i=0;i<n;i++)valid&=notes[i]==ad_state.notes[i];
- unsigned old=ad_state.old_idx;if(old&&ol_state.request[old-1].ticket!=ad_state.old_ticket)old=0;
- unsigned slot=ad_state.slot;valid&=!ol_state.request[slot-1].ticket||slot==old;
- for(unsigned i=0;i<ad_state.n;i++){unsigned cell=ad_state.cells[i];valid&=!ol_state.component[cell-1].request||ol_state.component[cell-1].request==old;}
- if(!valid){ad_refuse(AD_STALE);return 0;}return 1;
+ if(!ad_reserved(n,notes,0)){ad_refuse(AD_STALE);return 0;}return 1;
 }
 static unsigned ad_old(unsigned ordinary)
 {
@@ -89,11 +105,13 @@ static void ad_end(void)
 }
 static void ad_abort(void)
 {ad_state.status=AD_ABORT;ad_state.active=ad_state.depth=0;}
-static unsigned ad_key_begin(unsigned key,track_t*t)
+static unsigned ad_key_plan(unsigned key,track_t*t,unsigned note)
 {
- uint8_t notes[4];int32_t root;uint16_t mask;unsigned n=chord_make(t,kb_note[key],notes,&root,&mask);
- ad_begin(t,IO_LOCAL,255,key,kb_note[key],notes,n,kb_chord[key],kb_chn[key],kb_trk[key]);return ad_state.status;
+ uint8_t notes[4];int32_t root;uint16_t mask;unsigned n=chord_make(t,note,notes,&root,&mask);
+ ad_begin(t,IO_LOCAL,255,key,note,notes,n,kb_chord[key],kb_chn[key],kb_trk[key]);return ad_state.status;
 }
+static unsigned ad_key_begin(unsigned key,track_t*t)
+{return ad_key_plan(key,t,kb_note[key]);}
 static unsigned ad_midi_begin(track_t*t,unsigned channel,unsigned note,unsigned old_id)
 {
  uint8_t notes[4],old[4]={(uint8_t)note};int32_t root;uint16_t mask;unsigned n=chord_make(t,note,notes,&root,&mask),old_n=old_id?1:0;
@@ -102,8 +120,34 @@ static unsigned ad_midi_begin(track_t*t,unsigned channel,unsigned note,unsigned 
  if(n>1||notes[0]!=note){unsigned free=0;for(unsigned i=0;i<MCHORD_N;i++)free|=!mchord[i].id||&mchord[i]==previous;if(!free){n=1;notes[0]=note;}}
  ad_begin(t,IO_MIDI,channel,note,note,notes,n,old,old_n,old_id?old_id-1:(unsigned)(t-trk));return ad_state.status;
 }
+#if FELUCCA_OWNED_INPUT_TEST
+/* Qualification only. No persistent control, no STORM dispatch, no owner-aware
+ * acoustic release. C0 excludes concurrent allocator/input mutation here. */
+static uint8_t ot_enabled;
+static int ot_ready(void)
+{
+ /* Conservative bounded headroom for the <=4-component OFF/ON packet. No
+  * metadata exhaustion or incomplete history may authorize a mutation. */
+ if(ad_state.status==AD_ACCEPT){
+  unsigned bad=io_state.depth||ad_state.depth!=1||io_state.serial>UINT64_MAX-64||io_state.serial<ol_state.last_event||ol_state.revision>UINT64_MAX-4096;
+  bad|=ol_state.gap_tracks>>ad_state.track&1u;
+  if(ad_state.old_ticket)bad|=ol_state.gap_tracks>>ad_state.old_track&1u;
+  for(unsigned t=0;t<NTRK;t++)bad|=vl_tracks[t].fault||vl_tracks[t].serial>UINT64_MAX-64;
+  if(bad)ad_refuse(AD_FAULT);
+ }
+ if(ad_state.status==AD_ACCEPT&&!ad_reserved(ad_state.n,ad_state.notes,1))ad_refuse(AD_STALE);
+ if(ad_state.status==AD_ACCEPT)return 1;
+ ad_end();return 0;
+}
+static int ot_midi_begin(track_t*t,unsigned ch,unsigned note,unsigned id)
+{ad_midi_begin(t,ch,note,id);if(ad_state.status==AD_ACCEPT&&!!id!=!!ad_state.old_ticket)ad_refuse(AD_FAULT);return ot_ready();}
+/* Only our already validated outer transaction may reuse the stage. */
+#define AD_KEY_BEGIN(k,t) do{if(!ot_enabled)ad_key_begin(k,t);}while(0)
+#define AD_MIDI_BEGIN(t,c,n,id) do{if(!ot_enabled)ad_midi_begin(t,c,n,id);}while(0)
+#else
 #define AD_KEY_BEGIN(k,t) ad_key_begin(k,t)
 #define AD_MIDI_BEGIN(t,c,n,id) ad_midi_begin(t,c,n,id)
+#endif
 #define AD_END() ad_end()
 #else
 #define AD_KEY_BEGIN(...) ((void)0)

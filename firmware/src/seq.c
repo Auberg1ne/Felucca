@@ -787,6 +787,25 @@ static void key_on(uint32_t k, track_t *t)
     AD_END();
 }
 
+#if FELUCCA_OWNED_INPUT_TEST
+/* Qualification entry preserves original physical metadata until acceptance. */
+static void key_off(uint32_t,track_t*);
+static int ot_key_press(unsigned k,track_t*t,unsigned note)
+{
+    ad_key_plan(k,t,note);
+    if (ad_state.status==AD_ACCEPT && !!kb_chn[k]!=!!ad_state.old_ticket)
+        ad_refuse(AD_FAULT);
+    if (!ot_ready())
+        return 0;
+    if (kb_chn[k])
+        key_off(k,&trk[kb_trk[k]%NTRK]);
+    kb_note[k]=(uint8_t)note;
+    kb_trk[k]=(uint8_t)trk_index(t);
+    key_on(k,t);
+    return ad_state.status==AD_COMMITTED;
+}
+#endif
+
 /* key k is up: the notes it started end, but those another key still holds */
 static void key_off(uint32_t k, track_t *t)
 {
@@ -847,6 +866,15 @@ static void keyboard_block(void)
         if (!((ch >> k) & 1u))
             continue;
         if ((cur >> k) & 1u) {                    /* the selected track; the key-up goes to the same one */
+#if FELUCCA_OWNED_INPUT_TEST
+            if (ot_enabled && !kb_asleep && !lay && !((mute >> k) & 1u)) {
+                track_t *t=&trk[song.sel];
+                uint32_t note=song.grid==1u?grid_key_note(k):kb_map(t,k);
+                if (note!=KB_SILENT)
+                    ot_key_press(k,t,note);
+                continue;
+            }
+#endif
             kb_trk[k] = song.sel;
             if (kb_asleep) {                      /* (SCREEN OFF: the wake press is swallowed) */
                 kb_note[k] = KB_SILENT;
