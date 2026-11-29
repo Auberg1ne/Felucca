@@ -76,6 +76,9 @@ static int midi_local_held(const track_t *t, uint32_t note)
 static void midi_release(uint32_t ch, uint32_t note)
 {
     uint32_t id = midi_notes[ch][note] & 0x7Fu;
+#if FELUCCA_OWNED_RELEASE_TEST
+    if(or_enabled&&id&&!or_scope(&trk[id-1u]))return;
+#endif
     midi_notes[ch][note] = 0;
     if (id) {
         midi_owners[id - 1u]--;
@@ -165,6 +168,9 @@ static void midi_note_event(uint32_t ch, uint32_t note, uint32_t vel)
         AD_END();
     } else if (id) {
         if (c->pedal && !drum_track(&trk[id - 1u])) {
+#if FELUCCA_OWNED_RELEASE_TEST
+            if(or_enabled&&!or_scope(&trk[id-1u]))return;
+#endif
             IO_BEGIN_(IO_MIDI,&trk[id-1u],ch,note,IO_DEFER);
             IO_END_();
             midi_notes[ch][note] |= MIDI_PEDAL_NOTE;
@@ -206,7 +212,9 @@ static void midi_silence_track(uint32_t track)
 {
     track_t *t = &trk[track];
     uint32_t i;
+    OR_DESTROY_BEGIN(t);
     trk_all_off(t);
+    OR_DESTROY_END(t);
     t->nheld = t->arp_phys = t->rh_n = 0;
     arp_forget(t);
     t->seq_n = t->seq_hold = t->slide_glide = 0;
@@ -344,6 +352,9 @@ static void midi_control(uint32_t ch, uint32_t cc, uint32_t value)
         for (i = 0; i < 128u; i++)
             if (midi_notes[ch][i])
                 midi_note_event(ch, i, 0);
+#if FELUCCA_OWNED_RELEASE_TEST
+        if(or_enabled)break; /* per-input releases above; never blanket-release other producers */
+#endif
         for (i = 0; i < NTRK; i++)
             if ((mask & (1u << i)) && !midi_track_held(i)) {
                 trk_all_off(&trk[i]);

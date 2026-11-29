@@ -170,6 +170,37 @@ static uint32_t kb_map(const track_t *t, uint32_t k)
 
 #include "chord.c"
 #include "input_admission.h"
+#if FELUCCA_OWNED_RELEASE_TEST
+static void or_keys_forget(unsigned ti)
+{for(unsigned k=0;k<27;k++)if(kb_trk[k]==ti){kb_chn[k]=0;kb_note[k]=KB_SILENT;}trk[ti].seq_n=trk[ti].seq_hold=trk[ti].slide_glide=trk[ti].rat_left=0;}
+/* Test-controlled STORM cancellation: no ownership allocation or pitch guessing. */
+static int or_release_index(unsigned id,uint64_t ticket)
+{
+ if(!or_enabled||!id||id>OL_REQUESTS||ol_state.request[id-1].ticket!=ticket)return 0;
+ ol_request_t r=ol_state.request[id-1];track_t*t=&trk[r.track];
+ if(r.producer!=IO_STORM||!or_scope_fast(t)||r.mode!=trk_vmode(t))return 0;
+ uint8_t notes[4];ol_context_t x={0};x.request=id;
+ for(unsigned i=0;i<r.n;i++)notes[i]=ol_component(&x,i)->pitch;
+ io_begin(r.producer,t,r.channel,r.key,IO_OFF,r.root);
+ for(unsigned i=0;i<r.n;i++){io_component(notes[i],IO_DISPATCH);trk_note_off(t,notes[i]);}
+ io_end();return !ol_state.request[id-1].ticket;
+}
+static int or_release_ticket(uint64_t ticket)
+{
+ unsigned id=0;for(unsigned i=0;i<OL_REQUESTS;i++)if(ticket&&ol_state.request[i].ticket==ticket){id=i+1;break;}
+ if(!id){or_status=OR_STALE;return 0;}
+ if(!or_scope(&trk[ol_state.request[id-1].track]))return 0;
+ return or_release_index(id,ticket);
+}
+static unsigned or_cancel_storm(unsigned ti)
+{
+ unsigned n=0;if(!or_enabled||ti>=NTRK||!or_scope(&trk[ti]))return 0;
+ /* C0 packet excludes admission/reuse; still validate each full ticket. */
+ for(unsigned i=0;i<OL_REQUESTS;i++)if(ol_state.request[i].ticket&&ol_state.request[i].producer==IO_STORM&&ol_state.request[i].track==ti)n+=or_release_index(i+1,ol_state.request[i].ticket);
+ return n;
+}
+#endif
+
 
 /* ------------------------------------------------------------- arp --- */
 static void arp_add(track_t *t, uint32_t note)
@@ -809,6 +840,9 @@ static int ot_key_press(unsigned k,track_t*t,unsigned note)
 /* key k is up: the notes it started end, but those another key still holds */
 static void key_off(uint32_t k, track_t *t)
 {
+#if FELUCCA_OWNED_RELEASE_TEST
+    if(or_enabled&&!or_scope(t))return;
+#endif
     uint32_t n = kb_chn[k], i, mc = trk_midi_ch(trk_index(t));
     IO_LOCAL_BEGIN(t,k,kb_note[k],IO_OFF);
     kb_chn[k] = 0;
@@ -942,6 +976,9 @@ static void seq_start(void)
 
 static void seq_release(track_t *t)
 {
+#if FELUCCA_OWNED_RELEASE_TEST
+    if(or_enabled&&!or_scope(t))return;
+#endif
     uint32_t i;
     for (i = 0; i < t->seq_n; i++)
         IO_OFF_(IO_SEQ,t,t->seq_notes[i]);
@@ -1013,6 +1050,14 @@ static int seq_miss(const track_t *t, const step_t *s, uint32_t idx)
 #define SEQ_MISS (1u << 18)     /* .. it failed: nothing plays */
 static __attribute__((noinline)) void seq_step(track_t *t, const step_t *s, uint32_t idx, uint32_t period, uint32_t skip)
 {
+#if FELUCCA_OWNED_RELEASE_TEST
+    /* Narrow qualification: notes/rests/ties, no drum-lane dispatch. Reserve a
+     * conservative four single-note requests before any old SEQ release/RNG. */
+    if(or_enabled){
+        if(!or_scope(t)||s->hit){or_status=OR_UNSUPPORTED;return;}
+        if(s->time==ST_NOTE&&s->n&&(OL_REQUESTS-ol_state.used_requests<4||OL_COMPONENTS-ol_state.used_components<4)){or_status=OR_UNSUPPORTED;return;}
+    }
+#endif
     uint32_t i, j, gate = period * (uint32_t)t->p[P_SGATE] / 128u;
     uint32_t vel = (s->flags & SF_ACCENT) ? 127u : (s->vel ? s->vel : 96u);
     uint32_t slide_in = t->seq_hold && t->seq_n && !(skip & SEQ_REP);
@@ -1454,7 +1499,9 @@ static void events_block(uint32_t n)
             VL_PANIC(t);
             IO_FORGET(t,IO_INTERNAL,120);
             midi_forget_track(i);
+            OR_DESTROY_BEGIN(t);
             trk_all_off(t);
+            OR_DESTROY_END(t);
             t->nheld = 0;
             t->arp_phys = 0;
             arp_forget(t);

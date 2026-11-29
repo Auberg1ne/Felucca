@@ -129,6 +129,9 @@ static int ot_ready(void)
  /* Conservative bounded headroom for the <=4-component OFF/ON packet. No
   * metadata exhaustion or incomplete history may authorize a mutation. */
  if(ad_state.status==AD_ACCEPT){
+#if FELUCCA_OWNED_RELEASE_TEST
+  if(or_enabled&&(!or_scope(&trk[ad_state.track])||(ad_state.old_ticket&&ad_state.old_track!=ad_state.track&&!or_scope(&trk[ad_state.old_track])))){ad_refuse(AD_FAULT);}
+#endif
   unsigned bad=io_state.depth||ad_state.depth!=1||io_state.serial>UINT64_MAX-64||io_state.serial<ol_state.last_event||ol_state.revision>UINT64_MAX-4096;
   bad|=ol_state.gap_tracks>>ad_state.track&1u;
   if(ad_state.old_ticket)bad|=ol_state.gap_tracks>>ad_state.old_track&1u;

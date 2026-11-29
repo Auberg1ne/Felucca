@@ -125,6 +125,7 @@ static uint32_t trk_vmode(const track_t *t)
 }
 
 #include "ownership_shadow.h"
+#include "owned_release.h"
 
 /* ------------------------------------------------- the shared voice budget --- */
 static uint32_t voices_busy(void)                       /* sounding voices of all parts (not the fading ones) */
@@ -459,7 +460,13 @@ static void trk_note_on_impl(track_t *t, uint32_t note, uint32_t vel)
 #if FELUCCA_VOICE_LIFECYCLE
 static vl_result_t trk_note_on(track_t *t, uint32_t note, uint32_t vel)
 {
+#if FELUCCA_OWNED_RELEASE_TEST
+    int permit=!or_enabled||or_before_on(t);
+#endif
     vl_result_t result; vl_begin(&result,t,VL_ON,note);
+#if FELUCCA_OWNED_RELEASE_TEST
+    if(!permit){VL_REFUSE();vl_end(&result,t);return result;}
+#endif
     trk_note_on_impl(t,note,vel); vl_end(&result,t); return result;
 }
 #else
@@ -503,6 +510,9 @@ static void trk_note_off_impl(track_t *t, uint32_t note)
 #if FELUCCA_VOICE_LIFECYCLE
 static vl_result_t trk_note_off(track_t *t, uint32_t note)
 {
+#if FELUCCA_OWNED_RELEASE_TEST
+    if(or_enabled&&!or_before_off(t,note))return (vl_result_t){0};
+#endif
     vl_result_t result; vl_begin(&result,t,VL_OFF,note);
     trk_note_off_impl(t,note); vl_end(&result,t); return result;
 }
@@ -526,6 +536,9 @@ static void trk_all_off_impl(track_t *t)
 #if FELUCCA_VOICE_LIFECYCLE
 static vl_result_t trk_all_off(track_t *t)
 {
+#if FELUCCA_OWNED_RELEASE_TEST
+    if(or_enabled&&!(or_destroy_mask>>(unsigned)(t-trk)&1)){or_status=OR_UNSUPPORTED;return (vl_result_t){0};}
+#endif
     vl_result_t result; vl_begin(&result,t,VL_ALL_OFF,0);
     trk_all_off_impl(t); vl_end(&result,t); return result;
 }
