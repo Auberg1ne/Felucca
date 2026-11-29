@@ -5,7 +5,10 @@
 #ifndef FELUCCA_INPUT_OBSERVER
 #define FELUCCA_INPUT_OBSERVER 0
 #endif
-#if FELUCCA_INPUT_OBSERVER
+#ifndef FELUCCA_OWNERSHIP_SHADOW
+#define FELUCCA_OWNERSHIP_SHADOW 0
+#endif
+#if FELUCCA_INPUT_OBSERVER || FELUCCA_OWNERSHIP_SHADOW
 #if !FELUCCA_VOICE_LIFECYCLE
 #error "input observation requires reliable lifecycle mirror"
 #endif
@@ -22,7 +25,9 @@ typedef struct {
 } io_event_t;
 typedef struct { io_event_t e; } io_context_t;
 static struct {
+#if FELUCCA_INPUT_OBSERVER
  io_identity_t held[IO_CAP];
+#endif
  io_context_t stack[IO_DEPTH];
  uint64_t serial;
  uint32_t exhausted,unmatched,nested_overflow,events;
@@ -30,6 +35,11 @@ static struct {
 } io_state;
 #ifndef IO_EVENT
 #define IO_EVENT(e,r) ((void)0)
+#endif
+#if FELUCCA_OWNERSHIP_SHADOW
+static void ol_event(const io_event_t *,const vl_result_t *);
+static int ol_prepare(unsigned,const uint8_t *);
+static void ol_input_gap(unsigned);
 #endif
 static uint64_t io_serial(void)
 {
@@ -39,17 +49,27 @@ static uint64_t io_serial(void)
 static void io_count(uint32_t *p){if(*p!=UINT32_MAX)++*p;}
 static void io_emit(io_event_t *e,unsigned kind,const vl_result_t *r)
 {
- e->kind=kind;io_count(&io_state.events);IO_EVENT(e,r);
+ e->kind=kind;
+#if FELUCCA_OWNERSHIP_SHADOW
+ ol_event(e,r); /* reliable shadow consumes before any diagnostic sink */
+#endif
+ io_count(&io_state.events);IO_EVENT(e,r);
 }
 static void io_begin(unsigned producer,track_t *t,unsigned channel,unsigned key,unsigned operation,unsigned root)
 {
  /* Depth overflow suppresses observations only. Balanced begin/end and no
   * allocator-policy dependency; even faulted metadata cannot suppress release. */
- if(io_state.depth>=IO_DEPTH){io_count(&io_state.nested_overflow);if(io_state.depth<255)io_state.depth++;return;}
+ if(io_state.depth>=IO_DEPTH){
+#if FELUCCA_OWNERSHIP_SHADOW
+  ol_input_gap((unsigned)(t-trk));
+#endif
+  io_count(&io_state.nested_overflow);if(io_state.depth<255)io_state.depth++;return;
+ }
  io_event_t *e=&io_state.stack[io_state.depth++].e;*e=(io_event_t){0};
  e->transaction=io_serial();e->operation=operation;e->producer=producer;
  e->id=(io_identity_t){0,producer,channel,key,(unsigned)(t-trk)};e->root=root;
  if(!e->transaction)e->flags|=IO_SERIAL_FAULT;
+#if FELUCCA_INPUT_OBSERVER
  if(producer==IO_LOCAL||producer==IO_MIDI){
   unsigned found=IO_CAP,free=IO_CAP;
   for(unsigned i=0;i<IO_CAP;i++){
@@ -68,6 +88,9 @@ static void io_begin(unsigned producer,track_t *t,unsigned channel,unsigned key,
    else {e->id.press=0;e->flags|=IO_OVERFLOW;io_count(&io_state.exhausted);}
   }
  }else e->id.press=e->transaction;
+#else
+ e->id.press=0; /* shadow owns input identities independently */
+#endif
  io_emit(e,IO_BEGIN,0);
 }
 static void io_component(unsigned pitch,unsigned detail)
@@ -108,9 +131,16 @@ static void io_notice(track_t *t,unsigned producer,unsigned channel,unsigned key
 static void io_forget(track_t *t,unsigned producer,unsigned detail)
 {
  io_notice(t,producer,255,255,detail);
+#if FELUCCA_INPUT_OBSERVER
  for(unsigned i=0;i<IO_CAP;i++)if(io_state.held[i].track==(unsigned)(t-trk)&&
    (producer==IO_INTERNAL||io_state.held[i].producer==producer))io_state.held[i].press=0;
+#endif
 }
+#if FELUCCA_OWNERSHIP_SHADOW
+#define IO_PREPARE(n,p) ol_prepare(n,p)
+#else
+#define IO_PREPARE(...) ((void)0)
+#endif
 #define IO_BEGIN_(p,t,c,k,o) io_begin(p,t,c,k,o,k)
 #define IO_COMPONENT_(p,d) io_component(p,d)
 #define IO_END_() io_end()
@@ -118,9 +148,10 @@ static void io_forget(track_t *t,unsigned producer,unsigned detail)
 #define IO_LOCAL_BEGIN(t,k,n,o) io_begin(IO_LOCAL,t,255,k,o,n)
 #define IO_NOTICE(t,p,c,k,d) io_notice(t,p,c,k,d)
 #define IO_FORGET(t,p,d) io_forget(t,p,d)
-#define IO_ON_(p,t,n,v) do{io_begin(p,t,255,n,IO_ON,n);io_component(n,IO_DISPATCH);trk_note_on(t,n,v);io_end();}while(0)
+#define IO_ON_(p,t,n,v) do{io_begin(p,t,255,n,IO_ON,n);uint8_t io_pitch=(uint8_t)(n);IO_PREPARE(1,&io_pitch);io_component(n,IO_DISPATCH);trk_note_on(t,n,v);io_end();}while(0)
 #define IO_OFF_(p,t,n) do{io_begin(p,t,255,n,IO_OFF,n);io_component(n,IO_DISPATCH);trk_note_off(t,n);io_end();}while(0)
 #else
+#define IO_PREPARE(...) ((void)0)
 #define IO_BEGIN_(...) ((void)0)
 #define IO_COMPONENT_(...) ((void)0)
 #define IO_END_(...) ((void)0)

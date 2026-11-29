@@ -1178,6 +1178,7 @@ static void mix_block(int32_t *out, uint32_t n)
         mix_part(&trk[i], n);
 #endif
     VL_RECONCILE();
+    OL_RECONCILE();
     VO_RECONCILE(); /* observers only: all C1 writes have joined */
     home_level_publish(n); /* core 0 only, after C1_WAIT and all part writes */
     if (perf)

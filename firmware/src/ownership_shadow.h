@@ -1,0 +1,295 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Default-off C0-only logical shadow. NO acoustic dispatch. See qualification
+ * document: bounded candidate admission is not legacy acceptance policy. */
+#ifndef FELUCCA_OWNERSHIP_SHADOW
+#define FELUCCA_OWNERSHIP_SHADOW 0
+#endif
+#if FELUCCA_OWNERSHIP_SHADOW
+#if !FELUCCA_VOICE_LIFECYCLE
+#error "ownership shadow requires reliable lifecycle"
+#endif
+enum {OL_REQUESTS=96,OL_COMPONENTS=288,OL_GROUPS=NTRK*NVOICE};
+_Static_assert(OL_REQUESTS<256&&OL_GROUPS<=32&&NTRK<=8,"bounded shadow indexes/masks");
+enum {OL_HELD=1,OL_PEDAL=2,OL_RARP=4};
+enum {OL_SILENT=1,OL_PENDING=2,OL_REFUSED=4,OL_LOST=8,OL_ARP=16,OL_FULL=32,OL_PARTIAL=64,OL_COALESCED=128};
+enum {OL_STEAL=1,OL_NATURAL=2,OL_INVALIDATE=3,OL_RETARGET=4,OL_PENDING_END=5};
+typedef struct { uint64_t ticket; uint8_t producer,channel,key,track,root,n,state,mode; } ol_request_t;
+typedef struct { uint64_t pending; uint8_t request,ordinal,pitch,flags,group,reason,pad[2]; } ol_component_t;
+typedef struct { uint32_t mask; uint8_t used,track,pitch,released; } ol_group_t;
+typedef struct {uint64_t generation,revision;} ol_binding_t;
+typedef struct {uint64_t transaction;uint8_t request,operation,prepared,failed;} ol_context_t;
+typedef struct {uint64_t revision;uint32_t mask;} ol_decision_t;
+static struct {
+ ol_request_t request[OL_REQUESTS];ol_component_t component[OL_COMPONENTS];
+ ol_group_t group[OL_GROUPS];ol_binding_t binding[OL_GROUPS];ol_context_t context[IO_DEPTH];uint8_t slot_group[OL_GROUPS];
+ uint64_t retired_pending[NTRK][4];
+ uint64_t serial,revision,last_event;ol_decision_t decision;
+ uint32_t capacity,malformed,stale_events,gaps,logical_releases,refused,stolen,natural,invalidated,retargeted,acoustic_off,mode_changes,orphan_replay,loops;
+ uint8_t gap_tracks,fault,mode_seen[NTRK];
+} ol_state;
+static void ol_tick(void)
+{
+ if(ol_state.revision==UINT64_MAX)ol_state.fault=1;else ol_state.revision++;
+}
+static void ol_loop(void){if(ol_state.loops!=UINT32_MAX)ol_state.loops++;}
+static unsigned ol_find(unsigned p,unsigned t,unsigned ch,unsigned key)
+{
+ for(unsigned i=0;i<OL_REQUESTS;i++){ol_loop();ol_request_t*r=&ol_state.request[i];
+  if(r->ticket&&r->producer==p&&r->track==t&&r->channel==ch&&r->key==key)return i+1;
+ }return 0;
+}
+static unsigned ol_owners(unsigned g)
+{
+ unsigned n=0;for(unsigned i=0;i<OL_COMPONENTS;i++){ol_loop();ol_component_t*c=&ol_state.component[i];
+  if(c->request&&c->group==g&&ol_state.request[c->request-1].ticket)n++;
+ }return n;
+}
+static void ol_decide(void)
+{
+ ol_state.decision=(ol_decision_t){ol_state.revision,0};
+ if(ol_state.fault)return;
+ for(unsigned g=0;g<OL_GROUPS;g++){
+  ol_group_t*x=&ol_state.group[g];if(!x->used||!x->mask||(ol_state.gap_tracks>>x->track&1)||ol_owners(g+1))continue;
+  for(unsigned k=0;k<OL_GROUPS;k++)if((x->mask>>k&1)&&trk[k/NVOICE].v[k%NVOICE].gate)ol_state.decision.mask|=1u<<k;
+ }
+}
+static void ol_gap(unsigned track);
+static int ol_pending_present(unsigned track,uint64_t token)
+{
+ if(!token)return 0;
+ for(unsigned i=0;i<4;i++)if(vl_tracks[track].pending[i]==token||vl_tracks[track].replay[i]==token)return 1;
+ return 0;
+}
+static void ol_retire_pending(unsigned track,uint64_t token)
+{
+ if(!ol_pending_present(track,token))return;
+ unsigned free=4;
+ for(unsigned i=0;i<4;i++){
+  uint64_t *old=&ol_state.retired_pending[track][i];
+  if(*old==token)return;
+  if(*old&&!ol_pending_present(track,*old))*old=0;
+  if(!*old&&free==4)free=i;
+ }
+ if(free<4)ol_state.retired_pending[track][free]=token;
+ else ol_gap(track); /* fail closed if a future queue violates the four-entry bound */
+}
+/* Never calls trk_note_off/voice_kill or allocates. Stale tickets are harmless. */
+static void ol_remove(unsigned idx)
+{
+ if(!idx||idx>OL_REQUESTS||!ol_state.request[idx-1].ticket)return;
+ unsigned track=ol_state.request[idx-1].track;
+ for(unsigned i=0;i<OL_COMPONENTS;i++){ol_loop();ol_component_t*c=&ol_state.component[i];if(c->request!=idx)continue;
+  if(c->pending){
+   unsigned shared=0;
+   for(unsigned j=0;j<OL_COMPONENTS;j++){ol_loop();ol_component_t*other=&ol_state.component[j];
+    if(other->request&&other->request!=idx&&other->pending==c->pending&&ol_state.request[other->request-1].track==track){shared=1;break;}
+   }
+   if(!shared)ol_retire_pending(track,c->pending);
+  }
+  *c=(ol_component_t){0};
+ }
+ ol_state.request[idx-1]=(ol_request_t){0};ol_state.logical_releases++;ol_tick();
+}
+static ol_decision_t ol_cancel(unsigned producer,unsigned track)
+{
+ for(unsigned i=0;i<OL_REQUESTS;i++){ol_request_t*r=&ol_state.request[i];if(r->ticket&&(r->producer==producer||(producer==IO_ARP_IN&&(r->state&OL_RARP)))&&r->track==track)ol_remove(i+1);}
+ ol_decide();return ol_state.decision;
+}
+static ol_decision_t ol_release(uint64_t ticket)
+{
+ for(unsigned i=0;i<OL_REQUESTS;i++)if(ticket&&ol_state.request[i].ticket==ticket){ol_remove(i+1);break;}
+ ol_decide();return ol_state.decision;
+}
+static void ol_gap(unsigned track)
+{ol_state.gap_tracks|=1u<<track;if(ol_state.gaps!=UINT32_MAX)ol_state.gaps++;ol_tick();}
+static void ol_input_gap(unsigned t){if(t<NTRK)ol_gap(t);else ol_state.fault=1;}
+static void ol_detach(unsigned slot,unsigned reason)
+{
+ if(!ol_state.slot_group[slot])return;
+ ol_group_t*g=&ol_state.group[ol_state.slot_group[slot]-1];g->mask&=~(1u<<slot);ol_state.slot_group[slot]=0;
+ if(reason==OL_STEAL)ol_state.stolen++;if(reason==OL_NATURAL)ol_state.natural++;
+ if(reason==OL_INVALIDATE)ol_state.invalidated++;if(reason==OL_RETARGET)ol_state.retargeted++;
+ if(!g->mask){
+  unsigned gid=(unsigned)(g-ol_state.group)+1;
+  for(unsigned i=0;i<OL_COMPONENTS;i++){ol_loop();ol_component_t*c=&ol_state.component[i];if(c->request&&c->group==gid){c->group=0;c->reason=reason;c->flags|=OL_SILENT;if(reason!=OL_RETARGET)c->flags|=OL_LOST;}}
+  *g=(ol_group_t){0};
+ }ol_tick();
+}
+static unsigned ol_group(unsigned track,unsigned pitch)
+{
+ for(unsigned g=0;g<OL_GROUPS;g++)if(ol_state.group[g].used&&ol_state.group[g].track==track&&ol_state.group[g].pitch==pitch)return g+1;
+ for(unsigned g=0;g<OL_GROUPS;g++)if(!ol_state.group[g].used){ol_state.group[g]=(ol_group_t){0,1,track,pitch,0};return g+1;}
+ ol_gap(track);return 0;
+}
+static void ol_attach(unsigned gid)
+{
+ if(!gid)return;ol_group_t*g=&ol_state.group[gid-1];
+ for(unsigned i=0;i<OL_COMPONENTS;i++){ol_loop();ol_component_t*c=&ol_state.component[i];
+  if(!c->request||(c->flags&(OL_LOST|OL_ARP|OL_FULL|OL_REFUSED)))continue;
+  ol_request_t*r=&ol_state.request[c->request-1];
+  if(r->track==g->track&&c->pitch==g->pitch&&!c->pending){c->group=gid;c->reason=0;c->flags&=~OL_SILENT;}
+ }
+}
+/* Snapshot only after synchronization, or C0 synchronous allocator completion.
+ * Expected generations/revisions are minimal association metadata, not a second
+ * completion channel. Reliable completion remains in vl_tracks. */
+static void ol_reconcile(void)
+{
+ uint32_t changed=0,gates=0;
+ for(unsigned k=0;k<OL_GROUPS;k++){
+  unsigned t=k/NVOICE,s=k%NVOICE;if(trk[t].v[s].gate)gates|=1u<<k;vl_slot_t*v=&vl_tracks[t].slot[s];ol_binding_t*b=&ol_state.binding[k];
+  if(vl_tracks[t].fault&&!(ol_state.gap_tracks>>t&1))ol_gap(t);
+  if(ol_state.slot_group[k]){
+   ol_group_t*g=&ol_state.group[ol_state.slot_group[k]-1];
+   if(!v->bound||!trk[t].v[s].active){
+    ol_detach(k,v->acknowledged==b->generation&&v->revision==b->revision?OL_NATURAL:OL_INVALIDATE);continue;
+   }
+   if(v->bound&VL_STOLEN){ol_detach(k,OL_STEAL);continue;}
+   if(v->generation!=b->generation||v->revision!=b->revision){
+    if(g->track!=t||g->pitch!=v->note)ol_detach(k,OL_RETARGET);
+    else {changed|=1u<<(ol_state.slot_group[k]-1);ol_tick();} /* same-pitch retrigger transfers shared eligibility */
+   }
+  }
+  if(v->bound==VL_BOUND&&trk[t].v[s].active){
+   if(!ol_state.slot_group[k]){ol_state.slot_group[k]=ol_group(t,v->note);if(ol_state.slot_group[k]){ol_state.group[ol_state.slot_group[k]-1].mask|=1u<<k;changed|=1u<<(ol_state.slot_group[k]-1);}}
+   b->generation=v->generation;b->revision=v->revision;
+  }
+ }
+ for(unsigned g=0;g<OL_GROUPS;g++)if(ol_state.group[g].used){
+  ol_group_t*x=&ol_state.group[g];unsigned released=!(x->mask&gates);
+  if(x->released!=released){x->released=released;if(released)ol_state.acoustic_off++;ol_tick();}
+  if(changed>>g&1)ol_attach(g+1);
+ }
+}
+static void ol_slot_stolen(unsigned t,unsigned k){ol_detach(t*NVOICE+k,OL_STEAL);}
+static void ol_slot_invalidated(unsigned t,unsigned k){ol_detach(t*NVOICE+k,OL_INVALIDATE);}
+static void ol_share(ol_component_t *c,unsigned track)
+{
+ if(!c||c->pending||(c->flags&(OL_LOST|OL_ARP|OL_FULL|OL_REFUSED)))return;
+ for(unsigned g=0;g<OL_GROUPS;g++)if(ol_state.group[g].used&&ol_state.group[g].track==track&&ol_state.group[g].pitch==c->pitch){c->group=g+1;c->reason=0;c->flags&=~OL_SILENT;return;}
+}
+static int ol_decision_current(ol_decision_t d)
+{
+ if(ol_state.fault||d.revision!=ol_state.revision)return 0;
+ for(unsigned k=0;k<OL_GROUPS;k++)if(d.mask>>k&1){
+  ol_binding_t*b=&ol_state.binding[k];vl_slot_t*v=&vl_tracks[k/NVOICE].slot[k%NVOICE];
+  if(!ol_state.slot_group[k]||!v->bound||!trk[k/NVOICE].v[k%NVOICE].gate||v->generation!=b->generation||v->revision!=b->revision||ol_owners(ol_state.slot_group[k]))return 0;
+  if(ol_state.gap_tracks>>(k/NVOICE)&1)return 0;
+ }return 1;
+}
+/* Called with the FULL actual intended expansion before ANY component dispatch.
+ * On shortage, atomically refuses only the shadow candidate, never legacy input. */
+static int ol_prepare(unsigned n,const uint8_t *notes)
+{
+ if(!io_state.depth||io_state.depth>IO_DEPTH)return 0;
+ unsigned depth=io_state.depth-1;ol_context_t*x=&ol_state.context[depth];io_event_t*e=&io_state.stack[depth].e;
+ if(x->prepared||x->operation!=IO_ON)return 0;
+ if(x->transaction!=e->transaction){ol_gap(e->id.track);return 0;}
+ x->prepared=1;unsigned old=ol_find(e->id.producer,e->id.track,e->id.channel,e->id.key),free_req=0,free_comp=0;
+ for(unsigned i=0;i<OL_REQUESTS;i++){ol_loop();if(!ol_state.request[i].ticket||i+1==old){if(!free_req)free_req=i+1;}}
+ for(unsigned i=0;i<OL_COMPONENTS;i++){ol_loop();if(!ol_state.component[i].request||ol_state.component[i].request==old)free_comp++;}
+ unsigned valid=n>=1&&n<=4&&notes&&e->id.producer<=IO_ARP_OUT&&e->id.track<NTRK;
+ if(valid)for(unsigned i=0;i<n;i++)valid&=notes[i]<128;
+ if(e->id.producer==IO_LOCAL)valid&=e->id.channel==255&&e->id.key<27;
+ if(e->id.producer==IO_MIDI)valid&=e->id.channel<16&&e->id.key<128;
+ if(!valid||!free_req||free_comp<n||ol_state.fault||ol_state.serial==UINT64_MAX){
+  x->failed=1;
+  if(!valid)ol_state.malformed++;
+  else if(!free_req||free_comp<n){if(ol_state.capacity!=UINT32_MAX)ol_state.capacity++;}
+  if(ol_state.serial==UINT64_MAX)ol_state.fault=1;
+  ol_gap(e->id.track);return 0;
+ }
+ if(old)ol_remove(old);
+ ol_request_t*r=&ol_state.request[free_req-1];*r=(ol_request_t){++ol_state.serial,e->id.producer,e->id.channel,e->id.key,e->id.track,e->root,n,OL_HELD,trk_vmode(&trk[e->id.track])};
+ if((r->producer==IO_LOCAL||r->producer==IO_MIDI)&&trk[r->track].p[P_AMODE])r->state|=OL_RARP;
+ x->request=free_req;unsigned ordinal=0;
+ for(unsigned i=0;i<OL_COMPONENTS&&ordinal<n;i++){ol_loop();if(!ol_state.component[i].request){ol_state.component[i]=(ol_component_t){0,free_req,ordinal,notes[ordinal],OL_SILENT|((r->state&OL_RARP)?OL_ARP:0),0,0,{0}};ordinal++;}}
+ ol_tick();return 1;
+}
+static ol_component_t *ol_component(ol_context_t *x,unsigned ordinal)
+{
+ if(!x||!x->request)return 0;
+ for(unsigned i=0;i<OL_COMPONENTS;i++){ol_loop();ol_component_t*c=&ol_state.component[i];if(c->request==x->request&&c->ordinal==ordinal)return c;}return 0;
+}
+static void ol_flags(ol_component_t*c,const vl_result_t*r)
+{
+ if(r->flags&VL_REFUSED){c->flags|=OL_REFUSED;ol_state.refused++;}
+ if(r->flags&VL_PARTIAL)c->flags|=OL_PARTIAL;
+ if(r->flags&VL_COALESCED)c->flags|=OL_COALESCED;
+}
+static void ol_result(const io_event_t *e,const vl_result_t *r,ol_context_t *x)
+{
+ unsigned t=r->track;
+ if(t>=NTRK||t!=e->id.track){ol_state.fault=1;return;}
+ unsigned linked=0;
+ for(unsigned i=0;i<4;i++){
+  uint64_t*old=&ol_state.retired_pending[t][i];
+  if(*old&&*old==r->replay){linked++;*old=0;}
+  else if(*old&&!ol_pending_present(t,*old))*old=0;
+ }
+ if(r->stolen)for(unsigned k=0;k<OL_GROUPS;k++)if(r->stolen>>k&1)ol_detach(k,OL_STEAL);
+ /* Mode changes are observed, not given a new allocator or restoration policy. */
+ if(ol_state.mode_seen[t]!=trk_vmode(&trk[t])){ol_state.mode_seen[t]=trk_vmode(&trk[t]);ol_state.mode_changes++;ol_tick();}
+ for(unsigned i=0;i<OL_COMPONENTS;i++){
+  ol_loop();ol_component_t*c=&ol_state.component[i];if(!c->request||ol_state.request[c->request-1].track!=t)continue;
+  if(c->pending&&c->pending==r->replay){linked++;c->pending=0;c->flags&=~OL_PENDING;ol_flags(c,r);}
+  if(c->pending){unsigned kept=0;for(unsigned j=0;j<4;j++)kept|=vl_tracks[t].pending[j]==c->pending||vl_tracks[t].replay[j]==c->pending;
+   if(!kept){c->pending=0;c->flags=(c->flags&~OL_PENDING)|OL_LOST|OL_SILENT;c->reason=OL_PENDING_END;}
+  }
+ }
+ ol_component_t*c=ol_component(x,e->component);
+ if(c&&r->operation==VL_ON){
+  ol_flags(c,r);
+  if(r->flags&VL_QUEUED){c->pending=r->pending_new;c->flags|=OL_PENDING;}
+ }
+ if(r->replay&&!linked){ol_state.orphan_replay++;ol_gap(t);}
+ if(!x&&!r->replay&&r->operation==VL_ON)ol_gap(t); /* unadapted source */
+ ol_reconcile();if(c&&r->operation==VL_ON)ol_share(c,t);ol_tick();
+ if(!x)ol_decide(); /* replay can retire a cancelled pending owner */
+}
+static void ol_event(const io_event_t *e,const vl_result_t *r)
+{
+ if(e->id.track>=NTRK){ol_state.fault=1;return;}
+ if(!e->transaction){ol_state.fault=1;if(!(ol_state.gap_tracks>>e->id.track&1))ol_gap(e->id.track);}
+ if(e->kind==IO_REPLACED)return; /* diagnostic-only, not a reliable transaction */
+ unsigned depth=io_state.depth;ol_context_t*x=depth&&depth<=IO_DEPTH?&ol_state.context[depth-1]:0;
+ if(depth>IO_DEPTH){ol_gap(e->id.track);return;}
+ if(e->kind==IO_BEGIN||!x){
+  if(!e->transaction||e->transaction<=ol_state.last_event){ol_state.stale_events++;ol_gap(e->id.track);return;}
+  ol_state.last_event=e->transaction;
+ }else if(x->transaction!=e->transaction){ol_state.stale_events++;ol_gap(e->id.track);return;}
+ if(e->kind==IO_BEGIN){
+  if(!x){ol_gap(e->id.track);return;}
+  *x=(ol_context_t){e->transaction,0,e->operation,0,0};
+  if(e->operation!=IO_ON)x->request=ol_find(e->id.producer,e->id.track,e->id.channel,e->id.key);
+  if(!e->transaction){ol_state.fault=1;ol_gap(e->id.track);}return;
+ }
+ if(e->kind==IO_COMPONENT||e->kind==IO_ROUTING){
+  ol_component_t*c=ol_component(x,e->component);
+  if(!c&&x&&x->request&&e->operation==IO_ON){ol_gap(e->id.track);return;}
+  if(c&&e->operation==IO_ON){
+   if(e->detail==IO_ARP)c->flags|=OL_ARP;
+   if(e->detail==IO_ARP_FULL)c->flags|=OL_FULL;
+   if(e->detail==IO_SHARED&&!(c->flags&OL_ARP)){
+    for(unsigned j=0;j<trk[e->id.track].xp_n;j++)if(trk[e->id.track].xp_note[j]==c->pitch){c->pending=vl_tracks[e->id.track].pending[j];c->flags|=OL_PENDING;}
+    ol_reconcile();ol_share(c,e->id.track);
+   }
+  }return;
+ }
+ if(e->kind==IO_ALLOCATOR&&r){ol_result(e,r,x);return;}
+ if(e->kind==IO_CONTROL&&e->id.channel==255&&e->id.key==255){
+  if(e->id.producer==IO_INTERNAL){for(unsigned i=0;i<OL_REQUESTS;i++)if(ol_state.request[i].ticket&&ol_state.request[i].track==e->id.track)ol_remove(i+1);}
+  else ol_cancel(e->id.producer,e->id.track);
+  ol_decide();return;
+ }
+ if(e->kind==IO_END&&x){
+  if(e->operation==IO_ON&&!x->prepared){ol_gap(e->id.track);x->failed=1;}
+  if(x->request&&e->operation==IO_OFF)ol_remove(x->request);
+  else if(x->request&&e->operation==IO_DEFER){ol_state.request[x->request-1].state|=OL_PEDAL;ol_tick();}
+  *x=(ol_context_t){0};ol_decide();
+ }
+}
+#define OL_RECONCILE() ol_reconcile()
+#else
+#define OL_RECONCILE() ((void)0)
+#endif

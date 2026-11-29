@@ -32,8 +32,15 @@ typedef struct {
 #ifndef FELUCCA_INPUT_OBSERVER
 #define FELUCCA_INPUT_OBSERVER 0
 #endif
-#if FELUCCA_INPUT_OBSERVER
+#ifndef FELUCCA_OWNERSHIP_SHADOW
+#define FELUCCA_OWNERSHIP_SHADOW 0
+#endif
+#if FELUCCA_INPUT_OBSERVER || FELUCCA_OWNERSHIP_SHADOW
 static void io_allocator(const vl_result_t *r);
+#endif
+#if FELUCCA_OWNERSHIP_SHADOW
+static void ol_slot_stolen(unsigned,unsigned);
+static void ol_slot_invalidated(unsigned,unsigned);
 #endif
 static vl_track_t vl_tracks[NTRK];
 static vl_result_t *vl_tx;
@@ -89,7 +96,7 @@ static void vl_end(vl_result_t*r,track_t*t)
  r->released&=~gates;
  if(s->fault)r->flags|=VL_FAULT;
  vl_tx=0;VL_RESULT(r);
-#if FELUCCA_INPUT_OBSERVER
+#if FELUCCA_INPUT_OBSERVER || FELUCCA_OWNERSHIP_SHADOW
  io_allocator(r);
 #endif
 }
@@ -116,6 +123,9 @@ static void vl_kill(voice_t*v)
 {
  for(unsigned ti=0;ti<NTRK;ti++)for(unsigned k=0;k<NVOICE;k++)if(v==&trk[ti].v[k]){
   vl_slot_t*b=&vl_tracks[ti].slot[k];if(b->bound)b->bound|=VL_STOLEN;
+#if FELUCCA_OWNERSHIP_SHADOW
+  ol_slot_stolen(ti,k);
+#endif
   if(vl_tx)vl_tx->stolen|=1u<<(ti*NVOICE+k);return;
  }
 }
@@ -123,6 +133,9 @@ static void vl_invalidate(track_t*t,voice_t*v)
 {
  vl_track_t*s=&vl_tracks[(unsigned)(t-trk)];vl_slot_t*b=&s->slot[(unsigned)(v-t->v)];
  if(b->bound)vl_count(&s->invalidations);b->bound=0;b->revision=vl_serial(s);
+#if FELUCCA_OWNERSHIP_SHADOW
+ ol_slot_invalidated((unsigned)(t-trk),(unsigned)(v-t->v));
+#endif
 }
 static void vl_pending(track_t*t,unsigned k)
 {

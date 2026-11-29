@@ -124,6 +124,8 @@ static uint32_t trk_vmode(const track_t *t)
     return ENGINES[t->engine]->oneshot ? V_POLY : (uint32_t)t->p[P_VOICE];
 }
 
+#include "ownership_shadow.h"
+
 /* ------------------------------------------------- the shared voice budget --- */
 static uint32_t voices_busy(void)                       /* sounding voices of all parts (not the fading ones) */
 {
