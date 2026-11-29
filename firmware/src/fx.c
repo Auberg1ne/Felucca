@@ -1175,6 +1175,7 @@ static void mix_block(int32_t *out, uint32_t n)
     for (i = 0; i < NPART; i++)                         /* (one core: as 1.6) */
         mix_part(&trk[i], n);
 #endif
+    VO_RECONCILE(); /* observers only: all C1 writes have joined */
     home_level_publish(n); /* core 0 only, after C1_WAIT and all part writes */
     if (perf)
         perf_pre(mix_l, mix_r, send_d, send_r, n);

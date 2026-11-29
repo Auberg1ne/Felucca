@@ -113,7 +113,7 @@ om_result om_on(om_model*m,unsigned t,unsigned owner,unsigned key,unsigned pitch
 {
     om_result out={0,OM_INVALID,0,0};
     if(t>=OM_TRACKS||owner>=OM_OWNERS||key>65535u||pitch>127u||(owner==OM_LIVE?channel>=16u:channel!=255u))return out;
-    if(m->track[t].gate==OM_OFF||(m->track[t].gate==OM_DRAIN&&(owner==OM_GEN||owner==OM_ARP))){out.status=OM_DISABLED;return out;}
+    if(m->track[t].gate==OM_OFF||(m->track[t].gate==OM_DRAIN&&(owner==OM_GEN||owner==OM_ARP||owner==OM_STORM))){out.status=OM_DISABLED;return out;}
     if(m->track[t].muted){out.status=OM_BUSY;return out;}
     if(m->next_request==UINT64_MAX||UINT64_MAX-m->next_generation<OM_CAP){out.status=OM_EXHAUSTED;return out;}
     int old=-1,slot=-1;unsigned queued=0;
@@ -166,6 +166,11 @@ void om_stop(om_model*m,unsigned t,int arp)
     if(t>=OM_TRACKS||!m->track[t].gate)return;
     for(unsigned i=0;i<OM_REQUESTS;i++){TICK(m);om_request*r=&m->request[i];if(r->state&&r->track==t&&(r->owner==OM_GEN||(arp&&r->owner==OM_ARP)))erase_request(m,i);}
 }
+void om_stop_storm(om_model*m,unsigned t)
+{
+    if(t>=OM_TRACKS||!m->track[t].gate)return;
+    for(unsigned i=0;i<OM_REQUESTS;i++){TICK(m);om_request*r=&m->request[i];if(r->state&&r->track==t&&r->owner==OM_STORM)erase_request(m,i);}
+}
 static void clear_track(om_model*m,unsigned t)
 {
     for(unsigned i=0;i<OM_REQUESTS;i++){TICK(m);if(m->request[i].state&&m->request[i].track==t)m->request[i].state=OM_FREE;}
@@ -183,7 +188,7 @@ void om_panic(om_model*m,unsigned t)
 void om_cc120(om_model*m,unsigned t){om_panic(m,t);}
 void om_disable(om_model*m,unsigned t)
 {
-    if(t>=OM_TRACKS||!m->track[t].gate)return;m->track[t].gate=OM_DRAIN;om_stop(m,t,1);settle(m,t);
+    if(t>=OM_TRACKS||!m->track[t].gate)return;m->track[t].gate=OM_DRAIN;om_stop(m,t,1);om_stop_storm(m,t);settle(m,t);
 }
 void om_wait(om_model*m,unsigned t){if(t<OM_TRACKS&&m->track[t].gate)m->track[t].waiting=1;}
 void om_engine_commit(om_model*m,unsigned t)

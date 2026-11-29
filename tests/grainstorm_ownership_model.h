@@ -4,7 +4,8 @@
 #include <stdint.h>
 /* Test-only vocabulary, NOT parameter/source IDs or persistent formats. */
 enum {OM_TRACKS=4,OM_SLOTS=8,OM_CAP=3,OM_REQUESTS=64,OM_QUEUE=8,OM_CANDIDATES=8};
-enum {OM_LIVE,OM_GEN,OM_ARP,OM_LOCAL,OM_OWNERS};
+enum {OM_LIVE,OM_GEN,OM_ARP,OM_LOCAL,OM_STORM,OM_OWNERS};
+#define OM_SEQ OM_GEN /* existing generic producer retained as SEQ; STORM is distinct */
 enum {OM_POLY,OM_MONO,OM_LEGATO,OM_UNISON};
 enum {OM_LAST,OM_LOW,OM_HIGH};
 enum {OM_OFF,OM_OWNED,OM_DRAIN};
@@ -33,6 +34,7 @@ int om_off(om_model*,uint64_t);
 int om_key_up(om_model*,unsigned,unsigned,unsigned,unsigned);
 void om_pedal(om_model*,unsigned,unsigned);
 void om_cc123(om_model*,unsigned);
+void om_stop_storm(om_model*,unsigned);
 void om_stop(om_model*,unsigned,int include_arp);
 void om_reset(om_model*,unsigned);
 void om_panic(om_model*,unsigned);

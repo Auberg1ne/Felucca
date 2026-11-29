@@ -1402,6 +1402,7 @@ static void events_block(uint32_t n)
     for (i = 0; i < NTRK; i++) {
         track_t *t = &trk[i];
         if ((pr >> i) & 1u) {
+            VO_EVENT(t,VO_PANIC,255,0,0);
             midi_forget_track(i);
             trk_all_off(t);
             t->nheld = 0;

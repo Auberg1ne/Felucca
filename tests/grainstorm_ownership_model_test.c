@@ -117,6 +117,16 @@ static void bounds(void)
     m.next_request=UINT64_MAX;copy=m;CHECK(on(0,OM_GEN,1,60,255).status==OM_EXHAUSTED);CHECK(!memcmp(&copy,&m,sizeof m));m.next_request=0;m.next_generation=UINT64_MAX-2;copy=m;CHECK(on(0,OM_GEN,1,60,255).status==OM_EXHAUSTED);CHECK(!memcmp(&copy,&m,sizeof m));
     setup(OM_POLY,OM_LAST);for(unsigned i=0;i<OM_REQUESTS;i++)CHECK(on(i%4,OM_GEN,i,40+i%40,255).status==OM_OK);copy=m;CHECK(on(0,OM_GEN,999,120,255).status==OM_FULL);CHECK(m.next_request==copy.next_request);CHECK(!memcmp(m.request,copy.request,sizeof m.request));
 }
+static void producer_scopes(void)
+{
+ for(unsigned mode=0;mode<4;mode++){
+  setup(mode,OM_LAST);om_result l=on(0,OM_LIVE,60,60,0),q=on(0,OM_GEN,1,60,255),s=on(0,OM_STORM,1,60,255);
+  CHECK(l.status==OM_OK&&q.status==OM_OK&&s.status==OM_OK);uint64_t oldstorm=s.id;s=on(0,OM_STORM,1,60,255);off(oldstorm);CHECK(gated(0));CALL(om_stop_storm(&m,0));CHECK(gated(0));off(s.id);CHECK(gated(0));off(l.id);CHECK(gated(0));off(q.id);CHECK(!gated(0));
+  setup(mode,OM_LAST);q=on(0,OM_GEN,1,60,255);s=on(0,OM_STORM,1,60,255);CALL(om_stop(&m,0,0));CHECK(gated(0));off(q.id);CHECK(gated(0));off(s.id);CHECK(!gated(0));
+  setup(mode,OM_LAST);for(unsigned i=0;i<OM_REQUESTS;i++)CHECK(on(0,OM_STORM,i,60,255).status==OM_OK);CHECK(on(0,OM_GEN,1,60,255).status==OM_FULL);CALL(om_stop_storm(&m,0));CHECK(on(0,OM_GEN,1,60,255).status==OM_OK);
+  CALL(om_wait(&m,1));s=on(1,OM_STORM,1,60,255);q=on(1,OM_GEN,1,60,255);CALL(om_stop_storm(&m,1));CALL(om_engine_commit(&m,1));off(s.id);CHECK(gated(1));off(q.id);CHECK(!gated(1));
+ }
+}
 static unsigned requests(void)
 {
     unsigned n=0;for(unsigned i=0;i<OM_REQUESTS;i++)n+=m.request[i].state!=OM_FREE;return n;
@@ -169,7 +179,7 @@ static uint64_t run(unsigned seed)
 int main(void)
 {
     CHECK(sizeof(om_request)==16&&sizeof(om_voice)==16&&sizeof(om_track)==16&&sizeof(om_model)==1656);
-    overlap();for(unsigned mode=0;mode<4;mode++)permutations(mode,0,0);simultaneous_and_burst();priorities();generations();pending();controls();wire_keys();bounds();capacity_recovery();
+    overlap();for(unsigned mode=0;mode<4;mode++)permutations(mode,0,0);simultaneous_and_burst();priorities();generations();pending();controls();wire_keys();bounds();capacity_recovery();producer_scopes();
     for(unsigned seed=0;seed<32;seed++){uint64_t a=run(seed),b=run(seed);CHECK(a==b);}
     printf("ownership model: %llu checks; %llu events; max loop visits/event=%llu; audio allocations=%u\n",checks,events,max_operations,allocations);
     printf("maximum event: %s; mode=%u seed=%u step=%u (zero seed/step outside randomized replay)\n",max_expression,max_mode,max_seed,max_step);
