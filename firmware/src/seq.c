@@ -1058,6 +1058,9 @@ static __attribute__((noinline)) void seq_step(track_t *t, const step_t *s, uint
         if(s->time==ST_NOTE&&s->n&&(OL_REQUESTS-ol_state.used_requests<4||OL_COMPONENTS-ol_state.used_components<4)){or_status=OR_UNSUPPORTED;return;}
     }
 #endif
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+    if(s->time==ST_NOTE&&(s->n||s->hit)&&!ow_live_allowed())return;
+#endif
     uint32_t i, j, gate = period * (uint32_t)t->p[P_SGATE] / 128u;
     uint32_t vel = (s->flags & SF_ACCENT) ? 127u : (s->vel ? s->vel : 96u);
     uint32_t slide_in = t->seq_hold && t->seq_n && !(skip & SEQ_REP);
@@ -1436,6 +1439,8 @@ static int32_t click_beat_now(void)
         return -1;
     return clk_pos == CLK_START ? 0 : (int32_t)(clk_step >> 2);
 }
+
+#include "ownership_lifecycle.h"
 
 /* everything that happens between two rendered blocks */
 static void events_block(uint32_t n)

@@ -14,7 +14,7 @@
 #if !FELUCCA_OWNERSHIP_SHADOW
 #error "staged input requires shadow ledger"
 #endif
-enum {AD_NONE,AD_ACCEPT,AD_CAPACITY,AD_INVALID,AD_FAULT,AD_STALE,AD_COMMITTED,AD_BUSY,AD_ABORT};
+enum {AD_NONE,AD_ACCEPT,AD_CAPACITY,AD_INVALID,AD_FAULT,AD_STALE,AD_COMMITTED,AD_BUSY,AD_ABORT,AD_DRAIN};
 typedef struct {
  uint64_t old_ticket,new_ticket,reserved_serial;
  uint32_t started,retargeted,released;
@@ -129,6 +129,9 @@ static int ot_ready(void)
  /* Conservative bounded headroom for the <=4-component OFF/ON packet. No
   * metadata exhaustion or incomplete history may authorize a mutation. */
  if(ad_state.status==AD_ACCEPT){
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+  if(!ow_live_allowed())ad_refuse(AD_DRAIN);
+#endif
 #if FELUCCA_OWNED_RELEASE_TEST
   if(or_enabled&&(!or_scope(&trk[ad_state.track])||(ad_state.old_ticket&&ad_state.old_track!=ad_state.track&&!or_scope(&trk[ad_state.old_track])))){ad_refuse(AD_FAULT);}
 #endif

@@ -104,7 +104,12 @@ static int or_before_on(track_t*t)
  /* Pending replay uses the reliable full token, never a diagnostic trace. */
  if(vl_replay_token){
   unsigned ti=(unsigned)(t-trk);
-  for(unsigned i=0;i<4;i++)if(ol_state.pending_token[ti][i]==vl_replay_token&&ol_state.pending_refs[ti][i])return 1;
+  for(unsigned i=0;i<4;i++)if(ol_state.pending_token[ti][i]==vl_replay_token&&ol_state.pending_refs[ti][i]){
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+   if(!ow_replay_allowed(ti,vl_replay_token)){or_status=OR_UNSUPPORTED;return 0;}
+#endif
+   return 1;
+  }
   or_status=OR_STALE;return 0;
  }
  if(!io_state.depth||io_state.depth>IO_DEPTH){or_status=OR_UNSUPPORTED;return 0;}

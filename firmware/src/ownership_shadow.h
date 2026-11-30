@@ -7,6 +7,21 @@
 #ifndef FELUCCA_STAGED_INPUT
 #define FELUCCA_STAGED_INPUT 0
 #endif
+#ifndef FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+#define FELUCCA_OWNERSHIP_LIFECYCLE_TEST 0
+#endif
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+#if !FELUCCA_OWNED_RELEASE_TEST
+#error "controlled lifecycle requires owned release test configuration"
+#endif
+static int ow_prepare_allowed(unsigned,unsigned);
+static int ow_live_allowed(void);
+static int ow_replay_allowed(unsigned,uint64_t);
+static void ow_poll(void);
+#define OW_POLL() ow_poll()
+#else
+#define OW_POLL() ((void)0)
+#endif
 #if FELUCCA_OWNERSHIP_SHADOW
 #if !FELUCCA_VOICE_LIFECYCLE
 #error "ownership shadow requires reliable lifecycle"
@@ -221,7 +236,11 @@ static int ol_prepare(unsigned n,const uint8_t *notes)
  unsigned depth=io_state.depth-1;ol_context_t*x=&ol_state.context[depth];io_event_t*e=&io_state.stack[depth].e;
  if(x->prepared||x->operation!=IO_ON)return 0;
  if(x->transaction!=e->transaction){ol_gap(e->id.track);return 0;}
- x->prepared=1;unsigned old=ol_find(e->id.producer,e->id.track,e->id.channel,e->id.key);
+ x->prepared=1;
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+ if(!ow_prepare_allowed(e->id.producer,e->id.track)){x->failed=1;return 0;}
+#endif
+ unsigned old=ol_find(e->id.producer,e->id.track,e->id.channel,e->id.key);
 #if FELUCCA_STAGED_INPUT
  old=ad_old(old);
 #endif
