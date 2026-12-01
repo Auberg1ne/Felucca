@@ -59,7 +59,14 @@ static void ol_tick(void)
 {
  if(ol_state.revision==UINT64_MAX)ol_state.fault=1;else ol_state.revision++;
 }
-static void ol_loop(void){if(ol_state.loops!=UINT32_MAX)ol_state.loops++;}
+/* Work-visit accounting is diagnostic only: no admission/release/health path
+ * reads it. Retain the field/layout, and exact counts with observers enabled. */
+static void ol_loop(void)
+{
+#if FELUCCA_INPUT_OBSERVER || FELUCCA_VOICE_OBSERVER
+ if(ol_state.loops!=UINT32_MAX)ol_state.loops++;
+#endif
+}
 static unsigned ol_find(unsigned p,unsigned t,unsigned ch,unsigned key)
 {
  for(unsigned i=0;i<OL_REQUESTS;i++){ol_loop();ol_request_t*r=&ol_state.request[i];
