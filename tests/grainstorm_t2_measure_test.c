@@ -43,9 +43,14 @@ int main(void)
         for(uint32_t depth=0;depth<=words;depth++) {
             for(uint32_t i=1;i<=words;i++) memory[i]=T2_MARK;
             if(depth) memory[words-depth+1]=0;
-            t2_stack_t w={0};
+            t2_stack_t w={0}, via_hal={0};
             uint32_t calls=0;
-            do { t2_scan(&w,memory+1,words,32); CHECK(++calls <= (words+31)/32); } while(!w.complete);
+            do {
+                t2_scan(&w,memory+1,words,32);
+                fm1_t2_scan_stack(&via_hal,(const void *)(memory+1),words,32);
+                CHECK(!memcmp(&w,&via_hal,sizeof w));
+                CHECK(++calls <= (words+31)/32);
+            } while(!w.complete);
             CHECK(w.used==depth*4 && w.invalid==(depth==words));
             CHECK(memory[0]==0x1234 && memory[1089]==0x5678);
             if(depth) { memory[words-depth+1]=T2_MARK; for(uint32_t i=0;i<35;i++) t2_scan(&w,memory+1,words,32); CHECK(w.used==depth*4); }
@@ -56,5 +61,6 @@ int main(void)
     memset(&w,0,sizeof w);w.cursor=1;t2_scan(&w,memory,1,32);CHECK(w.invalid);
     memset(&w,0,sizeof w);t2_scan(&w,memory,0,32);CHECK(w.invalid);
     memset(&w,0,sizeof w);t2_scan(&w,memory,UINT32_MAX,32);CHECK(w.invalid);
+    memset(&w,0,sizeof w);fm1_t2_scan_stack(&w,0,1,32);CHECK(w.invalid);
     printf("T2 strict checks=%llu stats=%zu stack=%zu\n",(unsigned long long)checks,sizeof(t2_stats_t),sizeof(t2_stack_t));
 }

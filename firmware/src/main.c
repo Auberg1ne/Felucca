@@ -223,8 +223,8 @@ static void fm1_main(void)
             if (ul!=0x01C74100u || ut!=0x01C7A000u || sl!=0x01C7A100u || st!=0x01C7C000u) {
                 fm1_t2_c0_user.invalid=fm1_t2_c0_super.invalid=1;
             } else {
-                t2_scan(&fm1_t2_c0_user, (const volatile uint32_t *)_ustack_lo, (uint32_t)((ut-ul)/4),32);
-                t2_scan(&fm1_t2_c0_super, (const volatile uint32_t *)_sstack_lo, (uint32_t)((st-sl)/4),32);
+                fm1_t2_scan_stack(&fm1_t2_c0_user, _ustack_lo, (uint32_t)((ut-ul)/4),32);
+                fm1_t2_scan_stack(&fm1_t2_c0_super, _sstack_lo, (uint32_t)((st-sl)/4),32);
             }
         }
 #endif

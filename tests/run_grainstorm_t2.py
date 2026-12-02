@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
 """T2 native qualification. Outputs outside source. Does not build/flash target."""
-import argparse, hashlib, json, os, pathlib, re, subprocess
+import argparse, hashlib, importlib.util, json, os, pathlib, re, subprocess
 p=argparse.ArgumentParser()
 p.add_argument('--parent-tree',type=pathlib.Path,required=True)
 p.add_argument('--t1-results',type=pathlib.Path,required=True)
@@ -40,7 +40,14 @@ t1=json.loads((a.t1_results/'results.json').read_text())
 assert t1['inputs']=={n:sha(r/n) for n in t1['inputs']}
 assert t1['headers']=={f.name:sha(f) for f in sorted((r/'build/gen').glob('*.h'))}
 assert len(t1['cpu2'])==112
-results={'parent':'2eec7afb93b3dadfd29655de381fd71aede99b78',
+# Run the actual builder's architectural validator, without requiring a target
+# compiler. Keep its implementation and rules unchanged.
+spec=importlib.util.spec_from_file_location('t2_build_validation',r/'tools/build.py')
+builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
+errors=builder.mmio_check()
+assert not errors, '\n'.join(errors)
+results={'register_access':'PASS: actual tools/build.py mmio_check; no exceptions',
+ 'parent':'2eec7afb93b3dadfd29655de381fd71aede99b78',
  'compiler':subprocess.check_output(['cc','--version'],text=True).splitlines()[0],
  't1_fresh_results':t1,'t1_results_sha256':sha(a.t1_results/'results.json')}
 source_names=['firmware/hal/fm1_t2.h','firmware/hal/fm1_cpu1.h','firmware/src/audio.c','firmware/src/main.c','firmware/crt0.S','tools/build.py','tests/grainstorm_t2_measure_test.c','tests/grainstorm_t2_hal_test.c','tests/grainstorm_t2_audio_test.c','tests/grainstorm_t2_resource_test.c','tests/run_grainstorm_t2.py']

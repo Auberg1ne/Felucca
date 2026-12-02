@@ -75,6 +75,13 @@ T2_INLINE void t2_scan(volatile t2_stack_t *s, const volatile uint32_t *base,
         if(++s->cursor==words) { s->cursor=0; s->complete=1; break; }
     }
 }
+/* Linker stack symbols are byte arrays. Keep their low-level volatile word
+ * conversion inside HAL; callers retain the verified bounds and scan budget. */
+T2_INLINE void fm1_t2_scan_stack(volatile t2_stack_t *s, const void *base,
+                                uint32_t words, uint32_t budget)
+{
+    t2_scan(s, (const volatile uint32_t *)base, words, budget);
+}
 #if FELUCCA_TARGET_T2
 static volatile t2_stats_t fm1_t2;
 /* CPU0-only, updated in the foreground. Debugger snapshots require a halted
