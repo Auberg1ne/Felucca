@@ -114,7 +114,10 @@ static void paired_case(int tail,int command)
  uint64_t h=0;unsigned nonzero=0;for(unsigned b=0;b<128;b++){int32_t out[CTL*2];mix_block(out,CTL);h=hash(h,out,sizeof out);for(unsigned k=0;k<CTL*2;k++)nonzero+=out[k]!=0;}
  Q(nonzero);Q(ow_state.state==(command?OW_OFF:OW_OWNED));printf("tail audio=%016llx nonzero=%u fx=%016llx\n",(unsigned long long)h,nonzero,(unsigned long long)hash(0,rev_comb,sizeof rev_comb));
 }
-int main(int argc,char**argv)
+#ifndef OWNERSHIP_LIFECYCLE_MAIN
+#define OWNERSHIP_LIFECYCLE_MAIN main
+#endif
+int OWNERSHIP_LIFECYCLE_MAIN(int argc,char**argv)
 {
  if(argc==3){paired_case(atoi(argv[1]),atoi(argv[2]));return 0;}
  if(argc==2){refusal_cases();printf("strict lifecycle: %u checks; no DSP rendering\n",checks);return 0;}

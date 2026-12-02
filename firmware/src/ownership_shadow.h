@@ -22,6 +22,21 @@ static void ow_poll(void);
 #else
 #define OW_POLL() ((void)0)
 #endif
+#ifndef FELUCCA_GRAINSTORM_T1
+#define FELUCCA_GRAINSTORM_T1 0
+#endif
+#if FELUCCA_GRAINSTORM_T1
+#if !FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+#error "T1 requires the controlled FOUNDATION lifecycle configuration"
+#endif
+static void t1_before(void);
+static void t1_after(void);
+#define T1_BEFORE() t1_before()
+#define T1_AFTER() t1_after()
+#else
+#define T1_BEFORE() ((void)0)
+#define T1_AFTER() ((void)0)
+#endif
 #if FELUCCA_OWNERSHIP_SHADOW
 #if !FELUCCA_VOICE_LIFECYCLE
 #error "ownership shadow requires reliable lifecycle"

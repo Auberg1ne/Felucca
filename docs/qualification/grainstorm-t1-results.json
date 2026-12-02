@@ -1,0 +1,213 @@
+{
+  "baseline": "057293944e33a33e0074828158b224fab020e8be",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "headers": {
+    "felucca_fm6.h": "d1859b8194443ecbe099505909d6ea4db866d919100c81d738bb06d56004f791",
+    "felucca_samples.h": "d11d8b94409b3403a9d315063458e9cd83843a9c9c5f5776302043d7db228829",
+    "felucca_tables.h": "a975289289c52b9f9fd2ff985a147b199f8a3afa9fb416e95f99cb83131993cb",
+    "ui_fonts.h": "ed8e12f573182d37c31f7bd87c67d505226ebf481123ada1da338b8d0b5375c1",
+    "ui_icons.h": "85947fe4a0307f806613870ad117c1fe4d4c7256786843ea88d14d104c7687aa",
+    "ui_keycaps.h": "ed629fcccd0b84da40f46b23989ebbb838858eee06ecbf872c183be5244d82b8",
+    "ui_palettes.h": "3ab9b774ff6e5582470e5f11af467d9b3d4b2861a70a26f25bcdc2ca8f3c22fa"
+  },
+  "inputs": {
+    "firmware/src/grainstorm_t1.h": "b4bcf65247feda633bb9aa9521b72628673079c547e4208712b8d1d1b7680840",
+    "firmware/src/fx.c": "fd5ec969d3b52a248c208e34f45d1d4d00af681efc3fdca871ce05fa5b56be18",
+    "firmware/src/ownership_shadow.h": "6487233a00bac71910ef086b77910fe3d8c25384ad4f8d7367477bd85661fd4e",
+    "firmware/src/seq.c": "c47f19f24eb9ec091d6dc7e3a3129ac6a56e2e2d01b1fdf4a374d0a31ced9d53",
+    "tests/grainstorm_t1_test.c": "045078f63592e63bf44f743bf082d869f8060e9cb4520115aa199859fe87cae1",
+    "tests/grainstorm_t1_cpu2_test.c": "fc619e72e4696c2a7c74da7dc782ed86c4daa5aa1c55838aa42b8ce86cb566bf",
+    "tests/ownership_lifecycle_test.c": "f8219fe9b0fc53dff4e73b163ea49df39c4b8ed1648704d23e1f02175faecfac",
+    "tests/run_grainstorm_t1.py": "73c27ce140e94d9e48ddd61bdd0863108fbb101bbd0893fd2e5d6f2f977d913a"
+  },
+  "strict": "T1 strict: 5 checks, activation refusal snapshot and idle abort, no render\n",
+  "caller": "T1: 18412832 checks, four modes, scoped cancellation, wet tails, unrelated owner, stale ticket; state=56\n",
+  "lifecycle": "controlled lifecycle: 738596 checks PCM=282aac21696b60fe state=6\n",
+  "rejected": "rejected audio/state=772e7cb8186efa35\n",
+  "wet_tail": "tail audio=a4de25836cee7cd8 nonzero=326 fx=f84450ec035894c9\n",
+  "cpu2": {
+    "cpu-0-0-1": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=0 nonzero=17184",
+    "cpu-0-0-3": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=0 nonzero=17184",
+    "cpu-0-0-5": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=0 nonzero=17184",
+    "cpu-0-0-10": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=0 nonzero=17184",
+    "cpu-0-0-12": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=0 nonzero=17184",
+    "cpu-0-0-rot": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=0 nonzero=17184",
+    "cpu-0-0-auto": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=0 nonzero=17184",
+    "cpu-0-1-1": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=275 nonzero=17184",
+    "cpu-0-1-3": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=550 nonzero=17184",
+    "cpu-0-1-5": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=550 nonzero=17184",
+    "cpu-0-1-10": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=550 nonzero=17184",
+    "cpu-0-1-12": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=550 nonzero=17184",
+    "cpu-0-1-rot": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=512 nonzero=17184",
+    "cpu-0-1-auto": "T1 CPU2 88dd747bc8520a2e completions=6 fallbacks=396 nonzero=17184",
+    "cpu-0-2-1": "T1 CPU2 37551b8590d42fbd completions=6 fallbacks=273 nonzero=17229",
+    "cpu-0-2-3": "T1 CPU2 cdaa372b5612099d completions=6 fallbacks=546 nonzero=17217",
+    "cpu-0-2-5": "T1 CPU2 411a914cef301e4a completions=6 fallbacks=546 nonzero=17225",
+    "cpu-0-2-10": "T1 CPU2 acc24fc580c6dae1 completions=6 fallbacks=550 nonzero=17208",
+    "cpu-0-2-12": "T1 CPU2 0b7ca9310925bd43 completions=6 fallbacks=550 nonzero=17219",
+    "cpu-0-2-rot": "T1 CPU2 53b18a64e0c1c5b7 completions=6 fallbacks=511 nonzero=17272",
+    "cpu-0-2-auto": "T1 CPU2 b6b0ef5b4b6ee73d completions=6 fallbacks=397 nonzero=17213",
+    "cpu-0-3-1": "T1 CPU2 37551b8590d42fbd completions=6 fallbacks=273 nonzero=17229",
+    "cpu-0-3-3": "T1 CPU2 37551b8590d42fbd completions=6 fallbacks=546 nonzero=17229",
+    "cpu-0-3-5": "T1 CPU2 37551b8590d42fbd completions=6 fallbacks=546 nonzero=17229",
+    "cpu-0-3-10": "T1 CPU2 73be9125944ef11f completions=6 fallbacks=550 nonzero=17188",
+    "cpu-0-3-12": "T1 CPU2 2067fc57de350d53 completions=6 fallbacks=550 nonzero=17185",
+    "cpu-0-3-rot": "T1 CPU2 3faaf7d8e9755b30 completions=6 fallbacks=511 nonzero=17274",
+    "cpu-0-3-auto": "T1 CPU2 04197c351329b88c completions=6 fallbacks=396 nonzero=17186",
+    "cpu-1-0-1": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-1-0-3": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-1-0-5": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-1-0-10": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-1-0-12": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-1-0-rot": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-1-0-auto": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-1-1-1": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=275 nonzero=17242",
+    "cpu-1-1-3": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=550 nonzero=17242",
+    "cpu-1-1-5": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=550 nonzero=17242",
+    "cpu-1-1-10": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=550 nonzero=17242",
+    "cpu-1-1-12": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=550 nonzero=17242",
+    "cpu-1-1-rot": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=512 nonzero=17242",
+    "cpu-1-1-auto": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=396 nonzero=17242",
+    "cpu-1-2-1": "T1 CPU2 443e1bef02e77038 completions=6 fallbacks=273 nonzero=17227",
+    "cpu-1-2-3": "T1 CPU2 214f7f2462ed95a6 completions=6 fallbacks=546 nonzero=17220",
+    "cpu-1-2-5": "T1 CPU2 aac95696481382b3 completions=6 fallbacks=546 nonzero=17225",
+    "cpu-1-2-10": "T1 CPU2 2a26404488e7ff71 completions=6 fallbacks=550 nonzero=17266",
+    "cpu-1-2-12": "T1 CPU2 cbda4961f1ea7309 completions=6 fallbacks=550 nonzero=17261",
+    "cpu-1-2-rot": "T1 CPU2 887385851f470cd0 completions=6 fallbacks=511 nonzero=17261",
+    "cpu-1-2-auto": "T1 CPU2 5bbda8cd5e7f0938 completions=6 fallbacks=397 nonzero=17252",
+    "cpu-1-3-1": "T1 CPU2 443e1bef02e77038 completions=6 fallbacks=273 nonzero=17227",
+    "cpu-1-3-3": "T1 CPU2 443e1bef02e77038 completions=6 fallbacks=546 nonzero=17227",
+    "cpu-1-3-5": "T1 CPU2 443e1bef02e77038 completions=6 fallbacks=546 nonzero=17227",
+    "cpu-1-3-10": "T1 CPU2 36a901cd1df01d5e completions=6 fallbacks=550 nonzero=17219",
+    "cpu-1-3-12": "T1 CPU2 433377fa9b0279c0 completions=6 fallbacks=550 nonzero=17221",
+    "cpu-1-3-rot": "T1 CPU2 328cc148628829aa completions=6 fallbacks=511 nonzero=17246",
+    "cpu-1-3-auto": "T1 CPU2 02c946a5981bce29 completions=6 fallbacks=396 nonzero=17246",
+    "cpu-2-0-1": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-2-0-3": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-2-0-5": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-2-0-10": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-2-0-12": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-2-0-rot": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-2-0-auto": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=0 nonzero=17242",
+    "cpu-2-1-1": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=275 nonzero=17242",
+    "cpu-2-1-3": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=550 nonzero=17242",
+    "cpu-2-1-5": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=550 nonzero=17242",
+    "cpu-2-1-10": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=550 nonzero=17242",
+    "cpu-2-1-12": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=550 nonzero=17242",
+    "cpu-2-1-rot": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=512 nonzero=17242",
+    "cpu-2-1-auto": "T1 CPU2 8f38a4cb15c4bbe5 completions=6 fallbacks=396 nonzero=17242",
+    "cpu-2-2-1": "T1 CPU2 443e1bef02e77038 completions=6 fallbacks=273 nonzero=17227",
+    "cpu-2-2-3": "T1 CPU2 214f7f2462ed95a6 completions=6 fallbacks=546 nonzero=17220",
+    "cpu-2-2-5": "T1 CPU2 aac95696481382b3 completions=6 fallbacks=546 nonzero=17225",
+    "cpu-2-2-10": "T1 CPU2 2a26404488e7ff71 completions=6 fallbacks=550 nonzero=17266",
+    "cpu-2-2-12": "T1 CPU2 cbda4961f1ea7309 completions=6 fallbacks=550 nonzero=17261",
+    "cpu-2-2-rot": "T1 CPU2 887385851f470cd0 completions=6 fallbacks=511 nonzero=17261",
+    "cpu-2-2-auto": "T1 CPU2 5bbda8cd5e7f0938 completions=6 fallbacks=397 nonzero=17252",
+    "cpu-2-3-1": "T1 CPU2 443e1bef02e77038 completions=6 fallbacks=273 nonzero=17227",
+    "cpu-2-3-3": "T1 CPU2 443e1bef02e77038 completions=6 fallbacks=546 nonzero=17227",
+    "cpu-2-3-5": "T1 CPU2 443e1bef02e77038 completions=6 fallbacks=546 nonzero=17227",
+    "cpu-2-3-10": "T1 CPU2 36a901cd1df01d5e completions=6 fallbacks=550 nonzero=17219",
+    "cpu-2-3-12": "T1 CPU2 433377fa9b0279c0 completions=6 fallbacks=550 nonzero=17221",
+    "cpu-2-3-rot": "T1 CPU2 328cc148628829aa completions=6 fallbacks=511 nonzero=17246",
+    "cpu-2-3-auto": "T1 CPU2 02c946a5981bce29 completions=6 fallbacks=396 nonzero=17246",
+    "cpu-3-0-1": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=0 nonzero=17239",
+    "cpu-3-0-3": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=0 nonzero=17239",
+    "cpu-3-0-5": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=0 nonzero=17239",
+    "cpu-3-0-10": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=0 nonzero=17239",
+    "cpu-3-0-12": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=0 nonzero=17239",
+    "cpu-3-0-rot": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=0 nonzero=17239",
+    "cpu-3-0-auto": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=0 nonzero=17239",
+    "cpu-3-1-1": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=275 nonzero=17239",
+    "cpu-3-1-3": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=550 nonzero=17239",
+    "cpu-3-1-5": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=550 nonzero=17239",
+    "cpu-3-1-10": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=550 nonzero=17239",
+    "cpu-3-1-12": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=550 nonzero=17239",
+    "cpu-3-1-rot": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=512 nonzero=17239",
+    "cpu-3-1-auto": "T1 CPU2 d57c8d148fd90dff completions=18 fallbacks=396 nonzero=17239",
+    "cpu-3-2-1": "T1 CPU2 18473829656b8d40 completions=18 fallbacks=273 nonzero=17242",
+    "cpu-3-2-3": "T1 CPU2 94f26f04ec8770b1 completions=18 fallbacks=546 nonzero=17230",
+    "cpu-3-2-5": "T1 CPU2 1cfb439ea34fd1cb completions=18 fallbacks=546 nonzero=17241",
+    "cpu-3-2-10": "T1 CPU2 28fbe786493bc2f3 completions=18 fallbacks=550 nonzero=17250",
+    "cpu-3-2-12": "T1 CPU2 26894308c5f27280 completions=18 fallbacks=550 nonzero=17226",
+    "cpu-3-2-rot": "T1 CPU2 bed321a4b457615f completions=18 fallbacks=511 nonzero=17209",
+    "cpu-3-2-auto": "T1 CPU2 c01bfa4a0dfc615a completions=18 fallbacks=398 nonzero=17223",
+    "cpu-3-3-1": "T1 CPU2 18473829656b8d40 completions=18 fallbacks=273 nonzero=17242",
+    "cpu-3-3-3": "T1 CPU2 18473829656b8d40 completions=18 fallbacks=546 nonzero=17242",
+    "cpu-3-3-5": "T1 CPU2 18473829656b8d40 completions=18 fallbacks=546 nonzero=17242",
+    "cpu-3-3-10": "T1 CPU2 ab5ecb56ad53c8eb completions=18 fallbacks=550 nonzero=17227",
+    "cpu-3-3-12": "T1 CPU2 b708afb195dea1f8 completions=18 fallbacks=550 nonzero=17223",
+    "cpu-3-3-rot": "T1 CPU2 d6f38d98ab46a9c3 completions=18 fallbacks=511 nonzero=17198",
+    "cpu-3-3-auto": "T1 CPU2 3df7d39c98fa8193 completions=18 fallbacks=396 nonzero=17229"
+  },
+  "legacy": {
+    "off": "legacy OFF PCM/state=2e81f32364e1c6c2\n",
+    "infrastructure": "legacy OFF PCM/state=2e81f32364e1c6c2\n"
+  },
+  "resources": {
+    "off-base": {
+      "sections": {
+        ".text": 124924,
+        ".rodata": 429734,
+        ".data": 428,
+        ".bss": 306472
+      },
+      "sha256": {
+        ".text": "4f184ae9061c0b34703627144a27977f7ab6878431852c11549dc69d375fb081",
+        ".rodata": "b6e8acdbc530fef156ab67aef90a6028ea982b99cddb74804b670db84bc645f2",
+        ".data": "b587b059627b41ee16a76ae775e3b0b8e3ace49c5d0baa8e51a95c8f8fffd52e"
+      }
+    },
+    "off-t1": {
+      "sections": {
+        ".text": 124924,
+        ".rodata": 429734,
+        ".data": 428,
+        ".bss": 306472
+      },
+      "sha256": {
+        ".text": "4f184ae9061c0b34703627144a27977f7ab6878431852c11549dc69d375fb081",
+        ".rodata": "b6e8acdbc530fef156ab67aef90a6028ea982b99cddb74804b670db84bc645f2",
+        ".data": "b587b059627b41ee16a76ae775e3b0b8e3ace49c5d0baa8e51a95c8f8fffd52e"
+      }
+    },
+    "infrastructure-base": {
+      "sections": {
+        ".text": 150027,
+        ".rodata": 429734,
+        ".data": 428,
+        ".bss": 314376
+      },
+      "sha256": {
+        ".text": "b499e91443a1d683a4f74fa7b718660235247c2690a07705a50e6eb566168078",
+        ".rodata": "6b9bf324f7f1454355002a89faf2775de06ea24ff781ea6c50e9ba18386bef59",
+        ".data": "5daf76b4cdb696ab8a4b74efc3ab046320c9dfcd6393cf9e97f03ad755a566c9"
+      }
+    },
+    "infrastructure-t1": {
+      "sections": {
+        ".text": 150027,
+        ".rodata": 429734,
+        ".data": 428,
+        ".bss": 314376
+      },
+      "sha256": {
+        ".text": "b499e91443a1d683a4f74fa7b718660235247c2690a07705a50e6eb566168078",
+        ".rodata": "6b9bf324f7f1454355002a89faf2775de06ea24ff781ea6c50e9ba18386bef59",
+        ".data": "5daf76b4cdb696ab8a4b74efc3ab046320c9dfcd6393cf9e97f03ad755a566c9"
+      }
+    },
+    "t1-t1": {
+      "sections": {
+        ".text": 153163,
+        ".rodata": 429798,
+        ".data": 428,
+        ".bss": 314440
+      },
+      "sha256": {
+        ".text": "c129b3f702106d43e12502fa5777ef1724ec4bb0a2f0e70427b1ac22e9bb91ed",
+        ".rodata": "8844f620567e9e88c42a02f5f0db431e77ec8da7b162c0e05cdf2d06716af852",
+        ".data": "ffc13344f7cadce0fe4cc9e395473e167ec59143b7fd84ccbc16be1655325531"
+      }
+    }
+  }
+}
