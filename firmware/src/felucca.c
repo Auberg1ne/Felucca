@@ -49,6 +49,7 @@
 /* ------------------------------------------------------------- HAL --- */
 #include <stdint.h>
 #include "fm1_t2.h"
+#include "fm1_t3.h"
 #include "fm1_time.h"
 #include "fm1_sys.h"
 #include "fm1_irq.h"
@@ -88,6 +89,7 @@
 #include "song_chain.c"
 #include "seq.c"
 #include "audio.c"
+#include "grainstorm_t3.c"
 
 /* -------------------------------------------------------------- UI --- */
 #include "panel.c"

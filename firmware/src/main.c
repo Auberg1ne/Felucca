@@ -228,6 +228,9 @@ static void fm1_main(void)
             }
         }
 #endif
+#if FELUCCA_TARGET_T3
+        fm1_t3_foreground(fm1_ms);
+#endif
         uint32_t m = fm1_ms;
         if (splash_pending && !startup_splash_active(m, splash_started)) {
             splash_pending = 0;

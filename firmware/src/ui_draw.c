@@ -1672,11 +1672,18 @@ static uint16_t home_step_accent(uint32_t channel)
 #endif
 }
 
+#if FELUCCA_TARGET_T3
+#include "grainstorm_t3_view.h"
+#endif
 static void ui_draw_page(uint32_t counting);
 static void ui_draw(void)
 {
     static uint8_t counting;
     style_apply();
+#if FELUCCA_TARGET_T3
+    if(!ui.home||ui.menu||ui.layer||ui.confirm||ui.uboot||name_on()||seq_counting()||scrn.st!=SCR_ON||kb_boot_hold)
+        t3_home_visible=0;
+#endif
 #if COFFEE_HOME_VISUALS
     if(!ui.home || ui.menu || ui.layer || ui.confirm || ui.uboot || name_on() || seq_counting() ||
        scrn.st != SCR_ON || kb_boot_hold) scientists_hide();
@@ -1749,6 +1756,21 @@ static void ui_draw_page(uint32_t counting)
         ui.force = 0;
         return;
     }
+#if FELUCCA_TARGET_T3
+    if(ui.home){
+        draw_t3_home(fm1_ms);
+        /* Preserve normal HOME notice/input timer decay while replacing only
+         * its rendering. Refresh throttling must not freeze UI semantics. */
+        if(ui.msg_t && !--ui.msg_t && ui.msg2[0]){
+            str_cpy(ui.msg,ui.msg2,sizeof ui.msg);ui.msg2[0]=0;ui.msg_t=60;
+        }
+        if(ui.bpm_t)ui.bpm_t--;
+        if(ui.hot_t)ui.hot_t--;
+        if(ui.help_t)ui.help_t--;
+        return;
+    }
+    t3_home_visible=0;
+#endif
     page_normalize();
     if (!ui.home && !page_visible(ui.page)) {          /* an OP page of a track that is not DIGITAL (without
                                                          * FELUCCA_FM4: any track): EDIT 1 */

@@ -147,6 +147,9 @@ void fm1_alnk0_irq(void)                       /* via isr_alnk0 (hal/fm1_isr.S) 
     /* Existing exclusive calculation above is untouched. Nested TIMER5 execution
      * inside these two timestamps is included automatically; never subtract it. */
     t2_irq(&fm1_t2, t2_elapsed(t2_begin, fm1_ticks()), t5_nested_ticks);
+#if FELUCCA_TARGET_T3
+    fm1_t3_capture(fm1_ms); /* omitted IRQ overhead; full bound remains invalid */
+#endif
 #endif
 }
 extern void isr_alnk0(void);
