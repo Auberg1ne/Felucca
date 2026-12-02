@@ -215,6 +215,19 @@ static void fm1_main(void)
     autosave_boot(boot_clean);                /* (1.2) the last session's music, under the splash */
 
     for (;;) {
+#if FELUCCA_TARGET_T2
+        {
+            extern char _ustack_top[];
+            uintptr_t ul=(uintptr_t)_ustack_lo, ut=(uintptr_t)_ustack_top;
+            uintptr_t sl=(uintptr_t)_sstack_lo, st=(uintptr_t)_sstack_top;
+            if (ul!=0x01C74100u || ut!=0x01C7A000u || sl!=0x01C7A100u || st!=0x01C7C000u) {
+                fm1_t2_c0_user.invalid=fm1_t2_c0_super.invalid=1;
+            } else {
+                t2_scan(&fm1_t2_c0_user, (const volatile uint32_t *)_ustack_lo, (uint32_t)((ut-ul)/4),32);
+                t2_scan(&fm1_t2_c0_super, (const volatile uint32_t *)_sstack_lo, (uint32_t)((st-sl)/4),32);
+            }
+        }
+#endif
         uint32_t m = fm1_ms;
         if (splash_pending && !startup_splash_active(m, splash_started)) {
             splash_pending = 0;
@@ -321,6 +334,17 @@ static void fm1_main(void)
     }
 }
 
+#if FELUCCA_TARGET_T2
+/* Called before CRT marking, before data/BSS initialization. HAL hold is
+ * registers only; it cannot consult initialized storage. Returns with no live
+ * C frames before CRT overwrites our abandoned stack footprint. */
+void fm1_t2_boot_hold(void)
+{
+#if FELUCCA_CPU2
+    fm1_cpu1_halt();
+#endif
+}
+#endif
 void fm1_cstart(void)
 {
     uint32_t *s, *d, p3, src, wdt;

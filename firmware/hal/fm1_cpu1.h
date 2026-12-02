@@ -27,6 +27,7 @@
  * the flash off only with interrupts off. So the flash is never off under it. */
 #pragma once
 #include <stdint.h>
+#include "fm1_t2.h"
 #include "fm1_sys.h"                             /* FM1_C1_CON, fm1_cpu1_halt (FM1_CPU1_USED) */
 #if !FM1_CPU1_USED
 #error "fm1_cpu1.h: only with the second core built in (FELUCCA_CPU2=1, the default -> FM1_CPU1_USED)"
@@ -38,7 +39,11 @@
 extern void fm1_c1_entry(void);
 extern uint32_t _c1_ustack[], _c1_sstack_top[];
 #define FM1_C1_STACK_WORDS (4096u / 4u)          /* fm1_cpu1.S; Jangada measured ~1.6 KB at a part's deepest (PHYS SYMP) */
+#if FELUCCA_TARGET_T2
+#define FM1_C1_MARK T2_MARK
+#else
 #define FM1_C1_MARK 0x43314D4Bu                  /* "C1MK": how deep core 1's stack has gone */
+#endif
 typedef struct {
     volatile uint32_t job, arg;                 /* core 0: job + 1 hands fn(arg) over */
     void (*volatile fn)(uint32_t);
@@ -56,6 +61,17 @@ static uint8_t fm1_c1_gave_up;                  /* 1 = it read a wrong job, 2 = 
 static uint32_t fm1_c1_wait_max;                /* the longest wait for a job, TIMER4 ticks (24 / us) */
 static uint8_t fm1_c1_marked;                   /* its stack was marked (fm1_cpu1_start): fm1_cpu1_stack_used 0 before */
 
+#if FELUCCA_TARGET_T2
+typedef struct {
+    uint32_t job, ticks;
+    t2_stack_t user, super;
+    uint32_t guard_invalid;
+    uint32_t padding[5];
+} fm1_t2_c1_t; /* 64 bytes; own cache line and one writer (C1). */
+static volatile fm1_t2_c1_t fm1_t2_c1 __attribute__((aligned(64)));
+/* C0 snapshots only after matching DONE and csync; no concurrent next job. */
+static volatile fm1_t2_c1_t fm1_t2_c1_last;
+#endif
 void fm1_c1_main(void);
 void __attribute__((section(".c1_text"), noreturn, used)) fm1_c1_main(void)
 {
@@ -82,7 +98,22 @@ void __attribute__((section(".c1_text"), noreturn, used)) fm1_c1_main(void)
             void (*fn)(uint32_t) = fm1_c1_mb.fn;
             uint32_t arg = fm1_c1_mb.arg;
             if (fn && fm1_c1_mb.check == FM1_C1_CHECK(fn, arg, j)) {
+#if FELUCCA_TARGET_T2
+                uint32_t t2_start = FM1_C1_T4;
+#endif
                 fn(arg);                        /* the work itself runs from the flash */
+#if FELUCCA_TARGET_T2
+                {
+                    /* Already executing on C1: no C0 reads of live stack memory.
+                     * Existing start marks user area. Supervisor area is marked
+                     * while held, before ROM/entry runs. Bound each scan to 32. */
+                    t2_scan(&fm1_t2_c1.user, _c1_ustack+64, FM1_C1_STACK_WORDS-64,32);
+                    t2_scan(&fm1_t2_c1.super, _c1_ustack+FM1_C1_STACK_WORDS,64,32);
+                    if(_c1_ustack[0]!=FM1_C1_MARK) fm1_t2_c1.guard_invalid=1;
+                    fm1_t2_c1.ticks=FM1_C1_T4-t2_start;
+                    fm1_t2_c1.job=j;
+                }
+#endif
                 done = j;
                 FM1_C1_SYNC();
                 fm1_c1_mb.done = j;
@@ -120,6 +151,13 @@ static int fm1_cpu1_start(void)
     fm1_cpu1_hold();
     for (i = 0; i < FM1_C1_STACK_WORDS; i++)
         _c1_ustack[i] = FM1_C1_MARK;
+#if FELUCCA_TARGET_T2
+    /* Core is held, before launch. The 256-byte supervisor stack immediately
+     * follows the 4096-byte user stack in fm1_cpu1.S. Verify actual top first. */
+    if ((uintptr_t)_c1_sstack_top != (uintptr_t)_c1_ustack+4352u) return -1;
+    for (i=1024u; i<1088u; ++i) _c1_ustack[i]=T2_MARK;
+    { fm1_t2_c1_t z={0}; fm1_t2_c1=z; fm1_t2_c1_last=z; }
+#endif
     fm1_c1_marked = 1;
     fm1_c1_mb.alive = 0;
     fm1_c1_trace = 0;
@@ -150,14 +188,22 @@ static int fm1_cpu1_start(void)
 static inline int fm1_cpu1_run(void (*fn)(uint32_t), uint32_t arg)
 {
     uint32_t job;
-    if (!fm1_c1_on)
+    if (!fm1_c1_on) {
+#if FELUCCA_TARGET_T2
+        t2_inc(&fm1_t2.refused);
+#endif
         return 0;
+    }
     job = fm1_c1_mb.job + 1u;
     fm1_c1_mb.fn = fn;
     fm1_c1_mb.arg = arg;
     fm1_c1_mb.check = FM1_C1_CHECK(fn, arg, job);
     FM1_C1_SYNC();
     fm1_c1_mb.job = job;
+#if FELUCCA_TARGET_T2
+    fm1_t2.receipt_valid=0;
+    t2_inc(&fm1_t2.jobs);
+#endif
     FM1_C1_SYNC();
     return 1;
 }
@@ -167,22 +213,54 @@ static inline int fm1_cpu1_run(void (*fn)(uint32_t), uint32_t arg)
 static inline int fm1_cpu1_wait(void)
 {
     uint32_t t0 = FM1_C1_T4;
+#if FELUCCA_TARGET_T2
+    t2_inc(&fm1_t2.waits);
+#endif
     for (;;) {
+#if FELUCCA_TARGET_T2
+        t2_inc(&fm1_t2.polls);
+#endif
         FM1_C1_SYNC();
         if (fm1_c1_mb.bad) {                    /* a unit that cannot run it: one core */
             fm1_cpu1_hold();
             fm1_c1_gave_up = 1;
+#if FELUCCA_TARGET_T2
+            uint32_t elapsed=FM1_C1_T4-t0;
+            if(elapsed>fm1_t2.wait_max) fm1_t2.wait_max=elapsed;
+            t2_inc(&fm1_t2.bad_job); t2_inc(&fm1_t2.fallback);
+#endif
             return -1;
         }
         if (fm1_c1_mb.done == fm1_c1_mb.job) {
             if (FM1_C1_T4 - t0 > fm1_c1_wait_max)
                 fm1_c1_wait_max = FM1_C1_T4 - t0;
+#if FELUCCA_TARGET_T2
+            {
+                uint32_t elapsed=FM1_C1_T4-t0;
+                t2_inc(&fm1_t2.completions);
+                if(elapsed>fm1_t2.wait_max) fm1_t2.wait_max=elapsed;
+                /* Existing matching DONE/csync completes publication. C1 remains
+                 * idle; C0 has not published another job. */
+                fm1_t2_c1_last=fm1_t2_c1;
+                if(fm1_t2_c1_last.job!=fm1_c1_mb.job) {
+                    fm1_t2_c1_last.guard_invalid=1;
+                    t2_inc(&fm1_t2.receipt_errors);
+                } else fm1_t2.receipt_valid=1;
+                if(fm1_t2_c1_last.ticks>fm1_t2.job_max) fm1_t2.job_max=fm1_t2_c1_last.ticks;
+                if((fm1_c1_mb.arg>>8) && fm1_t2_c1_last.ticks>=(fm1_c1_mb.arg>>8)*544u) t2_inc(&fm1_t2.job_overruns);
+            }
+#endif
             return 0;
         }
         if (FM1_C1_T4 - t0 > 24000u * 4u) {     /* 4 ms (as Jangada): past any block's work, a half is 2.9 ms
                                                  * (it faulted, or stalled): one glitch, then one core */
             fm1_cpu1_hold();
             fm1_c1_gave_up = 2;
+#if FELUCCA_TARGET_T2
+            uint32_t elapsed=FM1_C1_T4-t0;
+            if(elapsed>fm1_t2.wait_max) fm1_t2.wait_max=elapsed;
+            t2_inc(&fm1_t2.timeout); t2_inc(&fm1_t2.fallback);
+#endif
             return -1;
         }
     }

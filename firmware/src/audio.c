@@ -96,6 +96,9 @@ static void shed_voice(void)
 
 void fm1_alnk0_irq(void)                       /* via isr_alnk0 (hal/fm1_isr.S) */
 {
+#if FELUCCA_TARGET_T2
+    uint32_t t2_begin = fm1_ticks(); /* first C timestamp; wrappers excluded */
+#endif
     uint8_t p;
     uint32_t t0;
     felucca_dbg.in_audio = 1;                   /* first: TIMER5 nests from here on (main.c) */
@@ -138,6 +141,13 @@ void fm1_alnk0_irq(void)                       /* via isr_alnk0 (hal/fm1_isr.S) 
         felucca_dbg.cpu_q8 = song.cpu_q8;
     }
     felucca_dbg.in_audio = 0;
+#if FELUCCA_TARGET_T2
+    fm1_t2.deadline_ticks = HALF_FRAMES * DAC_TICKS;
+    if (shed_req) t2_inc(&fm1_t2.shed_observations);
+    /* Existing exclusive calculation above is untouched. Nested TIMER5 execution
+     * inside these two timestamps is included automatically; never subtract it. */
+    t2_irq(&fm1_t2, t2_elapsed(t2_begin, fm1_ticks()), t5_nested_ticks);
+#endif
 }
 extern void isr_alnk0(void);
 

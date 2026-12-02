@@ -23,5 +23,21 @@ _start:
 	[r3 + 0x30] = r1
 	sp = _ustack_top
 	ssp = _sstack_top
+#if FELUCCA_TARGET_T2
+	call fm1_t2_boot_hold /* register-only HAL hold, returns before marking */
+	/* No live application frames and IRQs disabled. Both half-open linker ranges
+	 * exclude their 256-byte guard bands. No calls/pushes during marking. */
+	r1 = _ustack_lo
+	r2 = _ustack_top
+	r3 = 0x54324D4B
+2:	[r1 + 0] = r3
+	r1 += 4
+	if (r1 < r2) goto 2b
+	r1 = _sstack_lo
+	r2 = _sstack_top
+3:	[r1 + 0] = r3
+	r1 += 4
+	if (r1 < r2) goto 3b
+#endif
 	call fm1_cstart
 	goto .
