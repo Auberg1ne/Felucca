@@ -51,6 +51,11 @@ if T3 not in ("0", "1") or (T3 == "1" and T2 != "1"):
     raise SystemExit("FELUCCA_TARGET_T3 must be 0/1; T3=1 requires T2=1")
 if T3 == "1":
     CFLAGS.append("-DFELUCCA_TARGET_T3=1")
+PB_M1 = os.environ.get("FELUCCA_PB_M1", "0")
+if PB_M1 not in ("0", "1") or (PB_M1 == "1" and T2 != "1"):
+    raise SystemExit("FELUCCA_PB_M1 must be 0/1; PB-M1 requires T2=1")
+if PB_M1 == "1":
+    CFLAGS.append("-DFELUCCA_PB_M1=1")
 # Artwork remains opt-in for hardware until this configuration links within APP_SLOT.
 if os.environ.get("FELUCCA_BOOT_ART") == "1":
     CFLAGS.append("-DCOFFEE_STARTUP_ART=1")

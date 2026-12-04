@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #pragma once
 #include "fm1_t2.h"
+#include "fm1_pbm1.h"
 #ifndef FELUCCA_TARGET_T3
 #define FELUCCA_TARGET_T3 0
 #endif
@@ -22,6 +23,9 @@ typedef volatile uint32_t t3_flag_t;
 typedef struct {
     uint32_t serial, ms, t1_available, phase, done, failures, checks, blocks, owner, seen;
     t2_stats_t timing;
+#if FELUCCA_PB_M1
+    pbm_profile_t profile;
+#endif
     t2_stack_t c1_user, c1_super;
     uint32_t c1_available, c1_on, c1_gave_up, c1_guard, c1_job;
 } t3_packet_t;

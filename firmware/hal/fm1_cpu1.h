@@ -28,6 +28,9 @@
 #pragma once
 #include <stdint.h>
 #include "fm1_t2.h"
+#if FELUCCA_PB_M1
+#include "fm1_pbm1.h"
+#endif
 #include "fm1_sys.h"                             /* FM1_C1_CON, fm1_cpu1_halt (FM1_CPU1_USED) */
 #if !FM1_CPU1_USED
 #error "fm1_cpu1.h: only with the second core built in (FELUCCA_CPU2=1, the default -> FM1_CPU1_USED)"
@@ -101,7 +104,13 @@ void __attribute__((section(".c1_text"), noreturn, used)) fm1_c1_main(void)
 #if FELUCCA_TARGET_T2
                 uint32_t t2_start = FM1_C1_T4;
 #endif
-                fn(arg);                        /* the work itself runs from the flash */
+#if FELUCCA_PB_M1
+                uint32_t pbm_start=PBM_TICKS();pbm_job_begin(j);
+#endif
+                fn(arg); /* the work itself runs from flash */
+#if FELUCCA_PB_M1
+                pbm_job_end(pbm_start); /* publish under the existing DONE barrier */
+#endif
 #if FELUCCA_TARGET_T2
                 {
                     /* Already executing on C1: no C0 reads of live stack memory.
@@ -199,6 +208,9 @@ static inline int fm1_cpu1_run(void (*fn)(uint32_t), uint32_t arg)
     fm1_c1_mb.arg = arg;
     fm1_c1_mb.check = FM1_C1_CHECK(fn, arg, job);
     FM1_C1_SYNC();
+#if FELUCCA_PB_M1
+    pbm_profile.c1_valid=0;
+#endif
     fm1_c1_mb.job = job;
 #if FELUCCA_TARGET_T2
     fm1_t2.receipt_valid=0;
@@ -249,6 +261,9 @@ static inline int fm1_cpu1_wait(void)
                 if(fm1_t2_c1_last.ticks>fm1_t2.job_max) fm1_t2.job_max=fm1_t2_c1_last.ticks;
                 if((fm1_c1_mb.arg>>8) && fm1_t2_c1_last.ticks>=(fm1_c1_mb.arg>>8)*544u) t2_inc(&fm1_t2.job_overruns);
             }
+#endif
+#if FELUCCA_PB_M1
+            pbm_accept(&pbm_profile,&pbm_receipt,fm1_c1_mb.job,fm1_c1_mb.arg&15u);
 #endif
             return 0;
         }

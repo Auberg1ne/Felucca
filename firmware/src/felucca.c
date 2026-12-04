@@ -49,6 +49,7 @@
 /* ------------------------------------------------------------- HAL --- */
 #include <stdint.h>
 #include "fm1_t2.h"
+#include "fm1_pbm1.h"
 #include "fm1_t3.h"
 #include "fm1_time.h"
 #include "fm1_sys.h"

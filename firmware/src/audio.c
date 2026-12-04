@@ -74,6 +74,9 @@ static void shed_voice(void)
     if (best) {
         voice_kill(best);
         shed_count++;
+#if FELUCCA_PB_M1
+        pbm_profile.shed=t2_add(pbm_profile.shed,1);
+#endif
         return;
     }
     for (p = 0; p < NPART; p++) {
@@ -91,6 +94,9 @@ static void shed_voice(void)
     if (best) {
         voice_kill(best);
         shed_count++;
+#if FELUCCA_PB_M1
+        pbm_profile.shed=t2_add(pbm_profile.shed,1);
+#endif
     }
 }
 

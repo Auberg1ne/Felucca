@@ -21,6 +21,9 @@ static void fm1_t3_capture(uint32_t now)
     p->owner=UINT32_MAX;
 #endif
     p->timing=fm1_t2;
+#if FELUCCA_PB_M1
+    p->profile=pbm_profile;
+#endif
 #if FELUCCA_CPU2
     p->c1_available=fm1_c1_marked;
     p->c1_on=fm1_c1_on;p->c1_gave_up=fm1_c1_gave_up;

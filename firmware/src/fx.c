@@ -1105,7 +1105,11 @@ static __attribute__((noinline)) void perf_master(int32_t *out, uint32_t n)
 #endif
 static uint32_t c1_blocks;                              /* blocks the second core took parts of (console) */
 
+#if FELUCCA_PB_M1
+static void c1_parts_profiled(uint32_t arg,unsigned lane)
+#else
 static void c1_parts(uint32_t arg)                      /* arg: the parts (bit k = part k) | n << 8 */
+#endif
 {
     uint32_t i, n = arg >> 8;
     mixsum_t *sm = &mx[1];
@@ -1113,8 +1117,15 @@ static void c1_parts(uint32_t arg)                      /* arg: the parts (bit k
         sm->l[i] = sm->r[i] = sm->c[i] = sm->d[i] = sm->v[i] = 0;
     for (i = 0; i < NPART; i++)
         if (arg >> i & 1u)
+#if FELUCCA_PB_M1
+        {pbm_stamp_t s=pbm_begin(lane);mix_part(&trk[i],n,sm);pbm_track_end(lane,i,s);}
+#else
             mix_part(&trk[i], n, sm);
+#endif
 }
+#if FELUCCA_PB_M1
+static void c1_parts(uint32_t arg){c1_parts_profiled(arg,1);}
+#endif
 
 /* which parts go to the second core: the split of the last block's costs that leaves the busier core the least; none
  * when that saves less than handing them over costs (C1_HAND) */
@@ -1147,21 +1158,50 @@ static void mix_block(int32_t *out, uint32_t n)
     int32_t mg = fx_usb_fixed ? MASTER_FULL : (int32_t)song.master_q12;   /* (USB LEVEL FIXED: MASTER after) */
     for (i = 0; i < n; i++)
         send_c[i] = send_d[i] = send_r[i] = mix_l[i] = mix_r[i] = 0;
+#if FELUCCA_PB_M1
+    pbm_stamp_t pbm_mark=pbm_begin(0);
+#endif
     events_block(n);
+#if FELUCCA_PB_M1
+    pbm_end(PBM_EVENTS,pbm_mark);
+#endif
     perf = perf_begin(n);                               /* the FX hold layer at work (perform.c) */
 #if FELUCCA_CPU2
     uint32_t m = C1_ON() ? C1_SPLIT() & ((1u << NPART) - 1u) : 0u;
+#if FELUCCA_PB_M1
+    int pbm_dispatching=m!=0;
+    if(pbm_dispatching)pbm_mark=pbm_begin(0);
+#endif
     if (m && !C1_RUN(c1_parts, m | n << 8))
         m = 0;
+#if FELUCCA_PB_M1
+    /* A refused dispatch still consumes C0 time. */
+    if(pbm_dispatching)pbm_end(PBM_DISPATCH,pbm_mark);
+#endif
     c1_blocks += m != 0;
     for (i = 0; i < NPART; i++)
         if (!(m >> i & 1u))
+#if FELUCCA_PB_M1
+        {pbm_stamp_t s=pbm_begin(0);mix_part(&trk[i],n,&mx[0]);pbm_track_end(0,i,s);}
+#else
             mix_part(&trk[i], n, &mx[0]);
+#endif
     if (m) {
         const mixsum_t *sm = &mx[1];
-        if (C1_WAIT()) {                                /* it stopped answering (held from now on): its parts here */
+#if FELUCCA_PB_M1
+        pbm_mark=pbm_begin(0);
+        int pbm_failed=C1_WAIT();pbm_end(PBM_WAIT,pbm_mark);
+        if(pbm_failed) {
+            pbm_profile.c1_valid=0;
+#else
+        if (C1_WAIT()) {
+#endif                                /* it stopped answering (held from now on): its parts here */
             VL_FALLBACK(m);
+#if FELUCCA_PB_M1
+            c1_parts_profiled(m | n << 8,0); /* replay belongs to C0 */
+#else
             c1_parts(m | n << 8);
+#endif
         }
         for (i = 0; i < n; i++) {
             mix_l[i] += sm->l[i];
@@ -1175,7 +1215,14 @@ static void mix_block(int32_t *out, uint32_t n)
         track_lfo_end(&trk[i]);
 #else
     for (i = 0; i < NPART; i++)                         /* (one core: as 1.6) */
+#if FELUCCA_PB_M1
+        {pbm_stamp_t s=pbm_begin(0);mix_part(&trk[i],n);pbm_track_end(0,i,s);}
+#else
         mix_part(&trk[i], n);
+#endif
+#endif
+#if FELUCCA_PB_M1
+    pbm_mark=pbm_begin(0);
 #endif
     VL_RECONCILE();
     OL_RECONCILE();
@@ -1183,7 +1230,13 @@ static void mix_block(int32_t *out, uint32_t n)
     OW_POLL(); /* C0 only, joined voices; no downstream effect-tail reset. */
     T1_AFTER();
     VO_RECONCILE(); /* observers only: all C1 writes have joined */
+#if FELUCCA_PB_M1
+    pbm_end(PBM_RECON,pbm_mark);
+#endif
     home_level_publish(n); /* core 0 only, after C1_WAIT and all part writes */
+#if FELUCCA_PB_M1
+    pbm_mark=pbm_begin(0);
+#endif
     if (perf)
         perf_pre(mix_l, mix_r, send_d, send_r, n);
     fx_buses(send_c, send_d, send_r, wet, n);
@@ -1191,8 +1244,14 @@ static void mix_block(int32_t *out, uint32_t n)
         rev_side_mix(mix_l, mix_r, n);                  /* HALL: stereo */
     if (scope_mix)
         scope_take_mix(n);
+#if FELUCCA_PB_M1
+    pbm_end(PBM_FX,pbm_mark);pbm_mark=pbm_begin(0);
+#endif
     if (perf) {
         perf_master(out, n);
+#if FELUCCA_PB_M1
+        pbm_end(PBM_MASTER,pbm_mark);
+#endif
         return;
     }
     for (i = 0; i < n; i++) {
@@ -1202,4 +1261,8 @@ static void mix_block(int32_t *out, uint32_t n)
         out[2u * i] = l;
         out[2u * i + 1u] = r;
     }
+#if FELUCCA_PB_M1
+    pbm_end(PBM_MASTER,pbm_mark);
+#endif
+
 }

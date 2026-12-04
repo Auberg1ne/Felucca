@@ -34,6 +34,29 @@ static void t3_line(const t3_view_t *v,uint32_t now,unsigned page,unsigned row,c
 {
     const t3_packet_t *p=&v->packet;const t2_stats_t *t=&p->timing;
     t3_text(label,"");t3_text(value,"");
+#if FELUCCA_PB_M1
+    if(page>=3){
+        const pbm_profile_t *w=&p->profile;
+        if(!row){t3_text(label,page==3?"PB TRACK MAX ticks":"PB STAGE MAX ticks");return;}
+        if(row==1){t3_text(label,"SNAPSHOT");t3_text(value,!v->available?"WAIT":t3_fresh(v,now)?"FRESH":"STALE VALUES");return;}
+        if(row==2){t3_text(label,"AGE ms");if(v->available)t3_number(value,now-p->ms);else t3_text(value,"N/A");return;}
+        const pbm_metric_t *m=0;uint32_t n=0;
+        if(page==3){
+            if(row>=3&&row<=10){unsigned i=row-3;static const char *names[]={"C0 G1","C0 G2","C0 G3","C0 G4","C1 G1","C1 G2","C1 G3","C1 G4"};t3_text(label,names[i]);m=&w->track[i/4][i%4];}
+            if(row==11){t3_text(label,"C1 LAST JOIN");t3_text(value,!v->available?"N/A":w->c1_valid?"MATCHED":"STALE/NONE");return;}
+            if(row==12){t3_text(label,"ACTUAL SHED");n=w->shed;}
+            if(row==13){t3_text(label,"NEST SKEW");n=w->nested_skew;}
+        }else{
+            if(row>=3&&row<3+PBM_STAGES){static const char *names[]={"EVENT","DISPATCH","WAIT","C1 JOB","RECON","FX","MASTER"};t3_text(label,names[row-3]);m=&w->stage[row-3];}
+            if(row==10){t3_text(label,"C1 REJECTED");n=w->rejected;}
+            if(row==11){t3_text(label,"PARALLEL SUM");t3_text(value,"NOT VALID");return;}
+            if(row==12){t3_text(label,"TIME CLASS");t3_text(value,"ELAPSED");return;}
+            if(row==13){t3_text(label,"FULL IRQ");t3_text(value,"UNQUALIFIED");return;}
+        }
+        if(!v->available||(m&&!m->count))t3_text(value,"N/A");else t3_number(value,m?m->max:n);
+        return;
+    }
+#endif
     if(!row){t3_text(label,page==0?"T3 1/3 STATE":page==1?"T3 2/3 IRQ":"T3 3/3 CPU2");return;}
     if(row==1){t3_text(label,"SNAPSHOT");t3_text(value,!v->available?"WAIT":t3_fresh(v,now)?"FRESH":"STALE VALUES");return;}
     if(row==2){t3_text(label,"AGE ms");if(v->available)t3_number(value,now-p->ms);else t3_text(value,"N/A");return;}
