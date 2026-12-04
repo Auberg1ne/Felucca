@@ -972,15 +972,15 @@ static void grain_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const
             gr_head_advance(&P->head[vi], hz->n > 3u ? hz->n - 3u : 0u, move);
         }
 
-        /* The next grain: DENS a second, 1..98 /s (SPRD jitters the interval). */
-        iv = (44100u * pow2_q16(-p[P_E3] * 10)) >> 16;
-        if ((uint32_t)p[P_GTYPE] == 2u) {
-            uint32_t rate = (uint32_t)p[P_GA];
-            iv = (iv * (256u - rate * 3u / 2u)) / 256u;
-            if (iv < 64u) iv = 64u;
-        }
         v->s[1] -= (int32_t)n;
         if (v->s[1] <= 0) {
+            /* The next grain: DENS a second, 1..98 /s (SPRD jitters the interval). */
+            iv = (44100u * pow2_q16(-p[P_E3] * 10)) >> 16;
+            if ((uint32_t)p[P_GTYPE] == 2u) {
+                uint32_t rate = (uint32_t)p[P_GA];
+                iv = (iv * (256u - rate * 3u / 2u)) / 256u;
+                if (iv < 64u) iv = 64u;
+            }
             uint32_t r = gr_rnd(t);
             int32_t j = (((int32_t)(r & 0xFFFFu) - 32768) * p[P_E5]) / 254;
             v->s[1] += (int32_t)iv + mulq15((int32_t)iv, j);
