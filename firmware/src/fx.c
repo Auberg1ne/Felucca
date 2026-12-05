@@ -1147,7 +1147,9 @@ static void mix_block(int32_t *out, uint32_t n)
     int32_t mg = fx_usb_fixed ? MASTER_FULL : (int32_t)song.master_q12;   /* (USB LEVEL FIXED: MASTER after) */
     for (i = 0; i < n; i++)
         send_c[i] = send_d[i] = send_r[i] = mix_l[i] = mix_r[i] = 0;
+    GA_BLOCK(n); /* previous block is joined; no C1 job is outstanding */
     events_block(n);
+    GA_END_EVENTS();
     perf = perf_begin(n);                               /* the FX hold layer at work (perform.c) */
 #if FELUCCA_CPU2
     uint32_t m = C1_ON() ? C1_SPLIT() & ((1u << NPART) - 1u) : 0u;
@@ -1182,6 +1184,7 @@ static void mix_block(int32_t *out, uint32_t n)
     T1_BEFORE(); /* Test-only C0 caller, after the existing C1 join/reconciliation. */
     OW_POLL(); /* C0 only, joined voices; no downstream effect-tail reset. */
     T1_AFTER();
+    GA_AFTER();
     VO_RECONCILE(); /* observers only: all C1 writes have joined */
     home_level_publish(n); /* core 0 only, after C1_WAIT and all part writes */
     if (perf)

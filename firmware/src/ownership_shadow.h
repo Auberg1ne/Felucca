@@ -1,6 +1,27 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Default-off C0-only logical shadow. NO acoustic dispatch. See qualification
  * document: bounded candidate admission is not legacy acceptance policy. */
+#ifndef FELUCCA_GRAINSTORM_ALPHA
+#define FELUCCA_GRAINSTORM_ALPHA 0
+#endif
+#if FELUCCA_GRAINSTORM_ALPHA
+#if !FELUCCA_OWNERSHIP_LIFECYCLE_TEST || FELUCCA_GRAINSTORM_T1
+#error "ALPHA requires explicit FOUNDATION lifecycle flags and T1 disabled"
+#endif
+static void ga_block(uint32_t);
+static void ga_after(void);
+static void ga_end_events(void);
+static void ga_live(uint64_t);
+#define GA_BLOCK(n) ga_block(n)
+#define GA_END_EVENTS() ga_end_events()
+#define GA_AFTER() ga_after()
+#define GA_LIVE(t) ga_live(t)
+#else
+#define GA_BLOCK(...) ((void)0)
+#define GA_END_EVENTS() ((void)0)
+#define GA_AFTER() ((void)0)
+#define GA_LIVE(...) ((void)0)
+#endif
 #ifndef FELUCCA_OWNERSHIP_SHADOW
 #define FELUCCA_OWNERSHIP_SHADOW 0
 #endif

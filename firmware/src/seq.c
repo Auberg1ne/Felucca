@@ -833,7 +833,13 @@ static int ot_key_press(unsigned k,track_t*t,unsigned note)
     kb_note[k]=(uint8_t)note;
     kb_trk[k]=(uint8_t)trk_index(t);
     key_on(k,t);
+#if FELUCCA_GRAINSTORM_ALPHA
+    int accepted=ad_state.status==AD_COMMITTED;
+    if(accepted)GA_LIVE(ad_state.new_ticket);
+    return accepted;
+#else
     return ad_state.status==AD_COMMITTED;
+#endif
 }
 #endif
 
@@ -1442,6 +1448,7 @@ static int32_t click_beat_now(void)
 
 #include "ownership_lifecycle.h"
 #include "grainstorm_t1.h"
+#include "grainstorm_alpha.h"
 
 /* everything that happens between two rendered blocks */
 static void events_block(uint32_t n)

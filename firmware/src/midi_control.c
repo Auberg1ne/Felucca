@@ -166,6 +166,9 @@ static void midi_note_event(uint32_t ch, uint32_t note, uint32_t vel)
         midi_owners[trk_index(t)]++;
         c->owned[trk_index(t)]++;
         AD_END();
+#if FELUCCA_GRAINSTORM_ALPHA
+        if(ad_state.status==AD_COMMITTED)GA_LIVE(ad_state.new_ticket);
+#endif
     } else if (id) {
         if (c->pedal && !drum_track(&trk[id - 1u])) {
 #if FELUCCA_OWNED_RELEASE_TEST
