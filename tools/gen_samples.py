@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
-"""Generate browser-preview factory IMA ADPCM; see docs/factory-samples.md.
-Original PCM frames, rate and gain are preserved; IDs and aliases remain stable.
+"""Generate factory IMA ADPCM; S1 provenance: docs/coffee-grains-s1-factory-samples.md.
+Full mono derivatives use FACTORY_RATE; no trimming or gain adjustment in this path.
+Persisted source IDs and aliases remain stable.
 """
 import json
 import wave
@@ -33,11 +34,11 @@ CC0_SETS = [("CELLO", "sus"), ("CELLO", "alias"), ("FLUTE", "oneshot"), ("GUITAR
 PREVIEW = SRC / "assets" / "factory-preview"
 COFFEE_FACTORY = SRC / "assets" / "coffee-grains-factory"
 COFFEE_FACTORY_FILES = {
-    "CELLO": ("DRONE", "DRONE.wav"),
-    "FLUTE": ("HIT", "HIT.wav"),
-    "GUITAR": ("LUTE", "LUTE.wav"),
-    "SYNTH": ("PIANO", "PIANO.wav"),
-    "VOX": ("VOICE", "VOICE.wav"),
+    "CELLO": ("CELLO", "CELLO.wav"),
+    "FLUTE": ("GTR", "GTR.wav"),
+    "GUITAR": ("HIT", "HIT.wav"),
+    "SYNTH": ("ORCH", "ORCH.wav"),
+    "VOX": ("PIANO", "PIANO.wav"),
 }
 PERC_SLOT = 4                                # core.h SMP_SET_PERC: hidden historical preset, never repurposed
 MEASURED_TUNING = ()                         # sets whose recordings are not at A440 (was TRANH, ~+35 ct)
@@ -304,6 +305,10 @@ class Builder:
             _, filename = COFFEE_FACTORY_FILES[name]
             path = COFFEE_FACTORY / filename
             raw = path.read_bytes()
+            verified = json.loads((COFFEE_FACTORY / "manifest.json").read_text())
+            asset = next(r for r in verified if r["file"] == filename)
+            if hashlib.sha256(raw).hexdigest() != asset["sha256"]:
+                raise ValueError(f"factory source checksum mismatch: {path}")
         with wave.open(str(path)) as w:
             expected_frames = None if name in COFFEE_FACTORY_FILES else record["frames"]
             if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (1, 2, 44100) or (expected_frames is not None and w.getnframes() != expected_frames):
@@ -439,6 +444,7 @@ def input_key(have_cc0):
     for p in (here / "gen_samples.py", here / "sampleio.py"):
         h.update(p.read_bytes())
     h.update(repr((sys.version_info[:2], have_cc0, slice_on(), FACTORY_RATE)).encode())   # sum() differs across versions
+    h.update((COFFEE_FACTORY / "manifest.json").read_bytes())
     files = sorted(GENDIR.glob("*.wav")) + sorted(PREVIEW.glob("*")) + sorted(COFFEE_FACTORY.glob("*.wav"))
     if have_cc0:
         files += sorted(CC0.glob("*/*.wav"))

@@ -1794,7 +1794,7 @@ function makeMockDevice(opt = {}) {
   const sampleSlots = opt.sampleSlots ?? 8;
   if (![3, 8].includes(sampleSlots)) throw new Error("Unsupported mock sample count");
   const userNames = Array.from({ length: sampleSlots }, (_, k) => `USR${k + 1}`);
-  const factoryNames = sampleSlots === 8 ? ["CELLO", "CELLO", "FLUTE", "GUITAR", "CELLO", ...userNames, "SYNTH", "VOX"] : ["PIANO", "PIANO", "FLUTE", "SAX", "PIANO", ...userNames];
+  const factoryNames = sampleSlots === 8 ? ["CELLO", "CELLO", "GTR", "HIT", "CELLO", ...userNames, "ORCH", "PIANO"] : ["PIANO", "PIANO", "FLUTE", "SAX", "PIANO", ...userNames];
   const NONOFF = ["OFF", "ON"], NDIV = ["1/4", "1/8", "1/16", "1/32", "8T", "16T", "1/2", "1/1", "2BAR", "4BAR"], NGO = ["--", "GO"], NDASH = ["--"];
   const D = (label, fmt, min, max, def, names = null, unit = "") => ({ label, fmt, min, max, def, names, unit });
   const E = (label, names, def) => D(label, F.ENUM, 0, names.length - 1, def, names);
@@ -1858,9 +1858,9 @@ function makeMockDevice(opt = {}) {
     { name: "SAMPLE", titles: ["SET", "TONE"], edit: [E("SET", factoryNames, 0), D("TUNE", F.SEMI, -24, 24, 0), D("BITS", F.INT, 0, 127, 0),
         E("LOOP", NONOFF, 1), D("CUT", F.INT, 0, 127, 127), NONE, D("DRV", F.PCT, 0, 127, 0), NONE],
       presets: sampleSlots === 3 ? [P("PIANO", [0, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70]), P("PIANO", [0, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70]), P("FLUTE", [2, 0, 0, 1, 127, 0, 0, 0], [12, 80, 120, 60]), P("SAX", [3, 0, 0, 1, 127, 0, 0, 0], [12, 80, 120, 60])] : [P("CELLO", [0, 0, 0, 1, 127, 0, 0, 0], [12, 80, 120, 60]), P("CELLO", [0, 0, 0, 1, 127, 0, 0, 0], [12, 80, 120, 60]),
-        P("FLUTE", [2, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70]), P("GUITAR", [3, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70]),
-        P("CELLO", [0, 0, 0, 1, 127, 0, 0, 0], [12, 80, 120, 60]), P("SYNTH", [13, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70]),
-        P("VOX", [14, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70])] },
+        P("GTR", [2, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70]), P("HIT", [3, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70]),
+        P("CELLO", [0, 0, 0, 1, 127, 0, 0, 0], [12, 80, 120, 60]), P("ORCH", [13, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70]),
+        P("PIANO", [14, 0, 0, 1, 127, 0, 0, 0], [0, 127, 127, 70])] },
     { name: "VOICE", titles: ["VOWL", "TONE"], edit: [D("VOWL", F.INT, 0, 127, 0), D("VOWL2", F.INT, 0, 127, 64), D("TALK", F.TIME, 0, 127, 0),
         D("SHIFT", F.SEMI, -12, 12, 0), D("BUZZ", F.PCT, 0, 127, 64), D("BRTH", F.PCT, 0, 127, 10), D("Q", F.PCT, 0, 127, 64), D("RAND", F.PCT, 0, 127, 0)],
       presets: [P("CHOIR AAH", [0, 0, 0, 0, 40, 22, 60, 0], [85, 90, 115, 95], 0, 5), P("VOX LEAD", [32, 0, 0, 2, 90, 8, 72, 0], [6, 70, 105, 55], 1, 4),

@@ -1,0 +1,37 @@
+[
+  {
+    "slot": 1,
+    "file": "CELLO.wav",
+    "sha256": "c696f4df2240ab0b05c971c919225723c93a6db82b5b18200d8ae4f30f6746bd",
+    "frames": 71662,
+    "master_sha256": "14c6a1073494fa5490acb9ea85faf79d43a9423de13d66886bc8635ac4f941c4"
+  },
+  {
+    "slot": 2,
+    "file": "GTR.wav",
+    "sha256": "1cebd02c2e701df504b82032cb80bff183a4c10ec5412e7bcb6d75b11106f9e3",
+    "frames": 88200,
+    "master_sha256": "1776b7d17ca6bd20b2a23689fdeb772ea93141b9feaa7f08bd76dcbdb6581bb2"
+  },
+  {
+    "slot": 3,
+    "file": "HIT.wav",
+    "sha256": "3ee6585a184e240d61c00640016b94632c2655805ccdca3f3bffdbc2318ed62e",
+    "frames": 25725,
+    "master_sha256": "9af9eb74ebc2fd30f4583df4b96f0c2dbacd3d098a7a5e6843544f8ebedce640"
+  },
+  {
+    "slot": 4,
+    "file": "ORCH.wav",
+    "sha256": "d1af7a7b21766da0c4bf35ec7e878ce4404391d7ee0ae50db612fa38457ead91",
+    "frames": 119437,
+    "master_sha256": "4b5d8f8b49e0bee0b4ba7fed555f37241f6f925a09e765d9b2d85cc67ccabb11"
+  },
+  {
+    "slot": 5,
+    "file": "PIANO.wav",
+    "sha256": "077aac74c80022785d81d8ef60edb7d6b8b8b8568d944405e388588a710cea63",
+    "frames": 148837,
+    "master_sha256": "ed03286bf327843e61ae6820ea5d7229e221c52e059b2c2529c7127e4552e150"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "slot": 1,
+    "file": "CELLO.wav",
+    "sha256": "14c6a1073494fa5490acb9ea85faf79d43a9423de13d66886bc8635ac4f941c4"
+  },
+  {
+    "slot": 2,
+    "file": "GTR.wav",
+    "sha256": "1776b7d17ca6bd20b2a23689fdeb772ea93141b9feaa7f08bd76dcbdb6581bb2"
+  },
+  {
+    "slot": 3,
+    "file": "HIT.wav",
+    "sha256": "9af9eb74ebc2fd30f4583df4b96f0c2dbacd3d098a7a5e6843544f8ebedce640"
+  },
+  {
+    "slot": 4,
+    "file": "ORCH.wav",
+    "sha256": "4b5d8f8b49e0bee0b4ba7fed555f37241f6f925a09e765d9b2d85cc67ccabb11"
+  },
+  {
+    "slot": 5,
+    "file": "PIANO.wav",
+    "sha256": "ed03286bf327843e61ae6820ea5d7229e221c52e059b2c2529c7127e4552e150"
+  }
+]
