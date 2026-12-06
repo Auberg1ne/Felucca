@@ -1,0 +1,2454 @@
+{
+  "firmware_parent": "599488606f540caab6d3605894f5c4021aeea62a",
+  "engine_gitlink": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "current_target_symbols": "UNAVAILABLE",
+  "historical_target_commit": "288b87edb42bbe76c9af4da0219318c21a118d01",
+  "zip_sha256": "89494564a7e090d9f48251ad414ac2ef7cd52749a740cbebab1f2494be40ff97",
+  "zip_members": {
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B-OTA1-failed.log": "04166a96fdc68ecb0395e2d9b4c74c7267a149addace39d2e2ae4accbeaad079",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/commit.txt": "feaada76d9edbe746ced606f932e7b22013ffcaf10b84cf0f5eb4964db031aaf",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/felucca.ll": "0df983c446a705a08719f73660240601acf7c69d0beed13c48485201b1b435df",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/felucca.o": "0051b0e92c1ae344fcdaa47138a1bb1cf256c332d848dd6879646391f57f7e71",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/elf-symbols.txt": "b88599077afc9136015233e31e34478562e5bc3bd2cc8e64b187b70bf689ea8f",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/disassembly.txt": "c882bea4147f51ee64703744ab0b9682d508f4e5fd464785542d45454b4cd107",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/felucca_size.ll": "b64fcbc6a70912d71e6e02d62cc599e316e934043816677270a5d286c48e3b99",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/object-symbols.txt": "34f00e5a2333ec5dd85bbaf89323bf1e867454b381bfe3c6c00a591cb174fc7c",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/felucca.elf": "5933989aa10c08b74979235cb595f236773e127b9724b5f9bfcf866501a33183",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/A/build.log": "19195de518a50f4cc82dcc8812baa6dbc5f6c62284b29e3add52afead14994a8",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/commit.txt": "feaada76d9edbe746ced606f932e7b22013ffcaf10b84cf0f5eb4964db031aaf",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/felucca.ll": "cbb1b873fec9c8f270dd4fb794a2cf99a04d79bafc82506908b7ced7cda269b0",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/felucca.o": "5a14c147b71141322f98230b3748eb9507f5c92b4dcd49d94563fe9070c03c76",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/elf-symbols.txt": "ce6a0aa215a7960420e700586afdaf6f7b9ea07eaa460a963f0a30b5a1a63d1a",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/disassembly.txt": "2386dd079ed9a0666fe006fe11820fefca5bc92b283572fb393cb444dae744c8",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/felucca_size.ll": "2c0dcdf73350512ac01b0a238698c31244b98cd0dbfbd8955d990a33a9b348b7",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/object-symbols.txt": "ec3a52d35bb27f454569c14d62c6740def664ce44fe9523a3fd649e771905e53",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/felucca.elf": "3277064999421d51b67f61e916356bffd110071f42c1c6f08973578d849aa912",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/C/build.log": "e797487d8ba20b8f5d68b2a4e16704efae0d82c0bee9f9bb4465e11297809c88",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/commit.txt": "feaada76d9edbe746ced606f932e7b22013ffcaf10b84cf0f5eb4964db031aaf",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/felucca.ll": "25aa8964bfb41090fe617a32d22dca5b96dea71a642eba349a84ba5d49122505",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/felucca.o": "7e57c2023c43ca435104418325d726a5c6d255e33a193a86d35f118b0a63e960",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/elf-symbols.txt": "e494884541f0f259bfa9e75b43d0f6994d894ee560eae7ee249933e0c08f8157",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/disassembly.txt": "4d6361f351074dbda880f0f078f95d12bfca61de37b21de3f76cb16eba5de163",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/felucca_size.ll": "f8f76a0c7b6a0d220cfb5e08e3969d3dff5fa3c98c4522214e6519e59c7e5e63",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/object-symbols.txt": "70068201da9c5f776cc28092eb2cb675a94cb7edaba9385f73498e9525fa6a8e",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/felucca.elf": "44afc7fd0283fd460e6b306be467b871931952d26f519e874fa17102d755a61e",
+    "COFFEE-GRAINS-EVIDENCE/FOUNDATION-TARGET-EVIDENCE/B/build.log": "8cfbc051a9b3cc55f169269c851f65f1bcc16bcd041c68dd7c9666893ec93245"
+  },
+  "historical_inventory": {
+    "A": {
+      "functions": [
+        {
+          "address": 33751340,
+          "size": 25864,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ui_draw_page"
+        },
+        {
+          "address": 33686774,
+          "size": 19276,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ui_input"
+        },
+        {
+          "address": 33732986,
+          "size": 17850,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_graph"
+        },
+        {
+          "address": 33648546,
+          "size": 15126,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ed_handle"
+        },
+        {
+          "address": 33777204,
+          "size": 11084,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_main"
+        },
+        {
+          "address": 33718062,
+          "size": 6690,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_columns"
+        },
+        {
+          "address": 33604486,
+          "size": 4488,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_alnk0_irq"
+        },
+        {
+          "address": 33610300,
+          "size": 4170,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_timer5_irq"
+        },
+        {
+          "address": 33713116,
+          "size": 3124,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_column"
+        },
+        {
+          "address": 33677174,
+          "size": 2998,
+          "type": "FUNC",
+          "section": 1,
+          "name": "edit_param"
+        },
+        {
+          "address": 33582822,
+          "size": 2896,
+          "type": "FUNC",
+          "section": 1,
+          "name": "grain_render"
+        },
+        {
+          "address": 33592674,
+          "size": 2646,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mix_part"
+        },
+        {
+          "address": 33600754,
+          "size": 2626,
+          "type": "FUNC",
+          "section": 1,
+          "name": "perf_block"
+        },
+        {
+          "address": 33620680,
+          "size": 2202,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_fm4"
+        },
+        {
+          "address": 33623130,
+          "size": 1876,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_import"
+        },
+        {
+          "address": 33709956,
+          "size": 1872,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_head"
+        },
+        {
+          "address": 33581000,
+          "size": 1652,
+          "type": "FUNC",
+          "section": 1,
+          "name": "gr_spawn_one"
+        },
+        {
+          "address": 33595910,
+          "size": 1588,
+          "type": "FUNC",
+          "section": 1,
+          "name": "rev_hall"
+        },
+        {
+          "address": 33618254,
+          "size": 1574,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_unpack"
+        },
+        {
+          "address": 33564396,
+          "size": 1060,
+          "type": "FUNC",
+          "section": 1,
+          "name": "trk_note_on_impl"
+        },
+        {
+          "address": 33790438,
+          "size": 1040,
+          "type": "FUNC",
+          "section": 1,
+          "name": "grain_block"
+        },
+        {
+          "address": 33573358,
+          "size": 918,
+          "type": "FUNC",
+          "section": 1,
+          "name": "midi_clock_pulse"
+        },
+        {
+          "address": 33626072,
+          "size": 898,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_pack"
+        },
+        {
+          "address": 33588676,
+          "size": 878,
+          "type": "FUNC",
+          "section": 1,
+          "name": "cloud_prepare"
+        },
+        {
+          "address": 33577820,
+          "size": 854,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mod_begin"
+        },
+        {
+          "address": 33684688,
+          "size": 850,
+          "type": "FUNC",
+          "section": 1,
+          "name": "page_tap"
+        },
+        {
+          "address": 33636152,
+          "size": 828,
+          "type": "FUNC",
+          "section": 1,
+          "name": "project_restore_runtime"
+        },
+        {
+          "address": 33663686,
+          "size": 826,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ed_service"
+        },
+        {
+          "address": 33591524,
+          "size": 812,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mix_spread"
+        },
+        {
+          "address": 33609024,
+          "size": 798,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1__anim_frame"
+        },
+        {
+          "address": 33587034,
+          "size": 778,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ins_swept"
+        },
+        {
+          "address": 33589554,
+          "size": 774,
+          "type": "FUNC",
+          "section": 1,
+          "name": "slicer_track_grain"
+        },
+        {
+          "address": 33567456,
+          "size": 770,
+          "type": "FUNC",
+          "section": 1,
+          "name": "rec_note"
+        },
+        {
+          "address": 33569776,
+          "size": 760,
+          "type": "FUNC",
+          "section": 1,
+          "name": "seq_step"
+        },
+        {
+          "address": 33558342,
+          "size": 754,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_fault_c"
+        },
+        {
+          "address": 33789314,
+          "size": 750,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_render"
+        },
+        {
+          "address": 33727400,
+          "size": 718,
+          "type": "FUNC",
+          "section": 1,
+          "name": "scientist_header"
+        },
+        {
+          "address": 33575874,
+          "size": 714,
+          "type": "FUNC",
+          "section": 1,
+          "name": "midi_event"
+        },
+        {
+          "address": 33576920,
+          "size": 706,
+          "type": "FUNC",
+          "section": 1,
+          "name": "perf_begin"
+        },
+        {
+          "address": 33590476,
+          "size": 694,
+          "type": "FUNC",
+          "section": 1,
+          "name": "slicer_track_sd"
+        }
+      ],
+      "objects": [
+        {
+          "address": 33797902,
+          "size": 195310,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "SMP_DATA"
+        },
+        {
+          "address": 34012962,
+          "size": 37761,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_DATA"
+        },
+        {
+          "address": 34083936,
+          "size": 29571,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HOME_SPRITE_DATA"
+        },
+        {
+          "address": 34067544,
+          "size": 5700,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_L_DATA"
+        },
+        {
+          "address": 34077243,
+          "size": 4948,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "KC_DATA"
+        },
+        {
+          "address": 34056440,
+          "size": 3694,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI12_DATA"
+        },
+        {
+          "address": 34003704,
+          "size": 3576,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_DATA"
+        },
+        {
+          "address": 34061242,
+          "size": 2840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_DATA"
+        },
+        {
+          "address": 33996588,
+          "size": 2380,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TP"
+        },
+        {
+          "address": 34054050,
+          "size": 2311,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI16_DATA"
+        },
+        {
+          "address": 33795852,
+          "size": 2050,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "SINE"
+        },
+        {
+          "address": 34007280,
+          "size": 1984,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_KERN"
+        },
+        {
+          "address": 34064082,
+          "size": 1838,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_KERN"
+        },
+        {
+          "address": 34051704,
+          "size": 1024,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "FM6_FACTORY"
+        },
+        {
+          "address": 34009264,
+          "size": 992,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_KD"
+        },
+        {
+          "address": 34065920,
+          "size": 919,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_KD"
+        },
+        {
+          "address": 34002864,
+          "size": 840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_G"
+        },
+        {
+          "address": 34060402,
+          "size": 840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_G"
+        },
+        {
+          "address": 33795084,
+          "size": 768,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PITCH_OCT"
+        },
+        {
+          "address": 33999683,
+          "size": 704,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "chain_silent"
+        },
+        {
+          "address": 34066888,
+          "size": 656,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_L_G"
+        },
+        {
+          "address": 34074480,
+          "size": 564,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PAGES"
+        },
+        {
+          "address": 34010528,
+          "size": 540,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GP"
+        },
+        {
+          "address": 33994514,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_GAUSS"
+        },
+        {
+          "address": 33995028,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_HANN"
+        },
+        {
+          "address": 33994000,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_TUKEY"
+        },
+        {
+          "address": 33993390,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TANH_Q15"
+        },
+        {
+          "address": 34050724,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_PALETTE"
+        },
+        {
+          "address": 34001092,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "ENV_LIN"
+        },
+        {
+          "address": 34113508,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HOME_SPRITE_PALETTE"
+        },
+        {
+          "address": 34082564,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "LFO_HZ_X100"
+        },
+        {
+          "address": 34001604,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "LFO_INC"
+        },
+        {
+          "address": 34011516,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TIME_MS_X10"
+        },
+        {
+          "address": 34053529,
+          "size": 508,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI24_DATA"
+        },
+        {
+          "address": 34012480,
+          "size": 482,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_ROWS"
+        },
+        {
+          "address": 34051236,
+          "size": 468,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PATTERNS"
+        },
+        {
+          "address": 34000406,
+          "size": 384,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PF_SVF"
+        },
+        {
+          "address": 34114824,
+          "size": 336,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HELP_PAGE"
+        },
+        {
+          "address": 34076284,
+          "size": 320,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "MENU_CREDITS"
+        },
+        {
+          "address": 34114331,
+          "size": 289,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "KNOB_BIG_ANG"
+        }
+      ],
+      "elf_sha256": "5933989aa10c08b74979235cb595f236773e127b9724b5f9bfcf866501a33183",
+      "sections": {
+        ".text": 570224,
+        ".ram_text": 2924,
+        ".c1_text": 160,
+        ".data": 428,
+        ".bss": 45288,
+        ".pool": 337552,
+        ".noinit": 15568,
+        ".shstrtab": 77,
+        ".symtab": 28880,
+        ".strtab": 20429
+      },
+      "symbol_count": 1677,
+      "function_count": 866,
+      "object_count": 316,
+      "arp_functions": [
+        {
+          "address": 33572420,
+          "size": 144,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_chord"
+        },
+        {
+          "address": 33561034,
+          "size": 50,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_chord_off"
+        },
+        {
+          "address": 33573090,
+          "size": 74,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_external_due"
+        },
+        {
+          "address": 33572564,
+          "size": 526,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_fire"
+        },
+        {
+          "address": 33561084,
+          "size": 68,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_off"
+        },
+        {
+          "address": 33572086,
+          "size": 334,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_pick"
+        },
+        {
+          "address": 33573164,
+          "size": 194,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_step"
+        }
+      ],
+      "sample_functions": [
+        {
+          "address": 33789116,
+          "size": 198,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_next"
+        },
+        {
+          "address": 33788842,
+          "size": 274,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_note_on"
+        },
+        {
+          "address": 33789314,
+          "size": 750,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_render"
+        },
+        {
+          "address": 33675116,
+          "size": 34,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_source_rank"
+        }
+      ],
+      "ol_decide": []
+    },
+    "B": {
+      "functions": [
+        {
+          "address": 33738342,
+          "size": 26102,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ui_draw_page"
+        },
+        {
+          "address": 33671724,
+          "size": 20542,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ui_input"
+        },
+        {
+          "address": 33719842,
+          "size": 17992,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_graph"
+        },
+        {
+          "address": 33764444,
+          "size": 10870,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_main"
+        },
+        {
+          "address": 33704804,
+          "size": 6786,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_columns"
+        },
+        {
+          "address": 33614208,
+          "size": 5386,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_alnk0_irq"
+        },
+        {
+          "address": 33620908,
+          "size": 3702,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_timer5_irq"
+        },
+        {
+          "address": 33699796,
+          "size": 3174,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_column"
+        },
+        {
+          "address": 33658744,
+          "size": 2990,
+          "type": "FUNC",
+          "section": 1,
+          "name": "edit_param"
+        },
+        {
+          "address": 33592434,
+          "size": 2892,
+          "type": "FUNC",
+          "section": 1,
+          "name": "grain_render"
+        },
+        {
+          "address": 33602320,
+          "size": 2718,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mix_part"
+        },
+        {
+          "address": 33610478,
+          "size": 2626,
+          "type": "FUNC",
+          "section": 1,
+          "name": "perf_block"
+        },
+        {
+          "address": 33629642,
+          "size": 2202,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_fm4"
+        },
+        {
+          "address": 33696160,
+          "size": 1900,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_head"
+        },
+        {
+          "address": 33632092,
+          "size": 1876,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_import"
+        },
+        {
+          "address": 33590612,
+          "size": 1652,
+          "type": "FUNC",
+          "section": 1,
+          "name": "gr_spawn_one"
+        },
+        {
+          "address": 33605628,
+          "size": 1588,
+          "type": "FUNC",
+          "section": 1,
+          "name": "rev_hall"
+        },
+        {
+          "address": 33627216,
+          "size": 1574,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_unpack"
+        },
+        {
+          "address": 33574554,
+          "size": 1288,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ol_prepare"
+        },
+        {
+          "address": 33570926,
+          "size": 1232,
+          "type": "FUNC",
+          "section": 1,
+          "name": "trk_note_on"
+        },
+        {
+          "address": 33777464,
+          "size": 1040,
+          "type": "FUNC",
+          "section": 1,
+          "name": "grain_block"
+        },
+        {
+          "address": 33562982,
+          "size": 998,
+          "type": "FUNC",
+          "section": 1,
+          "name": "io_emit"
+        },
+        {
+          "address": 33665356,
+          "size": 976,
+          "type": "FUNC",
+          "section": 1,
+          "name": "up_ui_named"
+        },
+        {
+          "address": 33668732,
+          "size": 974,
+          "type": "FUNC",
+          "section": 1,
+          "name": "page_tap"
+        },
+        {
+          "address": 33582418,
+          "size": 954,
+          "type": "FUNC",
+          "section": 1,
+          "name": "midi_clock_pulse"
+        },
+        {
+          "address": 33560740,
+          "size": 906,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ol_reconcile"
+        },
+        {
+          "address": 33635026,
+          "size": 898,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_pack"
+        },
+        {
+          "address": 33578568,
+          "size": 882,
+          "type": "FUNC",
+          "section": 1,
+          "name": "seq_step"
+        },
+        {
+          "address": 33598300,
+          "size": 878,
+          "type": "FUNC",
+          "section": 1,
+          "name": "cloud_prepare"
+        },
+        {
+          "address": 33587348,
+          "size": 856,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mod_begin"
+        },
+        {
+          "address": 33644152,
+          "size": 830,
+          "type": "FUNC",
+          "section": 1,
+          "name": "project_restore_runtime"
+        },
+        {
+          "address": 33601172,
+          "size": 812,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mix_spread"
+        },
+        {
+          "address": 33619644,
+          "size": 806,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1__anim_frame"
+        },
+        {
+          "address": 33585316,
+          "size": 792,
+          "type": "FUNC",
+          "section": 1,
+          "name": "midi_event"
+        },
+        {
+          "address": 33596658,
+          "size": 778,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ins_swept"
+        },
+        {
+          "address": 33576128,
+          "size": 770,
+          "type": "FUNC",
+          "section": 1,
+          "name": "rec_note"
+        },
+        {
+          "address": 33599178,
+          "size": 770,
+          "type": "FUNC",
+          "section": 1,
+          "name": "slicer_track_grain"
+        },
+        {
+          "address": 33558342,
+          "size": 754,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_fault_c"
+        },
+        {
+          "address": 33776340,
+          "size": 750,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_render"
+        },
+        {
+          "address": 33583372,
+          "size": 730,
+          "type": "FUNC",
+          "section": 1,
+          "name": "midi_note_event"
+        }
+      ],
+      "objects": [
+        {
+          "address": 33784926,
+          "size": 195310,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "SMP_DATA"
+        },
+        {
+          "address": 33999986,
+          "size": 37761,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_DATA"
+        },
+        {
+          "address": 34070844,
+          "size": 29571,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HOME_SPRITE_DATA"
+        },
+        {
+          "address": 34054568,
+          "size": 5700,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_L_DATA"
+        },
+        {
+          "address": 34063863,
+          "size": 4948,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "KC_DATA"
+        },
+        {
+          "address": 34043464,
+          "size": 3694,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI12_DATA"
+        },
+        {
+          "address": 33990728,
+          "size": 3576,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_DATA"
+        },
+        {
+          "address": 34048266,
+          "size": 2840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_DATA"
+        },
+        {
+          "address": 33983612,
+          "size": 2380,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TP"
+        },
+        {
+          "address": 34041074,
+          "size": 2311,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI16_DATA"
+        },
+        {
+          "address": 33782876,
+          "size": 2050,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "SINE"
+        },
+        {
+          "address": 33994304,
+          "size": 1984,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_KERN"
+        },
+        {
+          "address": 34051106,
+          "size": 1838,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_KERN"
+        },
+        {
+          "address": 34038728,
+          "size": 1024,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "FM6_FACTORY"
+        },
+        {
+          "address": 33996288,
+          "size": 992,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_KD"
+        },
+        {
+          "address": 34052944,
+          "size": 919,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_KD"
+        },
+        {
+          "address": 33989888,
+          "size": 840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_G"
+        },
+        {
+          "address": 34047426,
+          "size": 840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_G"
+        },
+        {
+          "address": 33782108,
+          "size": 768,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PITCH_OCT"
+        },
+        {
+          "address": 33986707,
+          "size": 704,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "chain_silent"
+        },
+        {
+          "address": 34053912,
+          "size": 656,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_L_G"
+        },
+        {
+          "address": 34060752,
+          "size": 564,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PAGES"
+        },
+        {
+          "address": 33997552,
+          "size": 540,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GP"
+        },
+        {
+          "address": 33981538,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_GAUSS"
+        },
+        {
+          "address": 33982052,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_HANN"
+        },
+        {
+          "address": 33981024,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_TUKEY"
+        },
+        {
+          "address": 33980414,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TANH_Q15"
+        },
+        {
+          "address": 34037748,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_PALETTE"
+        },
+        {
+          "address": 33988116,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "ENV_LIN"
+        },
+        {
+          "address": 34100416,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HOME_SPRITE_PALETTE"
+        },
+        {
+          "address": 34069472,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "LFO_HZ_X100"
+        },
+        {
+          "address": 33988628,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "LFO_INC"
+        },
+        {
+          "address": 33998540,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TIME_MS_X10"
+        },
+        {
+          "address": 34040553,
+          "size": 508,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI24_DATA"
+        },
+        {
+          "address": 33999504,
+          "size": 482,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_ROWS"
+        },
+        {
+          "address": 34038260,
+          "size": 468,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PATTERNS"
+        },
+        {
+          "address": 33987430,
+          "size": 384,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PF_SVF"
+        },
+        {
+          "address": 34101732,
+          "size": 336,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HELP_PAGE"
+        },
+        {
+          "address": 34062596,
+          "size": 320,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "MENU_CREDITS"
+        },
+        {
+          "address": 34101239,
+          "size": 289,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "KNOB_BIG_ANG"
+        }
+      ],
+      "elf_sha256": "44afc7fd0283fd460e6b306be467b871931952d26f519e874fa17102d755a61e",
+      "sections": {
+        ".text": 556964,
+        ".ram_text": 2924,
+        ".c1_text": 160,
+        ".data": 432,
+        ".bss": 50488,
+        ".pool": 333096,
+        ".noinit": 15568,
+        ".shstrtab": 77,
+        ".symtab": 26240,
+        ".strtab": 18265
+      },
+      "symbol_count": 1532,
+      "function_count": 787,
+      "object_count": 311,
+      "arp_functions": [
+        {
+          "address": 33581342,
+          "size": 196,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_chord"
+        },
+        {
+          "address": 33567080,
+          "size": 96,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_chord_off"
+        },
+        {
+          "address": 33582150,
+          "size": 74,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_external_due"
+        },
+        {
+          "address": 33581538,
+          "size": 612,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_fire"
+        },
+        {
+          "address": 33567176,
+          "size": 104,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_off"
+        },
+        {
+          "address": 33581008,
+          "size": 334,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_pick"
+        },
+        {
+          "address": 33582224,
+          "size": 194,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_step"
+        }
+      ],
+      "sample_functions": [
+        {
+          "address": 33776142,
+          "size": 198,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_next"
+        },
+        {
+          "address": 33775868,
+          "size": 274,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_note_on"
+        },
+        {
+          "address": 33776340,
+          "size": 750,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_render"
+        },
+        {
+          "address": 33656496,
+          "size": 34,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_source_rank"
+        }
+      ],
+      "ol_decide": [
+        {
+          "address": 33561722,
+          "size": 160,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ol_decide"
+        }
+      ]
+    },
+    "C": {
+      "functions": [
+        {
+          "address": 33744144,
+          "size": 26104,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ui_draw_page"
+        },
+        {
+          "address": 33677510,
+          "size": 20530,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ui_input"
+        },
+        {
+          "address": 33725612,
+          "size": 18024,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_graph"
+        },
+        {
+          "address": 33770248,
+          "size": 10866,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_main"
+        },
+        {
+          "address": 33618166,
+          "size": 7206,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_alnk0_irq"
+        },
+        {
+          "address": 33710574,
+          "size": 6786,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_columns"
+        },
+        {
+          "address": 33626686,
+          "size": 3706,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_timer5_irq"
+        },
+        {
+          "address": 33705570,
+          "size": 3174,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_column"
+        },
+        {
+          "address": 33664530,
+          "size": 2990,
+          "type": "FUNC",
+          "section": 1,
+          "name": "edit_param"
+        },
+        {
+          "address": 33596314,
+          "size": 2892,
+          "type": "FUNC",
+          "section": 1,
+          "name": "grain_render"
+        },
+        {
+          "address": 33606200,
+          "size": 2718,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mix_part"
+        },
+        {
+          "address": 33614436,
+          "size": 2626,
+          "type": "FUNC",
+          "section": 1,
+          "name": "perf_block"
+        },
+        {
+          "address": 33635424,
+          "size": 2202,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_fm4"
+        },
+        {
+          "address": 33701934,
+          "size": 1900,
+          "type": "FUNC",
+          "section": 1,
+          "name": "draw_head"
+        },
+        {
+          "address": 33637874,
+          "size": 1876,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_import"
+        },
+        {
+          "address": 33572932,
+          "size": 1732,
+          "type": "FUNC",
+          "section": 1,
+          "name": "trk_note_on"
+        },
+        {
+          "address": 33594492,
+          "size": 1652,
+          "type": "FUNC",
+          "section": 1,
+          "name": "gr_spawn_one"
+        },
+        {
+          "address": 33609584,
+          "size": 1588,
+          "type": "FUNC",
+          "section": 1,
+          "name": "rev_hall"
+        },
+        {
+          "address": 33632998,
+          "size": 1574,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_unpack"
+        },
+        {
+          "address": 33567242,
+          "size": 1374,
+          "type": "FUNC",
+          "section": 1,
+          "name": "trk_note_off"
+        },
+        {
+          "address": 33578152,
+          "size": 1088,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ol_prepare"
+        },
+        {
+          "address": 33783264,
+          "size": 1040,
+          "type": "FUNC",
+          "section": 1,
+          "name": "grain_block"
+        },
+        {
+          "address": 33582098,
+          "size": 1004,
+          "type": "FUNC",
+          "section": 1,
+          "name": "seq_step"
+        },
+        {
+          "address": 33562982,
+          "size": 998,
+          "type": "FUNC",
+          "section": 1,
+          "name": "io_emit"
+        },
+        {
+          "address": 33671142,
+          "size": 976,
+          "type": "FUNC",
+          "section": 1,
+          "name": "up_ui_named"
+        },
+        {
+          "address": 33674518,
+          "size": 974,
+          "type": "FUNC",
+          "section": 1,
+          "name": "page_tap"
+        },
+        {
+          "address": 33586070,
+          "size": 954,
+          "type": "FUNC",
+          "section": 1,
+          "name": "midi_clock_pulse"
+        },
+        {
+          "address": 33560740,
+          "size": 906,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ol_reconcile"
+        },
+        {
+          "address": 33640808,
+          "size": 898,
+          "type": "FUNC",
+          "section": 1,
+          "name": "proj_pack"
+        },
+        {
+          "address": 33602180,
+          "size": 878,
+          "type": "FUNC",
+          "section": 1,
+          "name": "cloud_prepare"
+        },
+        {
+          "address": 33591228,
+          "size": 856,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mod_begin"
+        },
+        {
+          "address": 33589140,
+          "size": 848,
+          "type": "FUNC",
+          "section": 1,
+          "name": "midi_event"
+        },
+        {
+          "address": 33649940,
+          "size": 830,
+          "type": "FUNC",
+          "section": 1,
+          "name": "project_restore_runtime"
+        },
+        {
+          "address": 33605052,
+          "size": 812,
+          "type": "FUNC",
+          "section": 1,
+          "name": "mix_spread"
+        },
+        {
+          "address": 33625422,
+          "size": 806,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1__anim_frame"
+        },
+        {
+          "address": 33600538,
+          "size": 778,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ins_swept"
+        },
+        {
+          "address": 33579526,
+          "size": 770,
+          "type": "FUNC",
+          "section": 1,
+          "name": "rec_note"
+        },
+        {
+          "address": 33603058,
+          "size": 770,
+          "type": "FUNC",
+          "section": 1,
+          "name": "slicer_track_grain"
+        },
+        {
+          "address": 33558342,
+          "size": 754,
+          "type": "FUNC",
+          "section": 1,
+          "name": "fm1_fault_c"
+        },
+        {
+          "address": 33782140,
+          "size": 750,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_render"
+        }
+      ],
+      "objects": [
+        {
+          "address": 33790734,
+          "size": 195310,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "SMP_DATA"
+        },
+        {
+          "address": 34005794,
+          "size": 37761,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_DATA"
+        },
+        {
+          "address": 34076652,
+          "size": 29571,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HOME_SPRITE_DATA"
+        },
+        {
+          "address": 34060376,
+          "size": 5700,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_L_DATA"
+        },
+        {
+          "address": 34069671,
+          "size": 4948,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "KC_DATA"
+        },
+        {
+          "address": 34049272,
+          "size": 3694,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI12_DATA"
+        },
+        {
+          "address": 33996536,
+          "size": 3576,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_DATA"
+        },
+        {
+          "address": 34054074,
+          "size": 2840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_DATA"
+        },
+        {
+          "address": 33989420,
+          "size": 2380,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TP"
+        },
+        {
+          "address": 34046882,
+          "size": 2311,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI16_DATA"
+        },
+        {
+          "address": 33788684,
+          "size": 2050,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "SINE"
+        },
+        {
+          "address": 34000112,
+          "size": 1984,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_KERN"
+        },
+        {
+          "address": 34056914,
+          "size": 1838,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_KERN"
+        },
+        {
+          "address": 34044536,
+          "size": 1024,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "FM6_FACTORY"
+        },
+        {
+          "address": 34002096,
+          "size": 992,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_KD"
+        },
+        {
+          "address": 34058752,
+          "size": 919,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_KD"
+        },
+        {
+          "address": 33995696,
+          "size": 840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_M_G"
+        },
+        {
+          "address": 34053234,
+          "size": 840,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_S_G"
+        },
+        {
+          "address": 33787916,
+          "size": 768,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PITCH_OCT"
+        },
+        {
+          "address": 33992515,
+          "size": 704,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "chain_silent"
+        },
+        {
+          "address": 34059720,
+          "size": 656,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AF_L_G"
+        },
+        {
+          "address": 34066560,
+          "size": 564,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PAGES"
+        },
+        {
+          "address": 34003360,
+          "size": 540,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GP"
+        },
+        {
+          "address": 33987346,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_GAUSS"
+        },
+        {
+          "address": 33987860,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_HANN"
+        },
+        {
+          "address": 33986832,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "GR_TUKEY"
+        },
+        {
+          "address": 33986222,
+          "size": 514,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TANH_Q15"
+        },
+        {
+          "address": 34043556,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_PALETTE"
+        },
+        {
+          "address": 33993924,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "ENV_LIN"
+        },
+        {
+          "address": 34106224,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HOME_SPRITE_PALETTE"
+        },
+        {
+          "address": 34075280,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "LFO_HZ_X100"
+        },
+        {
+          "address": 33994436,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "LFO_INC"
+        },
+        {
+          "address": 34004348,
+          "size": 512,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "TIME_MS_X10"
+        },
+        {
+          "address": 34046361,
+          "size": 508,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "AI24_DATA"
+        },
+        {
+          "address": 34005312,
+          "size": 482,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "BOOT_ART_ROWS"
+        },
+        {
+          "address": 34044068,
+          "size": 468,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PATTERNS"
+        },
+        {
+          "address": 33993238,
+          "size": 384,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "PF_SVF"
+        },
+        {
+          "address": 34107540,
+          "size": 336,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "HELP_PAGE"
+        },
+        {
+          "address": 34068404,
+          "size": 320,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "MENU_CREDITS"
+        },
+        {
+          "address": 34107047,
+          "size": 289,
+          "type": "OBJECT",
+          "section": 1,
+          "name": "KNOB_BIG_ANG"
+        }
+      ],
+      "elf_sha256": "3277064999421d51b67f61e916356bffd110071f42c1c6f08973578d849aa912",
+      "sections": {
+        ".text": 562772,
+        ".ram_text": 2924,
+        ".c1_text": 160,
+        ".data": 432,
+        ".bss": 50504,
+        ".pool": 333096,
+        ".noinit": 15568,
+        ".shstrtab": 77,
+        ".symtab": 26528,
+        ".strtab": 18476
+      },
+      "symbol_count": 1550,
+      "function_count": 799,
+      "object_count": 311,
+      "arp_functions": [
+        {
+          "address": 33584994,
+          "size": 196,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_chord"
+        },
+        {
+          "address": 33568672,
+          "size": 96,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_chord_off"
+        },
+        {
+          "address": 33585802,
+          "size": 74,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_external_due"
+        },
+        {
+          "address": 33585190,
+          "size": 612,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_fire"
+        },
+        {
+          "address": 33568768,
+          "size": 104,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_off"
+        },
+        {
+          "address": 33584660,
+          "size": 334,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_pick"
+        },
+        {
+          "address": 33585876,
+          "size": 194,
+          "type": "FUNC",
+          "section": 1,
+          "name": "arp_step"
+        }
+      ],
+      "sample_functions": [
+        {
+          "address": 33781942,
+          "size": 198,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_next"
+        },
+        {
+          "address": 33781668,
+          "size": 274,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_note_on"
+        },
+        {
+          "address": 33782140,
+          "size": 750,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_render"
+        },
+        {
+          "address": 33662282,
+          "size": 34,
+          "type": "FUNC",
+          "section": 1,
+          "name": "sample_source_rank"
+        }
+      ],
+      "ol_decide": [
+        {
+          "address": 33561722,
+          "size": 160,
+          "type": "FUNC",
+          "section": 1,
+          "name": "ol_decide"
+        }
+      ]
+    },
+    "asset_probes": {
+      "BOOT_ART_DATA": {
+        "bytes": 37761,
+        "sha256": "76a4d3efb187d00b97407d48c8766b098f7dccb3600a525121570f5208f33426",
+        "zlib9_bytes": 31613,
+        "current_tracked_bytes_equal": true
+      },
+      "HOME_SPRITE_DATA": {
+        "bytes": 29571,
+        "sha256": "7b4f842c26a03085628d2b8b7455489080ec8bb760d1eea989a493cad8c740c4",
+        "zlib9_bytes": 26921,
+        "current_tracked_bytes_equal": true
+      }
+    }
+  },
+  "preservation": {
+    "worktrees": {
+      "/workspace/work/grainstorm-alpha-a2": {
+        "head": "e6bb743ab531d6b0b20aa76834c3667a362884a0",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-controlled-t2-fix": {
+        "head": "b550552a04a639b5389a12fb2b5ff6a814cc9774",
+        "status": ""
+      },
+      "/workspace/work/coffee-grains-pb-m1": {
+        "head": "09299df6002b76a3a75c66aacd709c3c25a4ff6d",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-performance-p11-hold": {
+        "head": "acf7bcf1585a06c2dd87d04f8f0814c5f0de0828",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-alpha-a1": {
+        "head": "d37be71892a4a3ff7f36244d25ed688dce45533e",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-controlled-t3": {
+        "head": "4be47769fd22caf2b28d8a9fec47fe24d1710539",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-controlled-t2": {
+        "head": "0f41e0dedd21b1a756e83990f1469960008c3825",
+        "status": ""
+      },
+      "/workspace/work/coffee-grains-pb-o1": {
+        "head": "97dc15cff4c49d3965782909371d59a958396a72",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-alpha-a41-ui": {
+        "head": "3f270384e3c153ae7936a8014d17436fc2d8dff9",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-alpha-a42-navigation": {
+        "head": "0f067b41cf734780d2ba568c24cecc04fd4798f1",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-performance-p12-hold-ui": {
+        "head": "599488606f540caab6d3605894f5c4021aeea62a",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-t1-base": {
+        "head": "057293944e33a33e0074828158b224fab020e8be",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-controlled-t1": {
+        "head": "2eec7afb93b3dadfd29655de381fd71aede99b78",
+        "status": ""
+      },
+      "/workspace/Felucca": {
+        "head": "53f73d223c633c5a40ec0a0ceb7a0f4b7e116609",
+        "status": "",
+        "index_sha256": "faddfecfdc5f693208ab200e3db5eb5ba1284ed63a2955deddc67d9afaf6dd73"
+      }
+    },
+    "artifacts": {
+      "/workspace/artifacts/grainstorm-alpha-a2/protected-worktrees.json": "7c3997aa4f768628747e58f5ab4deeda9641b8095d120723fa019401e807060d",
+      "/workspace/artifacts/grainstorm-alpha-a2/storm-max-fault.png": "20e83a63dd775665584462dce5c86208b714f70c093195ab43a9496d506a7d63",
+      "/workspace/artifacts/grainstorm-alpha-a2/host-evidence.tar.gz": "478e84eac7cf026f34c1d32b0920c90c2c0c98254fafc332dd9c5161a39d8e02",
+      "/workspace/artifacts/pb-m1-qualification/SHA256SUMS": "a276aa75a8cc8e2f0c319677b395f0824bd253d929534b71eaecc0c03c076f9a",
+      "/workspace/artifacts/pb-m1-qualification/raw-host-logs.tar.gz": "375c5fd23bf045d428b55da675c019482d26d9bb546911386094c05c57177550",
+      "/workspace/artifacts/pb-m1-qualification/pb-m1-results.json": "00c1023329c2019fae5e05478b2a42dff789d71f59c38f0f7b308d59e255d481",
+      "/workspace/artifacts/pb-m1-qualification/pb-m1-workload-profile.md": "af4931a7c73249087ed5c936b488be4a0c27796bb1723d87d8a2e62005aea803",
+      "/workspace/artifacts/grainstorm-performance-p11-hold/host-evidence.tar.gz": "283883a2e3cfaad9ee492c0f0314281184888256da8b49819fb98106066d4e36",
+      "/workspace/artifacts/grainstorm-t1/h13-preservation.json": "75974bb7c3561722f015a181b3c3699ef87024e711201dda66a767f9af838ccb",
+      "/workspace/artifacts/grainstorm-alpha-a1/SHA256SUMS": "fe958636a27f3feb1a70095def37e0f94a5db3f40413d37d595de2501cd8c48f",
+      "/workspace/artifacts/grainstorm-alpha-a1/grainstorm-alpha-a1.md": "39e3a50a7c6fee00102fe9d3768943b85422cddb42796d2b9d63fd3ac3fa33ee",
+      "/workspace/artifacts/grainstorm-alpha-a1/grainstorm-alpha-a1-results.json": "d6072a45d3d2d7b7601ac22660a9fab2568044ccbd9ec4f87452c7f3490c0e1d",
+      "/workspace/artifacts/grainstorm-alpha-a1/host-qualification-logs.tar.gz": "4a930849ea930b98cc136e5114580d533bb52e4ae1870264988763f98fc16960",
+      "/workspace/artifacts/grainstorm-alpha-a41-ui/protected-worktrees.json": "2bca7df6da4fabb0b2e976ff59a6791f68792b547cec0b9c0f5d99e89f3de4d5",
+      "/workspace/artifacts/grainstorm-alpha-a41-ui/host-evidence.tar.gz": "6a2542c519c64a14b547a899f6fa539c7792d108d5f2d2e0cc5ffa839116f93f",
+      "/workspace/artifacts/grainstorm-alpha-a42-navigation/host-evidence.tar.gz": "2d5a6aae7e3c86d0067fe01baf62c3791f2c0a9013786988f377ed7f1fcf1ff0",
+      "/workspace/artifacts/grainstorm-p1-hold-audit/architecture.md": "e800f27f8abc1f0278dbb7962f61baf7e27c5b242d99509a21ef1174dacda876",
+      "/workspace/artifacts/grainstorm-p1-hold-audit/verification.json": "9ac178ad8184a320f55fce6800b93e441a02a0ef45f2b7ef9cea92b49ecad59a",
+      "/workspace/artifacts/grainstorm-performance-p12-hold-ui/host-evidence.tar.gz": "18928f249b405191c9204838b5f97a7ff079443b6d844250993bcf3fab4db740",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-1-3.log": "1def745346ff43c33b547adec4d9e1434e24203d9433c6132f336f6703501387",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-2-12.log": "2ea40344cbb3ac1b09a25cf81dd026a1f3d65e59c109ae33a27d623e7707e167",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-2-auto.log": "10f07c274b66c9f62f647e161258f2c3261c1b46aa30e1f1253af7087e8bd3a4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-1-auto.log": "12644913708169844114f17716f126bc564786dd767d30a1ae3cec0133cb28c0",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-2-12.log": "905b4cb8d11f9bd8a6df06ff5b6dbec5722c95310efd7a37b5f3590e0f2f7510",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-3-rot.log": "18ecb6ef2a91aa3dc4f0c1ec50815aa0cf81e5150111eb25849cf8dfe756250b",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-0-3.log": "770645bc586996488652ece8e7b54873a6b25faa227362f9d84e3c0a75a7e8c4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-unused.command.json": "49d551bdb77dd09fe14b369f58bca727a1ca3806baa6ade954c71f6c083cdf73",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-2-3.log": "ec7a0c2f8dfade3a5264ce7bd078d54c5af3e64800362f21b9befb67d485de67",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-0-10.log": "9591f29aba74e40f707346d82c19dffe1cdc56db670b768ab9891d4a0ba751d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-1-5.log": "9b0f8ca36c79a32f2a46e83cf31a367ef2401dd23d55b65647c0b72b18e0b7e7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-1-5.log": "545f155567dc0438b3964462c8fafcde7f69176454e47fe0f42e8e7c03ddfbe3",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-0-10.log": "3ae6bac213e677c7fccc92a5ced6c0ddfaf390c713d61af3e24815434604b5fe",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-1-3.log": "9b0f8ca36c79a32f2a46e83cf31a367ef2401dd23d55b65647c0b72b18e0b7e7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-2-10.log": "be412219cdad6bdcde5cad72421269e2320d83160cddcbf5a93355e38f9e2db6",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-2-12.log": "6248547a42876ef7bd295c33aa631441ad8b24ce02daa4baf51aaff2967dd319",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-0-auto.log": "9591f29aba74e40f707346d82c19dffe1cdc56db670b768ab9891d4a0ba751d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/strict-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-0-5.log": "3ae6bac213e677c7fccc92a5ced6c0ddfaf390c713d61af3e24815434604b5fe",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-1-1.log": "f3e9b74f891eadb4ca520d4994a8990635ad3caec83b3f50500282bc5b39098c",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-1-auto.log": "8abab8d26f1687744f9ce21db01ec3d51abf2c72cd8bd061d4bf3fcf99ce231d",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-0-10.log": "355601ace48ef150d81777e8c6ae9cf28fa059b95e1b81e4fc3b1d03cc5a496e",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-2-auto.log": "ffce60aa5695163eb16b1fcdec05e7487511768062eb334b0005e97c0cffa455",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-2-1.log": "629458687881b05981a14e609a6e485bdd553a326a83f727827a5b1f8396e86c",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-1-10.log": "9b0f8ca36c79a32f2a46e83cf31a367ef2401dd23d55b65647c0b72b18e0b7e7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-off-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-1-rot.log": "74e7180adc8b7d0d440ab97c6cf829a9e6cb495098726002b9d49a67405f5ee8",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-1-auto.log": "13f8424674b5f11bb2ca962caddd974f2d09bc3f183f3d887e593886d61b3306",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-0-12.log": "770645bc586996488652ece8e7b54873a6b25faa227362f9d84e3c0a75a7e8c4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-1-12.log": "e5714aebaedb5db53d18d7e71a0075e79c897e79f386d857a2bfcc664ceeb2bf",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-3-rot.log": "7ec1bd4ebbc2eac207825da7b15a03fa962a32e4f80297a74986c4f315bc11c2",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-3-auto.log": "daff4df0f786944a1baf699adbefd687060b63268742c1cb78384ef07b730fc2",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-1-1.log": "362d73d1f48c3ca2016ca1f065660b20bd17e0eb5187a4dabd8cf40a3aba40ac",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-unused.log": "cd02790c390a0133478b3e5947b7d3d84c1f8268f0a79a212f4ef19b334bc1d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-3-1.log": "9e16b422f9ba486fc8ac1610e2ebbc970306920d7cd063b78cc0efcae950b7f3",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-2-1.log": "379c0d3a5350ee3a0f39d6473e6985eaec1032e7666eb528075ca2eaedca3a50",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-3-5.log": "5194f3c314fd7ef114647fba71a0400f5fb5e1fe3f0c0406f4f9330114032a8a",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-1-5.log": "e5714aebaedb5db53d18d7e71a0075e79c897e79f386d857a2bfcc664ceeb2bf",
+      "/workspace/artifacts/grainstorm-t1/t1-life/strict.command.json": "fb63136435a62c2400fd17fa9eec1a118614e6f7b56ca27133d418170803bd81",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-3-10.log": "88da596ea1556035c813e731cb3ee2e22f6804d2342a9130ad3b93c92f138ac7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/tail.log": "1a94a0ddb0c8f131c3a83d5048e1520151208ffb40c26f461710a1b6c3e1e7f0",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-3-12.log": "edd980a21d8adfdd32f0d4aa441569db8f67ea0ac18f5c38ad5476026c8af0a6",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-0-rot.log": "9591f29aba74e40f707346d82c19dffe1cdc56db670b768ab9891d4a0ba751d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-3-auto.log": "bdf5112d8a4952e7844ab73136b0ddb78d6541e73b97754cbb655b9e40023e15",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-off.command.json": "bf41823095cb3ff7c02e9fabc43ced135acf097330cb1742bbad8651ae120845",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-3-3.log": "df7e87a8623110ee726ab81994a608b7d290bf2f8f0dada2d11d8e07d26bf418",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-1-10.log": "1def745346ff43c33b547adec4d9e1434e24203d9433c6132f336f6703501387",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-1-5.log": "1def745346ff43c33b547adec4d9e1434e24203d9433c6132f336f6703501387",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-2-rot.log": "a59b91e2c2887ba7109d52281620a5cdfc83f3bb092ca1168a22401262dac913",
+      "/workspace/artifacts/grainstorm-t1/t1-life/lifecycle-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-1-12.log": "1def745346ff43c33b547adec4d9e1434e24203d9433c6132f336f6703501387",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-0-1.log": "770645bc586996488652ece8e7b54873a6b25faa227362f9d84e3c0a75a7e8c4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-0-5.log": "770645bc586996488652ece8e7b54873a6b25faa227362f9d84e3c0a75a7e8c4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-2-5.log": "eccf4daec5868ad4f174609925ed41d62e234cc91e5cfdad128bb43448dd131d",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-1-1.log": "f3d9963f6a22f1944f68113a63e637543784dee920b9fa3fe0e99a24a98bec2c",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-1-12.log": "545f155567dc0438b3964462c8fafcde7f69176454e47fe0f42e8e7c03ddfbe3",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-2-1.log": "97207621558ef2693d5cf4cf4ab095d21ee26365d28f0399d420b5acb09c866d",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-0-auto.log": "3ae6bac213e677c7fccc92a5ced6c0ddfaf390c713d61af3e24815434604b5fe",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-2-auto.log": "9074f25334822a9811a08b9d5ecdc43ba1cc8e464d789a135cf29849e1ceeee0",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-0-5.log": "9591f29aba74e40f707346d82c19dffe1cdc56db670b768ab9891d4a0ba751d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-1-10.log": "545f155567dc0438b3964462c8fafcde7f69176454e47fe0f42e8e7c03ddfbe3",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-2-rot.log": "230476e98c3eee5f5fa72867b8297d70a2e86100c97c8348dd0949dc74e5dbbe",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-1-3.log": "545f155567dc0438b3964462c8fafcde7f69176454e47fe0f42e8e7c03ddfbe3",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-2-5.log": "1958e6711967b77fd0d656487b302952cf853aa6f076a46559bd9095c29ff5cb",
+      "/workspace/artifacts/grainstorm-t1/t1-life/strict.log": "8f48307b29c3b811b3c56a627e1050e5b7e5cc57af73411d07d135cf2e36b999",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-1-rot.log": "285d53ac3e95a1573eb4af32a7c53008a5ac24411e7bcbe40d31878b096f9b25",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-0-rot.log": "3ae6bac213e677c7fccc92a5ced6c0ddfaf390c713d61af3e24815434604b5fe",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-0-auto.log": "770645bc586996488652ece8e7b54873a6b25faa227362f9d84e3c0a75a7e8c4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/results.json": "71d41d2b86cd2e40c994b773729586f80b5005035e03d8d030eb33b838e1cde2",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-1-auto.log": "3e3be2823b608df4ce7a658e4b79f4539c92c171164b91bc67be76a10e408b9c",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-0-12.log": "3ae6bac213e677c7fccc92a5ced6c0ddfaf390c713d61af3e24815434604b5fe",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-2-rot.log": "76e589e084508fc11d2bd19bb62b92cc2d49abdfebe1e37c396199225eb27557",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-3-1.log": "629458687881b05981a14e609a6e485bdd553a326a83f727827a5b1f8396e86c",
+      "/workspace/artifacts/grainstorm-t1/t1-life/lifecycle.command.json": "9a2d202da7be49d8f1b23161e8103b8dbf2937cf8ddb3dc750cdbc84c2cdd66e",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-off.log": "cd02790c390a0133478b3e5947b7d3d84c1f8268f0a79a212f4ef19b334bc1d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-2-3.log": "e31b79a043adf0fdf51bf87f79eaca749f7cd725c28b511977774efb4a72e574",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-3-rot.log": "cebc0e4c399491c649e330f89cb5060c135ea2961d66aae8e5a5fb21a7e1a2d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-2-rot.log": "cdc33c105c0a0c0451afc9e032af7bf82aa5c9f05ef8011353b67a692f7b2612",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-0-12.log": "9591f29aba74e40f707346d82c19dffe1cdc56db670b768ab9891d4a0ba751d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-3-12.log": "5b38bd891a3f6bac8083c33b4b81a0f15c7673f2d4a29bc17bb9e94b19589059",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-1-12.log": "9b0f8ca36c79a32f2a46e83cf31a367ef2401dd23d55b65647c0b72b18e0b7e7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-0-1.log": "355601ace48ef150d81777e8c6ae9cf28fa059b95e1b81e4fc3b1d03cc5a496e",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-3-1.log": "379c0d3a5350ee3a0f39d6473e6985eaec1032e7666eb528075ca2eaedca3a50",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-3-10.log": "643aa187107ef657a51d0f69232bcf11584e8775432ac57d921cce5cf3706fc3",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-2-3.log": "04e19ee8eb3c7511e336bda6d0e78d38b0bd64cbd09477e05752523e13243a43",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-2-5.log": "32f25dedc75144a9529e8fd54c0a5385cc62c9638f8248ebb88537ae72fc53b1",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-3-3.log": "1c53f6b0ad32861d1d368fadc612ec21d300e37d75aa3b3330c6019ca124e816",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-3-3.log": "5194f3c314fd7ef114647fba71a0400f5fb5e1fe3f0c0406f4f9330114032a8a",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu.command.json": "4c1d622fa29e00ce307c3e756bf2bd05e11dcd5266e444f3314f951ac4b7421f",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-3-auto.log": "28f482eedcfccd0a8ceb57cef9eb75153cf58b4c11f1c132e1328eb1578ddee4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-1-rot.log": "ee152723d855119f3c3a3d61a86a19cf2c4661868d05e1ec6e8db151a3584778",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-2-10.log": "c20c4975aea4a4430915949dddeb6387702dec5402ab931432a793280c35f2b9",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-0-1.log": "3ae6bac213e677c7fccc92a5ced6c0ddfaf390c713d61af3e24815434604b5fe",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-parent-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-2-1.log": "9e16b422f9ba486fc8ac1610e2ebbc970306920d7cd063b78cc0efcae950b7f3",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-3-12.log": "84b1f016b0381cbce4a546b083580b6b42574ca6faaad7befe0682decd271f17",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-3-rot.log": "62e464e4d684ee41f4702ea0523b55f78b06a610d3d50912153f80f3a438091f",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-3-10.log": "52f90e8048e6aa101454c47b37c53fac4ecc6de4ab2a552bc3c94fe2705c57d2",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-3-1.log": "97207621558ef2693d5cf4cf4ab095d21ee26365d28f0399d420b5acb09c866d",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-0-3.log": "9591f29aba74e40f707346d82c19dffe1cdc56db670b768ab9891d4a0ba751d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-0-1.log": "9591f29aba74e40f707346d82c19dffe1cdc56db670b768ab9891d4a0ba751d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-3-5.log": "df7e87a8623110ee726ab81994a608b7d290bf2f8f0dada2d11d8e07d26bf418",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-0-auto.log": "355601ace48ef150d81777e8c6ae9cf28fa059b95e1b81e4fc3b1d03cc5a496e",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-3-5.log": "1c53f6b0ad32861d1d368fadc612ec21d300e37d75aa3b3330c6019ca124e816",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-3-12.log": "1b0d5d90be37df12dae7ca1a353593d4fb2f4e26303660c7982a2e3f0c8d6c52",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-parent.log": "cd02790c390a0133478b3e5947b7d3d84c1f8268f0a79a212f4ef19b334bc1d7",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-1-10.log": "e5714aebaedb5db53d18d7e71a0075e79c897e79f386d857a2bfcc664ceeb2bf",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-2-5.log": "d8c122c15f45829d3df38b7228acb6510cdf76e71c4795dcd687af55510966d8",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-0-12.log": "355601ace48ef150d81777e8c6ae9cf28fa059b95e1b81e4fc3b1d03cc5a496e",
+      "/workspace/artifacts/grainstorm-t1/t1-life/rejected.log": "4d2fe9611c842217cc3d196955caf58bd668fa48d06220ae36ccb81b3f9b06f1",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-2-10.log": "b1ce3d5d43e0fcb227f0cdac509060da83778044e4aa08727a8b1a4f43bd4d86",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-3-10.log": "ebfdbfd3f8cbee0d76bf4e43ee1086937d1f0fe60de7d4add68a0752ee641727",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-3-auto.log": "6750cd54ffe9f907701afd76289b214e385d6bac0f43463bcd55b91d3ece1318",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-0-rot.log": "355601ace48ef150d81777e8c6ae9cf28fa059b95e1b81e4fc3b1d03cc5a496e",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-0-10.log": "770645bc586996488652ece8e7b54873a6b25faa227362f9d84e3c0a75a7e8c4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-2-10.log": "0aba83c3faae75d35624a27a0845ae27f9a606171a2852bed9de6aba494d5b19",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-parent.command.json": "d88674e05cacfa77e5d65b91c11c536876e89179a26e34058eef766d20894b94",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-1-rot.log": "de924f1f2fbb6a40784603ee21c5128830a85fa16d8e10f904fba22c102a2834",
+      "/workspace/artifacts/grainstorm-t1/t1-life/lifecycle.log": "86386c01b1c514dce232fdc6cb399ff10aeb6ff495371241b7d5ef3f8b3441eb",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-1-3.log": "e5714aebaedb5db53d18d7e71a0075e79c897e79f386d857a2bfcc664ceeb2bf",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-1-1.log": "206cc48ce49219e470498ad3e0b9c3b2ffb00ce5120ab1aad2102b650eeb6c86",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-0-5.log": "355601ace48ef150d81777e8c6ae9cf28fa059b95e1b81e4fc3b1d03cc5a496e",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-0-3.log": "355601ace48ef150d81777e8c6ae9cf28fa059b95e1b81e4fc3b1d03cc5a496e",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-0-3.log": "3ae6bac213e677c7fccc92a5ced6c0ddfaf390c713d61af3e24815434604b5fe",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-1-2-auto.log": "bb3ecdee01b0f8413e75ef0a7dbf3a9b91875d4f8220cb335531ec73ee3b8ba8",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-2-3.log": "265102e6c78c43d90e709000ed03e410f27fca3af341944ca76e6a2ab5b1e27d",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-3-5.log": "6cdd0064687e19ae40425809bbc5779bcb03da7aaa0947d7f4a8c4bd56417788",
+      "/workspace/artifacts/grainstorm-t1/t1-life/legacy-unused-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-2-2-12.log": "801675d5ff5f5dd3af62b5c877f2d02246c1dc208b1439cf9b2330b7d6c4d8d5",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-0-0-rot.log": "770645bc586996488652ece8e7b54873a6b25faa227362f9d84e3c0a75a7e8c4",
+      "/workspace/artifacts/grainstorm-t1/t1-life/cpu-3-3-3.log": "6cdd0064687e19ae40425809bbc5779bcb03da7aaa0947d7f4a8c4bd56417788",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-1-3.log": "664deaadcac603ba4ad73aeff5f2d14ca1b6d17da52f843d1fe5b78b9ee0ae6a",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-2-12.log": "4b04e6fb168508629402b748325abaa55906cc8eea38f25385a9de012bf58b3c",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-2-auto.log": "0449684818753ee3ba24841a8933a620631b69bc6588fed83d5d1f08d7564db4",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-1-auto.log": "9e85be1b0409ed5f42f205af57bb43e477261e98e6df5b1ca8d3c5ff49fe8822",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-2-12.log": "7d5d98ff5ecb8a3b2c8da593ea84abc839d39dc67086d3bb44ea18bd56f9549c",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-3-rot.log": "de7cb70153677bae8ae3314471406aceb17088f9ad3cbeaec7dbe918ba2f5e22",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-infrastructure-t1-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-0-3.log": "903856e216fb2e86aaea7736379ee2407071635d8850879186301820e5557dd8",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu2-command.json": "6801d6e8db11a40094e6ebb7148447579368d25721428f06cbcc0b8b04011a83",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-2-3.log": "ba8b93eeace0d824886602610e7237d48564c7aac26ba359f00d60bc8501e451",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-0-10.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-1-5.log": "213de528349f2e44ce21008890abb4323892f87f6a96bb30ab775cc9be13bec9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-1-5.log": "525c7bc437c1848e5867a2e6683c7644b3fcb58e6ff2b67bfbbdfc2ae40af9ee",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-0-10.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-off-base-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-1-3.log": "213de528349f2e44ce21008890abb4323892f87f6a96bb30ab775cc9be13bec9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-infrastructure-base-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-2-10.log": "7c7861867de8efed84c2d702f6a68d18aeba794e804c416247b88ebbd6b4fabd",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-2-12.log": "e67d6b04b3308adf1419f0cd9520c39b932c819296c39ac40760d43224b7b892",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-0-auto.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/strict-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-0-5.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-1-1.log": "b3adb934f7255043fc430127454bb8a8f25792a0ecd77a8290e4d22468495a97",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-1-auto.log": "248d378dd13e48dd674c591a9d5d0300e57daf2e77564c029f9a79d641c79f3b",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-0-10.log": "b2276633be3b86e57204732a577b0e13b1a263950d9232f229fb89308b4c9d78",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-2-auto.log": "012153f9813758f84456595ff558cefd3757c90d509932b901b638b6f808fcb2",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-2-1.log": "72089e86f07913dd58112ec651fa0cc6013e980be664ac3a533688499049ec55",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-1-10.log": "213de528349f2e44ce21008890abb4323892f87f6a96bb30ab775cc9be13bec9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-1-rot.log": "00cd0ed43a4482175fecc9587abae2d46b45021e225896344e08a07e35c10a89",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-1-auto.log": "9e85be1b0409ed5f42f205af57bb43e477261e98e6df5b1ca8d3c5ff49fe8822",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-infrastructure-t1-command.json": "dfc4521ffe80cfb123d8a762dc9a7f547ba0a111f3aceab9db1c383e41b5641b",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-0-12.log": "903856e216fb2e86aaea7736379ee2407071635d8850879186301820e5557dd8",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-1-12.log": "213de528349f2e44ce21008890abb4323892f87f6a96bb30ab775cc9be13bec9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-infrastructure-t1-grain_sparkle_bench.su": "3c8b7cfd8ae84b21b1d981db1c24864b1f6af1eca0210c0b40ab5c4b5404dc98",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-3-rot.log": "610436d1f7030cb98cd0c8f58a5f5a407da416c7998f50e0ef4015339c449d8e",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-3-auto.log": "218e88f7716157843ba2ee427dd16327b128fdf7b269ac65fc3cb074ec0dd2d3",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-1-1.log": "b3adb934f7255043fc430127454bb8a8f25792a0ecd77a8290e4d22468495a97",
+      "/workspace/artifacts/grainstorm-t1/t1-final/wet_tail-request.log": "1a94a0ddb0c8f131c3a83d5048e1520151208ffb40c26f461710a1b6c3e1e7f0",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-3-1.log": "65fb4d6f7431c02c8138ce3008664cc630d7c04479c0adb6921a9ec0b0cdbad4",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-2-1.log": "82f65b959017071396bb7f37cc40fa139caad375d734e5fb3470a16e8bd42de6",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-3-5.log": "9f889d26aef1ae37c1016cb41922d2c583cc1f3e89f6d7bba8c388597efdeb7d",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-off-t1-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-1-5.log": "213de528349f2e44ce21008890abb4323892f87f6a96bb30ab775cc9be13bec9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-infrastructure-t1.log": "cd02790c390a0133478b3e5947b7d3d84c1f8268f0a79a212f4ef19b334bc1d7",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-infrastructure-base-command.json": "916ea89303eebbbfa50dbcfad203b998202e3247119dabeaa76635e9666ef9f2",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-3-10.log": "14ed55d42de56bd7caf54868040edaa8cd0a326b64f4bec68aad7f35742ff469",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu2-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-off-base-command.json": "e3bedb43847ecc30893fbfc38563dd40d61db44804bb5bde08d9353ee7156614",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-3-12.log": "2ec35558a1320265b07ccfdaff8c84e18798079edb886735f90d38edb2b528ad",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-off-t1-command.json": "7f595d897a81637525bd1860c420ff39b9897ade63e462627ab12857f3218a4f",
+      "/workspace/artifacts/grainstorm-t1/t1-final/strict-command.json": "256f6d19c0f9e6b9a963f18dd783163887480e480055e5833afee1b33f02a1ad",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-0-rot.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-3-auto.log": "df1ff7635a61c2f83e0648c2f7800dd6c29a8975ea555cde8dfa37fbd60a1c7f",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-t1-t1-command.json": "b3af7714f6f5b3d92a2180c13ecdde9dddc672287e4bd2ad638c00b2a37619c0",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-3-3.log": "9f889d26aef1ae37c1016cb41922d2c583cc1f3e89f6d7bba8c388597efdeb7d",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-1-10.log": "664deaadcac603ba4ad73aeff5f2d14ca1b6d17da52f843d1fe5b78b9ee0ae6a",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-1-5.log": "664deaadcac603ba4ad73aeff5f2d14ca1b6d17da52f843d1fe5b78b9ee0ae6a",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-2-rot.log": "9fd3807334fbcf6acaf133cbb0a26fbf27f7a54d9477f1e99b5d1446ee99395a",
+      "/workspace/artifacts/grainstorm-t1/t1-final/lifecycle-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-1-12.log": "664deaadcac603ba4ad73aeff5f2d14ca1b6d17da52f843d1fe5b78b9ee0ae6a",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-0-1.log": "903856e216fb2e86aaea7736379ee2407071635d8850879186301820e5557dd8",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-0-5.log": "903856e216fb2e86aaea7736379ee2407071635d8850879186301820e5557dd8",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-2-5.log": "d0ad82c14939415e0f08bc6dde9779b15f645053c592c5dff882c25e99b0d00c",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-1-1.log": "c30715b6a656113b194855aff40397bee0f92ddff6aa32fefe44de4f186e72a9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-1-12.log": "525c7bc437c1848e5867a2e6683c7644b3fcb58e6ff2b67bfbbdfc2ae40af9ee",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-2-1.log": "82f65b959017071396bb7f37cc40fa139caad375d734e5fb3470a16e8bd42de6",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-0-auto.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-2-auto.log": "b0171ab5ba5b1c35a74d1d0883695be769b6fcb4ee837c9e54062813bd469d1c",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-0-5.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-1-10.log": "525c7bc437c1848e5867a2e6683c7644b3fcb58e6ff2b67bfbbdfc2ae40af9ee",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-2-rot.log": "3adedd740d67d78b0af6fbe237cf9a43b637721088fac003c836d929961bc6be",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-1-3.log": "525c7bc437c1848e5867a2e6683c7644b3fcb58e6ff2b67bfbbdfc2ae40af9ee",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-off-base-grain_sparkle_bench.su": "7e2f609983cc7e8f0f537d49079d687ad7d6092c944686d3e3f5558e6852d061",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-2-5.log": "21c325d0d448d417a03b93e12adc1d1b13d3f350126637009422938e1a663dda",
+      "/workspace/artifacts/grainstorm-t1/t1-final/strict.log": "8b733b69d834b66be3d9aed5544dec491691cbd6024abc75a47cb10f44e6fd12",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-1-rot.log": "ec21acdaae5bb81f7a86a3b37e59a2a46e63bba9cf7d384735da6735ded2ca61",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-0-rot.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-infrastructure-t1-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-0-auto.log": "903856e216fb2e86aaea7736379ee2407071635d8850879186301820e5557dd8",
+      "/workspace/artifacts/grainstorm-t1/t1-final/results.json": "c2c76d9a176b66171df19f5348c5d62d77f0265a615bbf6928ebb3641209a222",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-1-auto.log": "31d81872c05c5e86545ceda2c69fc5380a2e6f2d4445806fbfbda0e420c77530",
+      "/workspace/artifacts/grainstorm-t1/t1-final/rejected-request.log": "4d2fe9611c842217cc3d196955caf58bd668fa48d06220ae36ccb81b3f9b06f1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-0-12.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-2-rot.log": "c098e564d454e8a6b79a9f4e9a8505ec984d70804a440d4f9ad562d089abeca5",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-3-1.log": "72089e86f07913dd58112ec651fa0cc6013e980be664ac3a533688499049ec55",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-2-3.log": "20a9d8e6ca326a7bb2ecb782e2f4868ca8d21966e5642344438954e97e9fcadd",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-3-rot.log": "b69bda28637d9431ade07b8f0c1528c0c90b9950e0099016e2fc060c771a6414",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-2-rot.log": "3adedd740d67d78b0af6fbe237cf9a43b637721088fac003c836d929961bc6be",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-0-12.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-3-12.log": "1a498f0db7aa8d5ad145edd144723feb39c83725fa6d4eabe72decd1a9cf17a9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-infrastructure-t1-command.json": "c17d92b9c39b2775c1ef85f0741b8fc8b8ff28bdb786456a519fb8716bf7d2a7",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-off-base-command.json": "22af42b42fc0ff54cb50d81cbaabff34e233b65215cc4aa9e6c13616c6ff11eb",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-1-12.log": "213de528349f2e44ce21008890abb4323892f87f6a96bb30ab775cc9be13bec9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-0-1.log": "b2276633be3b86e57204732a577b0e13b1a263950d9232f229fb89308b4c9d78",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-3-1.log": "82f65b959017071396bb7f37cc40fa139caad375d734e5fb3470a16e8bd42de6",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-3-10.log": "531d95ab803ed01f189d4b4d2aa8bb574944697353cb9ba1a5db1a4551721d2a",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-off-t1-command.json": "bec39e0f6657f866dda1963ec71ab09844bdab413f2301b5ba9d45ee5804373f",
+      "/workspace/artifacts/grainstorm-t1/t1-final/caller.log": "4b63ec32fd5057fdd842782fe339bef1604aa66708725205264a00651ae39c98",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-off-base.log": "cd02790c390a0133478b3e5947b7d3d84c1f8268f0a79a212f4ef19b334bc1d7",
+      "/workspace/artifacts/grainstorm-t1/t1-final/wet_tail-omit.log": "1a94a0ddb0c8f131c3a83d5048e1520151208ffb40c26f461710a1b6c3e1e7f0",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-infrastructure-base-grain_sparkle_bench.su": "495d8d74635794f47dc4a200aa33a7b88942fa2031614c65b430994410b4a16b",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-2-3.log": "ba8b93eeace0d824886602610e7237d48564c7aac26ba359f00d60bc8501e451",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-2-5.log": "21c325d0d448d417a03b93e12adc1d1b13d3f350126637009422938e1a663dda",
+      "/workspace/artifacts/grainstorm-t1/t1-final/caller-command.json": "87954f0be3010a01df05ceb484a3890cd711bd12439e6c532a9afb4bfe81deea",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-infrastructure-base-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-3-3.log": "d697874ee8fd80a49746062c64f46c9af5aa47fe3dc02fb0800f00aca7adff06",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-off-t1.log": "cd02790c390a0133478b3e5947b7d3d84c1f8268f0a79a212f4ef19b334bc1d7",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-3-3.log": "9f889d26aef1ae37c1016cb41922d2c583cc1f3e89f6d7bba8c388597efdeb7d",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-3-auto.log": "df1ff7635a61c2f83e0648c2f7800dd6c29a8975ea555cde8dfa37fbd60a1c7f",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-1-rot.log": "ec21acdaae5bb81f7a86a3b37e59a2a46e63bba9cf7d384735da6735ded2ca61",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-infrastructure-base-command.json": "cd92056af9126b01e35c2b079bca07d7360f39deb1acb0325458f961e27506e5",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-2-10.log": "ce5722e3e4b4909636fc31afd6c86e581babddf37be93d5d714b675214f436c0",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-0-1.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-2-1.log": "65fb4d6f7431c02c8138ce3008664cc630d7c04479c0adb6921a9ec0b0cdbad4",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-off-t1-grain_sparkle_bench.su": "bf5dc9c88fd0d5252aef5604542a69a9bc8f29969cc0cb82117549e7a12d8f4d",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-3-12.log": "58ca6a003343e7647a8a648f4d5fc0565f2f2880b64e208034dabf6a7602880e",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-3-rot.log": "610436d1f7030cb98cd0c8f58a5f5a407da416c7998f50e0ef4015339c449d8e",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-3-10.log": "8160e731df6a85fa562089b5376e5c4ece3364b31e7a6678ae45a3e901136879",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-3-1.log": "82f65b959017071396bb7f37cc40fa139caad375d734e5fb3470a16e8bd42de6",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-0-3.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-infrastructure-base.log": "cd02790c390a0133478b3e5947b7d3d84c1f8268f0a79a212f4ef19b334bc1d7",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-0-1.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-3-5.log": "9f889d26aef1ae37c1016cb41922d2c583cc1f3e89f6d7bba8c388597efdeb7d",
+      "/workspace/artifacts/grainstorm-t1/t1-final/lifecycle-command.json": "8ae81365a4a5b51dfd323b4d4fef1cbd4a1ea6b67946ccb419afc6495ead29a3",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-0-auto.log": "b2276633be3b86e57204732a577b0e13b1a263950d9232f229fb89308b4c9d78",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-3-5.log": "d697874ee8fd80a49746062c64f46c9af5aa47fe3dc02fb0800f00aca7adff06",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-3-12.log": "1a498f0db7aa8d5ad145edd144723feb39c83725fa6d4eabe72decd1a9cf17a9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-1-10.log": "213de528349f2e44ce21008890abb4323892f87f6a96bb30ab775cc9be13bec9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-2-5.log": "97b5e0c429d14655c1c14d73871ff13dc6a29edee70a6d8291c67e136082bcb7",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-0-12.log": "b2276633be3b86e57204732a577b0e13b1a263950d9232f229fb89308b4c9d78",
+      "/workspace/artifacts/grainstorm-t1/t1-final/caller-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-2-10.log": "4335a4d2a845a95fdad7d99c1d0ddd17da83233a66b37306b329935937addc3d",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-3-10.log": "8160e731df6a85fa562089b5376e5c4ece3364b31e7a6678ae45a3e901136879",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-t1-t1-grain_sparkle_bench.su": "ae8c342bb18eb9823b4e798562c07a1a3ce25064b7f317a3e5b4629fd36c8b72",
+      "/workspace/artifacts/grainstorm-t1/t1-final/rejected-omit.log": "4d2fe9611c842217cc3d196955caf58bd668fa48d06220ae36ccb81b3f9b06f1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-3-auto.log": "95e35c76f0036d8fcb71f03ec2ce39fbe5b2b168ef5ad449f49ba3bf9aa9aaa8",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-0-rot.log": "b2276633be3b86e57204732a577b0e13b1a263950d9232f229fb89308b4c9d78",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-0-10.log": "903856e216fb2e86aaea7736379ee2407071635d8850879186301820e5557dd8",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-2-10.log": "7c7861867de8efed84c2d702f6a68d18aeba794e804c416247b88ebbd6b4fabd",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-1-rot.log": "948b6a83ee4173275afb62675bc530bdc2ffe5f6f0f98540b891dc8f3c89c45b",
+      "/workspace/artifacts/grainstorm-t1/t1-final/lifecycle.log": "86386c01b1c514dce232fdc6cb399ff10aeb6ff495371241b7d5ef3f8b3441eb",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-1-3.log": "213de528349f2e44ce21008890abb4323892f87f6a96bb30ab775cc9be13bec9",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-off-t1-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-1-1.log": "9832fed0dfcf871f1deaa76faabd7b0e1e6381cfeb495d206fad3616849b466e",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-0-5.log": "b2276633be3b86e57204732a577b0e13b1a263950d9232f229fb89308b4c9d78",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-0-3.log": "b2276633be3b86e57204732a577b0e13b1a263950d9232f229fb89308b4c9d78",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-0-3.log": "69f58204f8ae1b479a8cb4a41d997f788a624cc34b319711d80f7a60894d3bd1",
+      "/workspace/artifacts/grainstorm-t1/t1-final/size-t1-t1-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-1-2-auto.log": "b0171ab5ba5b1c35a74d1d0883695be769b6fcb4ee837c9e54062813bd469d1c",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-2-3.log": "1ad1c13dee7c5e43c99afacb99f70bd54f04e0329c80e909986588072c8eafed",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-3-5.log": "5691ca34966875644ad56ab55bf067e6ba325460d230efc41eaee1ac6d8f47cd",
+      "/workspace/artifacts/grainstorm-t1/t1-final/legacy-off-base-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-2-2-12.log": "4b04e6fb168508629402b748325abaa55906cc8eea38f25385a9de012bf58b3c",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-0-0-rot.log": "903856e216fb2e86aaea7736379ee2407071635d8850879186301820e5557dd8",
+      "/workspace/artifacts/grainstorm-t1/t1-final/cpu-3-3-3.log": "5691ca34966875644ad56ab55bf067e6ba325460d230efc41eaee1ac6d8f47cd"
+    }
+  },
+  "original24_manifest": "UNAVAILABLE",
+  "qualification": "Read-only analysis only; no compilation/tests/hardware operations",
+  "source_sha256": {
+    "tools/build.py": "255d60ba31b607f1e907376aeec11cafb744f36c088db7829b1e2578694e5db3",
+    "tools/size_fns.py": "20573a94488e39b4fadce444b184e2f522eb921635808e8b9b492676766a85ff",
+    "firmware/app.ld": "720a141ab8904859d09d31ede2068b69335100e63f57b9a22f095792a5ab2c9e",
+    "firmware/src/seq.c": "7dc6baa00e414b4748d6c1e041243420ae25758bdf6a2905d9873b32e870417e",
+    "firmware/src/engines.c": "0ab2b2d511ca97374940ac08843a090aac9b1b01183100377cffe61469b404ad",
+    "firmware/src/params.c": "c8743410096703baf1d016a497f1f7abf54997137bfcfb6ba1368fc3b990b4d1",
+    "firmware/src/core.h": "b0804ef0e90312fb3602d68f694963d89fb3ba99ed54dcbf4468df2bb86aac7a",
+    "firmware/src/midi_control.c": "bb3910ba3c5760fed913b952762d8e2d47c90994bede6b0e8278c340b62d6bfb",
+    "firmware/src/midi_clock.c": "eba08c2ba0da3a690f8756f200d49464badf001474f8c9af4c4585d17bb7bc15",
+    "firmware/src/ui_input.c": "1e1821a970db1fa99da8f44a2c2b868792e8b17b0dea5ab3b93ab2ebfac69924",
+    "firmware/src/ui_graph.c": "6ff55b91b8794d4da79d1172d1cbe6710b4a4e57708a8622249703e666cc6a56",
+    "firmware/src/project.c": "538858dfd82bf733825495f1cc18f3841cdcb31e4fcbe120ea9f4d95f28ca30b",
+    "firmware/src/upreset.c": "efe55cfce587df3e11851956457d5228f4a05958073ab8c816040a7bc1cb3932",
+    "firmware/src/editor.c": "b672537a1d9ba5ea4c92985a16f4db0c2524680a3851355ff4d17eca16e431f2",
+    "firmware/src/eng_sample.c": "539cb324e2c2a4fc7ba51ca91ab1f2f29ec9de38736905e08852646a392a19b8",
+    "firmware/src/eng_fm6.c": "e4d2542dcea7463930760f6e6db1a552bb892a69245dba64e8cc392e5dc43d4a",
+    "firmware/src/eng_drum.c": "eef9ed8e9c7c3a07652952c4384a2f80b8c25bdf69dbfc6c4ebe0a858d1df31a",
+    "firmware/src/home_scientists.c": "af19c16a43a5d0bc1be0433149b15c6dea62fb7637d04cdaefd2934482b6310e",
+    "assets/startup-splash/boot_splash.h": "2eb76e920463e610ac091723e94d5bb134178d4004d29b28e07d2da13bb779c8",
+    "assets/home-scientists/home_sprites.h": "5b48f18f1436f6a818e5e15723c37510edb1151a06ada7e518912136f40f4782"
+  }
+}
