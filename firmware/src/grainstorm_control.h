@@ -4,6 +4,11 @@
 static g2_mailbox_t g2_mailbox;
 static g2_foreground_t g2_ui;
 static uint32_t g2_serial;
+#if FELUCCA_GRAINSTORM_HOLD
+/* Controlled development caller only; no hardware/editor control is bound. */
+static int gh_request_on(void){return gh_send_on(&gh_mail,g2_mailbox.stop_req,g2_mailbox.stop_ack);}
+static void gh_request_off(void){gh_send_off(&gh_mail);}
+#endif
 static void g2_consume(void)
 {
  g2_packet_t p;unsigned command=g2_take(&g2_mailbox,&p);

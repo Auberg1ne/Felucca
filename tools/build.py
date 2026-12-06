@@ -59,6 +59,11 @@ if ALPHA == "1":
         "-DFELUCCA_OWNERSHIP_SHADOW=1", "-DFELUCCA_STAGED_INPUT=1",
         "-DFELUCCA_OWNED_INPUT_TEST=1", "-DFELUCCA_OWNED_RELEASE_TEST=1",
         "-DFELUCCA_OWNERSHIP_LIFECYCLE_TEST=1"]
+HOLD = os.environ.get("FELUCCA_GRAINSTORM_HOLD", "0")
+if HOLD not in ("0", "1") or (HOLD == "1" and ALPHA != "1"):
+    raise SystemExit("FELUCCA_GRAINSTORM_HOLD must be 0/1; HOLD=1 requires ALPHA=1")
+if HOLD == "1":
+    CFLAGS.append("-DFELUCCA_GRAINSTORM_HOLD=1")
 # Artwork remains opt-in for hardware until this configuration links within APP_SLOT.
 if os.environ.get("FELUCCA_BOOT_ART") == "1":
     CFLAGS.append("-DCOFFEE_STARTUP_ART=1")

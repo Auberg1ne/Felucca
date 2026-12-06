@@ -4,6 +4,27 @@
 #ifndef FELUCCA_GRAINSTORM_ALPHA
 #define FELUCCA_GRAINSTORM_ALPHA 0
 #endif
+#ifndef FELUCCA_GRAINSTORM_HOLD
+#define FELUCCA_GRAINSTORM_HOLD 0
+#endif
+#if FELUCCA_GRAINSTORM_HOLD && !FELUCCA_GRAINSTORM_ALPHA
+#error "HOLD requires ALPHA"
+#endif
+#if FELUCCA_GRAINSTORM_HOLD
+static void gh_fence(void);
+static void gh_cc(unsigned,unsigned,int);
+static void gh_route(void);
+static void gh_project_publish(void);
+#define GH_PANIC() gh_fence()
+#define GH_CC(m,c,a) gh_cc(m,c,a)
+#define GH_ROUTE() gh_route()
+#define GH_PROJECT() gh_project_publish()
+#else
+#define GH_PANIC() ((void)0)
+#define GH_CC(...) ((void)0)
+#define GH_ROUTE() ((void)0)
+#define GH_PROJECT() ((void)0)
+#endif
 #if FELUCCA_GRAINSTORM_ALPHA
 #if !FELUCCA_OWNERSHIP_LIFECYCLE_TEST || FELUCCA_GRAINSTORM_T1
 #error "ALPHA requires explicit FOUNDATION lifecycle flags and T1 disabled"

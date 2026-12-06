@@ -1491,6 +1491,7 @@ static void events_block(uint32_t n)
     }
     pr = panic_req;
     panic_req = 0;
+    if (pr) GH_PANIC();
     if (midi_in_overflow) {                            /* a lost note-off must never leave a held note */
         mi_r = mi_w;
         memset(midi_sel_on, 0, sizeof midi_sel_on);
@@ -1503,6 +1504,7 @@ static void events_block(uint32_t n)
             trk[i].seq_n = trk[i].seq_hold = trk[i].slide_glide = trk[i].rat_left = 0;
         }
         pr |= (1u << NTRK) - 1u;
+        GH_PANIC();
         RING_PUBLISH();
         midi_in_overflow = 0;
     }

@@ -12,6 +12,10 @@ static struct {
  uint32_t now,rng,event_rng,last_attempt,last_ms,attempts,accepted,skipped[GA_REASONS],released,failures,live_events;
  uint8_t command,state,window,attempted,have_attempt;
 } ga;
+#ifndef GA_MILLIS
+#define GA_MILLIS() fm1_ms
+#endif
+#include "grainstorm_hold.h"
 /* Reproduction sink only: synchronous C0 values, never an acoustic decision. */
 #ifndef GA_TRACE
 #define GA_TRACE(t,n,r) ((void)0)
@@ -24,6 +28,9 @@ static int ga_configure(const ga_config_t*c)
 {
  if(!c||c->mask&~15u||c->energy>127||c->duration<CTL||c->duration>4u*FS)return 0;
  for(unsigned t=0;t<4;t++)if(c->target[t]>3||c->link[t]>127)return 0;
+#if FELUCCA_GRAINSTORM_HOLD
+ gh_mask(c->mask);
+#endif
  ga.config=*c;return 1;
 }
 static int ga_seed(uint32_t seed)
@@ -33,7 +40,7 @@ static void ga_play(void)
  if(!ga.config.duration){ga_config_t c={FS/4u,15,64,{1,2,3,0},{64,64,64,64}};ga_configure(&c);}
  if(ga.command!=2)ga.command=1;
 }
-static void ga_stop(void){ga.command=2;ga.window=0;}
+static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();}
 static uint32_t ga_random(void)
 {uint32_t x=ga.rng?ga.rng:UINT32_C(0x71a1b37d);x^=x<<13;x^=x>>17;x^=x<<5;return ga.rng=x;}
 static unsigned ga_request(uint64_t ticket)
@@ -73,7 +80,11 @@ static unsigned ga_skip(unsigned reason,unsigned track,unsigned note)
 #endif
 static int ga_rate_ready(uint32_t frame,uint32_t ms)
 {return !ga.have_attempt||((uint32_t)(frame-ga.last_attempt)>=(FS+11u)/12u&&(uint32_t)(ms-ga.last_ms)>=84u);}
+#if FELUCCA_GRAINSTORM_HOLD
+static unsigned __attribute__((noinline)) ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
+#else
 static unsigned ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
+#endif
 {
  if(!ga.window||ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED)return ga_skip(GA_SKIP_STATE,ti,pitch);
  uint32_t ms=GA_MILLIS();
@@ -122,13 +133,22 @@ static void ga_live(uint64_t ticket)
  ol_request_t*r=&ol_state.request[id-1];
  if(r->producer!=IO_LOCAL&&r->producer!=IO_MIDI)return;
  unsigned src=r->track,ti=ga.config.target[src];ga_count(&ga.live_events);
- if(!(ga.config.mask>>src&1)||!(ga.config.mask>>ti&1)){ga_skip(GA_SKIP_MASK,ti,r->root);return;}
+#if FELUCCA_GRAINSTORM_HOLD
+ if(!(ga.config.mask>>src&1)||(!gh.enabled&&!(ga.config.mask>>ti&1))){
+#else
+ if(!(ga.config.mask>>src&1)||!(ga.config.mask>>ti&1)){
+#endif
+ ga_skip(GA_SKIP_MASK,ti,r->root);return;}
  unsigned node=ol_state.head[id-1],pitch=128;
  for(unsigned k=0;k<4&&node;k++){
   ol_component_t*c=&ol_state.component[node-1];node=c->next;
   if(or_eligible(c)&&c->group&&or_binding(c->group)&&!c->pending){pitch=c->pitch;break;}
  }
  if(pitch>=128)return;
+#if FELUCCA_GRAINSTORM_HOLD
+ gh_capture(r,pitch);
+ if(!(ga.config.mask>>ti&1)){ga_skip(GA_SKIP_MASK,ti,pitch);return;}
+#endif
  uint32_t random=ga_random();unsigned energy=((random>>24)*127u)>>8,link=(((random>>16)&255u)*127u)>>8;
  if(energy>=ga.config.energy||link>=ga.config.link[src]){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
  ga_admit(ti,pitch,trk[src].m_vel?trk[src].m_vel:96);
@@ -167,13 +187,24 @@ static void ga_block(uint32_t n)
  }
  if(ga.state==GA_PLAYING&&ow_state.state!=OW_OWNED)ga.state=GA_DRAINING;
  ga.window=n==CTL&&ga.state==GA_PLAYING&&ow_state.state==OW_OWNED;
+#if FELUCCA_GRAINSTORM_HOLD
+ gh_begin();
+#endif
 }
-static void ga_end_events(void){ga.window=0;}
+static void ga_end_events(void){
+#if FELUCCA_GRAINSTORM_HOLD
+ gh_end_events();
+#endif
+ ga.window=0;
+}
 static void ga_after(void)
 {
  ga.window=0;
  if(ga.state==GA_STARTING&&!ow_state.command)ga.state=ow_state.state==OW_OWNED?GA_PLAYING:GA_BLOCKED;
  if(ga.state==GA_PLAYING&&ow_state.state!=OW_OWNED)ga.state=GA_DRAINING;
  if(ow_state.state==OW_OFF&&(ga.state==GA_DRAINING||ga.state==GA_FAULT))ga.state=GA_IDLE;
+#if FELUCCA_GRAINSTORM_HOLD
+ if(gh.enabled&&(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED))gh_fence();
+#endif
 }
 #endif
