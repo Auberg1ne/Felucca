@@ -1,0 +1,2426 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "branch": "feat/grainstorm-alpha-a42-navigation",
+  "parent": "3f270384e3c153ae7936a8014d17436fc2d8dff9",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "target_qualified": false,
+  "original_24_file_manifest": "UNAVAILABLE; not claimed verified",
+  "protected_worktrees": {
+    "/workspace/Felucca": {
+      "head": "53f73d223c633c5a40ec0a0ceb7a0f4b7e116609",
+      "status": "",
+      "index_sha256": "faddfecfdc5f693208ab200e3db5eb5ba1284ed63a2955deddc67d9afaf6dd73"
+    },
+    "/workspace/work/grainstorm-controlled-t2-fix": {
+      "head": "b550552a04a639b5389a12fb2b5ff6a814cc9774",
+      "status": ""
+    },
+    "/workspace/work/coffee-grains-pb-m1": {
+      "head": "09299df6002b76a3a75c66aacd709c3c25a4ff6d",
+      "status": ""
+    },
+    "/workspace/work/grainstorm-alpha-a1": {
+      "head": "d37be71892a4a3ff7f36244d25ed688dce45533e",
+      "status": ""
+    },
+    "/workspace/work/grainstorm-controlled-t3": {
+      "head": "4be47769fd22caf2b28d8a9fec47fe24d1710539",
+      "status": ""
+    },
+    "/workspace/work/grainstorm-controlled-t2": {
+      "head": "0f41e0dedd21b1a756e83990f1469960008c3825",
+      "status": ""
+    },
+    "/workspace/work/coffee-grains-pb-o1": {
+      "head": "97dc15cff4c49d3965782909371d59a958396a72",
+      "status": ""
+    },
+    "/workspace/work/grainstorm-t1-base": {
+      "head": "057293944e33a33e0074828158b224fab020e8be",
+      "status": ""
+    },
+    "/workspace/work/grainstorm-controlled-t1": {
+      "head": "2eec7afb93b3dadfd29655de381fd71aede99b78",
+      "status": ""
+    },
+    "/workspace/work/grainstorm-alpha-a2": {
+      "head": "e6bb743ab531d6b0b20aa76834c3667a362884a0",
+      "status": ""
+    },
+    "/workspace/work/grainstorm-alpha-a41-ui": {
+      "head": "3f270384e3c153ae7936a8014d17436fc2d8dff9",
+      "status": ""
+    }
+  },
+  "primary": {
+    "parent": "3f270384e3c153ae7936a8014d17436fc2d8dff9",
+    "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+    "inputs": {
+      "firmware/src/ui.c": "bd49210b58c401d827a8256b567484affb7519853f0b4b152c9fe0c42e3e8226",
+      "firmware/src/ui_draw.c": "665e98b65154039d1fb94b8226e4975ebd2f01560de8984cc4a9b459eb49e761",
+      "firmware/src/ui_grainstorm.c": "9fe6136a69e8235b7900609f28f672e926c9d8891c5db573d17089f020e2cced",
+      "firmware/src/ui_grainstorm_draw.c": "174f95a0d5c1d31a48bbe9afa6d6649b94e08c799525610492592c03d4575e83",
+      "firmware/src/ui_input.c": "714f45d38fc200c9ec330be76c5f2f35b5e7aeefba3b53a84c1cc40523c2276c",
+      "tests/grainstorm_a42_test.c": "a4ac0e0f2cb2eb510ffb55b0ef4ce155783abdaa07fa2f6de9fd92b04773357e",
+      "tests/grainstorm_a42_editor_test.c": "22a217ad7d249a1dd84adb87b3615d6b604d5bd117923d32f1b8be555e167ca4",
+      "tests/run_grainstorm_a42.py": "4a9d1c630ece06be5b27355536cb3921268b0efe7422f9b400fbfe405c6688dc"
+    },
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "navigation": "A2 UI/integration checks=479468 runtime=160 bridge=92 fg=84\nA4.2 navigation/recovery/project/preset/initial-state checks=905256; legacy pages=40,41 STORM=47; capacities=96/288/32\n",
+    "pixels": {
+      "idle-ready.rgb565": "71b7e0ab65f43f09d6c1a3759a2bb7d166a442d45ec65cbc1a392ce9cd7ab8cb",
+      "legacy-info.rgb565": "86d1d4e2d24ffe727dc71146310eb4e1e34a7589e35285bfd6b54bf466da42eb",
+      "legacy-blocked.rgb565": "d96b5d9095d383c94f68fe4906d5c777d9b7f7b67dab63bac790ff237c022586"
+    },
+    "editor": "A4.2 unchanged actual SET/GET/TRACK_PARAM legacy IDs17/23: 30 wire assertions PASS\n",
+    "legacy_navigation": "legacy ARP pages remain visible, ids 40/41 parameters 119\n",
+    "resources": {
+      "parent-off": {
+        "sections": {
+          ".text": 243262,
+          ".rodata": 473720,
+          ".data.rel.ro": 26552,
+          ".data": 488,
+          ".bss": 507112
+        },
+        "blobs": {
+          ".text": "699dadda526d19494ddca12d1cec56c179b2769162d385e91e4f2b4bb82ef076",
+          ".rodata": "8adfb7c8139120a59bd6363b8c83fbfca69292d74a348071c910c64842d68820",
+          ".data": "b2777dcfd110d95aa4b844dcddbda1382543ece44ee937ccf61f35adb832ee77"
+        }
+      },
+      "a42-off": {
+        "sections": {
+          ".text": 243262,
+          ".rodata": 473720,
+          ".data.rel.ro": 26552,
+          ".data": 488,
+          ".bss": 507112
+        },
+        "blobs": {
+          ".text": "699dadda526d19494ddca12d1cec56c179b2769162d385e91e4f2b4bb82ef076",
+          ".rodata": "8adfb7c8139120a59bd6363b8c83fbfca69292d74a348071c910c64842d68820",
+          ".data": "b2777dcfd110d95aa4b844dcddbda1382543ece44ee937ccf61f35adb832ee77"
+        }
+      },
+      "parent-on": {
+        "sections": {
+          ".text": 269550,
+          ".rodata": 474200,
+          ".data.rel.ro": 26712,
+          ".data": 488,
+          ".bss": 515432
+        },
+        "blobs": {
+          ".text": "62575b4485e42186f0701b18c054e2d0ea12822b68d93ea1e1a3202381e3bca2",
+          ".rodata": "ef1db70e49cd33d54e3bfec8771791afe047e57e16b8b461344d7aa79b4bfe07",
+          ".data": "095c5abd1c77009bf825d622fe2a4a07f3d5557818c608b7d6dd9f4b4e975f1a"
+        }
+      },
+      "a42-on": {
+        "sections": {
+          ".text": 270078,
+          ".rodata": 474232,
+          ".data.rel.ro": 26712,
+          ".data": 488,
+          ".bss": 515432
+        },
+        "blobs": {
+          ".text": "8b84215f0079f5066462e9650993bd6b62e84f80c3ad9bdf5c206d4f1a7fd23d",
+          ".rodata": "3ed4f2f84718b19f57bcfd37611eaac33b8b5ebbe7d2ad6b4226c62638e79a57",
+          ".data": "afa210c9f30ec02aa51b7f1d4a4033724a2e4158225dece366a31a092b82041b"
+        }
+      }
+    },
+    "arp_native_symbols": {
+      "parent-on": [
+        "0000000000108f60 0000000000000040 b held_dt",
+        "0000000000108fa0 0000000000000040 b held_key",
+        "00000000000ceca0 0000000000000078 d N_AMODE",
+        "000000000002cc7a 0000000000000081 t arp_chord_off",
+        "000000000002ccfb 000000000000008f t arp_off",
+        "000000000002f02e 0000000000000161 t arp_step",
+        "000000000002eab7 0000000000000577 t arp_fire"
+      ],
+      "a42-on": [
+        "000000000010af60 0000000000000040 b held_dt",
+        "000000000010afa0 0000000000000040 b held_key",
+        "00000000000d0ca0 0000000000000078 d N_AMODE",
+        "000000000002ce0c 0000000000000081 t arp_chord_off",
+        "000000000002ce8d 000000000000008f t arp_off",
+        "000000000002f1c0 0000000000000161 t arp_step",
+        "000000000002ec49 0000000000000577 t arp_fire"
+      ]
+    },
+    "native_delta": {
+      ".text": 528,
+      ".rodata": 32,
+      ".data.rel.ro": 0,
+      ".data": 0,
+      ".bss": 0
+    },
+    "mmio": "PASS"
+  },
+  "strict_ui": {
+    "result": "A4.1 UI-only strict ASan/UBSan 576 scenes; all masks/pages/statuses, wrap, extremes; no numerical exclusions\n",
+    "flags": [
+      "cc",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-variable",
+      "-Wno-unused-function",
+      "-Wno-implicit-function-declaration",
+      "-Ibuild/gen",
+      "-Ifirmware/src",
+      "-Itests",
+      "-DFELUCCA_GRAINSTORM_ALPHA=1",
+      "-DFELUCCA_VOICE_LIFECYCLE=1",
+      "-DFELUCCA_OWNERSHIP_SHADOW=1",
+      "-DFELUCCA_STAGED_INPUT=1",
+      "-DFELUCCA_OWNED_INPUT_TEST=1",
+      "-DFELUCCA_OWNED_RELEASE_TEST=1",
+      "-DFELUCCA_OWNERSHIP_LIFECYCLE_TEST=1",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "tests/grainstorm_a41_draw_strict.c",
+      "-lm",
+      "-o",
+      "/tmp/a42-strict-final/strict"
+    ],
+    "source_sha256": "fc3bf5c5e557f2fc82823beb3f572992171d4e761b03f36411fe3bd5bd3cd0ac"
+  },
+  "a1": {
+    "parent": "4be47769fd22caf2b28d8a9fec47fe24d1710539",
+    "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "inputs": {
+      "firmware/src/fx.c": "0f16b1a345007189c5a889db00f08c5b6ca5dab5056db01566fd1c79d899243f",
+      "firmware/src/seq.c": "cd9f21f877c67ca4f52f074053ae87a69731df8aa072dd4d9abd686f9ee3c0fb",
+      "firmware/src/midi_control.c": "d9d72158c0fa9dae19809ae544e28bbee8ad867f6d52aca051cadfa403b3d4a4",
+      "firmware/src/ownership_shadow.h": "6d80846b178bd9abbd6519a79b724fd756f65edcacfedff22da124a756372fa4",
+      "firmware/src/grainstorm_alpha.h": "cc5c0c82caa6b379afdd4a374dcf81c670b9ca60db46f20671f842b72e961145",
+      "tools/build.py": "bbbdbc8e8755be6edc3209947704a54732adb8ba8c40c6ab19bc111dec690db6",
+      "tests/grainstorm_alpha_test.c": "af45812ef491a15bfc203234ec5c291c0f39b9ed69b521830525b8926d96d4e4",
+      "tests/run_grainstorm_alpha.py": "98fe9ea327e73fb4405b1dea973e99f1ad134d72c71986d8cad9f6fbe69bfe1a"
+    },
+    "functional": "A1 randomized: 16384 blocks, modes/sustain/CC120/CC123/panic/track/page/live controls; max=3\nA1 checks=133523925 replay=b9a7a9fd79f7d8d0 state=160 config=16 note=16\n",
+    "strict": "A1 strict control checks=1856 state=160\n",
+    "cpu2": {
+      "cpu2-0-0-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-0-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-0-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-1-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-1-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-1-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-2-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-2-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-2-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-3-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-3-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-0-3-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=14 failures=0\n",
+      "cpu2-1-0-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-0-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-0-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-1-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-1-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-1-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-2-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-2-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-2-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-3-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-3-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-1-3-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-0-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-0-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-0-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-1-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-1-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-1-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-2-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-2-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-2-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-3-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-3-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-2-3-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-0-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-0-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-0-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-1-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-1-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-1-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-2-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-2-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-2-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-3-auto": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-3-rot": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n",
+      "cpu2-3-3-5": "A1 CPU2 audio=fc31bff590c22325 attempts=14 accept=5 failures=0\n"
+    },
+    "pcm_pairs": {
+      "0/0/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "2c5155b45a290b24",
+          "rng_draws": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "admitted": 5,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 15854,
+          "rms": 1435.940448,
+          "nonzero": 59428
+        },
+        "sha256": "8e53591904fae7acf084e8a55ba80ffdc064307f12cbe859a4a39403607519c4"
+      },
+      "0/0/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "98eeeffcf5b85bfb",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 106,
+          "reverse_admitted": 2,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 9683,
+          "rms": 2046.502616,
+          "nonzero": 130740
+        },
+        "sha256": "19d2a0aade8058ee3756c230968bcee7681ee6f811947ff9cf36de987d1a8126"
+      },
+      "0/0/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "854c1e7be0c5d08f",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 148,
+          "reverse_admitted": 18,
+          "max_load_q16": 201728,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 11786,
+          "rms": 2332.638464,
+          "nonzero": 130748
+        },
+        "sha256": "ce2dd13da25eb1155a8c79c95bcae6da27842d6511d76e43adc28fca4be15a6d"
+      },
+      "0/0/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "6f366801570567fe",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 84,
+          "reverse_admitted": 32,
+          "max_load_q16": 521472,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 8753,
+          "rms": 1842.21295,
+          "nonzero": 130726
+        },
+        "sha256": "1fb1aa7de1f0ba92f33daadca463fdea54e4ad320a24f53c2134e9b100e075fa"
+      },
+      "0/0/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "375c414251cd98cc",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 106,
+          "reverse_admitted": 2,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 13837,
+          "rms": 2695.00871,
+          "nonzero": 129816
+        },
+        "sha256": "7fa5f6c54403bbaf34f863002b996da0f2c820f879cbe03adb817a46ee052336"
+      },
+      "0/0/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "e502e89febfe5c19",
+          "rng_draws": [
+            444,
+            441,
+            702,
+            725
+          ],
+          "admitted": 295,
+          "reverse_admitted": 8,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 15779,
+          "rms": 3242.017681,
+          "nonzero": 130826
+        },
+        "sha256": "39c8d68199153f61d4c56e0ccd7b5f85943f648af4160172f3fcc6c401c8a155"
+      },
+      "0/1/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "f1f8076d9c19e6c0",
+          "rng_draws": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "admitted": 5,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 12235,
+          "rms": 1882.44446,
+          "nonzero": 101726
+        },
+        "sha256": "9639cae7024a35e11e58a82d4a8db4331e8336555ecef3198967050757ca6be2"
+      },
+      "0/1/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "d5fd7f3e7201f4b4",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 45,
+          "reverse_admitted": 3,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 7715,
+          "rms": 1424.959188,
+          "nonzero": 130452
+        },
+        "sha256": "9460ebd333b37a72113e89c9b3ff4d6eaa0bab1cc5ed015000b0eb8c0c593b33"
+      },
+      "0/1/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "63dda2df4fad2464",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 148,
+          "reverse_admitted": 18,
+          "max_load_q16": 332288,
+          "max_active": 3,
+          "filter_changes": 0,
+          "peak": 14186,
+          "rms": 2639.087152,
+          "nonzero": 130912
+        },
+        "sha256": "9608dfaafa8ddc5b098590ef3795f566f25e80c97e590c788b65f3329898e021"
+      },
+      "0/1/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "64eae21670b82e57",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 39,
+          "reverse_admitted": 14,
+          "max_load_q16": 521472,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 8694,
+          "rms": 1471.084736,
+          "nonzero": 130536
+        },
+        "sha256": "4003dc313b779bf6e2f34219141c7b5c635b1e654bbb311a9f52a0981f14b6da"
+      },
+      "0/1/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "56fc93616a33281c",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 45,
+          "reverse_admitted": 3,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 16362,
+          "rms": 2240.63781,
+          "nonzero": 130416
+        },
+        "sha256": "19c5a8296c866a81fe996906e86929375187a0f5567b1c793a361f4cfb9ecb5a"
+      },
+      "0/1/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "bd4a93c1bf139868",
+          "rng_draws": [
+            444,
+            705,
+            730,
+            441
+          ],
+          "admitted": 279,
+          "reverse_admitted": 9,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 13908,
+          "rms": 3167.042437,
+          "nonzero": 130832
+        },
+        "sha256": "aa01cef37c15041cba787e32be9c17d2e877eef1afd8547f59a44fb3dae2b088"
+      },
+      "0/2/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "d405f5c4e7440e98",
+          "rng_draws": [
+            24,
+            0,
+            0,
+            0
+          ],
+          "admitted": 8,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 5738,
+          "rms": 728.233852,
+          "nonzero": 61708
+        },
+        "sha256": "40ce4f1f8601c46ad23e16e10f537cd1e20fb964da680705a9cf17bc92ce0391"
+      },
+      "0/2/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "c950d995df8e21ad",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 109,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 5960,
+          "rms": 804.193535,
+          "nonzero": 118456
+        },
+        "sha256": "0f5085d8a8eb3e1c948578db546f37808d84c99bb7796b54b954bca98ef9dc05"
+      },
+      "0/2/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "680c3b7b6b103f02",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 236,
+          "reverse_admitted": 31,
+          "max_load_q16": 265216,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 10071,
+          "rms": 1211.183456,
+          "nonzero": 123182
+        },
+        "sha256": "bdd1d1f8941086119dda3dbaf3b1f27f3eb44f39542bce87e3aa26b9339e0cd2"
+      },
+      "0/2/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "16b1cc478e6b2678",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 99,
+          "reverse_admitted": 31,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 5824,
+          "rms": 695.563344,
+          "nonzero": 118268
+        },
+        "sha256": "c2d7fbf69b772adae70dc1642e22dae56fb73c1292c8fc7015c155b045403f62"
+      },
+      "0/2/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "2681d91c404221b2",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 109,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 9286,
+          "rms": 1163.290423,
+          "nonzero": 126884
+        },
+        "sha256": "f2627c1ea8a584abb1f49202130270395c33b7c59b9030644748171f85841725"
+      },
+      "0/2/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "413d67d5677a7c5a",
+          "rng_draws": [
+            708,
+            735,
+            441,
+            441
+          ],
+          "admitted": 301,
+          "reverse_admitted": 10,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 17615,
+          "rms": 3671.970952,
+          "nonzero": 130886
+        },
+        "sha256": "7714f5db4ab67f53b16c2bf310a1bf35a82f840b0aaa3be51086192649e632f6"
+      },
+      "0/3/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "3e9577e42f971852",
+          "rng_draws": [
+            25,
+            0,
+            0,
+            0
+          ],
+          "admitted": 10,
+          "reverse_admitted": 1,
+          "max_load_q16": 258048,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 4175,
+          "rms": 406.761344,
+          "nonzero": 64916
+        },
+        "sha256": "db0c925d3394640a48be5c41007bbc0d64f6cedc50a312e997180cf82e9bc208"
+      },
+      "0/3/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "7abc3aba512ed70b",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 100,
+          "reverse_admitted": 5,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 4638,
+          "rms": 848.287814,
+          "nonzero": 130452
+        },
+        "sha256": "912b4840582a81180f55b6269308636d8b3e6c7a52a7da38bd0c7b41793ad5a7"
+      },
+      "0/3/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "aa5b6e0717440a77",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 291,
+          "reverse_admitted": 31,
+          "max_load_q16": 524288,
+          "max_active": 4,
+          "filter_changes": 0,
+          "peak": 9295,
+          "rms": 1143.800419,
+          "nonzero": 130310
+        },
+        "sha256": "e073a9c577c0ea87a28fbb074880dcb988d12baeb9b3a608134fa312497d72cc"
+      },
+      "0/3/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "91db7d9ac70d9560",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 74,
+          "reverse_admitted": 27,
+          "max_load_q16": 524032,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 3382,
+          "rms": 593.299577,
+          "nonzero": 130226
+        },
+        "sha256": "fe0c4c6765f3c0121eadda1d1339c4bae6f4ec5acddeb9c1fd8d3e44381a0ad8"
+      },
+      "0/3/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "fa4d213e55957e51",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 100,
+          "reverse_admitted": 5,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 10648,
+          "rms": 1433.941408,
+          "nonzero": 128768
+        },
+        "sha256": "e68fb7d6a2fdb57554edcdeddb699e790f2b47f900eb92c9c26d8ce77fb8c46d"
+      },
+      "0/3/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "4bf10d46b4331b15",
+          "rng_draws": [
+            740,
+            441,
+            441,
+            702
+          ],
+          "admitted": 300,
+          "reverse_admitted": 11,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 16967,
+          "rms": 3284.175032,
+          "nonzero": 130810
+        },
+        "sha256": "3b1ecf43fcefceb1749e3af7a573db7162b1bef575f5ddb25ddc2802bc57c12a"
+      },
+      "25/0/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "2c5155b45a290b24",
+          "rng_draws": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "admitted": 5,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 15862,
+          "rms": 1438.403228,
+          "nonzero": 59708
+        },
+        "sha256": "0fb39cad14930dfcea5d091bde439dd96d078cb7951f6aba73ac7647a606f313"
+      },
+      "25/0/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "98eeeffcf5b85bfb",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 106,
+          "reverse_admitted": 2,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 9947,
+          "rms": 2050.12978,
+          "nonzero": 130735
+        },
+        "sha256": "df0745e8a6bfdb7dc13360363f8b45f6674e61722cb9fdb6a963e993f7632fa4"
+      },
+      "25/0/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "854c1e7be0c5d08f",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 148,
+          "reverse_admitted": 18,
+          "max_load_q16": 201728,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 11975,
+          "rms": 2336.440734,
+          "nonzero": 130813
+        },
+        "sha256": "fd198b119e05682db4d344e114dab1aa5c33489f3e1796fabf64263310e77e26"
+      },
+      "25/0/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "6f366801570567fe",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 84,
+          "reverse_admitted": 32,
+          "max_load_q16": 521472,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 8942,
+          "rms": 1845.3029,
+          "nonzero": 130725
+        },
+        "sha256": "84a63f653324fed03a8375c97ca14d17a291644ec9cdb869749a8b00ce507caa"
+      },
+      "25/0/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "375c414251cd98cc",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 106,
+          "reverse_admitted": 2,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 14169,
+          "rms": 2699.425597,
+          "nonzero": 129869
+        },
+        "sha256": "ed7bd8063177f9c1b1b88817c6470ca0c60bc0d38329039ff9d2369e33707bf6"
+      },
+      "25/0/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "4b0d44c677d708d5",
+          "rng_draws": [
+            444,
+            441,
+            702,
+            725
+          ],
+          "admitted": 292,
+          "reverse_admitted": 8,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 16635,
+          "rms": 3215.189926,
+          "nonzero": 130838
+        },
+        "sha256": "439d2afb830e0ad7f13a2aa908df1946c6744673c21bb20a4e015b8d486863d3"
+      },
+      "25/1/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "e5647682bc981c09",
+          "rng_draws": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "admitted": 5,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 12235,
+          "rms": 1880.462943,
+          "nonzero": 101684
+        },
+        "sha256": "d0b97133b11ad95c968aaeccdc250f1fa5c83b1da6dedc6ad4839d96fb0655c1"
+      },
+      "25/1/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "3c0c6c0a24f879ca",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 45,
+          "reverse_admitted": 3,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 7079,
+          "rms": 1396.264208,
+          "nonzero": 130480
+        },
+        "sha256": "0bed1ba70124eae4989c5de44a42a0010ac5e32b5772d96f7da1af0ae474b4fe"
+      },
+      "25/1/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "65a6d9e61ce6d36e",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 148,
+          "reverse_admitted": 18,
+          "max_load_q16": 332288,
+          "max_active": 3,
+          "filter_changes": 0,
+          "peak": 13145,
+          "rms": 2579.98277,
+          "nonzero": 130924
+        },
+        "sha256": "ec47881f69b53325546680feedf12e16b12c204405e883a9aced773150a233e8"
+      },
+      "25/1/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "dd751cb4cb461f98",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 39,
+          "reverse_admitted": 14,
+          "max_load_q16": 521472,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 8724,
+          "rms": 1458.177362,
+          "nonzero": 130518
+        },
+        "sha256": "2a9e1f8e3a378c24ad7b1e2382519ee4f5892a098fe93eaffff121174cd87bff"
+      },
+      "25/1/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "ab5092dc034ca18f",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 45,
+          "reverse_admitted": 3,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 16815,
+          "rms": 2311.619654,
+          "nonzero": 130406
+        },
+        "sha256": "091911e7f9cec94e2d57526466b45e024e161dff95f9478ce35e21dd66574a33"
+      },
+      "25/1/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "3f1b707e3ef18dd7",
+          "rng_draws": [
+            444,
+            705,
+            730,
+            441
+          ],
+          "admitted": 279,
+          "reverse_admitted": 8,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 14151,
+          "rms": 3157.729633,
+          "nonzero": 130849
+        },
+        "sha256": "98225a0016ba6afa060f50a30ee4172f332f3a9e5819240510e6d858957ff296"
+      },
+      "25/2/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "061630fb66b59d92",
+          "rng_draws": [
+            24,
+            0,
+            0,
+            0
+          ],
+          "admitted": 8,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 5735,
+          "rms": 644.877272,
+          "nonzero": 49902
+        },
+        "sha256": "8a14b331891bfd72b633282d347064067f0de00313346eec4f2c782aa38371ef"
+      },
+      "25/2/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "f00c9ca92f844169",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 109,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 8610,
+          "rms": 811.606411,
+          "nonzero": 117988
+        },
+        "sha256": "63a2a10a556c19881c2e8d6a6f660503e3ce15d504969d29f6a274e08d816697"
+      },
+      "25/2/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "175edca50744f97d",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 236,
+          "reverse_admitted": 31,
+          "max_load_q16": 265216,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 9682,
+          "rms": 1209.54488,
+          "nonzero": 122088
+        },
+        "sha256": "673068abfdddc64b864cd82a754ed60ec1f354bc226492b33029845184756fe1"
+      },
+      "25/2/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "5353eeb7ac7ecfd0",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 99,
+          "reverse_admitted": 31,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 5896,
+          "rms": 795.958729,
+          "nonzero": 124162
+        },
+        "sha256": "a0ce0903745257e210140882cdf98309b2cfc2ca2f1cfc1029b062ca4058b64c"
+      },
+      "25/2/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "f2379d96a6888867",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 109,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 10261,
+          "rms": 1211.841082,
+          "nonzero": 128272
+        },
+        "sha256": "ea5757caa62c00f5dc24456e3e76c13b917e59c169b3916a7be611ab6d43fa97"
+      },
+      "25/2/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "c0982c2b4dc931f8",
+          "rng_draws": [
+            708,
+            735,
+            441,
+            441
+          ],
+          "admitted": 302,
+          "reverse_admitted": 11,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 17445,
+          "rms": 3772.577783,
+          "nonzero": 130905
+        },
+        "sha256": "bf80c6d32cd1043006e3429335c2be00239566e0b2cf215f66ab4ff7f6ff10f8"
+      },
+      "25/3/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "3e9577e42f971852",
+          "rng_draws": [
+            25,
+            0,
+            0,
+            0
+          ],
+          "admitted": 10,
+          "reverse_admitted": 1,
+          "max_load_q16": 258048,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 4175,
+          "rms": 406.761344,
+          "nonzero": 64916
+        },
+        "sha256": "db0c925d3394640a48be5c41007bbc0d64f6cedc50a312e997180cf82e9bc208"
+      },
+      "25/3/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "6e09bd3486666b06",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 87,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 4534,
+          "rms": 724.531465,
+          "nonzero": 130374
+        },
+        "sha256": "f9aff500e2833b29a9f6d474ebc410ba9ef42b29241db3b189593c27df545b65"
+      },
+      "25/3/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "2c73d7c958bf4511",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 287,
+          "reverse_admitted": 30,
+          "max_load_q16": 524288,
+          "max_active": 4,
+          "filter_changes": 0,
+          "peak": 9280,
+          "rms": 1142.69498,
+          "nonzero": 129638
+        },
+        "sha256": "ed7822435a4231ff8df8c522570ddfd7e562d5cd1b4b2bb8ddd7339c8b2d063f"
+      },
+      "25/3/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "aecec5e7df008940",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 71,
+          "reverse_admitted": 25,
+          "max_load_q16": 521216,
+          "max_active": 6,
+          "filter_changes": 0,
+          "peak": 3624,
+          "rms": 637.15573,
+          "nonzero": 130390
+        },
+        "sha256": "e7241c4650ef0cf31de92bb95b76b29d27be83d783ed254c92a2a1b6d5e31364"
+      },
+      "25/3/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "95f954aabdeb5e12",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 87,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 7,
+          "filter_changes": 970,
+          "peak": 13151,
+          "rms": 1949.363384,
+          "nonzero": 128800
+        },
+        "sha256": "2f4dd02aaeafb1ad51753eca004c7a4159fdcd0d57c19efc5f0dd45c531f700b"
+      },
+      "25/3/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "e06801ce51e07126",
+          "rng_draws": [
+            740,
+            441,
+            441,
+            702
+          ],
+          "admitted": 287,
+          "reverse_admitted": 10,
+          "max_load_q16": 524288,
+          "max_active": 7,
+          "filter_changes": 252,
+          "peak": 16471,
+          "rms": 3245.924552,
+          "nonzero": 130850
+        },
+        "sha256": "f0bb827e7b17194ec79d570b3c2b90180cb918e26f4388da53472b6eaff1212d"
+      },
+      "50/0/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "2c5155b45a290b24",
+          "rng_draws": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "admitted": 5,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 15872,
+          "rms": 1445.785087,
+          "nonzero": 59795
+        },
+        "sha256": "8bc05cc0aeb75fab71b28b4e63fc9059488dc1c79a6ef95c72cc6de5e940fb24"
+      },
+      "50/0/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "98eeeffcf5b85bfb",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 106,
+          "reverse_admitted": 2,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 10212,
+          "rms": 2061.032781,
+          "nonzero": 130727
+        },
+        "sha256": "63099e499a716dd98f0bbe4b7821ace75e56f24c44a2a2842a07b88e54f5cf95"
+      },
+      "50/0/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "854c1e7be0c5d08f",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 148,
+          "reverse_admitted": 18,
+          "max_load_q16": 201728,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 12167,
+          "rms": 2347.882029,
+          "nonzero": 130795
+        },
+        "sha256": "57c3ab9209159a305f8735d9c99b38431b8f16cadc13550cd2c5f4b60f5f693a"
+      },
+      "50/0/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "6f366801570567fe",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 84,
+          "reverse_admitted": 32,
+          "max_load_q16": 521472,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 9134,
+          "rms": 1854.592024,
+          "nonzero": 130719
+        },
+        "sha256": "6920e9618c3c394f39d24d6b8c4451e5a3a5f283fc92f356b5448998b76272a7"
+      },
+      "50/0/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "375c414251cd98cc",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 106,
+          "reverse_admitted": 2,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 14567,
+          "rms": 2712.654979,
+          "nonzero": 129933
+        },
+        "sha256": "9b5714c51fcd571b288f7e06aefff91531b23ae47e5a86cd2818253fe0a5cea9"
+      },
+      "50/0/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "aa03d2ab9d5aca5b",
+          "rng_draws": [
+            444,
+            441,
+            702,
+            725
+          ],
+          "admitted": 290,
+          "reverse_admitted": 8,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 17006,
+          "rms": 3087.57957,
+          "nonzero": 130725
+        },
+        "sha256": "eafa273f0faeac0f2f7f47267b765c5fa0729306149e8ae1119b7f1d05206576"
+      },
+      "50/1/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "f4e250f7e62d245f",
+          "rng_draws": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "admitted": 5,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 12235,
+          "rms": 1875.197196,
+          "nonzero": 101708
+        },
+        "sha256": "211c86564ffe78bdee1d8fdd796678bf37954a31e72a3b2ef33de701277d44be"
+      },
+      "50/1/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "87f2640d45aacf13",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 45,
+          "reverse_admitted": 3,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 7116,
+          "rms": 1471.946831,
+          "nonzero": 130482
+        },
+        "sha256": "e1609882d7fbc6b124034d2659daa76c7399046d3a11cb68544d29375efba493"
+      },
+      "50/1/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "40b3ca740741b847",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 148,
+          "reverse_admitted": 18,
+          "max_load_q16": 332288,
+          "max_active": 3,
+          "filter_changes": 0,
+          "peak": 13415,
+          "rms": 2572.517264,
+          "nonzero": 130906
+        },
+        "sha256": "776e11c33723634fc0cd11abd94b34ae539c69313b8e1688eb05695d67864507"
+      },
+      "50/1/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "5e597b1b54f1a88e",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 39,
+          "reverse_admitted": 14,
+          "max_load_q16": 521472,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 9107,
+          "rms": 1450.897483,
+          "nonzero": 130522
+        },
+        "sha256": "f5f2265bf02f1c0a01501e4af8b88b6eca3cbd6c4dc5c8144288e40e4ba94eca"
+      },
+      "50/1/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "3a9c150d6830933e",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 45,
+          "reverse_admitted": 3,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 17021,
+          "rms": 2262.241479,
+          "nonzero": 130418
+        },
+        "sha256": "bf118f280004de4f645194b95bf145dd5a7be2ba06ab45ddcc94564d909d10b7"
+      },
+      "50/1/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "f20b64ba72210fd9",
+          "rng_draws": [
+            444,
+            705,
+            730,
+            441
+          ],
+          "admitted": 278,
+          "reverse_admitted": 7,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 14518,
+          "rms": 3135.906588,
+          "nonzero": 130877
+        },
+        "sha256": "4adb7c3aded51e44342d325ab7eae60d2961fae4a39822b70037d261e05ff9c4"
+      },
+      "50/2/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "cafe318f8c036d4a",
+          "rng_draws": [
+            24,
+            0,
+            0,
+            0
+          ],
+          "admitted": 8,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 7066,
+          "rms": 771.791216,
+          "nonzero": 50116
+        },
+        "sha256": "70dd131ea3fb3476a8631d217203f03fbb0f17b247416ad3d6c72a929189058f"
+      },
+      "50/2/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "48c34c926cbb09be",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 109,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 4897,
+          "rms": 717.289441,
+          "nonzero": 112512
+        },
+        "sha256": "23ee96b7c89d697a0ec0516df9db3c0e33d53c1b54c90d557016983bc6fe9ff0"
+      },
+      "50/2/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "bdcf7a3b7ad3d994",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 236,
+          "reverse_admitted": 31,
+          "max_load_q16": 265216,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 15562,
+          "rms": 1229.242837,
+          "nonzero": 113050
+        },
+        "sha256": "a3e3b85ec03365cce7dbf30d5e32463b953e842eeb48b3bd499ce9fe03101054"
+      },
+      "50/2/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "e328a2d31f685c05",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 99,
+          "reverse_admitted": 31,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 5503,
+          "rms": 770.723141,
+          "nonzero": 120942
+        },
+        "sha256": "e3667b57d4acac61a9736e412c6bb67234487f0ee7f6d1a07706edb4ead2c988"
+      },
+      "50/2/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "6e98c1ece38aa0bb",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 109,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 9319,
+          "rms": 1224.221822,
+          "nonzero": 126614
+        },
+        "sha256": "4b525d03d244b35a0cfd5464af9444fbfcc16fb843b8f1ab247452a85301061d"
+      },
+      "50/2/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "7f84cdfa412c2de3",
+          "rng_draws": [
+            708,
+            735,
+            441,
+            441
+          ],
+          "admitted": 293,
+          "reverse_admitted": 11,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 17934,
+          "rms": 3809.98826,
+          "nonzero": 130863
+        },
+        "sha256": "c410215fc33ba981bcfc1eb3860411de83343b3006fb4dff84630b34e1214c96"
+      },
+      "50/3/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "ae360b519bac9696",
+          "rng_draws": [
+            25,
+            0,
+            0,
+            0
+          ],
+          "admitted": 10,
+          "reverse_admitted": 1,
+          "max_load_q16": 261632,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 4175,
+          "rms": 406.198048,
+          "nonzero": 64876
+        },
+        "sha256": "132ad92c9ddb4c55f2fd8180bf10bc99f6bf059808bdf7de86c9ef266a2818e7"
+      },
+      "50/3/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "764c7997fa07076f",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 86,
+          "reverse_admitted": 2,
+          "max_load_q16": 524288,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 4514,
+          "rms": 778.137352,
+          "nonzero": 130450
+        },
+        "sha256": "cc3e1f8386032129e49d2f250b5f9a3481613824919fc592a764b1b04fd406a7"
+      },
+      "50/3/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "8cf768609c88ec58",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 285,
+          "reverse_admitted": 30,
+          "max_load_q16": 524288,
+          "max_active": 4,
+          "filter_changes": 0,
+          "peak": 9273,
+          "rms": 1138.127031,
+          "nonzero": 129874
+        },
+        "sha256": "14836a2bcfdd76509f61efe25348c6129b14d2a8462e44c65fc0ed7a807b3c34"
+      },
+      "50/3/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "3765678fb8defa15",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 69,
+          "reverse_admitted": 20,
+          "max_load_q16": 522752,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 2901,
+          "rms": 630.927412,
+          "nonzero": 130454
+        },
+        "sha256": "ab62c884c6cc7fcbcbbdd9bfe6434c19e09067c241b03ade1fc14a3f167a5388"
+      },
+      "50/3/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "c2cd68e4cd251be5",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 86,
+          "reverse_admitted": 2,
+          "max_load_q16": 524288,
+          "max_active": 7,
+          "filter_changes": 970,
+          "peak": 15616,
+          "rms": 1861.844281,
+          "nonzero": 128814
+        },
+        "sha256": "a1fb301fcd6daf283319b4e32e2b7ea598b084ed31a1cd001efefb21a750e199"
+      },
+      "50/3/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "c5c773f852e90a8c",
+          "rng_draws": [
+            740,
+            441,
+            441,
+            702
+          ],
+          "admitted": 286,
+          "reverse_admitted": 8,
+          "max_load_q16": 524288,
+          "max_active": 7,
+          "filter_changes": 252,
+          "peak": 16922,
+          "rms": 3248.489748,
+          "nonzero": 130808
+        },
+        "sha256": "015e06ff7c2fe151ff1e76df3385c16d0d84c0c0222ad4be330f89bd483828fe"
+      },
+      "100/0/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "2c5155b45a290b24",
+          "rng_draws": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "admitted": 5,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 15890,
+          "rms": 1474.961883,
+          "nonzero": 60211
+        },
+        "sha256": "4bb3e84e74d54c55f7f9913ceca2825aa05293ad78b7fef5cb2d7649592ad524"
+      },
+      "100/0/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "98eeeffcf5b85bfb",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 106,
+          "reverse_admitted": 2,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 10735,
+          "rms": 2104.159271,
+          "nonzero": 130761
+        },
+        "sha256": "b8d35385376b31ec106299eb7446f229961bbecca335b76c20db7f0d2b556e68"
+      },
+      "100/0/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "854c1e7be0c5d08f",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 148,
+          "reverse_admitted": 18,
+          "max_load_q16": 201728,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 12544,
+          "rms": 2393.092246,
+          "nonzero": 130838
+        },
+        "sha256": "7b164ddbfd69369335a3b72571f825be9ebe8335ce7ec6549fa286166ba6dd44"
+      },
+      "100/0/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "6f366801570567fe",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 84,
+          "reverse_admitted": 32,
+          "max_load_q16": 521472,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 9508,
+          "rms": 1891.334432,
+          "nonzero": 130726
+        },
+        "sha256": "d29e64b441398bae7425395691c305ad68808ab7edb3b7d861c270abf7011c37"
+      },
+      "100/0/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "375c414251cd98cc",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 106,
+          "reverse_admitted": 2,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 15547,
+          "rms": 2764.925266,
+          "nonzero": 129958
+        },
+        "sha256": "48e4c403d1498f3059525293199aa1ab0015726482651206238de096d2a681bd"
+      },
+      "100/0/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "395c17162c9e6df7",
+          "rng_draws": [
+            444,
+            441,
+            702,
+            725
+          ],
+          "admitted": 285,
+          "reverse_admitted": 10,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 15952,
+          "rms": 3022.59386,
+          "nonzero": 130858
+        },
+        "sha256": "9c8dc491a02bad2d0e4125a3d6cc266a6c63c69a07fa4f44c9ccdf5514f3ae76"
+      },
+      "100/1/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "a661ed028721131c",
+          "rng_draws": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "admitted": 5,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 12235,
+          "rms": 1856.815475,
+          "nonzero": 102944
+        },
+        "sha256": "2b65ef445ae4288ae573b157641f2ba1f08825cde68f1f695412c8c11e2f42bf"
+      },
+      "100/1/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "f09612943eab0d3c",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 45,
+          "reverse_admitted": 3,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 6994,
+          "rms": 1421.47698,
+          "nonzero": 130402
+        },
+        "sha256": "00f0386b22b31da7d5ab0083d87da4e7275c6d423aab10f5416a3e223dd89dd3"
+      },
+      "100/1/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "20367411b640eb3c",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 148,
+          "reverse_admitted": 18,
+          "max_load_q16": 332288,
+          "max_active": 3,
+          "filter_changes": 0,
+          "peak": 14976,
+          "rms": 2463.538109,
+          "nonzero": 130918
+        },
+        "sha256": "d72cd48a5cd983565c3f3d524e5d0aae921fe2a2900f6213cae53af65167334a"
+      },
+      "100/1/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "7917476fbdeb7ea1",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 39,
+          "reverse_admitted": 14,
+          "max_load_q16": 521472,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 9683,
+          "rms": 1473.114045,
+          "nonzero": 130496
+        },
+        "sha256": "eca566a440359b05ae656f1bef6dd10a852a8824812e23196bdab018cb13d6cb"
+      },
+      "100/1/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "e98f5f9273e4d3ae",
+          "rng_draws": [
+            444,
+            0,
+            0,
+            0
+          ],
+          "admitted": 45,
+          "reverse_admitted": 3,
+          "max_load_q16": 524032,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 15829,
+          "rms": 2177.126321,
+          "nonzero": 130436
+        },
+        "sha256": "3cde25650921c206826cd3b726cab7111d2b37b935b5159829ebb86c622039cd"
+      },
+      "100/1/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "2201eba617a8b6e2",
+          "rng_draws": [
+            444,
+            705,
+            730,
+            441
+          ],
+          "admitted": 271,
+          "reverse_admitted": 7,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 13840,
+          "rms": 3163.370523,
+          "nonzero": 130862
+        },
+        "sha256": "9e1102aa44a0a45a81f9ecb54ef6abca624a2ea4c350e3a80604309236b6978a"
+      },
+      "100/2/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "d79c0e2230a92306",
+          "rng_draws": [
+            24,
+            0,
+            0,
+            0
+          ],
+          "admitted": 8,
+          "reverse_admitted": 1,
+          "max_load_q16": 130048,
+          "max_active": 1,
+          "filter_changes": 0,
+          "peak": 10230,
+          "rms": 778.492579,
+          "nonzero": 62626
+        },
+        "sha256": "f03b95b07c45a37d97ef2440d5333981b7e422f64b2035c5c3aac789c373cc7e"
+      },
+      "100/2/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "88f07a47b9e028fe",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 109,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 5860,
+          "rms": 758.573882,
+          "nonzero": 110734
+        },
+        "sha256": "a5772b73d6612108046f52a99f6decfea7173f3941c479065fddde1bbb4e9d62"
+      },
+      "100/2/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "80fda9b41d33b7cc",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 236,
+          "reverse_admitted": 31,
+          "max_load_q16": 265216,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 13222,
+          "rms": 1266.802888,
+          "nonzero": 120716
+        },
+        "sha256": "f4363d59dff6f09d5d64fe8a4ff30a46605563ba73a18f4d0e0fbd629314705a"
+      },
+      "100/2/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "48d77948c80e2d57",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 99,
+          "reverse_admitted": 31,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 0,
+          "peak": 6251,
+          "rms": 761.833347,
+          "nonzero": 117396
+        },
+        "sha256": "88c34b525d676defa859f64ba774a5993f93efbb7db761f62065963d538a1547"
+      },
+      "100/2/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "c63a04a6377b233b",
+          "rng_draws": [
+            708,
+            0,
+            0,
+            0
+          ],
+          "admitted": 109,
+          "reverse_admitted": 4,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 970,
+          "peak": 10525,
+          "rms": 1321.827231,
+          "nonzero": 124222
+        },
+        "sha256": "fcdd05383c9b98addc28c903ce47bcfd690729bf07bea83b2447cb1825413b92"
+      },
+      "100/2/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "b80d5d771475b7ab",
+          "rng_draws": [
+            708,
+            735,
+            441,
+            441
+          ],
+          "admitted": 285,
+          "reverse_admitted": 9,
+          "max_load_q16": 524288,
+          "max_active": 8,
+          "filter_changes": 252,
+          "peak": 16710,
+          "rms": 3661.078729,
+          "nonzero": 130891
+        },
+        "sha256": "c4c06f7bf773737b3a6f784c191e2b3717de92e4b94eb7b2eae9da2ec6f9fa2b"
+      },
+      "100/3/0": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "de16eabf9697bfa2",
+          "rng_draws": [
+            25,
+            0,
+            0,
+            0
+          ],
+          "admitted": 10,
+          "reverse_admitted": 1,
+          "max_load_q16": 261632,
+          "max_active": 2,
+          "filter_changes": 0,
+          "peak": 4175,
+          "rms": 406.969042,
+          "nonzero": 65002
+        },
+        "sha256": "9852a48042a8f9956df9ef8ebb77ef65e9946cf3b1a8d0752dbc7bad3bf3a558"
+      },
+      "100/3/1": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "fb8829cca6a6d458",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 73,
+          "reverse_admitted": 3,
+          "max_load_q16": 523776,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 4307,
+          "rms": 669.348835,
+          "nonzero": 130434
+        },
+        "sha256": "7b77f48a21377c607d043c2a72376c343b6e40d87d978acf6db9a7f606a45bbe"
+      },
+      "100/3/2": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "863989989ba7a01b",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 285,
+          "reverse_admitted": 29,
+          "max_load_q16": 524288,
+          "max_active": 4,
+          "filter_changes": 0,
+          "peak": 9359,
+          "rms": 1136.289855,
+          "nonzero": 130332
+        },
+        "sha256": "fdc797badc4ef8e8475a577eb20b11c9c8ff74b0321ac3964627d32a71c4613d"
+      },
+      "100/3/3": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "3cce2e54c2bffe12",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 69,
+          "reverse_admitted": 20,
+          "max_load_q16": 522752,
+          "max_active": 7,
+          "filter_changes": 0,
+          "peak": 3281,
+          "rms": 595.79242,
+          "nonzero": 130436
+        },
+        "sha256": "df0669d748603766db40a204e429b4eb8690d2fc23c35fbf274a889a456c0363"
+      },
+      "100/3/4": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "58becde8fde44fe0",
+          "rng_draws": [
+            740,
+            0,
+            0,
+            0
+          ],
+          "admitted": 73,
+          "reverse_admitted": 3,
+          "max_load_q16": 523776,
+          "max_active": 7,
+          "filter_changes": 970,
+          "peak": 8665,
+          "rms": 1100.983947,
+          "nonzero": 128830
+        },
+        "sha256": "5ac2d594c8859d7f1cda52a593f09212f66e7b94f04d9cf6b41d9110ca3e4189"
+      },
+      "100/3/5": {
+        "record": {
+          "short_silent": 306,
+          "state_fnv64": "546212a2ed57822a",
+          "rng_draws": [
+            740,
+            441,
+            441,
+            702
+          ],
+          "admitted": 273,
+          "reverse_admitted": 9,
+          "max_load_q16": 523776,
+          "max_active": 7,
+          "filter_changes": 252,
+          "peak": 17353,
+          "rms": 3190.88486,
+          "nonzero": 130797
+        },
+        "sha256": "60008efd4addd4521cefe8c66525b94534795adacd6d3ecdc47458bd51f1e5f7"
+      }
+    },
+    "default_off_tu": "IDENTICAL in both ordinary and FOUNDATION-enabled profiles",
+    "mmio": "PASS"
+  },
+  "a2_cpu2": {
+    "cases": {
+      "0-0-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-0-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-0-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-1-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-1-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-1-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-2-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-2-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-2-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-3-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-3-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "0-3-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-0-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-0-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-0-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-1-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-1-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-1-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-2-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-2-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-2-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-3-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-3-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "1-3-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-0-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-0-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-0-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-1-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-1-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-1-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-2-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-2-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-2-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-3-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-3-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "2-3-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-0-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-0-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-0-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-1-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-1-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-1-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-2-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-2-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-2-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-3-auto": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-3-rot": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n",
+      "3-3-5": "A2 CPU2 9c735bed0a722325 admitted=1 serial=1024\n"
+    },
+    "generated_source_sha256": "34a79a0e98d8d8d4dbe883b7ec113c1858e4e7bd609406e7236edb8ab766b4f2"
+  },
+  "native_stack_frames": {
+    "a42-on.su": [
+      "/workspace/work/grainstorm-alpha-a42-navigation/tests/../firmware/src/ui.c:437:12:page_visible\t8\tstatic",
+      "/workspace/work/grainstorm-alpha-a42-navigation/tests/../firmware/src/ui.c:1827:13:page_normalize\t16\tstatic",
+      "/workspace/work/grainstorm-alpha-a42-navigation/tests/../firmware/src/ui.c:792:13:open_family\t32\tstatic",
+      "/workspace/work/grainstorm-alpha-a42-navigation/tests/../firmware/src/ui_grainstorm_draw.c:47:13:g2_draw\t288\tdynamic,bounded",
+      "/workspace/work/grainstorm-alpha-a42-navigation/tests/../firmware/src/fx.c:1143:13:mix_block.constprop\t288\tdynamic,bounded",
+      "/workspace/work/grainstorm-alpha-a42-navigation/tests/../firmware/src/ui_input.c:941:13:edit_param\t128\tstatic",
+      "/workspace/work/grainstorm-alpha-a42-navigation/tests/../firmware/src/ui_input.c:1486:13:ui_input\t224\tstatic"
+    ],
+    "parent-on.su": [
+      "/workspace/work/grainstorm-alpha-a41-ui/tests/../firmware/src/ui.c:437:12:page_visible\t8\tstatic",
+      "/workspace/work/grainstorm-alpha-a41-ui/tests/../firmware/src/ui.c:1824:13:page_normalize\t16\tstatic",
+      "/workspace/work/grainstorm-alpha-a41-ui/tests/../firmware/src/ui.c:789:13:open_family\t32\tstatic",
+      "/workspace/work/grainstorm-alpha-a41-ui/tests/../firmware/src/ui_grainstorm_draw.c:47:13:g2_draw\t288\tdynamic,bounded",
+      "/workspace/work/grainstorm-alpha-a41-ui/tests/../firmware/src/fx.c:1143:13:mix_block.constprop\t288\tdynamic,bounded",
+      "/workspace/work/grainstorm-alpha-a41-ui/tests/../firmware/src/ui_input.c:941:13:edit_param\t128\tstatic",
+      "/workspace/work/grainstorm-alpha-a41-ui/tests/../firmware/src/ui_input.c:1477:13:ui_input\t224\tstatic"
+    ]
+  },
+  "source_sha256": {
+    "firmware/src/ui.c": "bd49210b58c401d827a8256b567484affb7519853f0b4b152c9fe0c42e3e8226",
+    "firmware/src/ui_draw.c": "665e98b65154039d1fb94b8226e4975ebd2f01560de8984cc4a9b459eb49e761",
+    "firmware/src/ui_grainstorm.c": "9fe6136a69e8235b7900609f28f672e926c9d8891c5db573d17089f020e2cced",
+    "firmware/src/ui_grainstorm_draw.c": "174f95a0d5c1d31a48bbe9afa6d6649b94e08c799525610492592c03d4575e83",
+    "firmware/src/ui_input.c": "714f45d38fc200c9ec330be76c5f2f35b5e7aeefba3b53a84c1cc40523c2276c",
+    "tests/grainstorm_a42_test.c": "a4ac0e0f2cb2eb510ffb55b0ef4ce155783abdaa07fa2f6de9fd92b04773357e",
+    "tests/grainstorm_a42_editor_test.c": "22a217ad7d249a1dd84adb87b3615d6b604d5bd117923d32f1b8be555e167ca4",
+    "tests/run_grainstorm_a42.py": "4a9d1c630ece06be5b27355536cb3921268b0efe7422f9b400fbfe405c6688dc"
+  },
+  "unchanged_contract_sources": {
+    "firmware/src/params.c": "c8743410096703baf1d016a497f1f7abf54997137bfcfb6ba1368fc3b990b4d1",
+    "firmware/src/core.h": "b0804ef0e90312fb3602d68f694963d89fb3ba99ed54dcbf4468df2bb86aac7a",
+    "firmware/src/grainstorm_mailbox.h": "ec519ef32b016a1007c0f89ca1445a9dba7cf7bd913490a130af4341cfffc689",
+    "firmware/src/grainstorm_control.h": "2a1c750f5ae74b41feb1ace8ca4f9b0c1a55196bffda93c8c8adc162c698f5bc",
+    "firmware/src/grainstorm_alpha.h": "cc5c0c82caa6b379afdd4a374dcf81c670b9ca60db46f20671f842b72e961145",
+    "firmware/src/fx.c": "0f16b1a345007189c5a889db00f08c5b6ca5dab5056db01566fd1c79d899243f",
+    "firmware/src/seq.c": "cd9f21f877c67ca4f52f074053ae87a69731df8aa072dd4d9abd686f9ee3c0fb",
+    "firmware/src/midi_control.c": "d9d72158c0fa9dae19809ae544e28bbee8ad867f6d52aca051cadfa403b3d4a4",
+    "firmware/src/midi_clock.c": "eba08c2ba0da3a690f8756f200d49464badf001474f8c9af4c4585d17bb7bc15",
+    "firmware/src/midi_learn.c": "8986975a690e5331b0f6ea13367053f70d2c761efe0892aa14b6fb449c832dfd",
+    "firmware/src/motion.c": "0f2a202b77b0294788b41c534c071d6e3bb8b074abb2393abb9173db3ad22011",
+    "firmware/src/voice.c": "bede2910ba3ed123d261f8dba24d9de47fa00ba74a1f632c12105709a5f4afa6",
+    "firmware/src/eng_grain.c": "e2f2ce4147847446ef10754a3761bfd85c8b14193b5a1a89c7a8f6b89a7fd1e7",
+    "firmware/src/mod.c": "4365afb418ef82eb6ba286187c0bc076ff51593265dc7edd978de8b7342b57c3",
+    "firmware/src/project.c": "855fff3d3b05ded4fc89b0673aed67068ce0735ec28e658f78abe35359bca364",
+    "firmware/src/upreset.c": "efe55cfce587df3e11851956457d5228f4a05958073ab8c816040a7bc1cb3932",
+    "firmware/src/ownership_lifecycle.h": "0c58282e27cdc2451ec5c02616c3ffee317a5e7815470092d17fba233de1ff82",
+    "firmware/src/owned_release.h": "09ef99612d21bde3ef8022b22e8a5ac68591c65e2be8eceb29ab6c99ebfc2bce",
+    "firmware/src/editor.c": "b672537a1d9ba5ea4c92985a16f4db0c2524680a3851355ff4d17eca16e431f2",
+    "firmware/src/editor_stable.c": "01511d8abf68782e1b5c1d4bfa9f8c43415d226cbb1734630d2341852106064a",
+    "tools/build.py": "bbbdbc8e8755be6edc3209947704a54732adb8ba8c40c6ab19bc111dec690db6",
+    "build.sh": "abd7d97f65e2fb63a33d485263770127dadaa374cdb81ff8963ef660ebec2c5b",
+    "build_coffee_grains.sh": "117e7a284212e20b45d208d82ae0c3eed933eda9e029f516a44e2079b17abfa8",
+    "web/editor.html": "17440fbb9e0f9ab56a4c6d12395d8901e60af0b4852446b81892323f454d49e4"
+  },
+  "native_arp_audit_extra": [
+    "000000000010a740 0000000000000010 b midi_arp_grid",
+    "000000000010af60 0000000000000040 b held_dt",
+    "000000000010afa0 0000000000000040 b held_key",
+    "00000000000d0ca0 0000000000000078 d N_AMODE",
+    "000000000002ce0c 0000000000000081 t arp_chord_off",
+    "000000000002ce8d 000000000000008f t arp_off",
+    "000000000002f1c0 0000000000000161 t arp_step",
+    "000000000002ec49 0000000000000577 t arp_fire"
+  ],
+  "native_arp_four_out_of_line_bytes": 2024,
+  "png_captures": {
+    "docs/grainstorm-alpha-a42-captures/legacy-info.png": "c5bf69b2cc287159489ed8196c9625ac27f352085fd2a2fc126b867c2534c66b",
+    "docs/grainstorm-alpha-a42-captures/legacy-blocked.png": "f8ef2c3a40a16f62ebcb5bd15018cfda21189c1dd1574a08dc90df3e19ed1760",
+    "docs/grainstorm-alpha-a42-captures/idle-ready.png": "f34549b50491dadb32d6c0926411e9bd38b4d3c109eebb2c85fdb08bd4be5581"
+  },
+  "headers": {
+    "felucca_fm6.h": "d1859b8194443ecbe099505909d6ea4db866d919100c81d738bb06d56004f791",
+    "felucca_tables.h": "a975289289c52b9f9fd2ff985a147b199f8a3afa9fb416e95f99cb83131993cb",
+    "felucca_samples.h": "d11d8b94409b3403a9d315063458e9cd83843a9c9c5f5776302043d7db228829",
+    "ui_palettes.h": "3ab9b774ff6e5582470e5f11af467d9b3d4b2861a70a26f25bcdc2ca8f3c22fa",
+    "ui_keycaps.h": "ed629fcccd0b84da40f46b23989ebbb838858eee06ecbf872c183be5244d82b8",
+    "ui_icons.h": "85947fe4a0307f806613870ad117c1fe4d4c7256786843ea88d14d104c7687aa",
+    "ui_fonts.h": "ed8e12f573182d37c31f7bd87c67d505226ebf481123ada1da338b8d0b5375c1"
+  },
+  "limitations": [
+    "No target ELF/toolchain: no measured target delta, flash fit or timing claim.",
+    "Historical24 golden sample-header mismatch remains inherited; no golden rewrite.",
+    "Whole legacy DSP sanitizer runs retain existing numeric exclusions; UI-only strict gate has none.",
+    "Editor and learned MIDI may deliberately re-enable legacy ARP/HOLD; no silent clearing/unlearning."
+  ],
+  "raw_evidence": {
+    "archive": "/workspace/artifacts/grainstorm-alpha-a42-navigation/host-evidence.tar.gz",
+    "sha256": "2d5a6aae7e3c86d0067fe01baf62c3791f2c0a9013786988f377ed7f1fcf1ff0"
+  }
+}

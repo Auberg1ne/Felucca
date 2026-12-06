@@ -1787,6 +1787,7 @@ static void ui_draw_page(uint32_t counting)
 #endif
 
 #if FELUCCA_GRAINSTORM_ALPHA
+    page_normalize(); /* hidden legacy pages cannot escape via stale/direct page selection */
     if(!ui.home&&g2_page(cur_page())){
         g2_draw();
         draw_head(); /* retain transport, tempo, selected track and safety messages */

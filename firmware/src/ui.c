@@ -436,6 +436,9 @@ static uint32_t layer_btn(void);
  * track's (its patch's operators, ui_fm6op.c) */
 static int page_visible(uint32_t i)
 {
+#if FELUCCA_GRAINSTORM_ALPHA
+    if(PAGES[i].fam==FAM_ARP && (PAGES[i].id[0]==P_AMODE || PAGES[i].id[0]==P_ASWING))return 0;
+#endif
     if(FELUCCA_GRAIN_ONLY) {
         if(PAGES[i].fam==FAM_SCL)return 0;
         if(PAGES[i].fam==FAM_LFO && PAGES[i].graph!=GR_MOD)return lfo_grid_page(&PAGES[i]);
@@ -1823,6 +1826,11 @@ static uint32_t preset_visible(uint32_t cur, uint32_t total, uint32_t row)
 /* Recover hidden shipping pages before either input or rendering can use them. */
 static void page_normalize(void)
 {
+#if FELUCCA_GRAINSTORM_ALPHA
+    if(!ui.home && ui.page<NPAGES && PAGES[ui.page].fam==FAM_ARP && !page_visible(ui.page)){
+        ui.page=(uint8_t)page_first(FAM_ARP);ui.fam_last[FAM_ARP]=ui.page;page_entered();ui.force=1;return;
+    }
+#endif
     if(!FELUCCA_GRAIN_ONLY || ui.home || ui.page>=NPAGES || page_visible(ui.page))return;
     uint32_t family=page_family(cur_page());
     ui.page=(uint8_t)page_first(family==FAM_ENV?FAM_ENV:family==FAM_LFO?FAM_LFO:family==FAM_SCL?FAM_SCL:FAM_EDIT);

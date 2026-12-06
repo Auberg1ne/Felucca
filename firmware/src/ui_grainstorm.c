@@ -36,7 +36,14 @@ static unsigned g2_status_code(uint32_t now)
 {return !g2_ui.available?6:now-g2_ui.view.ms>1000u?7:g2_ui.view.state<=GA_FAULT?g2_ui.view.state:8;}
 static const char*g2_status_name(unsigned code)
 {return code==6?"WAIT":code==7?"STALE":g2_state_name(code);}
-/* Engineering readout only; performance pages use the graphical renderer. */
+/* Initial foreground defaults intentionally have no boot command. */
+static int g2_initial_ready(void)
+{return g2_status_code(fm1_ms)==GA_IDLE && g2_ui.view.owner==OW_OFF && !g2_ui.view.config.duration &&
+ !g2_ui.dirty && !g2_ui.play && !g2_mailbox.ready && g2_mailbox.stop_req==g2_mailbox.stop_ack;}
+/* A read-only warning scan, never a mutation or an activation exception. */
+static unsigned g2_legacy_mask(void)
+{unsigned mask=0;for(unsigned t=0;t<NTRK;t++)if(trk[t].p[P_AMODE]||trk[t].p[P_AHOLD])mask|=1u<<t;return mask;}
+/* Engineering readout plus explicit, off-only legacy ARP recovery. */
 static void g2_line(const page_t*p,unsigned row,uint32_t now,char*l,char*v)
 {
  l[0]=v[0]=0;const ga_config_t*c=&g2_ui.desired;
@@ -45,15 +52,15 @@ static void g2_line(const page_t*p,unsigned row,uint32_t now,char*l,char*v)
  if(row==2){
   str_cpy(l,"COMMAND",24);str_cpy(v,g2_mailbox.stop_req!=g2_mailbox.stop_ack?"STOP PENDING":g2_ui.play?"PLAY PENDING":g2_mailbox.ready?"UPDATE SENT":"ACK / NO CMD",24);return;
  }
- if(row==3){str_cpy(l,"CONFIG",24);str_cpy(v,g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!g2_mailbox.ready&&g2_config_equal(c,&g2_ui.view.config)?"APPLIED":"EDIT PENDING",24);return;}
+ if(row==3){str_cpy(l,"CONFIG",24);str_cpy(v,g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!g2_mailbox.ready&&g2_config_equal(c,&g2_ui.view.config)?"APPLIED":g2_initial_ready()?"CONFIG ON PLAY":"EDIT PENDING",24);return;}
  if(row==4){str_cpy(l,"AGE ms",24);if(g2_ui.available)g2_number(v,now-g2_ui.view.ms);else str_cpy(v,"N/A",24);return;}
  if(row==5){str_cpy(l,"ATTEMPTS",24);if(g2_ui.available)g2_number(v,g2_ui.view.attempts);else str_cpy(v,"N/A",24);}
  if(row==6){str_cpy(l,"ACCEPTED",24);if(g2_ui.available)g2_number(v,g2_ui.view.accepted);else str_cpy(v,"N/A",24);}
  if(row==7){str_cpy(l,"SNAPSHOT",24);if(g2_ui.available)g2_number(v,g2_ui.view.serial);else str_cpy(v,"N/A",24);}
  if(row==8){str_cpy(l,"OWNER STATE",24);str_cpy(v,!g2_ui.available?"N/A":g2_ui.view.owner==OW_OFF?"OFF":g2_ui.view.owner==OW_OWNED?"OWNED":g2_ui.view.owner==OW_DRAIN?"DRAIN":"INVALID",24);}
- if(row==9){str_cpy(l,"PLAY NEEDS",24);str_cpy(v,"QUIET / NO KEYS",24);}
- if(row==10){str_cpy(l,"RESTRICTIONS",24);str_cpy(v,"ALL GRAIN / ARP OFF",24);}
- if(row==11){str_cpy(l,"VOICE MODES",24);str_cpy(v,"STOP BEFORE CHANGE",24);}
+ if(row==9){str_cpy(l,"K1 LEFT: ARP",24);str_cpy(v,N_AMODE[clamp(TSEL->p[P_AMODE],0,NELEM(N_AMODE)-1)],24);}
+ if(row==10){str_cpy(l,"K2 LEFT: HOLD",24);str_cpy(v,TSEL->p[P_AHOLD]?"ON":"OFF",24);}
+ if(row==11){str_cpy(l,"ARP TRACKS",24);unsigned mask=g2_legacy_mask();for(unsigned t=0;t<4;t++)v[t]=(mask>>t&1)?(char)('1'+t):'-';v[4]=0;}
  if(row==12){str_cpy(l,"FAULTS",24);if(g2_ui.available)g2_number(v,g2_ui.view.failures);else str_cpy(v,"N/A",24);}
 }
 #endif

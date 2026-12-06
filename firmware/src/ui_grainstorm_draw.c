@@ -49,16 +49,18 @@ static void g2_draw(void)
  const page_t*p=cur_page();g2_init(&g2_ui);unsigned state=g2_status_code(fm1_ms);
  char l[24],v[24];g2_line(p,2,fm1_ms,l,v);unsigned command=g2_mailbox.stop_req!=g2_mailbox.stop_ack?3:g2_ui.play?2:g2_mailbox.ready?1:0;
  unsigned applied=g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!g2_mailbox.ready&&g2_config_equal(&g2_ui.desired,&g2_ui.view.config);
+ if(g2_initial_ready())applied=2;
+ unsigned legacy=g2_legacy_mask(),shown=applied|(legacy<<2);
  int info=p->graph==GR_STORM_INFO;uint32_t age=g2_ui.available?(fm1_ms-g2_ui.view.ms)/100u:0;
- if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==applied&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&(!info||(g2_graph.serial==g2_ui.view.serial&&g2_graph.age==age)))return;
- g2_graph.config=g2_ui.desired;g2_graph.page=p->graph;g2_graph.state=state;g2_graph.command=command;g2_graph.applied=applied;g2_graph.serial=g2_ui.view.serial;g2_graph.age=age;g2_graph.valid=1;
+ if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&(!info||(g2_graph.serial==g2_ui.view.serial&&g2_graph.age==age)))return;
+ g2_graph.config=g2_ui.desired;g2_graph.page=p->graph;g2_graph.state=state;g2_graph.command=command;g2_graph.applied=shown;g2_graph.serial=g2_ui.view.serial;g2_graph.age=age;g2_graph.valid=1;
  cv_oy=cv_scroll=cv_flip=0;
  /* Every region is fully composed before one blit, including gaps and corners. */
  for(unsigned pass=0;pass<2;pass++){
   cv_begin(240,pass?92:124,T_BG);
   if(info){
    for(unsigned row=pass?8:0;row<(pass?14:8);row++){
-    if(row==13){str_cpy(l,"READ ONLY",24);str_cpy(v,"SELECT: PAGE",24);}else g2_line(p,row,fm1_ms,l,v);
+    if(row==13){str_cpy(l,"OFF ONLY",24);str_cpy(v,"TURN K1/K2 LEFT",24);}else g2_line(p,row,fm1_ms,l,v);
     int y=pass?(int)(row-8)*15:(int)row*15;
     cv_text(8,y,&AF_S,l,T_TEXT);cv_text_r(232,y,&AF_S,v,T_THEME,T_BG);
    }
@@ -74,7 +76,7 @@ static void g2_draw(void)
    cv_rrect(88,44,64,33,-7,T_SURF,T_BG);
    for(unsigned t=0;t<7;t++)cv_rrect(96+(t*11%44),49+(t*7%17),5,3,-1,T_THEME,T_SURF);
   }else{
-   cv_text_in(0,0,240,&AF_S,command?v:applied?"CONFIG APPLIED":"EDIT PENDING",T_MID,T_BG);g2_controls(p);
+   cv_text_in(0,0,240,&AF_S,command?v:legacy?"ARP ON: INFO TO CLEAR":applied==2?"CONFIG ON PLAY":applied?"CONFIG APPLIED":"EDIT PENDING",T_MID,T_BG);g2_controls(p);
   }
   cv_blit(0,pass?148:24);
  }
