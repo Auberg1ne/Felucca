@@ -5,7 +5,7 @@ static g2_mailbox_t g2_mailbox;
 static g2_foreground_t g2_ui;
 static uint32_t g2_serial;
 #if FELUCCA_GRAINSTORM_HOLD
-/* Controlled development caller only; no hardware/editor control is bound. */
+/* Single foreground producer; publication is never activation confirmation. */
 static int gh_request_on(void){return gh_send_on(&gh_mail,g2_mailbox.stop_req,g2_mailbox.stop_ack);}
 static void gh_request_off(void){gh_send_off(&gh_mail);}
 #endif
@@ -19,7 +19,14 @@ static void g2_publish(void)
 {
  if(g2_mailbox.request!=1||g2_mailbox.status_ready)return;
  ga_count(&g2_serial);
- g2_status_t s={ga.config,ga.state,ow_state.state,ga.failures,ga.attempts,ga.accepted,fm1_ms,g2_serial,g2_mailbox.stop_ack};
+ g2_status_t s={ga.config,ga.state,ow_state.state,ga.failures,ga.attempts,ga.accepted,fm1_ms,g2_serial,g2_mailbox.stop_ack
+#if FELUCCA_GRAINSTORM_HOLD
+ ,0
+#endif
+ };
+#if FELUCCA_GRAINSTORM_HOLD
+ s.hold=gh.enabled|((uint32_t)gh.valid<<1)|(gh_mail.result<<5)|(gh_mail.ready<<8)|((uint32_t)(gh_mail.off_req!=gh_mail.off_ack)<<9);
+#endif
  g2_status_publish(&g2_mailbox,&s);
 }
 #endif

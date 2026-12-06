@@ -2,9 +2,31 @@
 #if FELUCCA_GRAINSTORM_ALPHA
 static int g2_page(const page_t*p)
 {return p->graph>=GR_STORM&&p->graph<=GR_STORM_INFO;}
+#if FELUCCA_GRAINSTORM_HOLD
+/* Explicit gestures only: BUSY is displayed, never queued or retried. */
+static void g2_hold_edit(int32_t steps)
+{
+ unsigned notice=steps>0?1:2;
+ if(g2_ui.hold_notice==notice&&g2_ui.hold_wait)return;
+ if(steps>0&&!gh_request_on()){g2_ui.hold_notice=3;g2_ui.hold_wait=2;return;}
+ if(steps<0)gh_request_off();
+ g2_ui.hold_notice=(uint8_t)notice;g2_ui.hold_wait=2;
+}
+#endif
 static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
 {
+#if FELUCCA_GRAINSTORM_HOLD
+ g2_init(&g2_ui);if(!steps||slot>3)return;
+ if(p->graph==GR_STORM_INFO){
+#if FELUCCA_GRAINSTORM_HOLD
+  if(slot==2)g2_hold_edit(steps);
+#endif
+  return;
+ }
+ steps=clamp(steps,-4000,4000);
+#else
  g2_init(&g2_ui);if(!steps||slot>3||p->graph==GR_STORM_INFO)return;steps=clamp(steps,-4000,4000);
+#endif
  ga_config_t*c=&g2_ui.desired;
  if(p->graph==GR_STORM){
   if(slot==0){if(steps>0)g2_play(&g2_ui);else g2_stop(&g2_mailbox,&g2_ui);return;}
@@ -36,6 +58,29 @@ static unsigned g2_status_code(uint32_t now)
 {return !g2_ui.available?6:now-g2_ui.view.ms>1000u?7:g2_ui.view.state<=GA_FAULT?g2_ui.view.state:8;}
 static const char*g2_status_name(unsigned code)
 {return code==6?"WAIT":code==7?"STALE":g2_state_name(code);}
+#if FELUCCA_GRAINSTORM_HOLD
+/* Foreground snapshot and foreground-local command notices only. */
+static unsigned g2_hold_value(uint32_t h)
+{if(!(h&1u))return 0;unsigned n=(h>>1)&15u;n=(n&5u)+((n>>1)&5u);return 1+(n&3u)+(n>>2);}
+static unsigned g2_hold_code(void)
+{
+ unsigned state=g2_status_code(fm1_ms);if(state>=6)return state==6?6:7;
+ if(g2_ui.hold_notice)return g2_ui.hold_notice+7;
+ uint32_t h=g2_ui.view.hold;
+ if(h&512u)return 9;
+ if(h&256u)return 8;
+ unsigned result=(h>>5)&7u;
+ if(result==GH_BLOCKED)return 11;
+ if(result==GH_STALE)return 7;
+ if(result==GH_EXHAUSTED)return 12;
+ return g2_hold_value(h);
+}
+static void g2_hold_text(unsigned code,char*v)
+{
+ const char*s=code==0?"HOLD OFF":code<=5?"HOLD 0/4":code==6?"HOLD WAIT":code==7?"HOLD STALE":code==8?"HOLD ON...":code==9?"HOLD OFF...":code==10?"HOLD BUSY":code==11?"HOLD REFUSED":"HOLD LIMIT";
+ str_cpy(v,s,24);if(code>=1&&code<=5)v[5]=(char)('0'+code-1);
+}
+#endif
 /* Initial foreground defaults intentionally have no boot command. */
 static int g2_initial_ready(void)
 {return g2_status_code(fm1_ms)==GA_IDLE && g2_ui.view.owner==OW_OFF && !g2_ui.view.config.duration &&
@@ -53,13 +98,23 @@ static void g2_line(const page_t*p,unsigned row,uint32_t now,char*l,char*v)
   str_cpy(l,"COMMAND",24);str_cpy(v,g2_mailbox.stop_req!=g2_mailbox.stop_ack?"STOP PENDING":g2_ui.play?"PLAY PENDING":g2_mailbox.ready?"UPDATE SENT":"ACK / NO CMD",24);return;
  }
  if(row==3){str_cpy(l,"CONFIG",24);str_cpy(v,g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!g2_mailbox.ready&&g2_config_equal(c,&g2_ui.view.config)?"APPLIED":g2_initial_ready()?"CONFIG ON PLAY":"EDIT PENDING",24);return;}
+ #if FELUCCA_GRAINSTORM_HOLD
+ if(row==4){str_cpy(l,"K3 L OFF / R ON",24);str_cpy(v,"K4 --",24);return;}
+ if(row==7){str_cpy(l,"STORM HOLD",24);unsigned state=g2_status_code(now);g2_hold_text(state>=6?(state==6?6:7):g2_hold_value(g2_ui.view.hold),v);return;}
+#endif
  if(row==4){str_cpy(l,"AGE ms",24);if(g2_ui.available)g2_number(v,now-g2_ui.view.ms);else str_cpy(v,"N/A",24);return;}
  if(row==5){str_cpy(l,"ATTEMPTS",24);if(g2_ui.available)g2_number(v,g2_ui.view.attempts);else str_cpy(v,"N/A",24);}
  if(row==6){str_cpy(l,"ACCEPTED",24);if(g2_ui.available)g2_number(v,g2_ui.view.accepted);else str_cpy(v,"N/A",24);}
  if(row==7){str_cpy(l,"SNAPSHOT",24);if(g2_ui.available)g2_number(v,g2_ui.view.serial);else str_cpy(v,"N/A",24);}
  if(row==8){str_cpy(l,"OWNER STATE",24);str_cpy(v,!g2_ui.available?"N/A":g2_ui.view.owner==OW_OFF?"OFF":g2_ui.view.owner==OW_OWNED?"OWNED":g2_ui.view.owner==OW_DRAIN?"DRAIN":"INVALID",24);}
  if(row==9){str_cpy(l,"K1 LEFT: ARP",24);str_cpy(v,N_AMODE[clamp(TSEL->p[P_AMODE],0,NELEM(N_AMODE)-1)],24);}
- if(row==10){str_cpy(l,"K2 LEFT: HOLD",24);str_cpy(v,TSEL->p[P_AHOLD]?"ON":"OFF",24);}
+ if(row==10){
+#if FELUCCA_GRAINSTORM_HOLD
+ str_cpy(l,"K2: ARP HOLD",24);
+#else
+ str_cpy(l,"K2 LEFT: HOLD",24);
+#endif
+ str_cpy(v,TSEL->p[P_AHOLD]?"ON":"OFF",24);}
  if(row==11){str_cpy(l,"ARP TRACKS",24);unsigned mask=g2_legacy_mask();for(unsigned t=0;t<4;t++)v[t]=(mask>>t&1)?(char)('1'+t):'-';v[4]=0;}
  if(row==12){str_cpy(l,"FAULTS",24);if(g2_ui.available)g2_number(v,g2_ui.view.failures);else str_cpy(v,"N/A",24);}
 }

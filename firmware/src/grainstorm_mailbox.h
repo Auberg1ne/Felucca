@@ -10,7 +10,11 @@ typedef volatile uint32_t g2_flag_t;
 #endif
 #define G2_BARRIER() __asm__ volatile("" ::: "memory")
 typedef struct {ga_config_t config;uint32_t play,epoch;} g2_packet_t;
-typedef struct {ga_config_t config;uint32_t state,owner,failures,attempts,accepted,ms,serial,stop_ack;} g2_status_t;
+typedef struct {ga_config_t config;uint32_t state,owner,failures,attempts,accepted,ms,serial,stop_ack;
+#if FELUCCA_GRAINSTORM_HOLD
+ uint32_t hold; /* coherent C0 values: enabled, seed mask, result, pending */
+#endif
+} g2_status_t;
 typedef struct {
  g2_flag_t ready,stop_req,stop_ack,request,status_ready;
  g2_packet_t packet;g2_status_t status;
@@ -19,6 +23,9 @@ typedef struct {
  ga_config_t desired;g2_status_t view;
  uint32_t available,poll_ms,started,initialized;
  uint8_t dirty,play;
+#if FELUCCA_GRAINSTORM_HOLD
+ uint8_t hold_notice,hold_wait;
+#endif
 } g2_foreground_t;
 enum {G2_NONE,G2_CONFIG,G2_PLAY,G2_STOP};
 static void g2_init(g2_foreground_t*u)
@@ -63,6 +70,11 @@ static void g2_poll(g2_mailbox_t*m,g2_foreground_t*u,uint32_t now)
   u->started=1;u->poll_ms=now;
   if(m->status_ready==1){
    G2_BARRIER();u->view=m->status;G2_BARRIER();m->status_ready=0;u->available=1;
+#if FELUCCA_GRAINSTORM_HOLD
+   /* At most one packet predates a new action. The next request/publication
+    * necessarily crosses the serialized consumer after that action. No retry. */
+   if(u->hold_wait && !--u->hold_wait)u->hold_notice=0;
+#endif
   }
   if(!m->request&&!m->status_ready){G2_BARRIER();m->request=1;}
  }
