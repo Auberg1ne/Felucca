@@ -4,7 +4,11 @@
 _Static_assert(NTRK==4 && CTL==32 && NVOICE==8,"A1 qualified bounds");
 enum {GA_IDLE,GA_STARTING,GA_PLAYING,GA_DRAINING,GA_BLOCKED,GA_FAULT};
 enum {GA_ACCEPT,GA_SKIP_PROB,GA_SKIP_MASK,GA_SKIP_RATE,GA_SKIP_FULL,GA_SKIP_ALLOC,GA_SKIP_STATE,GA_REASONS};
-typedef struct {uint32_t duration;uint8_t mask,energy,target[4],link[4];} ga_config_t;
+typedef struct {uint32_t duration;uint8_t mask,energy,target[4],link[4];
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ uint8_t relation[4];int8_t interval[4];
+#endif
+} ga_config_t;
 typedef struct {uint64_t ticket;uint32_t due;} ga_note_t;
 static struct {
  ga_config_t config;
@@ -15,6 +19,7 @@ static struct {
 #ifndef GA_MILLIS
 #define GA_MILLIS() fm1_ms
 #endif
+#include "grainstorm_counterpoint.h"
 #include "grainstorm_hold.h"
 /* Reproduction sink only: synchronous C0 values, never an acoustic decision. */
 #ifndef GA_TRACE
@@ -29,6 +34,9 @@ static int ga_configure(const ga_config_t*c)
 {
  if(!c||c->mask&~15u||c->energy>127||c->duration<CTL||c->duration>4u*FS)return 0;
  for(unsigned t=0;t<4;t++)if(c->target[t]>3||c->link[t]>127)return 0;
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ if(!gcp_configure(c))return 0;
+#endif
 #if FELUCCA_GRAINSTORM_HOLD
  gh_mask(c->mask);
 #endif
@@ -38,10 +46,18 @@ static int ga_seed(uint32_t seed)
 {if(ga.state!=GA_IDLE||ga.command||!seed)return 0;ga.rng=seed;ga.event_rng=seed^UINT32_C(0xa511e9b3);if(!ga.event_rng)ga.event_rng=1;return 1;}
 static void ga_play(void)
 {
- if(!ga.config.duration){ga_config_t c={FS/4u,15,64,{1,2,3,0},{64,64,64,64}};ga_configure(&c);}
+ if(!ga.config.duration){ga_config_t c={FS/4u,15,64,{1,2,3,0},{64,64,64,64}
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ ,{0},{7,7,7,7}
+#endif
+ };ga_configure(&c);}
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ if(ga.command!=2){gcp_clear();ga.command=1;}
+#else
  if(ga.command!=2)ga.command=1;
+#endif
 }
-static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();}
+static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();GCP_CLEAR();}
 static uint32_t ga_random(void)
 {uint32_t x=ga.rng?ga.rng:UINT32_C(0x71a1b37d);x^=x<<13;x^=x>>17;x^=x<<5;return ga.rng=x;}
 static unsigned ga_request(uint64_t ticket)
@@ -155,7 +171,7 @@ static void ga_live(uint64_t ticket)
 #endif
  uint32_t random=ga_random();unsigned energy=((random>>24)*127u)>>8,link=(((random>>16)&255u)*127u)>>8;
  if(energy>=ga.config.energy||link>=ga.config.link[src]){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
- ga_admit(ti,pitch,trk[src].m_vel?trk[src].m_vel:96);
+ GCP_ADMIT(src,ti,pitch,trk[src].m_vel?trk[src].m_vel:96);
 }
 /* Reliable invalidation can leave a logical ticket after its acoustic group
  * has gone (engine reset/steal). Retire only our fully lost, unbound request;
@@ -209,6 +225,9 @@ static void ga_end_events(void){
 }
 static void ga_after(void)
 {
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ if(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED||!ow_configuration(1))gcp_clear();
+#endif
  ga.window=0;
  if(ga.state==GA_STARTING&&!ow_state.command)ga.state=ow_state.state==OW_OWNED?GA_PLAYING:GA_BLOCKED;
  if(ga.state==GA_PLAYING&&ow_state.state!=OW_OWNED)ga.state=GA_DRAINING;

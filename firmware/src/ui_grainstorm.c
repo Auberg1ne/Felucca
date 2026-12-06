@@ -1,7 +1,11 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #if FELUCCA_GRAINSTORM_ALPHA
 static int g2_page(const page_t*p)
-{return p->graph>=GR_STORM&&p->graph<=GR_STORM_INFO;}
+{return (p->graph>=GR_STORM&&p->graph<=GR_STORM_INFO)
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ ||p->graph==GR_STORM_REL
+#endif
+ ;}
 #if FELUCCA_GRAINSTORM_HOLD
 /* Explicit gestures only: BUSY is displayed, never queued or retried. */
 static void g2_hold_edit(int32_t steps)
@@ -41,6 +45,16 @@ static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
  g2_init(&g2_ui);if(!steps||slot>3||p->graph==GR_STORM_INFO)return;steps=clamp(steps,-4000,4000);
 #endif
  ga_config_t*c=&g2_ui.desired;
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ if(p->graph==GR_STORM_REL){
+  unsigned source=g2_ui.relation_source;
+  if(slot==0){g2_ui.relation_source=(uint8_t)clamp((int32_t)source+(steps>0?1:-1),0,3);return;}
+  if(slot==1)c->relation[source]=(uint8_t)clamp((int32_t)c->relation[source]+(steps>0?1:-1),GCP_FOLLOW,GCP_CONTRAST);
+  else if(slot==2)c->interval[source]=(int8_t)clamp((int32_t)c->interval[source]+steps,-24,24);
+  else return;
+  g2_ui.dirty=1;return;
+ }
+#endif
  if(p->graph==GR_STORM){
   if(slot==0){if(steps>0)g2_play(&g2_ui);else g2_stop(&g2_mailbox,&g2_ui);return;}
   if(slot==1)c->energy=(uint8_t)clamp((int32_t)c->energy+steps,0,127);
@@ -62,6 +76,9 @@ static int g2_config_equal(const ga_config_t*a,const ga_config_t*b)
 {
  if(a->duration!=b->duration||a->mask!=b->mask||a->energy!=b->energy)return 0;
  for(unsigned k=0;k<4;k++)if(a->target[k]!=b->target[k]||a->link[k]!=b->link[k])return 0;
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ for(unsigned k=0;k<4;k++)if(a->relation[k]!=b->relation[k]||a->interval[k]!=b->interval[k])return 0;
+#endif
  return 1;
 }
 static void g2_number(char*b,uint32_t n)

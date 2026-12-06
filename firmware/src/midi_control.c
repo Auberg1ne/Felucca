@@ -346,14 +346,14 @@ static void midi_control(uint32_t ch, uint32_t cc, uint32_t value)
         break;
     case 120:                                      /* All Sound Off: ignores the pedal */
         mask = midi_targets(ch);
-        GH_CC(mask,ch,1);GP_SUPPRESS();
+        GH_CC(mask,ch,1);GP_SUPPRESS();GCP_SCOPE(mask);
         for (i = 0; i < NTRK; i++)
             if (mask & (1u << i))
                 midi_silence_track(i);
         break;
     case 123:                                      /* All Notes Off: normal releases, honours pedal */
         mask = midi_targets(ch);
-        GH_CC(mask,ch,0);GP_SUPPRESS();
+        GH_CC(mask,ch,0);GP_SUPPRESS();GCP_SCOPE(mask);
         for (i = 0; i < 128u; i++)
             if (midi_notes[ch][i])
                 midi_note_event(ch, i, 0);
@@ -406,7 +406,7 @@ static void midi_control(uint32_t ch, uint32_t cc, uint32_t value)
  * channel that is no longer heard. Each part's bend then follows its own channel of the block. */
 static void __attribute__((noinline)) midi_route_block(void)
 {
-    GH_ROUTE();GP_SUPPRESS();
+    GH_ROUTE();GP_SUPPRESS();GCP_CLEAR();
     uint32_t ch, note;
     for (ch = 0; ch < 16u; ch++) {
         midi_channel_t *c = midi_channel(ch);

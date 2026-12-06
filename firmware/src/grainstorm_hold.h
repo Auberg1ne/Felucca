@@ -78,7 +78,7 @@ static void gh_end_events(void)
   if(!(gh.valid>>s&1)||!(ga.config.mask>>s&1)||!(ga.config.mask>>t&1)||!ga.config.link[s]||trk[s].p[P_MUTE]||trk[t].p[P_MUTE])continue;
   gh.cursor=(uint8_t)((s+1)&3u);gh.last_frame=ga.now;gh.last_ms=ms;gh.have_tick=1;
   uint32_t x=gh.rng;x^=x<<13;x^=x>>17;x^=x<<5;gh.rng=x;
-  if(((x>>24)*127u>>8)<ga.config.energy&&((((x>>16)&255u)*127u)>>8)<ga.config.link[s])ga_admit(t,gh.seed[s].pitch,gh.seed[s].velocity);
+  if(((x>>24)*127u>>8)<ga.config.energy&&((((x>>16)&255u)*127u)>>8)<ga.config.link[s])GCP_ADMIT(s,t,gh.seed[s].pitch,gh.seed[s].velocity);
   return; /* No retry, queue or catch-up, including refused admission. */
  }
 }

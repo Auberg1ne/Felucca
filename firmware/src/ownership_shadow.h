@@ -27,6 +27,23 @@ static void gp_commit(uint64_t,int);
 #define GP_PROJECT() ((void)0)
 #define GP_SUPPRESS() ((void)0)
 #endif
+#ifndef FELUCCA_GRAINSTORM_COUNTERPOINT
+#define FELUCCA_GRAINSTORM_COUNTERPOINT 0
+#endif
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+#if !FELUCCA_GRAINSTORM_ALPHA || !FELUCCA_GRAINSTORM_HOLD || !FELUCCA_GRAINSTORM_RELEASE
+#error "COUNTERPOINT requires ALPHA, HOLD and RELEASE"
+#endif
+static void gcp_clear(void);
+static void gcp_scope(unsigned);
+#define GCP_CLEAR() gcp_clear()
+#define GCP_SCOPE(m) gcp_scope(m)
+#define GCP_ADMIT(s,t,p,v) gcp_admit(s,t,p,v)
+#else
+#define GCP_CLEAR() ((void)0)
+#define GCP_SCOPE(m) ((void)0)
+#define GCP_ADMIT(s,t,p,v) ga_admit(t,p,v)
+#endif
 #if FELUCCA_GRAINSTORM_HOLD && !FELUCCA_GRAINSTORM_ALPHA
 #error "HOLD requires ALPHA"
 #endif

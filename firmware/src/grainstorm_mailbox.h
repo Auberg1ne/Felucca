@@ -32,12 +32,19 @@ typedef struct {
 #if FELUCCA_GRAINSTORM_RELEASE
  uint8_t release_notice,release_wait;
 #endif
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ uint8_t relation_source;
+#endif
 } g2_foreground_t;
 enum {G2_NONE,G2_CONFIG,G2_PLAY,G2_STOP};
 static void g2_init(g2_foreground_t*u)
 {
  if(u->initialized)return;
- u->desired=(ga_config_t){FS/4u,15,64,{1,2,3,0},{64,64,64,64}};u->initialized=1;
+ u->desired=(ga_config_t){FS/4u,15,64,{1,2,3,0},{64,64,64,64}
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ ,{0},{7,7,7,7}
+#endif
+ };u->initialized=1;
 }
 static void g2_stop(g2_mailbox_t*m,g2_foreground_t*u)
 {

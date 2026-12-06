@@ -9,6 +9,9 @@ static struct {ga_config_t config;uint32_t serial,age;uint8_t page,state,command
 #if FELUCCA_GRAINSTORM_RELEASE
  uint8_t release;
 #endif
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ uint8_t source;
+#endif
 } g2_graph;
 static void g2_arrow(unsigned source,const ga_config_t*c)
 {
@@ -27,11 +30,36 @@ static void g2_arrow(unsigned source,const ga_config_t*c)
  else for(unsigned k=0;k<8;k+=2)cv_line(ax+(bx-ax)*(int)k/8,ay+(by-ay)*(int)k/8,ax+(bx-ax)*(int)(k+1)/8,ay+(by-ay)*(int)(k+1)/8,color);
  cv_line(bx,by,bx-5*sx+3*sy,by-5*sy-3*sx,color);cv_line(bx,by,bx-5*sx-3*sy,by-5*sy+3*sx,color);
 }
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+static const char*g2_relation_name(unsigned mode)
+{return mode==GCP_FOLLOW?"FOLLOW":mode==GCP_ANSWER?"ANSWER":"CONTRAST";}
+static void g2_relation_draw(unsigned state)
+{
+ cv_text(8,0,&AF_S,"RELATION",T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),T_THEME,T_BG);
+ for(unsigned source=0;source<4;source++){
+  const ga_config_t*c=&g2_ui.desired;int y=20+(int)source*25;char from[8]={'G',(char)('1'+source),' ','>',' ','G',(char)('1'+c->target[source]),0},interval[12];
+  uint16_t color=source==g2_ui.relation_source?T_THEME:T_DIM;
+  cv_frame(4,y,232,23,color);cv_text(10,y+4,&AF_S,from,T_TEXT);
+  cv_text(82,y+4,&AF_S,g2_relation_name(c->relation[source]),color);
+  if(c->relation[source]==GCP_ANSWER){fmt_int(interval,c->interval[source]);cv_text_r(229,y+4,&AF_S,interval,T_TEXT,T_BG);}
+ }
+}
+#endif
 static void g2_controls(const page_t*p)
 {
  const ga_config_t*c=&g2_ui.desired;
  for(unsigned k=0;k<4;k++){
   char value[16],label[16],key[3]={'K',(char)('1'+k),0};int v=0,hi=127;
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+  if(p->graph==GR_STORM_REL){
+   unsigned source=g2_ui.relation_source;
+   static const char*const labels[]={"SOURCE","RELATION","INTERVAL","LINK TO"};str_cpy(label,labels[k],sizeof label);
+   if(k==0){v=source;hi=3;value[0]='G';value[1]=(char)('1'+source);value[2]=0;}
+   if(k==1){v=c->relation[source];hi=2;str_cpy(value,g2_relation_name(v),sizeof value);}
+   if(k==2){v=c->interval[source];hi=24;fmt_int(value,v);}
+   if(k==3){v=c->target[source];hi=3;value[0]='G';value[1]=(char)('1'+v);value[2]=0;}
+  }else
+#endif
   if(p->graph==GR_STORM){
    static const char*const labels[]={"PLAY/STOP","ENERGY","ENGINES","DURATION"};str_cpy(label,labels[k],sizeof label);
    if(k==0){str_cpy(value,"R / L",sizeof value);v=g2_ui.available&&g2_ui.view.state==GA_PLAYING?127:0;}
@@ -47,7 +75,13 @@ static void g2_controls(const page_t*p)
   int x=3+(int)k*59;
   cv_rrect(x,19,57,71,-6,T_RAISE,T_BG);cv_rrect(x+1,20,55,69,-5,T_SURF,T_RAISE);
   cv_text_in(x,20,57,&AF_S,key,T_DIM,T_SURF);cv_text_in(x,34,57,&AF_S,label,T_TEXT,T_SURF);
-  knob(x+28-KNOB_SMALL_R,51,KNOB_SMALL_R,KNOB_SMALL_COV,KNOB_SMALL_ANG,v,0,hi,T_THEME);
+  knob(x+28-KNOB_SMALL_R,51,KNOB_SMALL_R,KNOB_SMALL_COV,KNOB_SMALL_ANG,v,
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+       p->graph==GR_STORM_REL&&k==2?-24:0,
+#else
+       0,
+#endif
+       hi,T_THEME);
   cv_text_in(x,72,57,&AF_S,value,T_TEXT,T_SURF);
  }
 }
@@ -64,6 +98,9 @@ static void g2_draw(void)
  int extra=g2_graph.hold!=hold||g2_graph.holding!=holding||(info&&(g2_graph.attempts!=g2_ui.view.attempts||g2_graph.accepted!=g2_ui.view.accepted||g2_graph.failures!=g2_ui.view.failures||g2_graph.owner!=g2_ui.view.owner));
 #if FELUCCA_GRAINSTORM_RELEASE
  unsigned release=g2_release_code();extra|=g2_graph.release!=release;
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ extra|=p->graph==GR_STORM_REL&&g2_graph.source!=g2_ui.relation_source;
+#endif
 #endif
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&!extra)return;
 #else
@@ -75,6 +112,9 @@ static void g2_draw(void)
 #endif
 #if FELUCCA_GRAINSTORM_RELEASE
  g2_graph.release=(uint8_t)release;
+#endif
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+ g2_graph.source=g2_ui.relation_source;
 #endif
  cv_oy=cv_scroll=cv_flip=0;
  /* Every region is fully composed before one blit, including gaps and corners. */
@@ -95,6 +135,9 @@ static void g2_draw(void)
     int y=pass?(int)(row-8)*15:(int)row*15;
     cv_text(8,y,&AF_S,l,T_TEXT);cv_text_r(232,y,&AF_S,v,T_THEME,T_BG);
    }
+#if FELUCCA_GRAINSTORM_COUNTERPOINT
+  }else if(!pass&&p->graph==GR_STORM_REL){g2_relation_draw(state);
+#endif
   }else if(!pass){
    cv_text(8,0,&AF_S,p->title,T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),state==GA_FAULT||state==GA_BLOCKED?T_ACCENT:T_THEME,T_BG);
    for(unsigned t=0;t<4;t++)g2_arrow(t,&g2_ui.desired);

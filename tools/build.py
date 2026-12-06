@@ -69,6 +69,11 @@ if RELEASE not in ("0", "1") or (RELEASE == "1" and (ALPHA != "1" or HOLD != "1"
     raise SystemExit("RELEASE must be 0/1 and requires ALPHA=1 HOLD=1")
 if RELEASE == "1":
     CFLAGS.append("-DFELUCCA_GRAINSTORM_RELEASE=1")
+COUNTERPOINT = os.environ.get("FELUCCA_GRAINSTORM_COUNTERPOINT", "0")
+if COUNTERPOINT not in ("0", "1") or (COUNTERPOINT == "1" and (ALPHA != "1" or HOLD != "1" or RELEASE != "1")):
+    raise SystemExit("COUNTERPOINT must be 0/1 and requires ALPHA=1 HOLD=1 RELEASE=1")
+if COUNTERPOINT == "1":
+    CFLAGS.append("-DFELUCCA_GRAINSTORM_COUNTERPOINT=1")
 # Artwork remains opt-in for hardware until this configuration links within APP_SLOT.
 if os.environ.get("FELUCCA_BOOT_ART") == "1":
     CFLAGS.append("-DCOFFEE_STARTUP_ART=1")
