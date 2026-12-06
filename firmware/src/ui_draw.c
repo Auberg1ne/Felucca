@@ -1771,6 +1771,26 @@ static void ui_draw_page(uint32_t counting)
     }
     t3_home_visible=0;
 #endif
+
+#if FELUCCA_GRAINSTORM_ALPHA
+    if(!ui.home&&g2_page(cur_page())){
+        static uint32_t last;
+        if(ui.force||fm1_ms-last>=100u){
+            last=fm1_ms;g2_init(&g2_ui);lcd_fill(0,H_HEAD,240,240-H_HEAD,T_BG);
+            for(unsigned row=0;row<13;row++){
+                char label[24],value[24];g2_line(cur_page(),row,fm1_ms,label,value);
+                cv_begin(224,AF_S.h,T_BG);cv_text(0,0,&AF_S,label,T_TEXT);
+                cv_text(224-text_w(&AF_S,value),0,&AF_S,value,T_THEME);cv_blit(8,H_HEAD+1+15*row);lcd_sync();
+            }
+        }
+        draw_head(); /* retain transport, tempo, selected track and safety messages */
+        if(ui.msg_t && !--ui.msg_t && ui.msg2[0]){str_cpy(ui.msg,ui.msg2,sizeof ui.msg);ui.msg2[0]=0;ui.msg_t=60;}
+        if(ui.hot_t)ui.hot_t--;
+        if(ui.bpm_t)ui.bpm_t--;
+        if(ui.help_t)ui.help_t--;
+        ui.force=0;return;
+    }
+#endif
     page_normalize();
     if (!ui.home && !page_visible(ui.page)) {          /* an OP page of a track that is not DIGITAL (without
                                                          * FELUCCA_FM4: any track): EDIT 1 */

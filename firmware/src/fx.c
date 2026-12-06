@@ -1147,6 +1147,7 @@ static void mix_block(int32_t *out, uint32_t n)
     int32_t mg = fx_usb_fixed ? MASTER_FULL : (int32_t)song.master_q12;   /* (USB LEVEL FIXED: MASTER after) */
     for (i = 0; i < n; i++)
         send_c[i] = send_d[i] = send_r[i] = mix_l[i] = mix_r[i] = 0;
+    G2_CONSUME();
     GA_BLOCK(n); /* previous block is joined; no C1 job is outstanding */
     events_block(n);
     GA_END_EVENTS();
@@ -1185,6 +1186,7 @@ static void mix_block(int32_t *out, uint32_t n)
     OW_POLL(); /* C0 only, joined voices; no downstream effect-tail reset. */
     T1_AFTER();
     GA_AFTER();
+    G2_PUBLISH();
     VO_RECONCILE(); /* observers only: all C1 writes have joined */
     home_level_publish(n); /* core 0 only, after C1_WAIT and all part writes */
     if (perf)

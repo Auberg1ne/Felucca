@@ -12,11 +12,17 @@ static void ga_block(uint32_t);
 static void ga_after(void);
 static void ga_end_events(void);
 static void ga_live(uint64_t);
+static void g2_consume(void);
+static void g2_publish(void);
+#define G2_CONSUME() g2_consume()
+#define G2_PUBLISH() g2_publish()
 #define GA_BLOCK(n) ga_block(n)
 #define GA_END_EVENTS() ga_end_events()
 #define GA_AFTER() ga_after()
 #define GA_LIVE(t) ga_live(t)
 #else
+#define G2_CONSUME() ((void)0)
+#define G2_PUBLISH() ((void)0)
 #define GA_BLOCK(...) ((void)0)
 #define GA_END_EVENTS() ((void)0)
 #define GA_AFTER() ((void)0)

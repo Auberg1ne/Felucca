@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#if FELUCCA_GRAINSTORM_ALPHA
+static int g2_page(const page_t*p)
+{return p->graph>=GR_STORM&&p->graph<=GR_STORM_L2;}
+static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
+{
+ g2_init(&g2_ui);if(!steps||slot>3)return;steps=clamp(steps,-4000,4000);
+ ga_config_t*c=&g2_ui.desired;
+ if(p->graph==GR_STORM){
+  if(slot==0){if(steps>0)g2_play(&g2_ui);else g2_stop(&g2_mailbox,&g2_ui);return;}
+  if(slot==1)c->energy=(uint8_t)clamp((int32_t)c->energy+steps,0,127);
+  if(slot==2)c->mask=(uint8_t)clamp((int32_t)c->mask+steps,0,15);
+  if(slot==3){int32_t ms=(int32_t)((c->duration*1000u+FS-1)/FS);ms=clamp(ms+steps*10,1,4000);c->duration=(uint32_t)ms*FS/1000u;if(c->duration<CTL)c->duration=CTL;}
+ }else{
+  unsigned source=(p->graph==GR_STORM_L1?0:2)+slot/2;
+  if(slot&1)c->link[source]=(uint8_t)clamp((int32_t)c->link[source]+steps,0,127);
+  else c->target[source]=(uint8_t)clamp((int32_t)c->target[source]+(steps>0?1:-1),0,3);
+ }
+ g2_ui.dirty=1;
+}
+static const char*g2_state_name(uint32_t state)
+{
+ static const char*const names[]={"IDLE","STARTING","PLAYING","DRAINING","BLOCKED","FAULT"};
+ return state<=GA_FAULT?names[state]:"INVALID";
+}
+static int g2_config_equal(const ga_config_t*a,const ga_config_t*b)
+{
+ if(a->duration!=b->duration||a->mask!=b->mask||a->energy!=b->energy)return 0;
+ for(unsigned k=0;k<4;k++)if(a->target[k]!=b->target[k]||a->link[k]!=b->link[k])return 0;
+ return 1;
+}
+static void g2_number(char*b,uint32_t n)
+{char tmp[11];unsigned i=0,j=0;do{tmp[i++]=(char)('0'+n%10);n/=10;}while(n&&i<10);while(i)b[j++]=tmp[--i];b[j]=0;}
+/* 13 compact rows below the standard header, 15px pitch; ends at y220. */
+static void g2_line(const page_t*p,unsigned row,uint32_t now,char*l,char*v)
+{
+ l[0]=v[0]=0;const ga_config_t*c=&g2_ui.desired;
+ if(row==0){str_cpy(l,p->title,24);str_cpy(v,"KEYS G1",24);v[6]=(char)('1'+song.sel);return;}
+ if(row==1){str_cpy(l,"LAST STATE",24);str_cpy(v,!g2_ui.available?"WAIT":now-g2_ui.view.ms>1000u?"STALE":g2_state_name(g2_ui.view.state),24);return;}
+ if(row==2){
+  str_cpy(l,"COMMAND",24);str_cpy(v,g2_mailbox.stop_req!=g2_mailbox.stop_ack?"STOP PENDING":g2_ui.play?"PLAY PENDING":g2_mailbox.ready?"UPDATE SENT":"ACK / NO CMD",24);return;
+ }
+ if(row==3){str_cpy(l,"CONFIG",24);str_cpy(v,g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!g2_mailbox.ready&&g2_config_equal(c,&g2_ui.view.config)?"APPLIED":"EDIT PENDING",24);return;}
+ if(row==4){str_cpy(l,"AGE ms",24);if(g2_ui.available)g2_number(v,now-g2_ui.view.ms);else str_cpy(v,"N/A",24);return;}
+ if(p->graph==GR_STORM){
+  if(row==5){str_cpy(l,"K1 RIGHT / LEFT",24);str_cpy(v,"PLAY / STOP",24);}
+  if(row==6){str_cpy(l,"K2 ENERGY",24);g2_number(v,c->energy);}
+  if(row==7){str_cpy(l,"K3 TRACK MASK",24);for(unsigned k=0;k<4;k++)v[k]=(c->mask>>k&1)?(char)('1'+k):'-';v[4]=0;}
+  if(row==8){str_cpy(l,"K4 DURATION ms",24);g2_number(v,(c->duration*1000u+FS-1)/FS);}
+ }else if(row>=5&&row<=8){
+  unsigned slot=row-5,source=(p->graph==GR_STORM_L1?0:2)+slot/2;
+  str_cpy(l,slot&1?"K1 G1 CHANCE":"K1 G1 TARGET",24);l[1]=(char)('1'+slot);l[4]=(char)('1'+source);g2_number(v,slot&1?c->link[source]:(uint32_t)c->target[source]+1);
+ }
+ if(row==9){str_cpy(l,"PLAY NEEDS",24);str_cpy(v,"QUIET / NO KEYS",24);}
+ if(row==10){str_cpy(l,"RESTRICTIONS",24);str_cpy(v,"ALL GRAIN / ARP OFF",24);}
+ if(row==11){str_cpy(l,"VOICE MODES",24);str_cpy(v,"STOP BEFORE CHANGE",24);}
+ if(row==12){str_cpy(l,"FAULTS",24);if(g2_ui.available)g2_number(v,g2_ui.view.failures);else str_cpy(v,"N/A",24);}
+}
+#endif

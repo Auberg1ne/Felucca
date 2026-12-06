@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#if FELUCCA_GRAINSTORM_ALPHA
+#include "grainstorm_mailbox.h"
+static g2_mailbox_t g2_mailbox;
+static g2_foreground_t g2_ui;
+static uint32_t g2_serial;
+static void g2_consume(void)
+{
+ g2_packet_t p;unsigned command=g2_take(&g2_mailbox,&p);
+ if(command==G2_STOP)ga_stop();
+ else if(command==G2_CONFIG||command==G2_PLAY){if(ga_configure(&p.config)&&command==G2_PLAY)ga_play();}
+}
+static void g2_publish(void)
+{
+ if(g2_mailbox.request!=1||g2_mailbox.status_ready)return;
+ ga_count(&g2_serial);
+ g2_status_t s={ga.config,ga.state,ow_state.state,ga.failures,ga.attempts,ga.accepted,fm1_ms,g2_serial,g2_mailbox.stop_ack};
+ g2_status_publish(&g2_mailbox,&s);
+}
+#endif

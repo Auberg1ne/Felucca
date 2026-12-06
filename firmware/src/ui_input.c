@@ -940,6 +940,9 @@ static void step_edit(uint32_t slot, int32_t steps)
 
 static void edit_param(uint32_t slot, int32_t steps)
 {
+#if FELUCCA_GRAINSTORM_ALPHA
+    if(g2_page(cur_page())){g2_edit(cur_page(),slot,steps);ui.force=1;return;}
+#endif
     int16_t *vp;
     const page_t *pg = cur_page();
     const param_desc_t *d;
@@ -1473,6 +1476,9 @@ static void ui_notices(void)
 
 static void ui_input(void)
 {
+#if FELUCCA_GRAINSTORM_ALPHA
+    g2_poll(&g2_mailbox,&g2_ui,fm1_ms); /* runs on every page, never owns runtime */
+#endif
     uint32_t pressed = fm1_input_edges(0), notes = fm1_input_note_edges(), now = fm1_ticks(), id, b, k;
     uint32_t home, rec, save;
     uint32_t oct;
