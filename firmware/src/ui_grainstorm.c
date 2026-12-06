@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #if FELUCCA_GRAINSTORM_ALPHA
 static int g2_page(const page_t*p)
-{return p->graph>=GR_STORM&&p->graph<=GR_STORM_L2;}
+{return p->graph>=GR_STORM&&p->graph<=GR_STORM_INFO;}
 static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
 {
- g2_init(&g2_ui);if(!steps||slot>3)return;steps=clamp(steps,-4000,4000);
+ g2_init(&g2_ui);if(!steps||slot>3||p->graph==GR_STORM_INFO)return;steps=clamp(steps,-4000,4000);
  ga_config_t*c=&g2_ui.desired;
  if(p->graph==GR_STORM){
   if(slot==0){if(steps>0)g2_play(&g2_ui);else g2_stop(&g2_mailbox,&g2_ui);return;}
@@ -31,7 +31,12 @@ static int g2_config_equal(const ga_config_t*a,const ga_config_t*b)
 }
 static void g2_number(char*b,uint32_t n)
 {char tmp[11];unsigned i=0,j=0;do{tmp[i++]=(char)('0'+n%10);n/=10;}while(n&&i<10);while(i)b[j++]=tmp[--i];b[j]=0;}
-/* 13 compact rows below the standard header, 15px pitch; ends at y220. */
+/* Foreground snapshot only. WAIT/STALE/INVALID must never imply IDLE. */
+static unsigned g2_status_code(uint32_t now)
+{return !g2_ui.available?6:now-g2_ui.view.ms>1000u?7:g2_ui.view.state<=GA_FAULT?g2_ui.view.state:8;}
+static const char*g2_status_name(unsigned code)
+{return code==6?"WAIT":code==7?"STALE":g2_state_name(code);}
+/* Engineering readout only; performance pages use the graphical renderer. */
 static void g2_line(const page_t*p,unsigned row,uint32_t now,char*l,char*v)
 {
  l[0]=v[0]=0;const ga_config_t*c=&g2_ui.desired;
@@ -42,15 +47,10 @@ static void g2_line(const page_t*p,unsigned row,uint32_t now,char*l,char*v)
  }
  if(row==3){str_cpy(l,"CONFIG",24);str_cpy(v,g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!g2_mailbox.ready&&g2_config_equal(c,&g2_ui.view.config)?"APPLIED":"EDIT PENDING",24);return;}
  if(row==4){str_cpy(l,"AGE ms",24);if(g2_ui.available)g2_number(v,now-g2_ui.view.ms);else str_cpy(v,"N/A",24);return;}
- if(p->graph==GR_STORM){
-  if(row==5){str_cpy(l,"K1 RIGHT / LEFT",24);str_cpy(v,"PLAY / STOP",24);}
-  if(row==6){str_cpy(l,"K2 ENERGY",24);g2_number(v,c->energy);}
-  if(row==7){str_cpy(l,"K3 TRACK MASK",24);for(unsigned k=0;k<4;k++)v[k]=(c->mask>>k&1)?(char)('1'+k):'-';v[4]=0;}
-  if(row==8){str_cpy(l,"K4 DURATION ms",24);g2_number(v,(c->duration*1000u+FS-1)/FS);}
- }else if(row>=5&&row<=8){
-  unsigned slot=row-5,source=(p->graph==GR_STORM_L1?0:2)+slot/2;
-  str_cpy(l,slot&1?"K1 G1 CHANCE":"K1 G1 TARGET",24);l[1]=(char)('1'+slot);l[4]=(char)('1'+source);g2_number(v,slot&1?c->link[source]:(uint32_t)c->target[source]+1);
- }
+ if(row==5){str_cpy(l,"ATTEMPTS",24);if(g2_ui.available)g2_number(v,g2_ui.view.attempts);else str_cpy(v,"N/A",24);}
+ if(row==6){str_cpy(l,"ACCEPTED",24);if(g2_ui.available)g2_number(v,g2_ui.view.accepted);else str_cpy(v,"N/A",24);}
+ if(row==7){str_cpy(l,"SNAPSHOT",24);if(g2_ui.available)g2_number(v,g2_ui.view.serial);else str_cpy(v,"N/A",24);}
+ if(row==8){str_cpy(l,"OWNER STATE",24);str_cpy(v,!g2_ui.available?"N/A":g2_ui.view.owner==OW_OFF?"OFF":g2_ui.view.owner==OW_OWNED?"OWNED":g2_ui.view.owner==OW_DRAIN?"DRAIN":"INVALID",24);}
  if(row==9){str_cpy(l,"PLAY NEEDS",24);str_cpy(v,"QUIET / NO KEYS",24);}
  if(row==10){str_cpy(l,"RESTRICTIONS",24);str_cpy(v,"ALL GRAIN / ARP OFF",24);}
  if(row==11){str_cpy(l,"VOICE MODES",24);str_cpy(v,"STOP BEFORE CHANGE",24);}

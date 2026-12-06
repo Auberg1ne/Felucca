@@ -1,0 +1,82 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#if FELUCCA_GRAINSTORM_ALPHA
+/* Foreground only, using the existing 240x124 canvas. Never clear the visible
+ * body before transferring its finished replacement. No audio activity model. */
+static struct {ga_config_t config;uint32_t serial,age;uint8_t page,state,command,applied,valid;} g2_graph;
+static void g2_arrow(unsigned source,const ga_config_t*c)
+{
+ static const int16_t px[4]={40,200,40,200},py[4]={42,42,99,99};
+ unsigned target=c->target[source];int x=px[source],y=py[source],tx=px[target],ty=py[target];
+ int on=c->link[source]!=0,active=on&&(c->mask>>source&1)&&(c->mask>>target&1);
+ uint16_t color=active?GRAIN_ACCENT[source]:T_DIM;
+ if(source==target){
+  if(on)cv_frame(x-22,y-22,44,42,color);
+  else for(int k=0;k<4;k++){cv_rect(x-22+k*12,y-22,6,1,color);cv_rect(x-22+k*12,y+19,6,1,color);}
+  cv_line(x+22,y+3,x+18,y-2,color);cv_line(x+22,y+3,x+26,y-2,color);return;
+ }
+ int dx=tx-x,dy=ty-y,n=dx?160:57,sx=(dx>0)-(dx<0),sy=(dy>0)-(dy<0),ox=3*sy,oy=-3*sx;
+ int ax=x+dx*21/n+ox,ay=y+dy*21/n+oy,bx=tx-dx*21/n+ox,by=ty-dy*21/n+oy;
+ if(on)cv_line(ax,ay,bx,by,color);
+ else for(unsigned k=0;k<8;k+=2)cv_line(ax+(bx-ax)*(int)k/8,ay+(by-ay)*(int)k/8,ax+(bx-ax)*(int)(k+1)/8,ay+(by-ay)*(int)(k+1)/8,color);
+ cv_line(bx,by,bx-5*sx+3*sy,by-5*sy-3*sx,color);cv_line(bx,by,bx-5*sx-3*sy,by-5*sy+3*sx,color);
+}
+static void g2_controls(const page_t*p)
+{
+ const ga_config_t*c=&g2_ui.desired;
+ for(unsigned k=0;k<4;k++){
+  char value[16],label[16],key[3]={'K',(char)('1'+k),0};int v=0,hi=127;
+  if(p->graph==GR_STORM){
+   static const char*const labels[]={"PLAY/STOP","ENERGY","ENGINES","DURATION"};str_cpy(label,labels[k],sizeof label);
+   if(k==0){str_cpy(value,"R / L",sizeof value);v=g2_ui.available&&g2_ui.view.state==GA_PLAYING?127:0;}
+   if(k==1){g2_number(value,c->energy);v=c->energy;}
+   if(k==2){for(unsigned t=0;t<4;t++)value[t]=(c->mask>>t&1)?(char)('1'+t):'-';value[4]=0;v=c->mask;hi=15;}
+   if(k==3){v=(int)((c->duration*1000u+FS-1)/FS);g2_number(value,(uint32_t)v);str_cpy(value+str_len(value),"ms",sizeof value-str_len(value));hi=4000;}
+  }else{
+   unsigned source=(p->graph==GR_STORM_L1?0:2)+k/2;
+   str_cpy(label,k&1?"G1 PROB":"G1 TO",sizeof label);label[1]=(char)('1'+source);
+   v=k&1?c->link[source]:c->target[source];hi=k&1?127:3;
+   g2_number(value,k&1?(uint32_t)(v*100+63)/127:(uint32_t)v+1);if(k&1)str_cpy(value+str_len(value),"%",2);
+  }
+  int x=3+(int)k*59;
+  cv_rrect(x,19,57,71,-6,T_RAISE,T_BG);cv_rrect(x+1,20,55,69,-5,T_SURF,T_RAISE);
+  cv_text_in(x,20,57,&AF_S,key,T_DIM,T_SURF);cv_text_in(x,34,57,&AF_S,label,T_TEXT,T_SURF);
+  knob(x+28-KNOB_SMALL_R,51,KNOB_SMALL_R,KNOB_SMALL_COV,KNOB_SMALL_ANG,v,0,hi,T_THEME);
+  cv_text_in(x,72,57,&AF_S,value,T_TEXT,T_SURF);
+ }
+}
+static void g2_draw(void)
+{
+ const page_t*p=cur_page();g2_init(&g2_ui);unsigned state=g2_status_code(fm1_ms);
+ char l[24],v[24];g2_line(p,2,fm1_ms,l,v);unsigned command=g2_mailbox.stop_req!=g2_mailbox.stop_ack?3:g2_ui.play?2:g2_mailbox.ready?1:0;
+ unsigned applied=g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!g2_mailbox.ready&&g2_config_equal(&g2_ui.desired,&g2_ui.view.config);
+ int info=p->graph==GR_STORM_INFO;uint32_t age=g2_ui.available?(fm1_ms-g2_ui.view.ms)/100u:0;
+ if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==applied&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&(!info||(g2_graph.serial==g2_ui.view.serial&&g2_graph.age==age)))return;
+ g2_graph.config=g2_ui.desired;g2_graph.page=p->graph;g2_graph.state=state;g2_graph.command=command;g2_graph.applied=applied;g2_graph.serial=g2_ui.view.serial;g2_graph.age=age;g2_graph.valid=1;
+ cv_oy=cv_scroll=cv_flip=0;
+ /* Every region is fully composed before one blit, including gaps and corners. */
+ for(unsigned pass=0;pass<2;pass++){
+  cv_begin(240,pass?92:124,T_BG);
+  if(info){
+   for(unsigned row=pass?8:0;row<(pass?14:8);row++){
+    if(row==13){str_cpy(l,"READ ONLY",24);str_cpy(v,"SELECT: PAGE",24);}else g2_line(p,row,fm1_ms,l,v);
+    int y=pass?(int)(row-8)*15:(int)row*15;
+    cv_text(8,y,&AF_S,l,T_TEXT);cv_text_r(232,y,&AF_S,v,T_THEME,T_BG);
+   }
+  }else if(!pass){
+   cv_text(8,0,&AF_S,p->title,T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),state==GA_FAULT||state==GA_BLOCKED?T_ACCENT:T_THEME,T_BG);
+   for(unsigned t=0;t<4;t++)g2_arrow(t,&g2_ui.desired);
+   for(unsigned t=0;t<4;t++){
+    int x=t&1?200:40,y=t<2?42:99;char name[3]={'G',(char)('1'+t),0};int on=g2_ui.desired.mask>>t&1;
+    uint16_t fill=on?GRAIN_ACCENT[t]:T_RAISE;
+    cv_rrect(x-18,y-18,36,36,-18,fill,T_BG);
+    cv_text_in(x-16,y-AF_M.h/2,32,&AF_M,name,on?T_INK:T_DIM,fill);
+   }
+   cv_rrect(88,44,64,33,-7,T_SURF,T_BG);
+   for(unsigned t=0;t<7;t++)cv_rrect(96+(t*11%44),49+(t*7%17),5,3,-1,T_THEME,T_SURF);
+  }else{
+   cv_text_in(0,0,240,&AF_S,command?v:applied?"CONFIG APPLIED":"EDIT PENDING",T_MID,T_BG);g2_controls(p);
+  }
+  cv_blit(0,pass?148:24);
+ }
+}
+#endif

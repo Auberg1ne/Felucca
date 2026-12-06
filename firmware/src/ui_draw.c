@@ -321,6 +321,8 @@ static void head_group(void)
     GFX_HOOK_ALIGN(0, 0, 0, H_HEAD, AL_V, "header text on its middle");
     cv_text(x + 4, HEAD_MY, &AF_M, b, T_THEME);
 }
+#include "ui_grainstorm_draw.c"
+
 static void draw_head(void)
 {
     static int16_t metro_x = -1;                       /* the metronome's ink as drawn (-1: hidden), its beat */
@@ -336,6 +338,9 @@ static void draw_head(void)
                    (uint32_t)seq_counting() * 7u + (ui_prefs & PREF_BPM_LOCK) * 4099u +
                    (uint32_t)batt_shown() * 7777u + (chain.running ? (chain.row + 1u) * 104729u : 0u) +
                    (slot ? str_hash(11u, sl) : 0u) + (uint32_t)midi_lit(song.sel) * 15485863u;   /* (1.5.5) */
+#if FELUCCA_GRAINSTORM_ALPHA
+    sig += g2_status_code(fm1_ms)*32452843u;
+#endif
     int msg = ui.msg_t || ui.layer;
     int centre = !msg || ui.bpm_t || ui.layer == LAYER_GLO;   /* the BPM being changed: it stays, the message right */
     int32_t rx = HEAD_REC_X;
@@ -410,6 +415,15 @@ static void draw_head(void)
         head_group();
     if (!(msg && centre))
         draw_battery(HEAD_BAT_X);
+#if FELUCCA_GRAINSTORM_ALPHA
+    /* Reserve the gap only when it exists; safety messages/REC/tempo win. */
+    if(!msg && rx<=52 && g.px0>=79){
+        char storm[4]={'S',':','?',0};
+        static const char code[]="ISPDBF???";
+        storm[2]=code[g2_status_code(fm1_ms)];
+        cv_text(54,HEAD_SY,&AF_S,storm,T_THEME);
+    }
+#endif
     cv_blit(0, Y_HEAD);
 }
 /* LINE: 1 px dividers in the BG gaps between the strips, not around them: under the header, above and
@@ -1774,15 +1788,7 @@ static void ui_draw_page(uint32_t counting)
 
 #if FELUCCA_GRAINSTORM_ALPHA
     if(!ui.home&&g2_page(cur_page())){
-        static uint32_t last;
-        if(ui.force||fm1_ms-last>=100u){
-            last=fm1_ms;g2_init(&g2_ui);lcd_fill(0,H_HEAD,240,240-H_HEAD,T_BG);
-            for(unsigned row=0;row<13;row++){
-                char label[24],value[24];g2_line(cur_page(),row,fm1_ms,label,value);
-                cv_begin(224,AF_S.h,T_BG);cv_text(0,0,&AF_S,label,T_TEXT);
-                cv_text(224-text_w(&AF_S,value),0,&AF_S,value,T_THEME);cv_blit(8,H_HEAD+1+15*row);lcd_sync();
-            }
-        }
+        g2_draw();
         draw_head(); /* retain transport, tempo, selected track and safety messages */
         if(ui.msg_t && !--ui.msg_t && ui.msg2[0]){str_cpy(ui.msg,ui.msg2,sizeof ui.msg);ui.msg2[0]=0;ui.msg_t=60;}
         if(ui.hot_t)ui.hot_t--;
