@@ -6,6 +6,9 @@ static struct {ga_config_t config;uint32_t serial,age;uint8_t page,state,command
 #if FELUCCA_GRAINSTORM_HOLD
  uint32_t attempts,accepted,failures,owner;uint8_t hold,holding;
 #endif
+#if FELUCCA_GRAINSTORM_RELEASE
+ uint8_t release;
+#endif
 } g2_graph;
 static void g2_arrow(unsigned source,const ga_config_t*c)
 {
@@ -59,6 +62,9 @@ static void g2_draw(void)
  #if FELUCCA_GRAINSTORM_HOLD
  unsigned hold=g2_hold_code(),holding=g2_hold_value(g2_ui.view.hold);
  int extra=g2_graph.hold!=hold||g2_graph.holding!=holding||(info&&(g2_graph.attempts!=g2_ui.view.attempts||g2_graph.accepted!=g2_ui.view.accepted||g2_graph.failures!=g2_ui.view.failures||g2_graph.owner!=g2_ui.view.owner));
+#if FELUCCA_GRAINSTORM_RELEASE
+ unsigned release=g2_release_code();extra|=g2_graph.release!=release;
+#endif
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&!extra)return;
 #else
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&(!info||(g2_graph.serial==g2_ui.view.serial&&g2_graph.age==age)))return;
@@ -66,6 +72,9 @@ static void g2_draw(void)
  g2_graph.config=g2_ui.desired;g2_graph.page=p->graph;g2_graph.state=state;g2_graph.command=command;g2_graph.applied=shown;g2_graph.serial=g2_ui.view.serial;g2_graph.age=age;g2_graph.valid=1;
  #if FELUCCA_GRAINSTORM_HOLD
  g2_graph.hold=(uint8_t)hold;g2_graph.holding=(uint8_t)holding;g2_graph.attempts=g2_ui.view.attempts;g2_graph.accepted=g2_ui.view.accepted;g2_graph.failures=g2_ui.view.failures;g2_graph.owner=g2_ui.view.owner;
+#endif
+#if FELUCCA_GRAINSTORM_RELEASE
+ g2_graph.release=(uint8_t)release;
 #endif
  cv_oy=cv_scroll=cv_flip=0;
  /* Every region is fully composed before one blit, including gaps and corners. */
@@ -78,6 +87,9 @@ static void g2_draw(void)
      str_cpy(l,"K3 COMMAND",24);g2_hold_text(hold,v);
 #else
      str_cpy(l,"OFF ONLY",24);str_cpy(v,"TURN K1/K2 LEFT",24);
+#endif
+#if FELUCCA_GRAINSTORM_RELEASE
+    }else if(row==4){str_cpy(l,"K4 RELEASE L/R",24);g2_release_text(release,v);
 #endif
     }else g2_line(p,row,fm1_ms,l,v);
     int y=pass?(int)(row-8)*15:(int)row*15;

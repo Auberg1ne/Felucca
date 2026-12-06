@@ -947,7 +947,13 @@ static void keyboard_block(void)
             }
             if (kb_note[k] == KB_SILENT)
                 continue;
+#if FELUCCA_GRAINSTORM_RELEASE
+            uint64_t release=gp_prepare(IO_LOCAL,kb_trk[k]%NTRK,255,k);
+#endif
             key_off(k, &trk[kb_trk[k] % NTRK]);
+#if FELUCCA_GRAINSTORM_RELEASE
+            gp_commit(release,0);
+#endif
         }
     }
     kb_prev = cur;
@@ -1491,7 +1497,11 @@ static void events_block(uint32_t n)
     }
     pr = panic_req;
     panic_req = 0;
+    #if FELUCCA_GRAINSTORM_RELEASE
+    if (pr) {GH_PANIC();GP_FENCE();}
+#else
     if (pr) GH_PANIC();
+#endif
     if (midi_in_overflow) {                            /* a lost note-off must never leave a held note */
         mi_r = mi_w;
         memset(midi_sel_on, 0, sizeof midi_sel_on);
@@ -1504,7 +1514,7 @@ static void events_block(uint32_t n)
             trk[i].seq_n = trk[i].seq_hold = trk[i].slide_glide = trk[i].rat_left = 0;
         }
         pr |= (1u << NTRK) - 1u;
-        GH_PANIC();
+        GH_PANIC();GP_FENCE();
         RING_PUBLISH();
         midi_in_overflow = 0;
     }

@@ -21,6 +21,7 @@ static struct {
 #define GA_TRACE(t,n,r) ((void)0)
 #endif
 static void ga_count(uint32_t*p){if(*p!=UINT32_MAX)++*p;}
+#include "grainstorm_release.h"
 /* Caller: serialized C0, no job outstanding (same contract as ow_request).
  * UI/navigation cannot call this asynchronously; a later UI adapter must
  * publish controls at that boundary. No new transport/lock is implied. */
@@ -40,7 +41,7 @@ static void ga_play(void)
  if(!ga.config.duration){ga_config_t c={FS/4u,15,64,{1,2,3,0},{64,64,64,64}};ga_configure(&c);}
  if(ga.command!=2)ga.command=1;
 }
-static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();}
+static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();}
 static uint32_t ga_random(void)
 {uint32_t x=ga.rng?ga.rng:UINT32_C(0x71a1b37d);x^=x<<13;x^=x>>17;x^=x<<5;return ga.rng=x;}
 static unsigned ga_request(uint64_t ticket)
@@ -145,6 +146,9 @@ static void ga_live(uint64_t ticket)
   if(or_eligible(c)&&c->group&&or_binding(c->group)&&!c->pending){pitch=c->pitch;break;}
  }
  if(pitch>=128)return;
+#if FELUCCA_GRAINSTORM_RELEASE
+ if(gp.enabled)gp.press=1;
+#endif
 #if FELUCCA_GRAINSTORM_HOLD
  gh_capture(r,pitch);
  if(!(ga.config.mask>>ti&1)){ga_skip(GA_SKIP_MASK,ti,pitch);return;}
@@ -190,8 +194,14 @@ static void ga_block(uint32_t n)
 #if FELUCCA_GRAINSTORM_HOLD
  gh_begin();
 #endif
+#if FELUCCA_GRAINSTORM_RELEASE
+ gp_begin();
+#endif
 }
 static void ga_end_events(void){
+#if FELUCCA_GRAINSTORM_RELEASE
+ gp_end();
+#endif
 #if FELUCCA_GRAINSTORM_HOLD
  gh_end_events();
 #endif
@@ -205,6 +215,9 @@ static void ga_after(void)
  if(ow_state.state==OW_OFF&&(ga.state==GA_DRAINING||ga.state==GA_FAULT))ga.state=GA_IDLE;
 #if FELUCCA_GRAINSTORM_HOLD
  if(gh.enabled&&(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED))gh_fence();
+#if FELUCCA_GRAINSTORM_RELEASE
+ if(gp.enabled&&(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED))gp_fence();
+#endif
 #endif
 }
 #endif

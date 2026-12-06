@@ -7,6 +7,26 @@
 #ifndef FELUCCA_GRAINSTORM_HOLD
 #define FELUCCA_GRAINSTORM_HOLD 0
 #endif
+#ifndef FELUCCA_GRAINSTORM_RELEASE
+#define FELUCCA_GRAINSTORM_RELEASE 0
+#endif
+#if FELUCCA_GRAINSTORM_RELEASE
+#if !FELUCCA_GRAINSTORM_ALPHA || !FELUCCA_GRAINSTORM_HOLD
+#error "RELEASE requires ALPHA and HOLD infrastructure"
+#endif
+static void gp_fence(void);
+static void gp_project(void);
+static void gp_suppress(void);
+static uint64_t gp_prepare(unsigned,unsigned,unsigned,unsigned);
+static void gp_commit(uint64_t,int);
+#define GP_FENCE() gp_fence()
+#define GP_PROJECT() gp_project()
+#define GP_SUPPRESS() gp_suppress()
+#else
+#define GP_FENCE() ((void)0)
+#define GP_PROJECT() ((void)0)
+#define GP_SUPPRESS() ((void)0)
+#endif
 #if FELUCCA_GRAINSTORM_HOLD && !FELUCCA_GRAINSTORM_ALPHA
 #error "HOLD requires ALPHA"
 #endif

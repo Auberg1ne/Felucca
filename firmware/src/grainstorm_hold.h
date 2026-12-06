@@ -5,6 +5,9 @@
  * ga_end_events services at most one eligible seed, after direct LIVE priority. */
 #include "grainstorm_hold_mailbox.h"
 static unsigned ga_admit(unsigned,unsigned,unsigned);
+#if FELUCCA_GRAINSTORM_RELEASE
+static int gp_priority(void);
+#endif
 static int ga_rate_ready(uint32_t,uint32_t);
 /* A fresh acknowledged OFF -> ON starts the same private probability stream. */
 #define GH_RNG_INITIAL UINT32_C(0x484f4c44)
@@ -64,6 +67,9 @@ static void gh_end_events(void)
  }
  if(!gh.enabled)return;
  if(ga.state!=GA_PLAYING||ga.command||ow_state.state!=OW_OWNED||!ow_configuration(1)){gh_fence();return;}
+#if FELUCCA_GRAINSTORM_RELEASE
+ if(gp_priority())return;
+#endif
  if(!ga.window||gh.live||ga.attempted||!gh.valid||!ga.config.energy)return;
  uint32_t ms=GA_MILLIS();
  if(!ga_rate_ready(ga.now,ms)||(gh.have_tick&&((uint32_t)(ga.now-gh.last_frame)<(FS+11u)/12u||(uint32_t)(ms-gh.last_ms)<84u)))return;

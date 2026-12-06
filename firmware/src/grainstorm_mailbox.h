@@ -14,6 +14,9 @@ typedef struct {ga_config_t config;uint32_t state,owner,failures,attempts,accept
 #if FELUCCA_GRAINSTORM_HOLD
  uint32_t hold; /* coherent C0 values: enabled, seed mask, result, pending */
 #endif
+#if FELUCCA_GRAINSTORM_RELEASE
+ uint32_t release;
+#endif
 } g2_status_t;
 typedef struct {
  g2_flag_t ready,stop_req,stop_ack,request,status_ready;
@@ -25,6 +28,9 @@ typedef struct {
  uint8_t dirty,play;
 #if FELUCCA_GRAINSTORM_HOLD
  uint8_t hold_notice,hold_wait;
+#endif
+#if FELUCCA_GRAINSTORM_RELEASE
+ uint8_t release_notice,release_wait;
 #endif
 } g2_foreground_t;
 enum {G2_NONE,G2_CONFIG,G2_PLAY,G2_STOP};
@@ -74,6 +80,9 @@ static void g2_poll(g2_mailbox_t*m,g2_foreground_t*u,uint32_t now)
    /* At most one packet predates a new action. The next request/publication
     * necessarily crosses the serialized consumer after that action. No retry. */
    if(u->hold_wait && !--u->hold_wait)u->hold_notice=0;
+#if FELUCCA_GRAINSTORM_RELEASE
+   if(u->release_wait && !--u->release_wait)u->release_notice=0;
+#endif
 #endif
   }
   if(!m->request&&!m->status_ready){G2_BARRIER();m->request=1;}

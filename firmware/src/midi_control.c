@@ -346,14 +346,14 @@ static void midi_control(uint32_t ch, uint32_t cc, uint32_t value)
         break;
     case 120:                                      /* All Sound Off: ignores the pedal */
         mask = midi_targets(ch);
-        GH_CC(mask,ch,1);
+        GH_CC(mask,ch,1);GP_SUPPRESS();
         for (i = 0; i < NTRK; i++)
             if (mask & (1u << i))
                 midi_silence_track(i);
         break;
     case 123:                                      /* All Notes Off: normal releases, honours pedal */
         mask = midi_targets(ch);
-        GH_CC(mask,ch,0);
+        GH_CC(mask,ch,0);GP_SUPPRESS();
         for (i = 0; i < 128u; i++)
             if (midi_notes[ch][i])
                 midi_note_event(ch, i, 0);
@@ -406,7 +406,7 @@ static void midi_control(uint32_t ch, uint32_t cc, uint32_t value)
  * channel that is no longer heard. Each part's bend then follows its own channel of the block. */
 static void __attribute__((noinline)) midi_route_block(void)
 {
-    GH_ROUTE();
+    GH_ROUTE();GP_SUPPRESS();
     uint32_t ch, note;
     for (ch = 0; ch < 16u; ch++) {
         midi_channel_t *c = midi_channel(ch);
@@ -437,7 +437,17 @@ static void __attribute__((noinline)) midi_event(uint32_t st, uint32_t ch, uint3
     if (song.g[G_ROUTE] != 1 && !midi_in_block(ch))
         return;
     if (st == 0x90u || st == 0x80u)
+#if FELUCCA_GRAINSTORM_RELEASE
+    {
+        uint32_t prior=midi_notes[ch][d1],id=prior&127u;
+        uint64_t release=0;
+        if((st==0x80u||!d2)&&id&&!(prior&MIDI_PEDAL_NOTE))release=gp_prepare(IO_MIDI,id-1u,ch,d1);
+#endif
         midi_note_event(ch, d1, st == 0x90u ? d2 : 0);
+#if FELUCCA_GRAINSTORM_RELEASE
+        gp_commit(release,(midi_notes[ch][d1]&MIDI_PEDAL_NOTE)!=0);
+    }
+#endif
     else if (st == 0xE0u) {
         midi_channel(ch)->bend = (int16_t)((int32_t)(d1 | (d2 << 7)) - 8192);
         midi_expression_channel(ch);

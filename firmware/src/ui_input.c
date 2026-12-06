@@ -946,6 +946,9 @@ static void edit_param(uint32_t slot, int32_t steps)
         /* HOLD's visible-state cache handles pending/ack transitions itself. */
         if(cur_page()->graph==GR_STORM_INFO&&slot==2){g2_edit(cur_page(),slot,steps);return;}
 #endif
+#if FELUCCA_GRAINSTORM_RELEASE
+        if(cur_page()->graph==GR_STORM_INFO&&slot==3){g2_edit(cur_page(),slot,steps);return;}
+#endif
         /* Existing parameter edits, OFF only. Sequencer cleanup remains at its
          * normal C0 boundary. Never call an allocator/release or STORM API here. */
         if(cur_page()->graph==GR_STORM_INFO && slot<2 && steps<0){

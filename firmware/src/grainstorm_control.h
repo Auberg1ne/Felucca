@@ -9,6 +9,10 @@ static uint32_t g2_serial;
 static int gh_request_on(void){return gh_send_on(&gh_mail,g2_mailbox.stop_req,g2_mailbox.stop_ack);}
 static void gh_request_off(void){gh_send_off(&gh_mail);}
 #endif
+#if FELUCCA_GRAINSTORM_RELEASE
+static int gp_request_on(void){return gh_send_on(&gp_mail,g2_mailbox.stop_req,g2_mailbox.stop_ack);}
+static void gp_request_off(void){gh_send_off(&gp_mail);}
+#endif
 static void g2_consume(void)
 {
  g2_packet_t p;unsigned command=g2_take(&g2_mailbox,&p);
@@ -23,9 +27,15 @@ static void g2_publish(void)
 #if FELUCCA_GRAINSTORM_HOLD
  ,0
 #endif
+#if FELUCCA_GRAINSTORM_RELEASE
+ ,0
+#endif
  };
 #if FELUCCA_GRAINSTORM_HOLD
  s.hold=gh.enabled|((uint32_t)gh.valid<<1)|(gh_mail.result<<5)|(gh_mail.ready<<8)|((uint32_t)(gh_mail.off_req!=gh_mail.off_ack)<<9);
+#endif
+#if FELUCCA_GRAINSTORM_RELEASE
+ s.release=gp.enabled|(gp_mail.result<<5)|(gp_mail.ready<<8)|((uint32_t)(gp_mail.off_req!=gp_mail.off_ack)<<9);
 #endif
  g2_status_publish(&g2_mailbox,&s);
 }

@@ -13,6 +13,16 @@ static void g2_hold_edit(int32_t steps)
  g2_ui.hold_notice=(uint8_t)notice;g2_ui.hold_wait=2;
 }
 #endif
+#if FELUCCA_GRAINSTORM_RELEASE
+static void g2_release_edit(int32_t steps)
+{
+ unsigned notice=steps>0?1:2;
+ if(g2_ui.release_notice==notice&&g2_ui.release_wait)return;
+ if(steps>0&&!gp_request_on()){g2_ui.release_notice=3;g2_ui.release_wait=2;return;}
+ if(steps<0)gp_request_off();
+ g2_ui.release_notice=(uint8_t)notice;g2_ui.release_wait=2;
+}
+#endif
 static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
 {
 #if FELUCCA_GRAINSTORM_HOLD
@@ -20,6 +30,9 @@ static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
  if(p->graph==GR_STORM_INFO){
 #if FELUCCA_GRAINSTORM_HOLD
   if(slot==2)g2_hold_edit(steps);
+#if FELUCCA_GRAINSTORM_RELEASE
+  if(slot==3)g2_release_edit(steps);
+#endif
 #endif
   return;
  }
@@ -80,6 +93,23 @@ static void g2_hold_text(unsigned code,char*v)
  const char*s=code==0?"HOLD OFF":code<=5?"HOLD 0/4":code==6?"HOLD WAIT":code==7?"HOLD STALE":code==8?"HOLD ON...":code==9?"HOLD OFF...":code==10?"HOLD BUSY":code==11?"HOLD REFUSED":"HOLD LIMIT";
  str_cpy(v,s,24);if(code>=1&&code<=5)v[5]=(char)('0'+code-1);
 }
+#endif
+#if FELUCCA_GRAINSTORM_RELEASE
+static unsigned g2_release_code(void)
+{
+ unsigned state=g2_status_code(fm1_ms);if(state>=6)return state==6?6:7;
+ if(g2_ui.release_notice)return g2_ui.release_notice+7;
+ uint32_t h=g2_ui.view.release;
+ if(h&512u)return 9;
+ if(h&256u)return 8;
+ unsigned result=(h>>5)&7u;
+ if(result==GH_BLOCKED)return 11;
+ if(result==GH_STALE)return 7;
+ if(result==GH_EXHAUSTED)return 12;
+ return h&1u;
+}
+static void g2_release_text(unsigned code,char*v)
+{str_cpy(v,code==0?"REL OFF":code==1?"REL ON":code==6?"REL WAIT":code==7?"REL STALE":code==8?"REL ON...":code==9?"REL OFF...":code==10?"REL BUSY":code==11?"REL REFUSED":"REL LIMIT",24);}
 #endif
 /* Initial foreground defaults intentionally have no boot command. */
 static int g2_initial_ready(void)
