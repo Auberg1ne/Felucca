@@ -47,6 +47,9 @@ static void g2_init(g2_foreground_t*u)
 #if FELUCCA_GRAINSTORM_CONDUCTOR
  ,{127,127,127,127}
 #endif
+#if FELUCCA_GRAINSTORM_MOTION
+ ,0
+#endif
  };u->initialized=1;
 }
 static void g2_stop(g2_mailbox_t*m,g2_foreground_t*u)

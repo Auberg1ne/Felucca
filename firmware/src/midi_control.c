@@ -407,6 +407,9 @@ static void midi_control(uint32_t ch, uint32_t cc, uint32_t value)
 static void __attribute__((noinline)) midi_route_block(void)
 {
     GH_ROUTE();GP_SUPPRESS();GCP_CLEAR();
+#if FELUCCA_GRAINSTORM_MOTION
+    gm_reset();
+#endif
     uint32_t ch, note;
     for (ch = 0; ch < 16u; ch++) {
         midi_channel_t *c = midi_channel(ch);

@@ -1498,7 +1498,11 @@ static void events_block(uint32_t n)
     pr = panic_req;
     panic_req = 0;
     #if FELUCCA_GRAINSTORM_RELEASE
-    if (pr) {GH_PANIC();GP_FENCE();GCP_CLEAR();}
+    if (pr) {GH_PANIC();GP_FENCE();GCP_CLEAR();
+#if FELUCCA_GRAINSTORM_MOTION
+    gm_reset();
+#endif
+    }
 #else
     if (pr) GH_PANIC();
 #endif
@@ -1515,6 +1519,9 @@ static void events_block(uint32_t n)
         }
         pr |= (1u << NTRK) - 1u;
         GH_PANIC();GP_FENCE();GCP_CLEAR();
+#if FELUCCA_GRAINSTORM_MOTION
+        gm_reset();
+#endif
         RING_PUBLISH();
         midi_in_overflow = 0;
     }

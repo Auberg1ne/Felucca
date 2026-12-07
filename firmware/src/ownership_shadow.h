@@ -55,6 +55,18 @@ static void gcp_scope(unsigned);
 #else
 #define GF_LINK(t,p) (p)
 #endif
+#ifndef FELUCCA_GRAINSTORM_MOTION
+#define FELUCCA_GRAINSTORM_MOTION 0
+#endif
+#if FELUCCA_GRAINSTORM_MOTION
+#if !FELUCCA_GRAINSTORM_ALPHA || !FELUCCA_GRAINSTORM_HOLD || !FELUCCA_GRAINSTORM_RELEASE || !FELUCCA_GRAINSTORM_COUNTERPOINT || !FELUCCA_GRAINSTORM_CONDUCTOR
+#error "MOTION requires CONDUCTOR and all its dependencies"
+#endif
+static void gm_reset(void);
+#define GM_LINK(s,t,p) gm_link(s,GF_LINK(t,p),ga.config.motion)
+#else
+#define GM_LINK(s,t,p) GF_LINK(t,p)
+#endif
 #if FELUCCA_GRAINSTORM_HOLD && !FELUCCA_GRAINSTORM_ALPHA
 #error "HOLD requires ALPHA"
 #endif

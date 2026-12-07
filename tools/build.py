@@ -79,6 +79,11 @@ if CONDUCTOR not in ("0", "1") or (CONDUCTOR == "1" and (ALPHA != "1" or HOLD !=
     raise SystemExit("CONDUCTOR must be 0/1 and requires ALPHA=1 HOLD=1 RELEASE=1 COUNTERPOINT=1")
 if CONDUCTOR == "1":
     CFLAGS.append("-DFELUCCA_GRAINSTORM_CONDUCTOR=1")
+MOTION = os.environ.get("FELUCCA_GRAINSTORM_MOTION", "0")
+if MOTION not in ("0", "1") or (MOTION == "1" and (ALPHA != "1" or HOLD != "1" or RELEASE != "1" or COUNTERPOINT != "1" or CONDUCTOR != "1")):
+    raise SystemExit("MOTION must be 0/1 and requires CONDUCTOR and all its dependencies")
+if MOTION == "1":
+    CFLAGS.append("-DFELUCCA_GRAINSTORM_MOTION=1")
 # Artwork remains opt-in for hardware until this configuration links within APP_SLOT.
 if os.environ.get("FELUCCA_BOOT_ART") == "1":
     CFLAGS.append("-DCOFFEE_STARTUP_ART=1")

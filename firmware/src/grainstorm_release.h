@@ -51,7 +51,11 @@ static void gp_commit(uint64_t ticket,int deferred)
 static void gp_begin(void)
 {
  gp.have=gp.press=gp.suppress=gp.block=0;
- if(gp_mail.project_req!=gp_mail.project_ack){uint32_t r=gp_mail.project_req;gp_fence();gp.project_seen=r;gp.project_wait=1;GCP_CLEAR();return;}
+ if(gp_mail.project_req!=gp_mail.project_ack){uint32_t r=gp_mail.project_req;gp_fence();gp.project_seen=r;gp.project_wait=1;GCP_CLEAR();
+#if FELUCCA_GRAINSTORM_MOTION
+ gm_reset();
+#endif
+ return;}
  if(gp_mail.off_req!=gp_mail.off_ack){uint32_t r=gp_mail.off_req;gp_fence();GH_BARRIER();gp_mail.off_ack=r;return;}
  if(gp_mail.ready==1){
   GH_BARRIER();gh_token_t t=gp_mail.token;
@@ -73,7 +77,7 @@ static void gp_end(void)
  /* An eligible RELEASE owns this opportunity even if its probability misses.
   * PRESS already won above; HOLD must not take a second probability decision. */
  gp.block=1;uint32_t x=gp.rng;x^=x<<13;x^=x>>17;x^=x<<5;gp.rng=x;
- if(((x>>24)*127u>>8)<ga.config.energy&&((((x>>16)&255u)*127u)>>8)<GF_LINK(t,ga.config.link[s]))
+ if(((x>>24)*127u>>8)<ga.config.energy&&((((x>>16)&255u)*127u)>>8)<GM_LINK(s,t,ga.config.link[s]))
   if(GCP_ADMIT(s,t,gp.value.pitch,gp.value.velocity))ga_count(&gp.admitted);
 }
 #endif

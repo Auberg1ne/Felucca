@@ -11,6 +11,9 @@ typedef struct {uint32_t duration;uint8_t mask,energy,target[4],link[4];
 #if FELUCCA_GRAINSTORM_CONDUCTOR
  uint8_t focus[4];
 #endif
+#if FELUCCA_GRAINSTORM_MOTION
+ uint8_t motion;
+#endif
 } ga_config_t;
 typedef struct {uint64_t ticket;uint32_t due;} ga_note_t;
 static struct {
@@ -23,6 +26,7 @@ static struct {
 #define GA_MILLIS() fm1_ms
 #endif
 #include "grainstorm_focus.h"
+#include "grainstorm_motion.h"
 #include "grainstorm_counterpoint.h"
 #include "grainstorm_hold.h"
 /* Reproduction sink only: synchronous C0 values, never an acoustic decision. */
@@ -42,6 +46,9 @@ static int ga_configure(const ga_config_t*c)
 #if FELUCCA_GRAINSTORM_CONDUCTOR
  for(unsigned t=0;t<4;t++)if(c->focus[t]>127)return 0;
 #endif
+#if FELUCCA_GRAINSTORM_MOTION
+ if(c->motion>127)return 0;
+#endif
  if(!gcp_configure(c))return 0;
 #endif
 #if FELUCCA_GRAINSTORM_HOLD
@@ -60,14 +67,25 @@ static void ga_play(void)
 #if FELUCCA_GRAINSTORM_CONDUCTOR
  ,{127,127,127,127}
 #endif
+#if FELUCCA_GRAINSTORM_MOTION
+ ,0
+#endif
  };ga_configure(&c);}
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
- if(ga.command!=2){gcp_clear();ga.command=1;}
+ if(ga.command!=2){gcp_clear();
+#if FELUCCA_GRAINSTORM_MOTION
+ gm_reset();
+#endif
+ ga.command=1;}
 #else
  if(ga.command!=2)ga.command=1;
 #endif
 }
-static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();GCP_CLEAR();}
+static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();GCP_CLEAR();
+#if FELUCCA_GRAINSTORM_MOTION
+ gm_reset();
+#endif
+}
 static uint32_t ga_random(void)
 {uint32_t x=ga.rng?ga.rng:UINT32_C(0x71a1b37d);x^=x<<13;x^=x>>17;x^=x<<5;return ga.rng=x;}
 static unsigned ga_request(uint64_t ticket)
@@ -180,7 +198,7 @@ static void ga_live(uint64_t ticket)
  if(!(ga.config.mask>>ti&1)){ga_skip(GA_SKIP_MASK,ti,pitch);return;}
 #endif
  uint32_t random=ga_random();unsigned energy=((random>>24)*127u)>>8,link=(((random>>16)&255u)*127u)>>8;
- if(energy>=ga.config.energy||link>=GF_LINK(ti,ga.config.link[src])){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
+ if(energy>=ga.config.energy||link>=GM_LINK(src,ti,ga.config.link[src])){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
  GCP_ADMIT(src,ti,pitch,trk[src].m_vel?trk[src].m_vel:96);
 }
 /* Reliable invalidation can leave a logical ticket after its acoustic group
@@ -217,6 +235,9 @@ static void ga_block(uint32_t n)
  }
  if(ga.state==GA_PLAYING&&ow_state.state!=OW_OWNED)ga.state=GA_DRAINING;
  ga.window=n==CTL&&ga.state==GA_PLAYING&&ow_state.state==OW_OWNED;
+#if FELUCCA_GRAINSTORM_MOTION
+ if(ga.window&&ga.config.motion&&ow_configuration(1))gm_step(n);
+#endif
 #if FELUCCA_GRAINSTORM_HOLD
  gh_begin();
 #endif
@@ -236,7 +257,11 @@ static void ga_end_events(void){
 static void ga_after(void)
 {
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
+#if FELUCCA_GRAINSTORM_MOTION
+ if(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED||!ow_configuration(1)){gcp_clear();gm_reset();}
+#else
  if(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED||!ow_configuration(1))gcp_clear();
+#endif
 #endif
  ga.window=0;
  if(ga.state==GA_STARTING&&!ow_state.command)ga.state=ow_state.state==OW_OWNED?GA_PLAYING:GA_BLOCKED;
