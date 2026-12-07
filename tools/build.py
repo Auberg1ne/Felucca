@@ -94,6 +94,11 @@ if SPACE not in ("0", "1") or (SPACE == "1" and CHAOS != "1"):
     raise SystemExit("SPACE must be 0/1 and requires CHAOS and all its dependencies")
 if SPACE == "1":
     CFLAGS.append("-DFELUCCA_GRAINSTORM_SPACE=1")
+CONDUCTING = os.environ.get("FELUCCA_GRAINSTORM_CONDUCTING", "0")
+if CONDUCTING not in ("0", "1") or (CONDUCTING == "1" and SPACE != "1"):
+    raise SystemExit("CONDUCTING must be 0/1 and requires SPACE and all its dependencies")
+if CONDUCTING == "1":
+    CFLAGS.append("-DFELUCCA_GRAINSTORM_CONDUCTING=1")
 # Artwork remains opt-in for hardware until this configuration links within APP_SLOT.
 if os.environ.get("FELUCCA_BOOT_ART") == "1":
     CFLAGS.append("-DCOFFEE_STARTUP_ART=1")

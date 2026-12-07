@@ -17,6 +17,9 @@ typedef struct {ga_config_t config;uint32_t state,owner,failures,attempts,accept
 #if FELUCCA_GRAINSTORM_RELEASE
  uint32_t release;
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ uint32_t conduct; /* phase/id/result only; no control-rate effective values */
+#endif
 } g2_status_t;
 typedef struct {
  g2_flag_t ready,stop_req,stop_ack,request,status_ready;
@@ -34,6 +37,9 @@ typedef struct {
 #endif
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  uint8_t relation_source;
+#endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ uint8_t gesture_selection,gesture_notice,gesture_wait;
 #endif
 } g2_foreground_t;
 enum {G2_NONE,G2_CONFIG,G2_PLAY,G2_STOP};
@@ -102,6 +108,9 @@ static void g2_poll(g2_mailbox_t*m,g2_foreground_t*u,uint32_t now)
 #if FELUCCA_GRAINSTORM_RELEASE
    if(u->release_wait && !--u->release_wait)u->release_notice=0;
 #endif
+#endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+   if(u->gesture_wait&&! --u->gesture_wait)u->gesture_notice=0;
 #endif
   }
   if(!m->request&&!m->status_ready){G2_BARRIER();m->request=1;}

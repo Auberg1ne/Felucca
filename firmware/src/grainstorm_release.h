@@ -58,6 +58,9 @@ static void gp_begin(void)
  gc_reset();
 #if FELUCCA_GRAINSTORM_SPACE
  gs_reset();
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ge_fence();
+#endif
 #endif
 #endif
 #endif
@@ -77,13 +80,13 @@ static void gp_end(void)
  if(gp.project_wait){GH_BARRIER();gp_mail.project_ack=gp.project_seen;gp.project_wait=0;}
  if(!gp.enabled)return;
  if(ga.state!=GA_PLAYING||ga.command||ow_state.state!=OW_OWNED||!ow_configuration(1)){gp_fence();return;}
- if(!gp.have||gp.press||gp.suppress||!ga.window||ga.attempted||!ga.config.energy)return;
+ if(!gp.have||gp.press||gp.suppress||!ga.window||ga.attempted||!GE_ENERGY)return;
  unsigned s=gp.value.track,t=ga.config.target[s];gp.have=0;
  if(!(ga.config.mask>>s&1)||!(ga.config.mask>>t&1)||!ga.config.link[s]||trk[s].p[P_MUTE]||trk[t].p[P_MUTE]||!ga_rate_ready(ga.now,GA_MILLIS()))return;
  /* An eligible RELEASE owns this opportunity even if its probability misses.
   * PRESS already won above; HOLD must not take a second probability decision. */
  gp.block=1;uint32_t x=gp.rng;x^=x<<13;x^=x>>17;x^=x<<5;gp.rng=x;
- if(((x>>24)*127u>>8)<ga.config.energy&&((((x>>16)&255u)*127u)>>8)<GS_LINK(s,t,ga.config.link[s]))
+ if(((x>>24)*127u>>8)<GE_ENERGY&&((((x>>16)&255u)*127u)>>8)<GS_LINK(s,t,ga.config.link[s]))
   if(GCP_ADMIT(s,t,gp.value.pitch,gp.value.velocity))ga_count(&gp.admitted);
 }
 #endif

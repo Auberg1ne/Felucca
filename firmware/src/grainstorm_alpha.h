@@ -35,6 +35,7 @@ static struct {
 #include "grainstorm_motion.h"
 #include "grainstorm_chaos.h"
 #include "grainstorm_space.h"
+#include "grainstorm_conduct.h"
 #include "grainstorm_counterpoint.h"
 #include "grainstorm_hold.h"
 /* Reproduction sink only: synchronous C0 values, never an acoustic decision. */
@@ -69,9 +70,18 @@ static int ga_configure(const ga_config_t*c)
  gh_mask(c->mask);
 #endif
 #if FELUCCA_GRAINSTORM_SPACE
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ unsigned old_space=GE_SPACE;
+ if(!ge.id&&!c->space)gs_reset();else gs_scope(ga.config.mask^c->mask);
+#else
  if(!c->space)gs_reset();else gs_scope(ga.config.mask^c->mask);
 #endif
- ga.config=*c;return 1;
+#endif
+ ga.config=*c;
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ge_base_edit(old_space);
+#endif
+ return 1;
 }
 static int ga_seed(uint32_t seed)
 {if(ga.state!=GA_IDLE||ga.command||!seed)return 0;ga.rng=seed;ga.event_rng=seed^UINT32_C(0xa511e9b3);if(!ga.event_rng)ga.event_rng=1;return 1;}
@@ -102,6 +112,9 @@ static void ga_play(void)
  gc_reset();
 #if FELUCCA_GRAINSTORM_SPACE
  gs_reset();
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ge_fence();
+#endif
 #endif
 #endif
 #endif
@@ -117,6 +130,9 @@ static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();GCP_CLE
  gc_reset();
 #if FELUCCA_GRAINSTORM_SPACE
  gs_reset();
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ge_fence();
+#endif
 #endif
 #endif
 #endif
@@ -182,7 +198,7 @@ static unsigned ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
  /* Key collisions with another STORM producer are refusals, never replacements. */
  for(unsigned i=0;i<OL_REQUESTS;i++)if(ol_state.request[i].ticket&&ol_state.request[i].producer==IO_STORM&&ol_state.request[i].channel==255&&ol_state.request[i].key==slot)return ga_skip(GA_SKIP_FULL,ti,pitch);
 #if FELUCCA_GRAINSTORM_CHAOS
- pitch=gc_candidate(pitch,ga.config.chaos,vary);
+ pitch=gc_candidate(pitch,GE_CHAOS,vary);
 #endif
  unsigned group=ga_allocation(ti,pitch);
  if(group==UINT32_MAX)return ga_skip(GA_SKIP_ALLOC,ti,pitch);
@@ -213,7 +229,7 @@ static unsigned ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
 #endif
  ga.note[slot]=(ga_note_t){ticket,ga.now+ga.config.duration};ga_count(&ga.accepted);
 #if FELUCCA_GRAINSTORM_SPACE
- if(ga.config.space)gs_hit(ti);
+ if(GE_SPACE)gs_hit(ti);
 #endif
  GA_TRACE(ti,pitch,GA_ACCEPT);return 1;
 }
@@ -251,7 +267,7 @@ static void ga_live(uint64_t ticket)
  if(!(ga.config.mask>>ti&1)){ga_skip(GA_SKIP_MASK,ti,pitch);return;}
 #endif
  uint32_t random=ga_random();unsigned energy=((random>>24)*127u)>>8,link=(((random>>16)&255u)*127u)>>8;
- if(energy>=ga.config.energy||link>=GS_LINK(src,ti,ga.config.link[src])){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
+ if(energy>=GE_ENERGY||link>=GS_LINK(src,ti,ga.config.link[src])){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
  GCP_ADMIT(src,ti,pitch,trk[src].m_vel?trk[src].m_vel:96);
 }
 /* Reliable invalidation can leave a logical ticket after its acoustic group
@@ -288,8 +304,11 @@ static void ga_block(uint32_t n)
  }
  if(ga.state==GA_PLAYING&&ow_state.state!=OW_OWNED)ga.state=GA_DRAINING;
  ga.window=n==CTL&&ga.state==GA_PLAYING&&ow_state.state==OW_OWNED;
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ge_control(ga.state==GA_PLAYING&&ow_state.state==OW_OWNED&&ow_configuration(1)&&gh_mail.project_req==gh_mail.project_ack&&gp_mail.project_req==gp_mail.project_ack,n==CTL);
+#endif
 #if FELUCCA_GRAINSTORM_MOTION
- if(ga.window&&ga.config.motion&&ow_configuration(1))gm_step(n);
+ if(ga.window&&GE_MOTION&&ow_configuration(1))gm_step(n);
 #endif
 #if FELUCCA_GRAINSTORM_HOLD
  gh_begin();
@@ -306,7 +325,7 @@ static void ga_end_events(void){
  gh_end_events();
 #endif
 #if FELUCCA_GRAINSTORM_SPACE
- if(ga.window&&ga.state==GA_PLAYING&&ow_state.state==OW_OWNED&&ga.config.space&&ow_configuration(1))gs_step();
+ if(ga.window&&ga.state==GA_PLAYING&&ow_state.state==OW_OWNED&&GE_SPACE&&ow_configuration(1))gs_step();
  gs.hit=0;
 #endif
  ga.window=0;
@@ -320,6 +339,9 @@ static void ga_after(void)
  gc_reset();
 #if FELUCCA_GRAINSTORM_SPACE
  gs_reset();
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ge_domain_lost();
+#endif
 #endif
 #endif
  }

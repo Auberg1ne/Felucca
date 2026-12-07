@@ -11,6 +11,9 @@ static int g2_page(const page_t*p)
 #if FELUCCA_GRAINSTORM_MOTION
  ||p->graph==GR_STORM_CONDUCTOR
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ||p->graph==GR_STORM_GESTURES
+#endif
  ;}
 #if FELUCCA_GRAINSTORM_HOLD
 /* Explicit gestures only: BUSY is displayed, never queued or retried. */
@@ -33,6 +36,20 @@ static void g2_release_edit(int32_t steps)
  g2_ui.release_notice=(uint8_t)notice;g2_ui.release_wait=2;
 }
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+static const char*ge_name(unsigned id)
+{static const char*const names[]={"NONE","GATHER","SCATTER","RISE","SUSPEND","BREAK","DISSOLVE"};return id<=6?names[id]:"INVALID";}
+static const char*ge_phase_name(unsigned phase)
+{static const char*const names[]={"IDLE","ATTACK","HOLD","RETURN"};return names[phase&3u];}
+static const char*ge_command_name(unsigned state)
+{
+ if(state>=6)return "STATUS UNAVAILABLE";
+ if(g2_ui.gesture_wait){unsigned n=g2_ui.gesture_notice;return n==GE_BUSY?"BUSY - NOT QUEUED":n==GE_EXHAUSTED?"GENERATION EXHAUSTED":n==GE_STALE?"STALE - NOT RETRIED":n==GE_BLOCKED?"REQUEST REFUSED":"COMMAND PENDING";}
+ if(g2_ui.view.conduct&(1u<<12))return "COMMAND PENDING";
+ unsigned result=g2_ui.view.conduct>>8&7u;
+ return result==GE_BLOCKED?"REFUSED - NOT PLAYING":result==GE_STALE?"STALE - NOT RETRIED":result==GE_FENCED?"LIFECYCLE RESET":result==GE_EXHAUSTED?"GENERATION EXHAUSTED":result==GE_CANCELLED?"CANCEL ACKNOWLEDGED":result==GE_ACCEPTED?"TRIGGER ACKNOWLEDGED":"NO COMMAND";
+}
+#endif
 static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
 {
 #if FELUCCA_GRAINSTORM_HOLD
@@ -51,6 +68,13 @@ static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
  g2_init(&g2_ui);if(!steps||slot>3||p->graph==GR_STORM_INFO)return;steps=clamp(steps,-4000,4000);
 #endif
  ga_config_t*c=&g2_ui.desired;
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ if(p->graph==GR_STORM_GESTURES){
+  if(slot==0)g2_ui.gesture_selection=(uint8_t)clamp((int32_t)g2_ui.gesture_selection+steps,0,5);
+  else if(slot==1){g2_ui.gesture_notice=(uint8_t)(steps>0?ge_request_trigger(g2_ui.gesture_selection+1u):ge_request_cancel());g2_ui.gesture_wait=2;}
+  return;
+ }
+#endif
 #if FELUCCA_GRAINSTORM_MOTION
  if(p->graph==GR_STORM_CONDUCTOR){
   if(slot==0)c->energy=(uint8_t)clamp((int32_t)c->energy+steps,0,127);

@@ -12,6 +12,9 @@ static struct {ga_config_t config;uint32_t serial,age;uint8_t page,state,command
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  uint8_t source;
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ uint32_t conduct;uint8_t selection,notice,wait;
+#endif
 } g2_graph;
 static void g2_arrow(unsigned source,const ga_config_t*c)
 {
@@ -59,7 +62,12 @@ static void gf_draw(unsigned state)
 #if FELUCCA_GRAINSTORM_MOTION
 static void gm_draw(unsigned state)
 {
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ char title[24];str_cpy(title,"BASE / ",sizeof title);str_cpy(title+7,state<6?ge_name(g2_ui.view.conduct&7u):"UNKNOWN",sizeof title-7);
+ cv_text(8,0,&AF_S,title,T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),T_THEME,T_BG);
+#else
  cv_text(8,0,&AF_S,"CONDUCTOR",T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),T_THEME,T_BG);
+#endif
 #if FELUCCA_GRAINSTORM_CHAOS
 #if FELUCCA_GRAINSTORM_SPACE
  for(unsigned row=0;row<4;row++){
@@ -88,6 +96,17 @@ static void gm_draw(unsigned state)
 #endif
 }
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+static void ge_draw(unsigned state)
+{
+ cv_text(8,0,&AF_S,"GESTURES",T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),T_THEME,T_BG);
+ cv_text(8,22,&AF_S,"SELECT",T_DIM);cv_text_r(232,22,&AF_S,ge_name(g2_ui.gesture_selection+1u),T_TEXT,T_BG);
+ cv_text(8,45,&AF_S,"CONFIRMED",T_DIM);cv_text_r(232,45,&AF_S,state<6?ge_name(g2_ui.view.conduct&7u):"UNAVAILABLE",T_THEME,T_BG);
+ cv_text(8,68,&AF_S,"PHASE",T_DIM);cv_text_r(232,68,&AF_S,state<6?ge_phase_name(g2_ui.view.conduct>>4):"UNAVAILABLE",T_TEXT,T_BG);
+ cv_text_in(0,93,240,&AF_S,ge_command_name(state),T_DIM,T_BG);
+ cv_text_in(0,109,240,&AF_S,"K2: LEFT CANCEL / RIGHT TRIG",T_DIM,T_BG);
+}
+#endif
 static void g2_controls(const page_t*p)
 {
  const ga_config_t*c=&g2_ui.desired;
@@ -97,6 +116,9 @@ static void g2_controls(const page_t*p)
 #endif
 #endif
  for(unsigned k=0;k<4;k++){
+#if FELUCCA_GRAINSTORM_CONDUCTING
+  if(p->graph==GR_STORM_GESTURES&&k>=2)continue;
+#endif
 #if FELUCCA_GRAINSTORM_MOTION
 #if FELUCCA_GRAINSTORM_CHAOS
 #if !FELUCCA_GRAINSTORM_SPACE
@@ -107,6 +129,9 @@ static void g2_controls(const page_t*p)
 #endif
 #endif
   char value[16],label[16],key[3]={'K',(char)('1'+k),0};int v=0,hi=127;
+#if FELUCCA_GRAINSTORM_CONDUCTING
+  if(p->graph==GR_STORM_GESTURES){str_cpy(label,k?"COMMAND":"SELECT",sizeof label);str_cpy(value,k?"R / L":ge_name(g2_ui.gesture_selection+1u),sizeof value);v=k?0:g2_ui.gesture_selection;hi=k?127:5;}else
+#endif
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
 #if FELUCCA_GRAINSTORM_CONDUCTOR
 #if FELUCCA_GRAINSTORM_MOTION
@@ -175,11 +200,18 @@ static void g2_draw(void)
  extra|=p->graph==GR_STORM_REL&&g2_graph.source!=g2_ui.relation_source;
 #endif
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ if(p->graph==GR_STORM_GESTURES||p->graph==GR_STORM_CONDUCTOR)extra|=g2_graph.conduct!=g2_ui.view.conduct;
+ if(p->graph==GR_STORM_GESTURES)extra|=g2_graph.selection!=g2_ui.gesture_selection||g2_graph.notice!=g2_ui.gesture_notice||g2_graph.wait!=g2_ui.gesture_wait;
+#endif
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&!extra)return;
 #else
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&(!info||(g2_graph.serial==g2_ui.view.serial&&g2_graph.age==age)))return;
 #endif
  g2_graph.config=g2_ui.desired;g2_graph.page=p->graph;g2_graph.state=state;g2_graph.command=command;g2_graph.applied=shown;g2_graph.serial=g2_ui.view.serial;g2_graph.age=age;g2_graph.valid=1;
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ g2_graph.conduct=g2_ui.view.conduct;g2_graph.selection=g2_ui.gesture_selection;g2_graph.notice=g2_ui.gesture_notice;g2_graph.wait=g2_ui.gesture_wait;
+#endif
  #if FELUCCA_GRAINSTORM_HOLD
  g2_graph.hold=(uint8_t)hold;g2_graph.holding=(uint8_t)holding;g2_graph.attempts=g2_ui.view.attempts;g2_graph.accepted=g2_ui.view.accepted;g2_graph.failures=g2_ui.view.failures;g2_graph.owner=g2_ui.view.owner;
 #endif
@@ -214,6 +246,9 @@ static void g2_draw(void)
   }else if(!pass&&p->graph==GR_STORM_FOCUS){gf_draw(state);
 #if FELUCCA_GRAINSTORM_MOTION
   }else if(!pass&&p->graph==GR_STORM_CONDUCTOR){gm_draw(state);
+#if FELUCCA_GRAINSTORM_CONDUCTING
+  }else if(!pass&&p->graph==GR_STORM_GESTURES){ge_draw(state);
+#endif
 #endif
 #endif
 #endif

@@ -1505,6 +1505,9 @@ static void events_block(uint32_t n)
  gc_reset();
 #if FELUCCA_GRAINSTORM_SPACE
  gs_reset();
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ge_fence();
+#endif
 #endif
 #endif
 #endif
@@ -1531,6 +1534,9 @@ static void events_block(uint32_t n)
  gc_reset();
 #if FELUCCA_GRAINSTORM_SPACE
  gs_reset();
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ge_fence();
+#endif
 #endif
 #endif
 #endif

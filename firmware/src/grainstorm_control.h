@@ -13,6 +13,11 @@ static void gh_request_off(void){gh_send_off(&gh_mail);}
 static int gp_request_on(void){return gh_send_on(&gp_mail,g2_mailbox.stop_req,g2_mailbox.stop_ack);}
 static void gp_request_off(void){gh_send_off(&gp_mail);}
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+static unsigned ge_request_trigger(unsigned id){return ge_mail_trigger(&ge_mail,id,g2_mailbox.stop_req,g2_mailbox.stop_ack);}
+static unsigned ge_request_cancel(void){return ge_mail_cancel(&ge_mail);}
+static void ge_control(unsigned valid,unsigned tick){ge_block(valid,tick,g2_mailbox.stop_req,g2_mailbox.stop_ack);}
+#endif
 static void g2_consume(void)
 {
  g2_packet_t p;unsigned command=g2_take(&g2_mailbox,&p);
@@ -30,12 +35,18 @@ static void g2_publish(void)
 #if FELUCCA_GRAINSTORM_RELEASE
  ,0
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ ,0
+#endif
  };
 #if FELUCCA_GRAINSTORM_HOLD
  s.hold=gh.enabled|((uint32_t)gh.valid<<1)|(gh_mail.result<<5)|(gh_mail.ready<<8)|((uint32_t)(gh_mail.off_req!=gh_mail.off_ack)<<9);
 #endif
 #if FELUCCA_GRAINSTORM_RELEASE
  s.release=gp.enabled|(gp_mail.result<<5)|(gp_mail.ready<<8)|((uint32_t)(gp_mail.off_req!=gp_mail.off_ack)<<9);
+#endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+ s.conduct=ge_status();
 #endif
  g2_status_publish(&g2_mailbox,&s);
 }

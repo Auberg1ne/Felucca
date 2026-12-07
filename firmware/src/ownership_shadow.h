@@ -63,7 +63,7 @@ static void gcp_scope(unsigned);
 #error "MOTION requires CONDUCTOR and all its dependencies"
 #endif
 static void gm_reset(void);
-#define GM_LINK(s,t,p) gm_link(s,GF_LINK(t,p),ga.config.motion)
+#define GM_LINK(s,t,p) gm_link(s,GF_LINK(t,p),GE_MOTION)
 #else
 #define GM_LINK(s,t,p) GF_LINK(t,p)
 #endif
@@ -85,9 +85,30 @@ static void gc_reset(void);
 #endif
 static void gs_reset(void);
 static void gs_scope(unsigned);
-#define GS_LINK(s,t,p) gs_link(t,GM_LINK(s,t,p),ga.config.space)
+#define GS_LINK(s,t,p) gs_link(t,GM_LINK(s,t,p),GE_SPACE)
 #else
 #define GS_LINK(s,t,p) GM_LINK(s,t,p)
+#endif
+#ifndef FELUCCA_GRAINSTORM_CONDUCTING
+#define FELUCCA_GRAINSTORM_CONDUCTING 0
+#endif
+#if FELUCCA_GRAINSTORM_CONDUCTING
+#if !FELUCCA_GRAINSTORM_SPACE
+#error "CONDUCTING requires SPACE and all its dependencies"
+#endif
+static unsigned ge_value(unsigned);
+static void ge_fence(void);
+static void ge_domain_lost(void);
+static void ge_control(unsigned,unsigned);
+#define GE_ENERGY ge_value(0)
+#define GE_MOTION ge_value(1)
+#define GE_CHAOS ge_value(2)
+#define GE_SPACE ge_value(3)
+#else
+#define GE_ENERGY ga.config.energy
+#define GE_MOTION ga.config.motion
+#define GE_CHAOS ga.config.chaos
+#define GE_SPACE ga.config.space
 #endif
 #if FELUCCA_GRAINSTORM_HOLD && !FELUCCA_GRAINSTORM_ALPHA
 #error "HOLD requires ALPHA"
