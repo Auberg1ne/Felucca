@@ -6,7 +6,7 @@ enum {GCP_FOLLOW,GCP_ANSWER,GCP_CONTRAST};
 typedef struct {uint8_t source[4],response[4],valid;} gcp_state_t;
 static gcp_state_t gcp;
 static unsigned ga_admit(unsigned,unsigned,unsigned);
-static void gcp_clear(void){gcp=(gcp_state_t){{0},{0},0};}
+static void gcp_clear(void){gcp=(gcp_state_t){0};}
 static void gcp_scope(unsigned mask)
 {
  for(unsigned s=0;s<4;s++)if(mask&((1u<<s)|(1u<<ga.config.target[s]))){

@@ -1,0 +1,206 @@
+{
+  "parent": "f819bf4fe6235031ec3f95f082ffbd284c310fd0",
+  "branch": "feat/grainstorm-performance-p40a-compat",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "production_diff": "Only gcp_clear initializer restored unconditionally to original P3 {0}; complete header equals P3 git object",
+  "qualification": {
+    "headers": {
+      "felucca_fm6.h": "d1859b8194443ecbe099505909d6ea4db866d919100c81d738bb06d56004f791",
+      "felucca_tables.h": "a975289289c52b9f9fd2ff985a147b199f8a3afa9fb416e95f99cb83131993cb",
+      "felucca_samples.h": "9643f0d8d1ed7c5d0b07dafa1013634ec172120393804858561b201bc0c755c4",
+      "ui_palettes.h": "3ab9b774ff6e5582470e5f11af467d9b3d4b2861a70a26f25bcdc2ca8f3c22fa",
+      "ui_keycaps.h": "ed629fcccd0b84da40f46b23989ebbb838858eee06ecbf872c183be5244d82b8",
+      "ui_icons.h": "85947fe4a0307f806613870ad117c1fe4d4c7256786843ea88d14d104c7687aa",
+      "ui_fonts.h": "ed8e12f573182d37c31f7bd87c67d505226ebf481123ada1da338b8d0b5375c1"
+    },
+    "suites": {
+      "counterpoint": {
+        "functional": "P2 release checks=165961 runtime=40 mailbox=40 PASS\nP3 actual counterpoint checks=34564320 history=9 config=24 GA=168 PASS\n",
+        "strict": "P2 strict control checks=8268 PASS\n",
+        "mailbox_address,undefined": "P1.1 mailbox 100000 OFF/ON epochs +100000 concurrent actions, autonomous fences, stale/saturated generation PASS; bytes=40\n",
+        "mailbox_thread": "P1.1 mailbox 100000 OFF/ON epochs +100000 concurrent actions, autonomous fences, stale/saturated generation PASS; bytes=40\n",
+        "math": "P3 strict integer/history checks=2172421 histories=4 bytes=9 PASS\n",
+        "snapshot_address,undefined": "P3 relation extended coherent snapshot: 100000 STOP-toggle cycles +100000 concurrent edits; coherent packets/status; bounded coalescing; no stale PLAY; packet=32 mailbox=116 foreground=112\n",
+        "snapshot_thread": "P3 relation extended coherent snapshot: 100000 STOP-toggle cycles +100000 concurrent edits; coherent packets/status; bounded coalescing; no stale PLAY; packet=32 mailbox=116 foreground=112\n"
+      },
+      "focus": {
+        "functional": "P4 FOCUS actual gesture/lifecycle checks=71213640 config=28 GA=176 PASS\n",
+        "strict": "P2 strict control checks=8268 PASS\n",
+        "mailbox_address,undefined": "P1.1 mailbox 100000 OFF/ON epochs +100000 concurrent actions, autonomous fences, stale/saturated generation PASS; bytes=40\n",
+        "mailbox_thread": "P1.1 mailbox 100000 OFF/ON epochs +100000 concurrent actions, autonomous fences, stale/saturated generation PASS; bytes=40\n",
+        "math": "P4 strict scaling 16384 combinations; neutral, zero, monotonic and bounds PASS\n",
+        "snapshot_address,undefined": "P4 FOCUS extended coherent snapshot: 100000 STOP-toggle cycles +100000 concurrent edits; coherent packets/status; bounded coalescing; no stale PLAY; packet=36 mailbox=124 foreground=120\n",
+        "snapshot_thread": "P4 FOCUS extended coherent snapshot: 100000 STOP-toggle cycles +100000 concurrent edits; coherent packets/status; bounded coalescing; no stale PLAY; packet=36 mailbox=124 foreground=120\n"
+      }
+    },
+    "compiled_out": {
+      "ordinary": {
+        "p3": "98c6d0ba9288a30d5e4310388b82ee29c65cc6fd1c074244a1a0765a05761fe4",
+        "p4": "98c6d0ba9288a30d5e4310388b82ee29c65cc6fd1c074244a1a0765a05761fe4",
+        "correction": "98c6d0ba9288a30d5e4310388b82ee29c65cc6fd1c074244a1a0765a05761fe4"
+      },
+      "alpha": {
+        "p3": "afa6e0b536980590a334ca6c72bb135b7a6bebc814fb212a1be8cbed12a1820b",
+        "p4": "afa6e0b536980590a334ca6c72bb135b7a6bebc814fb212a1be8cbed12a1820b",
+        "correction": "afa6e0b536980590a334ca6c72bb135b7a6bebc814fb212a1be8cbed12a1820b"
+      },
+      "diagnostic": {
+        "p3": "4e12b88dcf780c18d48f55d75ead6351ad84d78e853c0a7937b2b89740620b2c",
+        "p4": "4e12b88dcf780c18d48f55d75ead6351ad84d78e853c0a7937b2b89740620b2c",
+        "correction": "4e12b88dcf780c18d48f55d75ead6351ad84d78e853c0a7937b2b89740620b2c"
+      }
+    },
+    "native_compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "target": "Not rerun locally; supplied Codespaces evidence is documented separately"
+  },
+  "target_evidence": {
+    "provenance": "User-supplied Codespaces results, not reproduced locally",
+    "location": "/workspaces/p40-target-results/INIT-AUDIT",
+    "local_accessible": false,
+    "p3": {
+      "application": 502736,
+      "static_ram": 52376,
+      "sha256": "8c4143cddb8503062430902f246461fbd448f116814407aa400239204a68638d"
+    },
+    "published_p4_off": {
+      "application": 502336,
+      "static_ram": 52376,
+      "sha256": "f62a2cd0930a158be67b6f9e38f7022c45e2849e495c0d5d19d6cbfbea0e0266"
+    },
+    "published_p4_on": {
+      "application": 502648,
+      "static_ram": 52408,
+      "sha256": "97c91c00ddc5bc2013150d44faa47f15602ccda9b2ed222a8146fe5c94328127"
+    },
+    "diagnostic_restored_off": {
+      "application": 502736,
+      "static_ram": 52376,
+      "sha256": "a1d6c5aa37b02bfc19e23c9a418c818e70d86eb780a90819f11a00816fbc88a1"
+    },
+    "comparison": {
+      "sections": "Identical sizes and addresses",
+      "symbols": "Identical excluding printed ELF filename",
+      "executable_instructions": "Identical",
+      "application_differences": [
+        {
+          "offset": "0x780cc",
+          "p3": "0x36",
+          "audit": "0x37",
+          "meaning": "Embedded compilation date Dec 6 2026 -> Dec 7 2026"
+        }
+      ],
+      "published_sample_headers": "Matching P3 and both published P4 builds"
+    }
+  },
+  "comparison_policy": "Only the explicitly established date bytes for an identified pair may be distinguished. No arbitrary binary differences masked. Future builds require full comparison and renewed date-location evidence. No reproducible-build changes.",
+  "preservation": {
+    "worktrees": {
+      "/workspace/work/grainstorm-alpha-a2": {
+        "head": "e6bb743ab531d6b0b20aa76834c3667a362884a0",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-controlled-t2-fix": {
+        "head": "b550552a04a639b5389a12fb2b5ff6a814cc9774",
+        "status": ""
+      },
+      "/workspace/work/coffee-grains-pb-m1": {
+        "head": "09299df6002b76a3a75c66aacd709c3c25a4ff6d",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-performance-p11-hold": {
+        "head": "acf7bcf1585a06c2dd87d04f8f0814c5f0de0828",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-alpha-a1": {
+        "head": "d37be71892a4a3ff7f36244d25ed688dce45533e",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-controlled-t3": {
+        "head": "4be47769fd22caf2b28d8a9fec47fe24d1710539",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-controlled-t2": {
+        "head": "0f41e0dedd21b1a756e83990f1469960008c3825",
+        "status": ""
+      },
+      "/workspace/work/coffee-grains-pb-o1": {
+        "head": "97dc15cff4c49d3965782909371d59a958396a72",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-alpha-a41-ui": {
+        "head": "3f270384e3c153ae7936a8014d17436fc2d8dff9",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-alpha-a42-navigation": {
+        "head": "0f067b41cf734780d2ba568c24cecc04fd4798f1",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-performance-p12-hold-ui": {
+        "head": "599488606f540caab6d3605894f5c4021aeea62a",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-t1-base": {
+        "head": "057293944e33a33e0074828158b224fab020e8be",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-controlled-t1": {
+        "head": "2eec7afb93b3dadfd29655de381fd71aede99b78",
+        "status": ""
+      },
+      "/workspace/Felucca": {
+        "head": "53f73d223c633c5a40ec0a0ceb7a0f4b7e116609",
+        "status": "",
+        "index_sha256": "faddfecfdc5f693208ab200e3db5eb5ba1284ed63a2955deddc67d9afaf6dd73"
+      },
+      "/workspace/work/grainstorm-f20-flash-recovery": {
+        "head": "9d3819316496094c15d8123a3b12bd125fc33143",
+        "status": ""
+      },
+      "/workspace/work/coffee-grains-s1-factory-samples": {
+        "head": "5cf93468b6c3fc5fdf4909feef8ebc9213bc0e90",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-performance-p20-gestures": {
+        "head": "5e5ff6e6350a04898cfdd2300764beb31aca3516",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-performance-p30-counterpoint": {
+        "head": "64417cf10a58612e28429541d13cd71d9ff3142f",
+        "status": ""
+      },
+      "/workspace/work/grainstorm-performance-p40-conductor": {
+        "head": "f819bf4fe6235031ec3f95f082ffbd284c310fd0",
+        "status": ""
+      }
+    },
+    "previous_artifacts_verified": 306,
+    "additional_archives": {
+      "/workspace/artifacts/coffee-grains-s1-factory-samples/host-evidence.tar.gz": "e0965344c27edf3cc14080052c6dfded8c83eb5117a8a235e1c48e7a89b4c62d",
+      "/workspace/artifacts/grainstorm-performance-p20-gestures/host-evidence.tar.gz": "5486edbbd415521207067191ca1c5d5287b7f6e07230ddb10329fb0c66d04e2a",
+      "/workspace/artifacts/grainstorm-performance-p30-counterpoint/host-evidence.tar.gz": "3be02d0ae9ec8bd2140cf7b2df15ca63448871a9f5b6f32e665b02aac38fa1b2",
+      "/workspace/artifacts/grainstorm-performance-p40-conductor/host-evidence.tar.gz": "e424fd14b1eadca050a577b8f7a8c555e5471a30258fe1a00638f6fb6b8bea03"
+    },
+    "original24_manifest": "UNAVAILABLE; no claim of verification"
+  },
+  "raw_evidence": {
+    "path": "/workspace/artifacts/grainstorm-performance-p40a-compat/host-evidence.tar.gz",
+    "sha256": "555f444eedd5bd129d92a22a4afad33e5da7ec91e1612440e124f20a536bf937"
+  },
+  "limitations": [
+    "No corrected target build measured locally",
+    "Inherited missing-braces warning retained; no suppression",
+    "Inherited full-DSP signed-overflow/shift exclusions remain; applicable new helper/control/mailbox/snapshot checks are strict",
+    "No unrelated expensive suites repeated"
+  ],
+  "implementation_sha256": {
+    "firmware/src/grainstorm_counterpoint.h": "7cd36747ca9c10bdcaa424a37d18ec89b49c7d506413eeaa5d7023254fe65703",
+    "tests/run_grainstorm_p40a_compat.py": "6bbf9c0573142c1a51c1f8e00c604b6122a204acc941d4819a4b85da21c2b9c3"
+  },
+  "changed_files": [
+    "docs/grainstorm-performance-p40a-compat.md",
+    "docs/grainstorm-performance-p40a-results.json",
+    "firmware/src/grainstorm_counterpoint.h",
+    "tests/run_grainstorm_p40a_compat.py"
+  ],
+  "reproducer_preflight": "Correction may be a committed descendant of the frozen P4 parent; full restored header must equal P3 git object. Verified before commit."
+}
