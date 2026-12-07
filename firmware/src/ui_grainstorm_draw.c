@@ -61,14 +61,23 @@ static void gm_draw(unsigned state)
 {
  cv_text(8,0,&AF_S,"CONDUCTOR",T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),T_THEME,T_BG);
 #if FELUCCA_GRAINSTORM_CHAOS
+#if FELUCCA_GRAINSTORM_SPACE
+ for(unsigned row=0;row<4;row++){
+  static const char*const labels[]={"ENERGY","MOTION","CHAOS","SPACE"};
+  unsigned value=row==0?g2_ui.desired.energy:row==1?g2_ui.desired.motion:row==2?g2_ui.desired.chaos:g2_ui.desired.space;
+  char number[12];int y=17+(int)row*23;g2_number(number,value);
+#else
  for(unsigned row=0;row<3;row++){
   static const char*const labels[]={"ENERGY","MOTION","CHAOS"};
   unsigned value=row==0?g2_ui.desired.energy:row==1?g2_ui.desired.motion:g2_ui.desired.chaos;
   char number[12];int y=20+(int)row*28;g2_number(number,value);
+#endif
   cv_text(8,y,&AF_S,labels[row],T_TEXT);cv_text_r(232,y,&AF_S,number,T_THEME,T_BG);
   cv_frame(8,y+17,224,8,T_DIM);cv_rect(10,y+19,(int)(value*220u/127u),4,T_THEME);
  }
+#if !FELUCCA_GRAINSTORM_SPACE
  cv_text_in(0,110,240,&AF_S,"BOUNDED PITCH VARIATION",T_DIM,T_BG);
+#endif
 #else
  for(unsigned row=0;row<2;row++){
   unsigned value=row?g2_ui.desired.motion:g2_ui.desired.energy;char number[12];int y=24+(int)row*43;g2_number(number,value);
@@ -90,7 +99,9 @@ static void g2_controls(const page_t*p)
  for(unsigned k=0;k<4;k++){
 #if FELUCCA_GRAINSTORM_MOTION
 #if FELUCCA_GRAINSTORM_CHAOS
+#if !FELUCCA_GRAINSTORM_SPACE
   if(p->graph==GR_STORM_CONDUCTOR&&k>=3)continue;
+#endif
 #else
   if(p->graph==GR_STORM_CONDUCTOR&&k>=2)continue;
 #endif
@@ -100,7 +111,11 @@ static void g2_controls(const page_t*p)
 #if FELUCCA_GRAINSTORM_CONDUCTOR
 #if FELUCCA_GRAINSTORM_MOTION
 #if FELUCCA_GRAINSTORM_CHAOS
+#if FELUCCA_GRAINSTORM_SPACE
+  if(p->graph==GR_STORM_CONDUCTOR){str_cpy(label,k==0?"ENERGY":k==1?"MOTION":k==2?"CHAOS":"SPACE",sizeof label);v=k==0?c->energy:k==1?c->motion:k==2?c->chaos:c->space;g2_number(value,(uint32_t)v);}else
+#else
   if(p->graph==GR_STORM_CONDUCTOR){str_cpy(label,k==0?"ENERGY":k==1?"MOTION":"CHAOS",sizeof label);v=k==0?c->energy:k==1?c->motion:c->chaos;g2_number(value,(uint32_t)v);}else
+#endif
 #else
   if(p->graph==GR_STORM_CONDUCTOR){str_cpy(label,k?"MOTION":"ENERGY",sizeof label);v=k?c->motion:c->energy;g2_number(value,(uint32_t)v);}else
 #endif

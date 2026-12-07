@@ -76,6 +76,19 @@ static void gm_reset(void);
 #endif
 static void gc_reset(void);
 #endif
+#ifndef FELUCCA_GRAINSTORM_SPACE
+#define FELUCCA_GRAINSTORM_SPACE 0
+#endif
+#if FELUCCA_GRAINSTORM_SPACE
+#if !FELUCCA_GRAINSTORM_CHAOS
+#error "SPACE requires CHAOS and all its dependencies"
+#endif
+static void gs_reset(void);
+static void gs_scope(unsigned);
+#define GS_LINK(s,t,p) gs_link(t,GM_LINK(s,t,p),ga.config.space)
+#else
+#define GS_LINK(s,t,p) GM_LINK(s,t,p)
+#endif
 #if FELUCCA_GRAINSTORM_HOLD && !FELUCCA_GRAINSTORM_ALPHA
 #error "HOLD requires ALPHA"
 #endif

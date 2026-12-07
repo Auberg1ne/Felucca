@@ -1503,6 +1503,9 @@ static void events_block(uint32_t n)
     gm_reset();
 #if FELUCCA_GRAINSTORM_CHAOS
  gc_reset();
+#if FELUCCA_GRAINSTORM_SPACE
+ gs_reset();
+#endif
 #endif
 #endif
     }
@@ -1526,6 +1529,9 @@ static void events_block(uint32_t n)
         gm_reset();
 #if FELUCCA_GRAINSTORM_CHAOS
  gc_reset();
+#if FELUCCA_GRAINSTORM_SPACE
+ gs_reset();
+#endif
 #endif
 #endif
         RING_PUBLISH();

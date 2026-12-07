@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#include "hold_no_main.h"
+static unsigned target(unsigned topology,unsigned s)
+{static const uint8_t map[4][4]={{1,2,3,0},{1,1,1,1},{1,0,3,2},{0,1,2,3}};return map[topology][s];}
+int main(int argc,char**argv)
+{
+ Q(argc==6);unsigned mode=atoi(argv[1]),gesture=atoi(argv[2]),depth=atoi(argv[3]),topology=atoi(argv[4]),longrun=atoi(argv[5]);Q(mode<3&&gesture<3&&depth<=127&&topology<4&&longrun<2);unsigned ids[]={0,2,3,13,14};
+ for(unsigned source=longrun?3:0;source<(longrun?4:5);source++)for(unsigned kind=0;kind<(longrun?1:4);kind++){
+  hold_start();gh_request_off();render(1);Q(!gh.enabled);memset(&gp,0,sizeof gp);memset(&gp_mail,0,sizeof gp_mail);
+  if(gesture==1){Q(gp_request_on());render(1);Q(gp.enabled);}if(gesture==2){Q(gh_request_on());render(1);Q(gh.enabled);}
+  ga_config_t c=ga.config;c.space=depth;c.chaos=64;c.motion=64;c.duration=FS/16;c.energy=gesture==0?127:0;
+  for(unsigned s=0;s<4;s++){c.target[s]=(uint8_t)target(topology,s);c.relation[s]=mode;c.interval[s]=7;c.focus[s]=127;c.link[s]=127;}Q(ga_configure(&c));
+  for(unsigned t=0;t<4;t++){track_t*p=&trk[t];p->p[P_E0]=ids[source];p->p[P_GTYPE]=kind;gr_part_t*g=gr_of(p);memset(g,0,sizeof *g);gr_reset(g,ids[source],gr_stamp(ids[source]));for(unsigned n=0;n<GR_NIDX;n++)gr_build(g,p);}
+  uint64_t pcm=14695981039346656037ull,state=pcm,last=0;unsigned nonzero=0,before=ga.accepted,dest[4]={0},repeat=0,previous=4,recoveries=0,peak=0;uint32_t last_frame[4]={0},gap[4]={UINT32_MAX,UINT32_MAX,UINT32_MAX,UINT32_MAX};
+  unsigned blocks=longrun?8*FS/CTL:2048;
+  for(unsigned b=0;b<blocks;b++){
+   unsigned round=b/128,t=round%4,pitch=60+(round/4)%4*2,edge=b%128;
+   if(edge==0){c.energy=gesture==0?127:0;Q(ga_configure(&c));live(t,pitch,100);}
+   if(edge==24){c.energy=gesture==0?0:127;Q(ga_configure(&c));midi_in_q[mi_w%MQ]=8u|(0x80u|t)<<8|pitch<<16;RING_PUBLISH();mi_w++;}
+   unsigned accepted=ga.accepted;uint16_t prior[4];memcpy(prior,gs.recent,sizeof prior);int32_t out[CTL*2];mix_block(out,CTL);pcm=hash(pcm,out,sizeof out);Q(ga.accepted-accepted<=1&&count_storm()<=4&&!ga.failures);
+   unsigned hit=4;if(ga.accepted!=accepted){uint64_t ticket=0;for(unsigned i=0;i<4;i++)if(ga.note[i].ticket>last&&ga.note[i].ticket>ticket)ticket=ga.note[i].ticket;Q(ticket);last=ticket;unsigned id=ga_request(ticket);Q(id);hit=ol_state.request[id-1].track;unsigned s=gesture==2?(gh.cursor+3u)&3u:t;Q(hit==c.target[s]);if(dest[hit]){uint32_t elapsed=ga.now-last_frame[hit];if(elapsed<gap[hit])gap[hit]=elapsed;}last_frame[hit]=ga.now;dest[hit]++;repeat+=previous==hit;previous=hit;}
+   for(unsigned d=0;d<4;d++){Q(gs.recent[d]<=GS_RECENT);if(depth)Q(gs.recent[d]==(hit==d?GS_RECENT:gs_recover(prior[d])));else Q(!gs.recent[d]);recoveries+=prior[d]&&!gs.recent[d];}Q(!gs.hit);
+   for(unsigned n=0;n<CTL*2;n++){nonzero+=out[n]!=0;unsigned mag=out[n]<0?(unsigned)-(int64_t)out[n]:(unsigned)out[n];if(mag>peak)peak=mag;}
+   if(!(b%64)){uint64_t physical=physical_state();state=hash(state,&physical,sizeof physical);state=hash(state,&ga,sizeof ga);state=hash(state,&gcp,sizeof gcp);state=hash(state,&gp,sizeof gp);state=hash(state,&gh,sizeof gh);state=hash(state,&gs,sizeof gs);state=hash(state,&gm_phase,sizeof gm_phase);state=hash(state,&gc_rng,sizeof gc_rng);valid();}
+  }
+  Q(nonzero&&ga.accepted>before);if(topology==1)Q(!dest[0]&&dest[1]&&!dest[2]&&!dest[3]);Q(dest[0]+dest[1]+dest[2]+dest[3]==ga.accepted-before);
+  if(longrun){c.energy=0;Q(ga_configure(&c));render((GS_RECENT+GS_DECAY-1)/GS_DECAY);for(unsigned d=0;d<4;d++)Q(!gs.recent[d]);}
+  printf("SPACE mode=%u gesture=%u depth=%u topology=%u long=%u source=%u type=%u PCM=%016llx STATE=%016llx admitted=%u dest=%u,%u,%u,%u repeats=%u recoveries=%u gap=%u,%u,%u,%u peak=%u\n",mode,gesture,depth,topology,longrun,ids[source],kind,(unsigned long long)pcm,(unsigned long long)state,ga.accepted-before,dest[0],dest[1],dest[2],dest[3],repeat,recoveries,gap[0],gap[1],gap[2],gap[3],peak);close_all();for(unsigned d=0;d<4;d++)Q(!gs.recent[d]);
+ }
+ printf("SPACE checks=%u PASS\n",checks);return 0;
+}

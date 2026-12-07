@@ -15,6 +15,9 @@ typedef struct {uint32_t duration;uint8_t mask,energy,target[4],link[4];
  uint8_t motion;
 #if FELUCCA_GRAINSTORM_CHAOS
  uint8_t chaos;
+#if FELUCCA_GRAINSTORM_SPACE
+ uint8_t space;
+#endif
 #endif
 #endif
 } ga_config_t;
@@ -31,6 +34,7 @@ static struct {
 #include "grainstorm_focus.h"
 #include "grainstorm_motion.h"
 #include "grainstorm_chaos.h"
+#include "grainstorm_space.h"
 #include "grainstorm_counterpoint.h"
 #include "grainstorm_hold.h"
 /* Reproduction sink only: synchronous C0 values, never an acoustic decision. */
@@ -54,12 +58,18 @@ static int ga_configure(const ga_config_t*c)
  if(c->motion>127)return 0;
 #if FELUCCA_GRAINSTORM_CHAOS
  if(c->chaos>127)return 0;
+#if FELUCCA_GRAINSTORM_SPACE
+ if(c->space>127)return 0;
+#endif
 #endif
 #endif
  if(!gcp_configure(c))return 0;
 #endif
 #if FELUCCA_GRAINSTORM_HOLD
  gh_mask(c->mask);
+#endif
+#if FELUCCA_GRAINSTORM_SPACE
+ if(!c->space)gs_reset();else gs_scope(ga.config.mask^c->mask);
 #endif
  ga.config=*c;return 1;
 }
@@ -78,6 +88,9 @@ static void ga_play(void)
  ,0
 #if FELUCCA_GRAINSTORM_CHAOS
  ,0
+#if FELUCCA_GRAINSTORM_SPACE
+ ,0
+#endif
 #endif
 #endif
  };ga_configure(&c);}
@@ -87,6 +100,9 @@ static void ga_play(void)
  gm_reset();
 #if FELUCCA_GRAINSTORM_CHAOS
  gc_reset();
+#if FELUCCA_GRAINSTORM_SPACE
+ gs_reset();
+#endif
 #endif
 #endif
  ga.command=1;}
@@ -99,6 +115,9 @@ static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();GCP_CLE
  gm_reset();
 #if FELUCCA_GRAINSTORM_CHAOS
  gc_reset();
+#if FELUCCA_GRAINSTORM_SPACE
+ gs_reset();
+#endif
 #endif
 #endif
 }
@@ -192,7 +211,11 @@ static unsigned ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
 #if FELUCCA_GRAINSTORM_CHAOS
  if(actual)*actual=pitch;
 #endif
- ga.note[slot]=(ga_note_t){ticket,ga.now+ga.config.duration};ga_count(&ga.accepted);GA_TRACE(ti,pitch,GA_ACCEPT);return 1;
+ ga.note[slot]=(ga_note_t){ticket,ga.now+ga.config.duration};ga_count(&ga.accepted);
+#if FELUCCA_GRAINSTORM_SPACE
+ if(ga.config.space)gs_hit(ti);
+#endif
+ GA_TRACE(ti,pitch,GA_ACCEPT);return 1;
 }
 #if FELUCCA_GRAINSTORM_CHAOS
 /* Legacy direct callers share the same single admission kernel. */
@@ -228,7 +251,7 @@ static void ga_live(uint64_t ticket)
  if(!(ga.config.mask>>ti&1)){ga_skip(GA_SKIP_MASK,ti,pitch);return;}
 #endif
  uint32_t random=ga_random();unsigned energy=((random>>24)*127u)>>8,link=(((random>>16)&255u)*127u)>>8;
- if(energy>=ga.config.energy||link>=GM_LINK(src,ti,ga.config.link[src])){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
+ if(energy>=ga.config.energy||link>=GS_LINK(src,ti,ga.config.link[src])){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
  GCP_ADMIT(src,ti,pitch,trk[src].m_vel?trk[src].m_vel:96);
 }
 /* Reliable invalidation can leave a logical ticket after its acoustic group
@@ -282,6 +305,10 @@ static void ga_end_events(void){
 #if FELUCCA_GRAINSTORM_HOLD
  gh_end_events();
 #endif
+#if FELUCCA_GRAINSTORM_SPACE
+ if(ga.window&&ga.state==GA_PLAYING&&ow_state.state==OW_OWNED&&ga.config.space&&ow_configuration(1))gs_step();
+ gs.hit=0;
+#endif
  ga.window=0;
 }
 static void ga_after(void)
@@ -291,6 +318,9 @@ static void ga_after(void)
  if(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED||!ow_configuration(1)){gcp_clear();gm_reset();
 #if FELUCCA_GRAINSTORM_CHAOS
  gc_reset();
+#if FELUCCA_GRAINSTORM_SPACE
+ gs_reset();
+#endif
 #endif
  }
 #else
