@@ -1501,6 +1501,9 @@ static void events_block(uint32_t n)
     if (pr) {GH_PANIC();GP_FENCE();GCP_CLEAR();
 #if FELUCCA_GRAINSTORM_MOTION
     gm_reset();
+#if FELUCCA_GRAINSTORM_CHAOS
+ gc_reset();
+#endif
 #endif
     }
 #else
@@ -1521,6 +1524,9 @@ static void events_block(uint32_t n)
         GH_PANIC();GP_FENCE();GCP_CLEAR();
 #if FELUCCA_GRAINSTORM_MOTION
         gm_reset();
+#if FELUCCA_GRAINSTORM_CHAOS
+ gc_reset();
+#endif
 #endif
         RING_PUBLISH();
         midi_in_overflow = 0;

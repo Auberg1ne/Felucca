@@ -409,6 +409,9 @@ static void __attribute__((noinline)) midi_route_block(void)
     GH_ROUTE();GP_SUPPRESS();GCP_CLEAR();
 #if FELUCCA_GRAINSTORM_MOTION
     gm_reset();
+#if FELUCCA_GRAINSTORM_CHAOS
+ gc_reset();
+#endif
 #endif
     uint32_t ch, note;
     for (ch = 0; ch < 16u; ch++) {

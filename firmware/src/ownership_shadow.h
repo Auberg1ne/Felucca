@@ -67,6 +67,15 @@ static void gm_reset(void);
 #else
 #define GM_LINK(s,t,p) GF_LINK(t,p)
 #endif
+#ifndef FELUCCA_GRAINSTORM_CHAOS
+#define FELUCCA_GRAINSTORM_CHAOS 0
+#endif
+#if FELUCCA_GRAINSTORM_CHAOS
+#if !FELUCCA_GRAINSTORM_MOTION
+#error "CHAOS requires MOTION and all its dependencies"
+#endif
+static void gc_reset(void);
+#endif
 #if FELUCCA_GRAINSTORM_HOLD && !FELUCCA_GRAINSTORM_ALPHA
 #error "HOLD requires ALPHA"
 #endif

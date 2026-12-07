@@ -49,6 +49,9 @@ static void g2_init(g2_foreground_t*u)
 #endif
 #if FELUCCA_GRAINSTORM_MOTION
  ,0
+#if FELUCCA_GRAINSTORM_CHAOS
+ ,0
+#endif
 #endif
  };u->initialized=1;
 }

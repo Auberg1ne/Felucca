@@ -13,6 +13,9 @@ typedef struct {uint32_t duration;uint8_t mask,energy,target[4],link[4];
 #endif
 #if FELUCCA_GRAINSTORM_MOTION
  uint8_t motion;
+#if FELUCCA_GRAINSTORM_CHAOS
+ uint8_t chaos;
+#endif
 #endif
 } ga_config_t;
 typedef struct {uint64_t ticket;uint32_t due;} ga_note_t;
@@ -27,6 +30,7 @@ static struct {
 #endif
 #include "grainstorm_focus.h"
 #include "grainstorm_motion.h"
+#include "grainstorm_chaos.h"
 #include "grainstorm_counterpoint.h"
 #include "grainstorm_hold.h"
 /* Reproduction sink only: synchronous C0 values, never an acoustic decision. */
@@ -48,6 +52,9 @@ static int ga_configure(const ga_config_t*c)
 #endif
 #if FELUCCA_GRAINSTORM_MOTION
  if(c->motion>127)return 0;
+#if FELUCCA_GRAINSTORM_CHAOS
+ if(c->chaos>127)return 0;
+#endif
 #endif
  if(!gcp_configure(c))return 0;
 #endif
@@ -69,12 +76,18 @@ static void ga_play(void)
 #endif
 #if FELUCCA_GRAINSTORM_MOTION
  ,0
+#if FELUCCA_GRAINSTORM_CHAOS
+ ,0
+#endif
 #endif
  };ga_configure(&c);}
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  if(ga.command!=2){gcp_clear();
 #if FELUCCA_GRAINSTORM_MOTION
  gm_reset();
+#if FELUCCA_GRAINSTORM_CHAOS
+ gc_reset();
+#endif
 #endif
  ga.command=1;}
 #else
@@ -84,6 +97,9 @@ static void ga_play(void)
 static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();GCP_CLEAR();
 #if FELUCCA_GRAINSTORM_MOTION
  gm_reset();
+#if FELUCCA_GRAINSTORM_CHAOS
+ gc_reset();
+#endif
 #endif
 }
 static uint32_t ga_random(void)
@@ -125,10 +141,14 @@ static unsigned ga_skip(unsigned reason,unsigned track,unsigned note)
 #endif
 static int ga_rate_ready(uint32_t frame,uint32_t ms)
 {return !ga.have_attempt||((uint32_t)(frame-ga.last_attempt)>=(FS+11u)/12u&&(uint32_t)(ms-ga.last_ms)>=84u);}
+#if FELUCCA_GRAINSTORM_CHAOS
+static unsigned __attribute__((noinline)) ga_admit_pitch(unsigned ti,unsigned pitch,unsigned velocity,unsigned vary,unsigned*actual)
+#else
 #if FELUCCA_GRAINSTORM_HOLD
 static unsigned __attribute__((noinline)) ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
 #else
 static unsigned ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
+#endif
 #endif
 {
  if(!ga.window||ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED)return ga_skip(GA_SKIP_STATE,ti,pitch);
@@ -142,6 +162,9 @@ static unsigned ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
  if(count>=4||slot==4)return ga_skip(GA_SKIP_FULL,ti,pitch);
  /* Key collisions with another STORM producer are refusals, never replacements. */
  for(unsigned i=0;i<OL_REQUESTS;i++)if(ol_state.request[i].ticket&&ol_state.request[i].producer==IO_STORM&&ol_state.request[i].channel==255&&ol_state.request[i].key==slot)return ga_skip(GA_SKIP_FULL,ti,pitch);
+#if FELUCCA_GRAINSTORM_CHAOS
+ pitch=gc_candidate(pitch,ga.config.chaos,vary);
+#endif
  unsigned group=ga_allocation(ti,pitch);
  if(group==UINT32_MAX)return ga_skip(GA_SKIP_ALLOC,ti,pitch);
  uint8_t note=(uint8_t)pitch;
@@ -166,8 +189,15 @@ static unsigned ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
  }
  io_end();ad_end();
  if(ga.state==GA_FAULT)return 0;
+#if FELUCCA_GRAINSTORM_CHAOS
+ if(actual)*actual=pitch;
+#endif
  ga.note[slot]=(ga_note_t){ticket,ga.now+ga.config.duration};ga_count(&ga.accepted);GA_TRACE(ti,pitch,GA_ACCEPT);return 1;
 }
+#if FELUCCA_GRAINSTORM_CHAOS
+/* Legacy direct callers share the same single admission kernel. */
+static unsigned ga_admit(unsigned t,unsigned p,unsigned v){return ga_admit_pitch(t,p,v,1,0);}
+#endif
 /* Called ONLY after an accepted LIVE outer transaction has ended. The saved
  * ticket is checked again; actual admitted chord components, not raw intent,
  * select one response. Generated/SEQ/ARP events never enter this hook. */
@@ -258,7 +288,11 @@ static void ga_after(void)
 {
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
 #if FELUCCA_GRAINSTORM_MOTION
- if(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED||!ow_configuration(1)){gcp_clear();gm_reset();}
+ if(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED||!ow_configuration(1)){gcp_clear();gm_reset();
+#if FELUCCA_GRAINSTORM_CHAOS
+ gc_reset();
+#endif
+ }
 #else
  if(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED||!ow_configuration(1))gcp_clear();
 #endif

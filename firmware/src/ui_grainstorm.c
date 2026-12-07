@@ -55,6 +55,9 @@ static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
  if(p->graph==GR_STORM_CONDUCTOR){
   if(slot==0)c->energy=(uint8_t)clamp((int32_t)c->energy+steps,0,127);
   else if(slot==1)c->motion=(uint8_t)clamp((int32_t)c->motion+steps,0,127);
+#if FELUCCA_GRAINSTORM_CHAOS
+  else if(slot==2)c->chaos=(uint8_t)clamp((int32_t)c->chaos+steps,0,127);
+#endif
   else return;
   g2_ui.dirty=1;return;
  }
@@ -101,6 +104,9 @@ static int g2_config_equal(const ga_config_t*a,const ga_config_t*b)
 #endif
 #if FELUCCA_GRAINSTORM_MOTION
  if(a->motion!=b->motion)return 0;
+#if FELUCCA_GRAINSTORM_CHAOS
+ if(a->chaos!=b->chaos)return 0;
+#endif
 #endif
  return 1;
 }

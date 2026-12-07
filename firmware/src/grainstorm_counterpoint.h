@@ -6,6 +6,9 @@ enum {GCP_FOLLOW,GCP_ANSWER,GCP_CONTRAST};
 typedef struct {uint8_t source[4],response[4],valid;} gcp_state_t;
 static gcp_state_t gcp;
 static unsigned ga_admit(unsigned,unsigned,unsigned);
+#if FELUCCA_GRAINSTORM_CHAOS
+static unsigned ga_admit_pitch(unsigned,unsigned,unsigned,unsigned,unsigned*);
+#endif
 static void gcp_clear(void){gcp=(gcp_state_t){0};}
 static void gcp_scope(unsigned mask)
 {
@@ -29,14 +32,21 @@ static unsigned gcp_pitch(unsigned source,unsigned pitch)
  else if(ga.config.relation[source]==GCP_CONTRAST&&(gcp.valid>>source&1))n=(int)gcp.response[source]-((int)pitch-(int)gcp.source[source]);
  return n<0?0u:n>127?127u:(unsigned)n;
 }
-/* One shared admission implementation remains authoritative. No new RNG. */
+/* Shared admission stays authoritative; optional CHAOS draws only inside it. */
 static unsigned __attribute__((noinline)) gcp_admit(unsigned s,unsigned target,unsigned pitch,unsigned velocity)
 {
  if(s>=4||pitch>127)return 0;
  unsigned mode=ga.config.relation[s];
+#if FELUCCA_GRAINSTORM_CHAOS
+ unsigned response=gcp_pitch(s,pitch);
+ /* Keep established exact reflection/repetition once CONTRAST has an anchor. */
+ unsigned vary=mode!=GCP_CONTRAST||!(gcp.valid>>s&1u);
+ unsigned accepted=ga_admit_pitch(target,response,velocity,vary,&response);
+#else
  if(mode==GCP_FOLLOW)return ga_admit(target,pitch,velocity);
  unsigned response=gcp_pitch(s,pitch);
  unsigned accepted=ga_admit(target,response,velocity);
+#endif
  if(accepted&&mode==GCP_CONTRAST){gcp.source[s]=(uint8_t)pitch;gcp.response[s]=(uint8_t)response;gcp.valid|=(uint8_t)(1u<<s);}
  return accepted;
 }

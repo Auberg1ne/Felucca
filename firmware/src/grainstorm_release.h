@@ -54,6 +54,9 @@ static void gp_begin(void)
  if(gp_mail.project_req!=gp_mail.project_ack){uint32_t r=gp_mail.project_req;gp_fence();gp.project_seen=r;gp.project_wait=1;GCP_CLEAR();
 #if FELUCCA_GRAINSTORM_MOTION
  gm_reset();
+#if FELUCCA_GRAINSTORM_CHAOS
+ gc_reset();
+#endif
 #endif
  return;}
  if(gp_mail.off_req!=gp_mail.off_ack){uint32_t r=gp_mail.off_req;gp_fence();GH_BARRIER();gp_mail.off_ack=r;return;}
