@@ -60,6 +60,9 @@ static void gp_begin(void)
  gs_reset();
 #if FELUCCA_GRAINSTORM_CONDUCTING
  ge_fence();
+#if FELUCCA_GRAINSTORM_MEMORY
+ gb_fence(1);
+#endif
 #endif
 #endif
 #endif

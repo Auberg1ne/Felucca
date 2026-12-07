@@ -518,6 +518,9 @@ enum { GR_NONE, GR_ADSR, GR_LFO, GR_STEPS, GR_ARP, GR_SCALE, GR_FX, GR_ROLL, GR_
 #endif
 #if FELUCCA_GRAINSTORM_CONDUCTING
        , GR_STORM_GESTURES
+#if FELUCCA_GRAINSTORM_MEMORY
+       , GR_STORM_MEMORY
+#endif
 #endif
 #endif
 };   /* (GR_STEPS: SEQ TOOLS' knobs; GR_FMOP..: FM6's operator pages, ui_fm6op.c) */
@@ -602,6 +605,9 @@ static const page_t PAGES[] = {
 #endif
 #if FELUCCA_GRAINSTORM_CONDUCTING
     {"GESTURES", FAM_ARP, SC_GLOBAL, GR_STORM_GESTURES, {255,255,255,255}},
+#if FELUCCA_GRAINSTORM_MEMORY
+    {"MEMORY", FAM_ARP, SC_GLOBAL, GR_STORM_MEMORY, {255,255,255,255}},
+#endif
 #endif
 };
 #define NPAGES (sizeof(PAGES) / sizeof(PAGES[0]))

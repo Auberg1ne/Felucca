@@ -9,7 +9,13 @@ typedef _Atomic uint32_t g2_flag_t;
 typedef volatile uint32_t g2_flag_t;
 #endif
 #define G2_BARRIER() __asm__ volatile("" ::: "memory")
-typedef struct {ga_config_t config;uint32_t play,epoch;} g2_packet_t;
+enum {GB_CAPTURE=1,GB_RECALL,GB_CLEAR};
+enum {GB_NONE,GB_OK,GB_EMPTY,GB_INVALID,GB_BLOCKED,GB_STALE,GB_BUSY,GB_EXHAUSTED};
+typedef struct {ga_config_t config;uint32_t play,epoch;
+#if FELUCCA_GRAINSTORM_MEMORY
+ uint32_t memory_seq,memory_generation;uint8_t memory_command,memory_slot;
+#endif
+} g2_packet_t;
 typedef struct {ga_config_t config;uint32_t state,owner,failures,attempts,accepted,ms,serial,stop_ack;
 #if FELUCCA_GRAINSTORM_HOLD
  uint32_t hold; /* coherent C0 values: enabled, seed mask, result, pending */
@@ -20,9 +26,15 @@ typedef struct {ga_config_t config;uint32_t state,owner,failures,attempts,accept
 #if FELUCCA_GRAINSTORM_CONDUCTING
  uint32_t conduct; /* phase/id/result only; no control-rate effective values */
 #endif
+#if FELUCCA_GRAINSTORM_MEMORY
+ uint32_t memory_seq,memory_generation,memory; /* ack/result/validity, no slot contents */
+#endif
 } g2_status_t;
 typedef struct {
  g2_flag_t ready,stop_req,stop_ack,request,status_ready;
+#if FELUCCA_GRAINSTORM_MEMORY
+ g2_flag_t memory_generation;
+#endif
  g2_packet_t packet;g2_status_t status;
 } g2_mailbox_t;
 typedef struct {
@@ -41,8 +53,12 @@ typedef struct {
 #if FELUCCA_GRAINSTORM_CONDUCTING
  uint8_t gesture_selection,gesture_notice,gesture_wait;
 #endif
+#if FELUCCA_GRAINSTORM_MEMORY
+ uint32_t memory_next,memory_pending,memory_generation,memory_edits;
+ uint8_t memory_selection,memory_notice,memory_clear;
+#endif
 } g2_foreground_t;
-enum {G2_NONE,G2_CONFIG,G2_PLAY,G2_STOP};
+enum {G2_NONE,G2_CONFIG,G2_PLAY,G2_STOP,G2_MEMORY};
 static void g2_init(g2_foreground_t*u)
 {
  if(u->initialized)return;
@@ -66,6 +82,9 @@ static void g2_init(g2_foreground_t*u)
 }
 static void g2_stop(g2_mailbox_t*m,g2_foreground_t*u)
 {
+#if FELUCCA_GRAINSTORM_MEMORY
+ u->memory_clear=0;
+#endif
  g2_init(u);u->play=0;u->dirty=1; /* resend complete desired config after STOP */
  uint32_t req=m->stop_req,ack=m->stop_ack;
  if(req==ack){G2_BARRIER();m->stop_req=req^1u;}
@@ -74,8 +93,15 @@ static void g2_play(g2_foreground_t*u)
 {g2_init(u);u->play=1;u->dirty=1;}
 static void g2_send(g2_mailbox_t*m,g2_foreground_t*u)
 {
+#if FELUCCA_GRAINSTORM_MEMORY
+ if(u->memory_pending)return;
+#endif
  if(m->ready||m->stop_req!=m->stop_ack||(!u->dirty&&!u->play))return;
- G2_BARRIER();m->packet=(g2_packet_t){u->desired,u->play,m->stop_req};
+ G2_BARRIER();m->packet=(g2_packet_t){u->desired,u->play,m->stop_req
+#if FELUCCA_GRAINSTORM_MEMORY
+ ,0,0,0,0
+#endif
+ };
  u->dirty=u->play=0;G2_BARRIER();m->ready=1;
 }
 /* STOP acknowledgement follows dropping the old packet. Producer cannot publish
@@ -87,6 +113,9 @@ static unsigned g2_take(g2_mailbox_t*m,g2_packet_t*p)
  if(m->ready!=1)return G2_NONE;
  G2_BARRIER();*p=m->packet;G2_BARRIER();m->ready=0;
  if(p->epoch!=req||p->play>1)return G2_NONE;
+#if FELUCCA_GRAINSTORM_MEMORY
+ if(p->memory_command)return G2_MEMORY;
+#endif
  return p->play?G2_PLAY:G2_CONFIG;
 }
 static void g2_status_publish(g2_mailbox_t*m,const g2_status_t*s)
@@ -94,6 +123,40 @@ static void g2_status_publish(g2_mailbox_t*m,const g2_status_t*s)
  if(m->request!=1||m->status_ready)return;
  G2_BARRIER();m->status=*s;G2_BARRIER();m->request=0;m->status_ready=1;
 }
+#if FELUCCA_GRAINSTORM_MEMORY
+/* Foreground only: preserve every explicitly changed byte, with duration atomic.
+ * Padding is never an edit. Includes edit-and-return-to-original actions. */
+static void gb_edits(g2_foreground_t*u,const ga_config_t*before)
+{
+ if(!u->memory_pending)return;
+ if(before->duration!=u->desired.duration)u->memory_edits|=15u;
+ const uint8_t*a=(const uint8_t*)before,*b=(const uint8_t*)&u->desired;
+ for(unsigned k=4;k<=__builtin_offsetof(ga_config_t,space);k++)if(a[k]!=b[k])u->memory_edits|=1u<<k;
+}
+static unsigned gb_send(g2_mailbox_t*m,g2_foreground_t*u,unsigned command,unsigned slot)
+{
+ g2_init(u);if(slot>3||command<GB_CAPTURE||command>GB_CLEAR)return GB_INVALID;
+ if(u->memory_next==UINT32_MAX||m->memory_generation==UINT32_MAX)return GB_EXHAUSTED;
+ if(u->memory_pending||m->ready||u->dirty||u->play||m->stop_req!=m->stop_ack)return GB_BUSY;
+ uint32_t generation=m->memory_generation;G2_BARRIER();
+ g2_packet_t p={0};p.epoch=m->stop_req;p.memory_generation=generation;
+ p.memory_seq=++u->memory_next;p.memory_command=(uint8_t)command;p.memory_slot=(uint8_t)slot;
+ u->memory_pending=p.memory_seq;u->memory_generation=generation;u->memory_edits=0;
+ m->packet=p;G2_BARRIER();m->ready=1;return GB_NONE; /* publication, not confirmation */
+}
+static void gb_reconcile(g2_foreground_t*u)
+{
+ if(!u->memory_pending)return;
+ if(u->view.memory_seq!=u->memory_pending&&u->view.memory_generation<=u->memory_generation)return;
+ unsigned result=u->view.memory_seq==u->memory_pending?(u->view.memory>>4&15u):GB_STALE;
+ if(result==GB_OK||u->view.memory_generation!=u->memory_generation){
+  ga_config_t next=u->view.config;uint8_t*a=(uint8_t*)&next,*b=(uint8_t*)&u->desired;
+  for(unsigned k=0;k<=__builtin_offsetof(ga_config_t,space);k++)if(u->memory_edits>>k&1u)a[k]=b[k];
+  u->desired=next;u->dirty=u->memory_edits!=0;
+ }
+ u->memory_pending=0;u->memory_notice=(uint8_t)result;u->memory_clear=0;
+}
+#endif
 static void g2_poll(g2_mailbox_t*m,g2_foreground_t*u,uint32_t now)
 {
  g2_init(u);
@@ -101,6 +164,9 @@ static void g2_poll(g2_mailbox_t*m,g2_foreground_t*u,uint32_t now)
   u->started=1;u->poll_ms=now;
   if(m->status_ready==1){
    G2_BARRIER();u->view=m->status;G2_BARRIER();m->status_ready=0;u->available=1;
+#if FELUCCA_GRAINSTORM_MEMORY
+   gb_reconcile(u);
+#endif
 #if FELUCCA_GRAINSTORM_HOLD
    /* At most one packet predates a new action. The next request/publication
     * necessarily crosses the serialized consumer after that action. No retry. */

@@ -13,6 +13,9 @@ static int g2_page(const page_t*p)
 #endif
 #if FELUCCA_GRAINSTORM_CONDUCTING
  ||p->graph==GR_STORM_GESTURES
+#if FELUCCA_GRAINSTORM_MEMORY
+ ||p->graph==GR_STORM_MEMORY
+#endif
 #endif
  ;}
 #if FELUCCA_GRAINSTORM_HOLD
@@ -50,7 +53,12 @@ static const char*ge_command_name(unsigned state)
  return result==GE_BLOCKED?"REFUSED - NOT PLAYING":result==GE_STALE?"STALE - NOT RETRIED":result==GE_FENCED?"LIFECYCLE RESET":result==GE_EXHAUSTED?"GENERATION EXHAUSTED":result==GE_CANCELLED?"CANCEL ACKNOWLEDGED":result==GE_ACCEPTED?"TRIGGER ACKNOWLEDGED":"NO COMMAND";
 }
 #endif
-static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
+#if FELUCCA_GRAINSTORM_MEMORY
+#define g2_edit_impl g2_edit_inner
+#else
+#define g2_edit_impl g2_edit
+#endif
+static void g2_edit_impl(const page_t*p,unsigned slot,int32_t steps)
 {
 #if FELUCCA_GRAINSTORM_HOLD
  g2_init(&g2_ui);if(!steps||slot>3)return;
@@ -66,6 +74,17 @@ static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
  steps=clamp(steps,-4000,4000);
 #else
  g2_init(&g2_ui);if(!steps||slot>3||p->graph==GR_STORM_INFO)return;steps=clamp(steps,-4000,4000);
+#endif
+#if FELUCCA_GRAINSTORM_MEMORY
+ if(p->graph==GR_STORM_MEMORY){
+  if(slot==0){g2_ui.memory_selection=(uint8_t)clamp((int32_t)g2_ui.memory_selection+steps,0,3);g2_ui.memory_clear=0;}
+  else if(slot==3){
+   if(steps>0)g2_ui.memory_clear=1;
+   else if(g2_ui.memory_clear){g2_ui.memory_clear=0;g2_ui.memory_notice=(uint8_t)gb_send(&g2_mailbox,&g2_ui,GB_CLEAR,g2_ui.memory_selection);}
+  }else if(steps>0){g2_ui.memory_clear=0;g2_ui.memory_notice=(uint8_t)gb_send(&g2_mailbox,&g2_ui,slot==1?GB_CAPTURE:GB_RECALL,g2_ui.memory_selection);}
+  return;
+ }
+ g2_ui.memory_clear=0;
 #endif
  ga_config_t*c=&g2_ui.desired;
 #if FELUCCA_GRAINSTORM_CONDUCTING
@@ -114,6 +133,21 @@ static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
  }
  g2_ui.dirty=1;
 }
+#undef g2_edit_impl
+#if FELUCCA_GRAINSTORM_MEMORY
+static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
+{ga_config_t before=g2_ui.desired;g2_edit_inner(p,slot,steps);gb_edits(&g2_ui,&before);}
+static unsigned gb_config_pending(void)
+{return g2_mailbox.ready&&!g2_mailbox.packet.memory_command;}
+static const char*gb_result_name(unsigned state)
+{
+ if(state>=6)return "STATUS UNAVAILABLE";
+ if(g2_ui.memory_notice==GB_BUSY)return "BUSY - NOT QUEUED";
+ if(g2_ui.memory_pending)return "COMMAND PENDING";
+ static const char*const names[]={"NO COMMAND","ACKNOWLEDGED","EMPTY SLOT","INVALID CONFIG","DOMAIN REFUSED","STALE - NOT RETRIED","BUSY - NOT QUEUED","GENERATION EXHAUSTED"};
+ return names[g2_ui.memory_notice&7u];
+}
+#endif
 static const char*g2_state_name(uint32_t state)
 {
  static const char*const names[]={"IDLE","STARTING","PLAYING","DRAINING","BLOCKED","FAULT"};

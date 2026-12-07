@@ -15,6 +15,9 @@ static struct {ga_config_t config;uint32_t serial,age;uint8_t page,state,command
 #if FELUCCA_GRAINSTORM_CONDUCTING
  uint32_t conduct;uint8_t selection,notice,wait;
 #endif
+#if FELUCCA_GRAINSTORM_MEMORY
+ uint32_t memory;uint8_t memory_selection,memory_notice,memory_pending,memory_clear;
+#endif
 } g2_graph;
 static void g2_arrow(unsigned source,const ga_config_t*c)
 {
@@ -107,6 +110,20 @@ static void ge_draw(unsigned state)
  cv_text_in(0,109,240,&AF_S,"K2: LEFT CANCEL / RIGHT TRIG",T_DIM,T_BG);
 }
 #endif
+#if FELUCCA_GRAINSTORM_MEMORY
+static void gb_draw(unsigned state)
+{
+ cv_text(8,0,&AF_S,"MEMORY",T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),T_THEME,T_BG);
+ for(unsigned k=0;k<4;k++){
+  char slot[2]={(char)('A'+k),0};int x=8+(int)k*58;
+  cv_frame(x,25,52,48,g2_ui.memory_selection==k?T_THEME:T_DIM);
+  cv_text(x+20,29,&AF_S,slot,T_TEXT);
+  cv_text_in(x,50,52,&AF_S,state>=6?"?":g2_ui.view.memory>>k&1u?"STORED":"EMPTY",T_TEXT,T_BG);
+ }
+ cv_text_in(0,86,240,&AF_S,gb_result_name(state),T_DIM,T_BG);
+ cv_text_in(0,107,240,&AF_S,g2_ui.memory_clear?"K4 LEFT: CONFIRM CLEAR":"K4 RIGHT: ARM CLEAR",T_DIM,T_BG);
+}
+#endif
 static void g2_controls(const page_t*p)
 {
  const ga_config_t*c=&g2_ui.desired;
@@ -129,6 +146,9 @@ static void g2_controls(const page_t*p)
 #endif
 #endif
   char value[16],label[16],key[3]={'K',(char)('1'+k),0};int v=0,hi=127;
+#if FELUCCA_GRAINSTORM_MEMORY
+  if(p->graph==GR_STORM_MEMORY){static const char*const labels[]={"SLOT","CAPTURE","RECALL","CLEAR"};str_cpy(label,labels[k],sizeof label);value[0]=(char)('A'+g2_ui.memory_selection);value[1]=0;if(k)str_cpy(value,k==3?"R / L":"RIGHT",sizeof value);v=k?0:g2_ui.memory_selection;hi=k?127:3;}else
+#endif
 #if FELUCCA_GRAINSTORM_CONDUCTING
   if(p->graph==GR_STORM_GESTURES){str_cpy(label,k?"COMMAND":"SELECT",sizeof label);str_cpy(value,k?"R / L":ge_name(g2_ui.gesture_selection+1u),sizeof value);v=k?0:g2_ui.gesture_selection;hi=k?127:5;}else
 #endif
@@ -186,8 +206,13 @@ static void g2_controls(const page_t*p)
 static void g2_draw(void)
 {
  const page_t*p=cur_page();g2_init(&g2_ui);unsigned state=g2_status_code(fm1_ms);
- char l[24],v[24];g2_line(p,2,fm1_ms,l,v);unsigned command=g2_mailbox.stop_req!=g2_mailbox.stop_ack?3:g2_ui.play?2:g2_mailbox.ready?1:0;
- unsigned applied=g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!g2_mailbox.ready&&g2_config_equal(&g2_ui.desired,&g2_ui.view.config);
+#if FELUCCA_GRAINSTORM_MEMORY
+ unsigned config_pending=gb_config_pending();
+#else
+#define config_pending g2_mailbox.ready
+#endif
+ char l[24],v[24];g2_line(p,2,fm1_ms,l,v);unsigned command=g2_mailbox.stop_req!=g2_mailbox.stop_ack?3:g2_ui.play?2:config_pending?1:0;
+ unsigned applied=g2_ui.available&&!g2_ui.dirty&&!g2_ui.play&&!config_pending&&g2_config_equal(&g2_ui.desired,&g2_ui.view.config);
  if(g2_initial_ready())applied=2;
  unsigned legacy=g2_legacy_mask(),shown=applied|(legacy<<2);
  int info=p->graph==GR_STORM_INFO;uint32_t age=g2_ui.available?(fm1_ms-g2_ui.view.ms)/100u:0;
@@ -204,9 +229,18 @@ static void g2_draw(void)
  if(p->graph==GR_STORM_GESTURES||p->graph==GR_STORM_CONDUCTOR)extra|=g2_graph.conduct!=g2_ui.view.conduct;
  if(p->graph==GR_STORM_GESTURES)extra|=g2_graph.selection!=g2_ui.gesture_selection||g2_graph.notice!=g2_ui.gesture_notice||g2_graph.wait!=g2_ui.gesture_wait;
 #endif
+#if FELUCCA_GRAINSTORM_MEMORY
+ if(p->graph==GR_STORM_MEMORY)extra|=g2_graph.memory!=g2_ui.view.memory||g2_graph.memory_selection!=g2_ui.memory_selection||g2_graph.memory_notice!=g2_ui.memory_notice||g2_graph.memory_pending!=!!g2_ui.memory_pending||g2_graph.memory_clear!=g2_ui.memory_clear;
+#endif
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&!extra)return;
 #else
+#if FELUCCA_GRAINSTORM_MEMORY
+ if(p->graph==GR_STORM_MEMORY)extra|=g2_graph.memory!=g2_ui.view.memory||g2_graph.memory_selection!=g2_ui.memory_selection||g2_graph.memory_notice!=g2_ui.memory_notice||g2_graph.memory_pending!=!!g2_ui.memory_pending||g2_graph.memory_clear!=g2_ui.memory_clear;
+#endif
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&(!info||(g2_graph.serial==g2_ui.view.serial&&g2_graph.age==age)))return;
+#endif
+#if FELUCCA_GRAINSTORM_MEMORY
+ g2_graph.memory=g2_ui.view.memory;g2_graph.memory_selection=g2_ui.memory_selection;g2_graph.memory_notice=g2_ui.memory_notice;g2_graph.memory_pending=!!g2_ui.memory_pending;g2_graph.memory_clear=g2_ui.memory_clear;
 #endif
  g2_graph.config=g2_ui.desired;g2_graph.page=p->graph;g2_graph.state=state;g2_graph.command=command;g2_graph.applied=shown;g2_graph.serial=g2_ui.view.serial;g2_graph.age=age;g2_graph.valid=1;
 #if FELUCCA_GRAINSTORM_CONDUCTING
@@ -248,6 +282,9 @@ static void g2_draw(void)
   }else if(!pass&&p->graph==GR_STORM_CONDUCTOR){gm_draw(state);
 #if FELUCCA_GRAINSTORM_CONDUCTING
   }else if(!pass&&p->graph==GR_STORM_GESTURES){ge_draw(state);
+#if FELUCCA_GRAINSTORM_MEMORY
+  }else if(!pass&&p->graph==GR_STORM_MEMORY){gb_draw(state);
+#endif
 #endif
 #endif
 #endif
@@ -272,4 +309,7 @@ static void g2_draw(void)
   cv_blit(0,pass?148:24);
  }
 }
+#endif
+#if !FELUCCA_GRAINSTORM_MEMORY
+#undef config_pending
 #endif

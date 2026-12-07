@@ -421,6 +421,9 @@ static void __attribute__((noinline)) midi_route_block(void)
  gs_reset();
 #if FELUCCA_GRAINSTORM_CONDUCTING
  ge_fence();
+#if FELUCCA_GRAINSTORM_MEMORY
+ gb_fence(0);
+#endif
 #endif
 #endif
 #endif

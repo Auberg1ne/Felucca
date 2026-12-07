@@ -89,6 +89,15 @@ static void gs_scope(unsigned);
 #else
 #define GS_LINK(s,t,p) GM_LINK(s,t,p)
 #endif
+#ifndef FELUCCA_GRAINSTORM_MEMORY
+#define FELUCCA_GRAINSTORM_MEMORY 0
+#endif
+#if FELUCCA_GRAINSTORM_MEMORY
+#if !FELUCCA_GRAINSTORM_CONDUCTING
+#error "MEMORY requires CONDUCTING and all its dependencies"
+#endif
+static void gb_fence(unsigned project);
+#endif
 #ifndef FELUCCA_GRAINSTORM_CONDUCTING
 #define FELUCCA_GRAINSTORM_CONDUCTING 0
 #endif

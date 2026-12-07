@@ -114,6 +114,9 @@ static void ga_play(void)
  gs_reset();
 #if FELUCCA_GRAINSTORM_CONDUCTING
  ge_fence();
+#if FELUCCA_GRAINSTORM_MEMORY
+ gb_fence(0);
+#endif
 #endif
 #endif
 #endif
@@ -132,6 +135,9 @@ static void ga_stop(void){ga.command=2;ga.window=0;GH_PANIC();GP_FENCE();GCP_CLE
  gs_reset();
 #if FELUCCA_GRAINSTORM_CONDUCTING
  ge_fence();
+#if FELUCCA_GRAINSTORM_MEMORY
+ gb_fence(0);
+#endif
 #endif
 #endif
 #endif
@@ -340,6 +346,11 @@ static void ga_after(void)
 #if FELUCCA_GRAINSTORM_SPACE
  gs_reset();
 #if FELUCCA_GRAINSTORM_CONDUCTING
+ if(ge.domain||ge.id){
+#if FELUCCA_GRAINSTORM_MEMORY
+ gb_fence(0);
+#endif
+ }
  ge_domain_lost();
 #endif
 #endif
