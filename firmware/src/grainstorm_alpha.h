@@ -8,6 +8,9 @@ typedef struct {uint32_t duration;uint8_t mask,energy,target[4],link[4];
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  uint8_t relation[4];int8_t interval[4];
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+ uint8_t focus[4];
+#endif
 } ga_config_t;
 typedef struct {uint64_t ticket;uint32_t due;} ga_note_t;
 static struct {
@@ -19,6 +22,7 @@ static struct {
 #ifndef GA_MILLIS
 #define GA_MILLIS() fm1_ms
 #endif
+#include "grainstorm_focus.h"
 #include "grainstorm_counterpoint.h"
 #include "grainstorm_hold.h"
 /* Reproduction sink only: synchronous C0 values, never an acoustic decision. */
@@ -35,6 +39,9 @@ static int ga_configure(const ga_config_t*c)
  if(!c||c->mask&~15u||c->energy>127||c->duration<CTL||c->duration>4u*FS)return 0;
  for(unsigned t=0;t<4;t++)if(c->target[t]>3||c->link[t]>127)return 0;
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+ for(unsigned t=0;t<4;t++)if(c->focus[t]>127)return 0;
+#endif
  if(!gcp_configure(c))return 0;
 #endif
 #if FELUCCA_GRAINSTORM_HOLD
@@ -49,6 +56,9 @@ static void ga_play(void)
  if(!ga.config.duration){ga_config_t c={FS/4u,15,64,{1,2,3,0},{64,64,64,64}
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  ,{0},{7,7,7,7}
+#endif
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+ ,{127,127,127,127}
 #endif
  };ga_configure(&c);}
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
@@ -170,7 +180,7 @@ static void ga_live(uint64_t ticket)
  if(!(ga.config.mask>>ti&1)){ga_skip(GA_SKIP_MASK,ti,pitch);return;}
 #endif
  uint32_t random=ga_random();unsigned energy=((random>>24)*127u)>>8,link=(((random>>16)&255u)*127u)>>8;
- if(energy>=ga.config.energy||link>=ga.config.link[src]){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
+ if(energy>=ga.config.energy||link>=GF_LINK(ti,ga.config.link[src])){ga_skip(GA_SKIP_PROB,ti,pitch);return;}
  GCP_ADMIT(src,ti,pitch,trk[src].m_vel?trk[src].m_vel:96);
 }
 /* Reliable invalidation can leave a logical ticket after its acoustic group

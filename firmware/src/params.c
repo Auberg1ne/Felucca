@@ -510,6 +510,9 @@ enum { GR_NONE, GR_ADSR, GR_LFO, GR_STEPS, GR_ARP, GR_SCALE, GR_FX, GR_ROLL, GR_
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
        , GR_STORM_REL
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+       , GR_STORM_FOCUS
+#endif
 #endif
 };   /* (GR_STEPS: SEQ TOOLS' knobs; GR_FMOP..: FM6's operator pages, ui_fm6op.c) */
 
@@ -584,6 +587,9 @@ static const page_t PAGES[] = {
 #endif
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
     {"RELATION", FAM_ARP, SC_GLOBAL, GR_STORM_REL, {255,255,255,255}},
+#endif
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+    {"FOCUS", FAM_ARP, SC_GLOBAL, GR_STORM_FOCUS, {255,255,255,255}},
 #endif
 };
 #define NPAGES (sizeof(PAGES) / sizeof(PAGES[0]))

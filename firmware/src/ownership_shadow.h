@@ -44,6 +44,17 @@ static void gcp_scope(unsigned);
 #define GCP_SCOPE(m) ((void)0)
 #define GCP_ADMIT(s,t,p,v) ga_admit(t,p,v)
 #endif
+#ifndef FELUCCA_GRAINSTORM_CONDUCTOR
+#define FELUCCA_GRAINSTORM_CONDUCTOR 0
+#endif
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+#if !FELUCCA_GRAINSTORM_ALPHA || !FELUCCA_GRAINSTORM_HOLD || !FELUCCA_GRAINSTORM_RELEASE || !FELUCCA_GRAINSTORM_COUNTERPOINT
+#error "CONDUCTOR requires ALPHA, HOLD, RELEASE and COUNTERPOINT"
+#endif
+#define GF_LINK(t,p) gf_link(p,ga.config.focus[t])
+#else
+#define GF_LINK(t,p) (p)
+#endif
 #if FELUCCA_GRAINSTORM_HOLD && !FELUCCA_GRAINSTORM_ALPHA
 #error "HOLD requires ALPHA"
 #endif

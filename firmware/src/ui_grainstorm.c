@@ -5,6 +5,9 @@ static int g2_page(const page_t*p)
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  ||p->graph==GR_STORM_REL
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+ ||p->graph==GR_STORM_FOCUS
+#endif
  ;}
 #if FELUCCA_GRAINSTORM_HOLD
 /* Explicit gestures only: BUSY is displayed, never queued or retried. */
@@ -45,6 +48,9 @@ static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
  g2_init(&g2_ui);if(!steps||slot>3||p->graph==GR_STORM_INFO)return;steps=clamp(steps,-4000,4000);
 #endif
  ga_config_t*c=&g2_ui.desired;
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+ if(p->graph==GR_STORM_FOCUS){c->focus[slot]=(uint8_t)clamp((int32_t)c->focus[slot]+steps,0,127);g2_ui.dirty=1;return;}
+#endif
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  if(p->graph==GR_STORM_REL){
   unsigned source=g2_ui.relation_source;
@@ -78,6 +84,9 @@ static int g2_config_equal(const ga_config_t*a,const ga_config_t*b)
  for(unsigned k=0;k<4;k++)if(a->target[k]!=b->target[k]||a->link[k]!=b->link[k])return 0;
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  for(unsigned k=0;k<4;k++)if(a->relation[k]!=b->relation[k]||a->interval[k]!=b->interval[k])return 0;
+#endif
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+ for(unsigned k=0;k<4;k++)if(a->focus[k]!=b->focus[k])return 0;
 #endif
  return 1;
 }

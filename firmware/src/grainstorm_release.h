@@ -73,7 +73,7 @@ static void gp_end(void)
  /* An eligible RELEASE owns this opportunity even if its probability misses.
   * PRESS already won above; HOLD must not take a second probability decision. */
  gp.block=1;uint32_t x=gp.rng;x^=x<<13;x^=x>>17;x^=x<<5;gp.rng=x;
- if(((x>>24)*127u>>8)<ga.config.energy&&((((x>>16)&255u)*127u)>>8)<ga.config.link[s])
+ if(((x>>24)*127u>>8)<ga.config.energy&&((((x>>16)&255u)*127u)>>8)<GF_LINK(t,ga.config.link[s]))
   if(GCP_ADMIT(s,t,gp.value.pitch,gp.value.velocity))ga_count(&gp.admitted);
 }
 #endif

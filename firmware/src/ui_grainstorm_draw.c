@@ -45,12 +45,28 @@ static void g2_relation_draw(unsigned state)
  }
 }
 #endif
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+static void gf_draw(unsigned state)
+{
+ cv_text(8,0,&AF_S,"FOCUS",T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),T_THEME,T_BG);
+ for(unsigned k=0;k<4;k++){
+  int x=8+(int)k*59;unsigned value=g2_ui.desired.focus[k];char label[3]={'G',(char)('1'+k),0},number[12];g2_number(number,value);
+  cv_text_in(x,20,47,&AF_S,label,T_TEXT,T_BG);cv_frame(x+6,38,35,60,T_DIM);
+  int height=(int)(value*56u/127u);cv_rect(x+8,96-height,31,height,GRAIN_ACCENT[k]);cv_text_in(x,103,47,&AF_S,number,T_TEXT,T_BG);
+ }
+}
+#endif
 static void g2_controls(const page_t*p)
 {
  const ga_config_t*c=&g2_ui.desired;
  for(unsigned k=0;k<4;k++){
   char value[16],label[16],key[3]={'K',(char)('1'+k),0};int v=0,hi=127;
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+  if(p->graph==GR_STORM_FOCUS){
+   str_cpy(label,"G1 FOCUS",sizeof label);label[1]=(char)('1'+k);v=c->focus[k];g2_number(value,(uint32_t)v);
+  }else
+#endif
   if(p->graph==GR_STORM_REL){
    unsigned source=g2_ui.relation_source;
    static const char*const labels[]={"SOURCE","RELATION","INTERVAL","LINK TO"};str_cpy(label,labels[k],sizeof label);
@@ -137,6 +153,9 @@ static void g2_draw(void)
    }
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
   }else if(!pass&&p->graph==GR_STORM_REL){g2_relation_draw(state);
+#if FELUCCA_GRAINSTORM_CONDUCTOR
+  }else if(!pass&&p->graph==GR_STORM_FOCUS){gf_draw(state);
+#endif
 #endif
   }else if(!pass){
    cv_text(8,0,&AF_S,p->title,T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),state==GA_FAULT||state==GA_BLOCKED?T_ACCENT:T_THEME,T_BG);
