@@ -89,6 +89,16 @@ static void gs_scope(unsigned);
 #else
 #define GS_LINK(s,t,p) GM_LINK(s,t,p)
 #endif
+#ifndef FELUCCA_GRAINSTORM_MORPH
+#define FELUCCA_GRAINSTORM_MORPH 0
+#endif
+#if FELUCCA_GRAINSTORM_MORPH
+#if !FELUCCA_GRAINSTORM_MEMORY
+#error "MORPH requires MEMORY and all its dependencies"
+#endif
+static void gx_cancel(void);
+static void gx_block(unsigned,unsigned);
+#endif
 #ifndef FELUCCA_GRAINSTORM_MEMORY
 #define FELUCCA_GRAINSTORM_MEMORY 0
 #endif

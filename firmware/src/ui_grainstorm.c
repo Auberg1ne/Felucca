@@ -15,6 +15,9 @@ static int g2_page(const page_t*p)
  ||p->graph==GR_STORM_GESTURES
 #if FELUCCA_GRAINSTORM_MEMORY
  ||p->graph==GR_STORM_MEMORY
+#if FELUCCA_GRAINSTORM_MORPH
+ ||p->graph==GR_STORM_MORPH
+#endif
 #endif
 #endif
  ;}
@@ -135,8 +138,41 @@ static void g2_edit_impl(const page_t*p,unsigned slot,int32_t steps)
 }
 #undef g2_edit_impl
 #if FELUCCA_GRAINSTORM_MEMORY
+#if FELUCCA_GRAINSTORM_MORPH
+static int gx_ui_field(const page_t*p,unsigned slot)
+{
+ if(slot>3)return -1;
+ if(p->graph==GR_STORM_CONDUCTOR)return (int)slot;
+ if(p->graph==GR_STORM_FOCUS)return 4+(int)slot;
+ if(p->graph==GR_STORM_REL)return slot==1?16+g2_ui.relation_source:slot==2?20+g2_ui.relation_source:-1;
+ if(p->graph==GR_STORM_L1||p->graph==GR_STORM_L2){unsigned source=(p->graph==GR_STORM_L1?0:2)+slot/2;return (int)((slot&1?12:8)+source);}
+ if(p->graph==GR_STORM)return slot==1?0:slot==2?24:slot==3?25:-1;
+ return -1;
+}
+#endif
 static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
-{ga_config_t before=g2_ui.desired;g2_edit_inner(p,slot,steps);gb_edits(&g2_ui,&before);}
+{
+#if FELUCCA_GRAINSTORM_MORPH
+ g2_init(&g2_ui);
+ if(p->graph==GR_STORM_MORPH){
+  if(!steps||slot>3)return;steps=clamp(steps,-4000,4000);
+  if(slot==0)g2_ui.morph_from=(uint8_t)clamp((int32_t)g2_ui.morph_from+steps,0,3);
+  else if(slot==1)g2_ui.morph_to=(uint8_t)clamp((int32_t)g2_ui.morph_to+steps,0,3);
+  else if(slot==2)g2_ui.morph_duration=(uint8_t)clamp((int32_t)g2_ui.morph_duration+steps,0,5);
+  else {
+   unsigned command=steps>0?GB_MORPH_START:GB_MORPH_CANCEL;
+   unsigned result=gx_send(&g2_mailbox,&g2_ui,command,g2_ui.morph_from,g2_ui.morph_to|((uint32_t)g2_ui.morph_duration<<2));
+   g2_ui.memory_notice=(uint8_t)result;if(result==GB_NONE&&command==GB_MORPH_START)g2_ui.morph_context=1;
+  }
+  return;
+ }
+ int field=gx_ui_field(p,slot);
+ if(g2_ui.morph_context&&field>=0&&steps){
+  steps=clamp(steps,-4000,4000);g2_ui.memory_notice=(uint8_t)gx_send(&g2_mailbox,&g2_ui,GB_MORPH_EDIT,(unsigned)field,(uint16_t)(int16_t)steps);return;
+ }
+#endif
+ ga_config_t before=g2_ui.desired;g2_edit_inner(p,slot,steps);gb_edits(&g2_ui,&before);
+}
 static unsigned gb_config_pending(void)
 {return g2_mailbox.ready&&!g2_mailbox.packet.memory_command;}
 static const char*gb_result_name(unsigned state)

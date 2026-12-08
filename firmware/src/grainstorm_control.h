@@ -28,6 +28,9 @@ static void g2_consume(void)
 #if FELUCCA_GRAINSTORM_MEMORY
  else if(command==G2_MEMORY)gb_consume(&p);
 #endif
+#if FELUCCA_GRAINSTORM_MORPH
+ else if(command==G2_PLAY&&p.morph_argument==UINT32_C(0x80000000))ga_play();
+#endif
  else if(command==G2_CONFIG||command==G2_PLAY){if(ga_configure(&p.config)&&command==G2_PLAY)ga_play();}
 }
 static void g2_publish(void)
@@ -47,6 +50,9 @@ static void g2_publish(void)
 #if FELUCCA_GRAINSTORM_MEMORY
  ,0,0,0
 #endif
+#if FELUCCA_GRAINSTORM_MORPH
+ ,0
+#endif
  };
 #if FELUCCA_GRAINSTORM_HOLD
  s.hold=gh.enabled|((uint32_t)gh.valid<<1)|(gh_mail.result<<5)|(gh_mail.ready<<8)|((uint32_t)(gh_mail.off_req!=gh_mail.off_ack)<<9);
@@ -59,6 +65,9 @@ static void g2_publish(void)
 #endif
 #if FELUCCA_GRAINSTORM_MEMORY
  s.memory_seq=gb.seq;s.memory_generation=g2_mailbox.memory_generation;s.memory=gb.valid|((uint32_t)gb.result<<4);
+#endif
+#if FELUCCA_GRAINSTORM_MORPH
+ s.morph=gx.active|((uint32_t)gx.from<<1)|((uint32_t)gx.to<<3)|((uint32_t)gx.duration<<5);
 #endif
  g2_status_publish(&g2_mailbox,&s);
 }

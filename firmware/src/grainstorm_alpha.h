@@ -311,6 +311,9 @@ static void ga_block(uint32_t n)
  if(ga.state==GA_PLAYING&&ow_state.state!=OW_OWNED)ga.state=GA_DRAINING;
  ga.window=n==CTL&&ga.state==GA_PLAYING&&ow_state.state==OW_OWNED;
 #if FELUCCA_GRAINSTORM_CONDUCTING
+#if FELUCCA_GRAINSTORM_MORPH
+ gx_block(ga.state==GA_PLAYING&&ow_state.state==OW_OWNED&&ow_configuration(1)&&!panic_req&&!midi_in_overflow&&gh_mail.project_req==gh_mail.project_ack&&gp_mail.project_req==gp_mail.project_ack,n==CTL);
+#endif
  ge_control(ga.state==GA_PLAYING&&ow_state.state==OW_OWNED&&ow_configuration(1)&&gh_mail.project_req==gh_mail.project_ack&&gp_mail.project_req==gp_mail.project_ack,n==CTL);
 #endif
 #if FELUCCA_GRAINSTORM_MOTION

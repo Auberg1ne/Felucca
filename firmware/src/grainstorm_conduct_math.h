@@ -13,12 +13,20 @@ static const ge_spec_t GE_SPEC[6]={
  {{0,0,0,0},0,GE_BLOCKS(500),GE_BLOCKS(250),1},
  {{0,64,16,127},GE_BLOCKS(4000),GE_BLOCKS(2000),GE_BLOCKS(2000),15}
 };
+#if FELUCCA_GRAINSTORM_MORPH
+#include "grainstorm_morph_quotient.h"
+#endif
 /* Setup only: one variable quotient per influenced lane; no division in step. */
 static void ge_ramp_set(ge_ramp_t*r,unsigned from,unsigned to,unsigned n)
 {
  int delta=(int)to-(int)from;unsigned mag=delta<0?(unsigned)-delta:(unsigned)delta;
  r->value=(uint8_t)(n?from:to);r->target=(uint8_t)to;r->sign=(int8_t)(delta<0?-1:1);r->err=0;
- r->q=(uint8_t)(n?mag/n:0);r->rem=(uint16_t)(n?mag-r->q*n:0);
+#if FELUCCA_GRAINSTORM_MORPH
+ r->q=(uint8_t)(n?gx_quotient(mag,n):0);
+#else
+ r->q=(uint8_t)(n?mag/n:0);
+#endif
+ r->rem=(uint16_t)(n?mag-r->q*n:0);
 }
 static void ge_ramp_step(ge_ramp_t*r,unsigned n)
 {

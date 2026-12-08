@@ -104,6 +104,11 @@ if MEMORY not in ("0", "1") or (MEMORY == "1" and CONDUCTING != "1"):
     raise SystemExit("MEMORY must be 0/1 and requires CONDUCTING and all its dependencies")
 if MEMORY == "1":
     CFLAGS.append("-DFELUCCA_GRAINSTORM_MEMORY=1")
+MORPH = os.environ.get("FELUCCA_GRAINSTORM_MORPH", "0")
+if MORPH not in ("0", "1") or (MORPH == "1" and MEMORY != "1"):
+    raise SystemExit("MORPH must be 0/1 and requires MEMORY and all its dependencies")
+if MORPH == "1":
+    CFLAGS.append("-DFELUCCA_GRAINSTORM_MORPH=1")
 # Artwork remains opt-in for hardware until this configuration links within APP_SLOT.
 if os.environ.get("FELUCCA_BOOT_ART") == "1":
     CFLAGS.append("-DCOFFEE_STARTUP_ART=1")

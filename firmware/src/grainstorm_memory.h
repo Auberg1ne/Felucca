@@ -2,11 +2,17 @@
 #if FELUCCA_GRAINSTORM_MEMORY
 _Static_assert(sizeof(ga_config_t)==32 && __builtin_offsetof(ga_config_t,space)<32,"MEMORY config edit mask bounds");
 static struct {ga_config_t slot[4];uint32_t seq;uint8_t valid,result;} gb;
+#if FELUCCA_GRAINSTORM_MORPH
+#include "grainstorm_morph.h"
+#endif
 /* C0 only, joined boundary. Slots survive STOP/panic; projects clear validity. */
 static void gb_fence(unsigned project)
 {
  if(g2_mailbox.memory_generation!=UINT32_MAX)g2_mailbox.memory_generation++;
  if(project)gb.valid=0;
+#if FELUCCA_GRAINSTORM_MORPH
+ gx_cancel();
+#endif
 }
 static unsigned gb_domain(void)
 {
@@ -16,9 +22,16 @@ static unsigned gb_domain(void)
 static void gb_consume(const g2_packet_t*p)
 {
  gb.seq=p->memory_seq;gb.result=GB_INVALID;
+#if FELUCCA_GRAINSTORM_MORPH
+ if(!p->memory_seq||p->memory_command<GB_CAPTURE||p->memory_command>GB_MORPH_EDIT||p->memory_slot>(p->memory_command==GB_MORPH_EDIT?25u:3u))return;
+#else
  if(!p->memory_seq||p->memory_slot>3||p->memory_command<GB_CAPTURE||p->memory_command>GB_CLEAR)return;
+#endif
  if(p->memory_generation!=g2_mailbox.memory_generation||g2_mailbox.memory_generation==UINT32_MAX){gb.result=GB_STALE;return;}
  if(!gb_domain()){gb.result=GB_BLOCKED;return;}
+#if FELUCCA_GRAINSTORM_MORPH
+ if(p->memory_command>=GB_MORPH_START){gb.result=(uint8_t)gx_command(p);return;}
+#endif
  unsigned slot=p->memory_slot;
  if(p->memory_command==GB_CLEAR){gb.valid&=(uint8_t)~(1u<<slot);gb.result=GB_OK;return;}
  if(p->memory_command==GB_CAPTURE){
@@ -28,6 +41,9 @@ static void gb_consume(const g2_packet_t*p)
  }
  if(!(gb.valid>>slot&1u)){gb.result=GB_EMPTY;return;}
  if(!ga_configure(&gb.slot[slot]))return;
+#if FELUCCA_GRAINSTORM_MORPH
+ gx_cancel();
+#endif
  gb.result=GB_OK;
 }
 #endif
