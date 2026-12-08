@@ -53,6 +53,9 @@ static void g2_publish(void)
 #if FELUCCA_GRAINSTORM_MORPH
  ,0
 #endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ ,{{0,0,0,0}},0,0
+#endif
  };
 #if FELUCCA_GRAINSTORM_HOLD
  s.hold=gh.enabled|((uint32_t)gh.valid<<1)|(gh_mail.result<<5)|(gh_mail.ready<<8)|((uint32_t)(gh_mail.off_req!=gh_mail.off_ack)<<9);
@@ -68,6 +71,11 @@ static void g2_publish(void)
 #endif
 #if FELUCCA_GRAINSTORM_MORPH
  s.morph=gx.active|((uint32_t)gx.from<<1)|((uint32_t)gx.to<<3)|((uint32_t)gx.duration<<5);
+#endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ for(unsigned i=0;i<8;i++)s.score[i]=gy.edit[i];
+ s.sequence=gy.active|((uint32_t)gy.cursor<<1)|((uint32_t)gy.mode<<4)|((uint32_t)gy.loop<<5)|((uint32_t)gy.fault<<6);
+ s.sequence_step=gy.active?gy_pack(gy.run[gy.cursor]):0;
 #endif
  g2_status_publish(&g2_mailbox,&s);
 }

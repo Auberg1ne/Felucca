@@ -4,6 +4,9 @@
 #include "grainstorm_conduct_mailbox.h"
 static struct {ge_ramp_t lane[4];uint16_t total,left;uint8_t id,phase,cancelling,domain;} ge;
 static ge_mailbox_t ge_mail;
+#if FELUCCA_GRAINSTORM_SEQUENCE
+static uint8_t ge_c0_pending;
+#endif
 static uint8_t ge_base(unsigned k)
 {return k==0?ga.config.energy:k==1?ga.config.motion:k==2?ga.config.chaos:ga.config.space;}
 static unsigned ge_mask(void){return ge.id?GE_SPEC[ge.id-1].mask:0;}
@@ -14,6 +17,9 @@ static void ge_space_edge(unsigned old)
 static void ge_fence(void)
 {
  unsigned old=ge_value(3);ge.id=ge.phase=ge.cancelling=ge.domain=0;ge.total=ge.left=0;
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ ge_c0_pending=0;
+#endif
  ge_mail_fence(&ge_mail);ge_space_edge(old);
 }
 static void ge_domain_lost(void){if(ge.domain||ge.id)ge_fence();}
@@ -37,6 +43,11 @@ static void ge_start(unsigned id)
  const ge_spec_t*s=&GE_SPEC[id-1];ge.phase=s->attack?GE_ATTACK:GE_HOLD;ge_segment(s->attack,0);
  if(!s->attack)ge.total=ge.left=s->hold; /* immediate ENERGY-only BREAK */
 }
+#if FELUCCA_GRAINSTORM_SEQUENCE
+/* Called only at the joined C0 score boundary, never by foreground. */
+static void ge_c0_start(unsigned id)
+{unsigned old=GE_SPACE;ge_start(id);ge_space_edge(old);ge_c0_pending=1;}
+#endif
 static int ge_cancel(void)
 {
  if(!ge.id||ge.cancelling)return 0;
@@ -54,7 +65,11 @@ static void ge_tick(void)
 }
 static void ge_block(unsigned valid,unsigned tick,uint32_t stop,uint32_t ack)
 {
- unsigned old=ge_value(3),changed=0;if(!valid)ge_domain_lost();else ge.domain=1;
+ unsigned old=ge_value(3),changed=0;
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ changed=ge_c0_pending;ge_c0_pending=0;
+#endif
+ if(!valid)ge_domain_lost();else ge.domain=1;
  ge_packet_t p;unsigned cmd=ge_mail_take(&ge_mail,&p,stop,ack);
  if(cmd){
   if(!valid||!tick)ge_mail.result=GE_BLOCKED;

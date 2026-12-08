@@ -8,8 +8,11 @@ typedef _Atomic uint32_t g2_flag_t;
 #else
 typedef volatile uint32_t g2_flag_t;
 #endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+#include "grainstorm_sequence_format.h"
+#endif
 #define G2_BARRIER() __asm__ volatile("" ::: "memory")
-enum {GB_CAPTURE=1,GB_RECALL,GB_CLEAR,GB_MORPH_START,GB_MORPH_CANCEL,GB_MORPH_EDIT};
+enum {GB_CAPTURE=1,GB_RECALL,GB_CLEAR,GB_MORPH_START,GB_MORPH_CANCEL,GB_MORPH_EDIT,GB_SCORE_EDIT,GB_SCORE_MODE,GB_SCORE_START,GB_SCORE_STOP};
 enum {GB_NONE,GB_OK,GB_EMPTY,GB_INVALID,GB_BLOCKED,GB_STALE,GB_BUSY,GB_EXHAUSTED};
 typedef struct {ga_config_t config;uint32_t play,epoch;
 #if FELUCCA_GRAINSTORM_MEMORY
@@ -34,6 +37,9 @@ typedef struct {ga_config_t config;uint32_t state,owner,failures,attempts,accept
 #endif
 #if FELUCCA_GRAINSTORM_MORPH
  uint32_t morph; /* active and latched endpoints/duration, never control-rate progress */
+#endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ gy_step_t score[8];uint32_t sequence,sequence_step;
 #endif
 } g2_status_t;
 typedef struct {
@@ -65,6 +71,9 @@ typedef struct {
 #endif
 #if FELUCCA_GRAINSTORM_MORPH
  uint8_t morph_from,morph_to,morph_duration,morph_context,morph_stop,morph_stop_wait;
+#endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ uint8_t sequence_selection,sequence_transaction;
 #endif
 } g2_foreground_t;
 enum {G2_NONE,G2_CONFIG,G2_PLAY,G2_STOP,G2_MEMORY};
@@ -164,7 +173,11 @@ static unsigned gb_send(g2_mailbox_t*m,g2_foreground_t*u,unsigned command,unsign
 #endif
 {
 #if FELUCCA_GRAINSTORM_MORPH
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ g2_init(u);if(command<GB_CAPTURE||command>GB_SCORE_STOP||slot>(command==GB_MORPH_EDIT?25u:command==GB_SCORE_EDIT?7u:3u))return GB_INVALID;
+#else
  g2_init(u);if(command<GB_CAPTURE||command>GB_MORPH_EDIT||slot>(command==GB_MORPH_EDIT?25u:3u))return GB_INVALID;
+#endif
 #else
  g2_init(u);if(slot>3||command<GB_CAPTURE||command>GB_CLEAR)return GB_INVALID;
 #endif
@@ -174,12 +187,21 @@ static unsigned gb_send(g2_mailbox_t*m,g2_foreground_t*u,unsigned command,unsign
 #endif
  if(u->memory_pending||m->ready||u->dirty||u->play||m->stop_req!=m->stop_ack)return GB_BUSY;
  uint32_t generation=m->memory_generation;G2_BARRIER();
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ if(command>=GB_SCORE_EDIT&&command!=GB_SCORE_STOP){
+  generation=u->view.memory_generation;if(generation!=m->memory_generation)return GB_STALE;
+ }
+#endif
  g2_packet_t p={0};p.epoch=m->stop_req;p.memory_generation=generation;
  p.memory_seq=++u->memory_next;p.memory_command=(uint8_t)command;p.memory_slot=(uint8_t)slot;
 #if FELUCCA_GRAINSTORM_MORPH
  p.morph_argument=argument;
 #endif
  u->memory_pending=p.memory_seq;u->memory_generation=generation;u->memory_edits=0;
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ u->sequence_transaction=(uint8_t)(command>=GB_SCORE_EDIT);
+ if(command==GB_SCORE_START)u->morph_context=1; /* possible automatic base writer */
+#endif
  m->packet=p;G2_BARRIER();m->ready=1;return GB_NONE; /* publication, not confirmation */
 }
 #if FELUCCA_GRAINSTORM_MORPH
@@ -191,11 +213,18 @@ static void gb_reconcile(g2_foreground_t*u)
  if(!u->memory_pending)return;
  if(u->view.memory_seq!=u->memory_pending&&u->view.memory_generation<=u->memory_generation)return;
  unsigned result=u->view.memory_seq==u->memory_pending?(u->view.memory>>4&15u):GB_STALE;
- if(result==GB_OK||u->view.memory_generation!=u->memory_generation){
+ if((result==GB_OK||u->view.memory_generation!=u->memory_generation)
+#if FELUCCA_GRAINSTORM_SEQUENCE
+    &&(!u->sequence_transaction||u->view.config.duration)
+#endif
+ ){
   ga_config_t next=u->view.config;uint8_t*a=(uint8_t*)&next,*b=(uint8_t*)&u->desired;
   for(unsigned k=0;k<=__builtin_offsetof(ga_config_t,space);k++)if(u->memory_edits>>k&1u)a[k]=b[k];
   u->desired=next;u->dirty=u->memory_edits!=0;
  }
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ u->sequence_transaction=0;
+#endif
  u->memory_pending=0;u->memory_notice=(uint8_t)result;u->memory_clear=0;
 }
 #endif
@@ -209,21 +238,29 @@ static void g2_poll(g2_mailbox_t*m,g2_foreground_t*u,uint32_t now)
 #if FELUCCA_GRAINSTORM_MEMORY
    gb_reconcile(u);
 #if FELUCCA_GRAINSTORM_MORPH
+#if FELUCCA_GRAINSTORM_SEQUENCE
+   unsigned automatic=(u->view.morph|u->view.sequence)&1u;
+#else
+#define automatic (u->view.morph&1u)
+#endif
    if(u->morph_stop){
     /* One buffered packet can predate STOP, including toggle reuse. A second
      * matching publication must follow the joined consumer and a fresh request. */
     if(m->stop_req==m->stop_ack&&u->view.stop_ack==(u->morph_stop&1u)&&u->morph_stop_wait)--u->morph_stop_wait;
-    if(!u->morph_stop_wait&&!u->memory_pending&&!(u->view.morph&1u)){
+    if(!u->morph_stop_wait&&!u->memory_pending&&!automatic){
      u->desired=u->view.config;u->dirty=u->play;u->morph_stop=0;u->morph_context=0;
     }
    }else if(!u->memory_pending){
     /* During possible MORPH, dirty+PLAY contains no accepted absolute
      * base edits: those use acknowledged deltas. Keep a queued explicit PLAY
      * current even if MORPH completed while another command was refused. */
-    if((u->morph_context||(u->view.morph&1u))&&(!u->dirty||u->play))u->desired=u->view.config;
-    u->morph_context=(uint8_t)(u->view.morph&1u);
+    if((u->morph_context||automatic)&&(!u->dirty||u->play))u->desired=u->view.config;
+    u->morph_context=(uint8_t)automatic;
    }
 #endif
+#endif
+#if !FELUCCA_GRAINSTORM_SEQUENCE
+#undef automatic
 #endif
 #if FELUCCA_GRAINSTORM_HOLD
    /* At most one packet predates a new action. The next request/publication

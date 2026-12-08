@@ -17,6 +17,9 @@ static int g2_page(const page_t*p)
  ||p->graph==GR_STORM_MEMORY
 #if FELUCCA_GRAINSTORM_MORPH
  ||p->graph==GR_STORM_MORPH
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ ||p->graph==GR_STORM_SEQUENCE||p->graph==GR_STORM_STEP_EDIT
+#endif
 #endif
 #endif
 #endif
@@ -150,10 +153,39 @@ static int gx_ui_field(const page_t*p,unsigned slot)
  return -1;
 }
 #endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+static const char*gy_name(unsigned action)
+{static const char*const names[]={"EMPTY","WAIT","RECALL","MORPH","GESTURE"};return action<=GY_GESTURE?names[action]:"INVALID";}
+static void gy_ui_send(unsigned command,unsigned slot,uint32_t argument)
+{
+ if(command!=GB_SCORE_STOP&&(!g2_ui.available||fm1_ms-g2_ui.view.ms>1000u)){g2_ui.memory_notice=GB_STALE;return;}
+ g2_ui.memory_notice=(uint8_t)gx_send(&g2_mailbox,&g2_ui,command,slot,argument);
+}
+static void gy_ui_edit(const page_t*p,unsigned slot,int32_t steps)
+{
+ if(!steps||slot>3)return;steps=clamp(steps,-4000,4000);
+ if(p->graph==GR_STORM_SEQUENCE){
+  if(slot==0)g2_ui.sequence_selection=(uint8_t)clamp((int32_t)g2_ui.sequence_selection+steps,0,7);
+  else if(slot==1)gy_ui_send(steps>0?GB_SCORE_START:GB_SCORE_STOP,0,0);
+  else if(slot==2)gy_ui_send(GB_SCORE_MODE,0,steps>0);
+  else if(steps>0){for(unsigned i=0;i<NPAGES;i++)if(PAGES[i].graph==GR_STORM_STEP_EDIT){ui.page=i;ui.force=1;break;}}
+  return;
+ }
+ unsigned index=g2_ui.sequence_selection;gy_step_t s=g2_ui.view.score[index];
+ if(slot==0){s.action=(uint8_t)clamp((int32_t)s.action+steps,0,GY_GESTURE);s.a=s.action==GY_GESTURE?1:0;s.b=s.action==GY_MORPH?1:0;}
+ else if(slot==1){if(s.action==GY_RECALL||s.action==GY_MORPH)s.a=(uint8_t)clamp((int32_t)s.a+steps,0,3);else if(s.action==GY_GESTURE)s.a=(uint8_t)clamp((int32_t)s.a+steps,1,6);else return;}
+ else if(slot==2){if(s.action!=GY_MORPH)return;s.b=(uint8_t)clamp((int32_t)s.b+steps,0,3);}
+ else {if(!s.action)return;s.duration=(uint8_t)clamp((int32_t)s.duration+steps,0,5);}
+ gy_ui_send(GB_SCORE_EDIT,index,gy_pack(s));
+}
+#endif
 static void g2_edit(const page_t*p,unsigned slot,int32_t steps)
 {
 #if FELUCCA_GRAINSTORM_MORPH
  g2_init(&g2_ui);
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ if(p->graph==GR_STORM_SEQUENCE||p->graph==GR_STORM_STEP_EDIT){gy_ui_edit(p,slot,steps);return;}
+#endif
  if(p->graph==GR_STORM_MORPH){
   if(!steps||slot>3)return;steps=clamp(steps,-4000,4000);
   if(slot==0)g2_ui.morph_from=(uint8_t)clamp((int32_t)g2_ui.morph_from+steps,0,3);

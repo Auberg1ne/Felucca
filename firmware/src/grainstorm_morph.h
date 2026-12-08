@@ -19,10 +19,29 @@ static unsigned gx_valid(const ga_config_t*c)
  return 1;
 }
 static void gx_cancel(void){gx.active=gx.fresh=0;gx.left=0;}
+#if FELUCCA_GRAINSTORM_SEQUENCE
+/* Shared existing constructor; fresh=0 when invoked after this frame's gx tick. */
+static unsigned gx_begin(const ga_config_t*a,const ga_config_t*b,unsigned from,unsigned to,unsigned duration,unsigned fresh)
+{
+ if(!gx_valid(a)||!gx_valid(b))return GB_INVALID;
+ if(!ga_configure(a))return GB_INVALID;
+ gx.a=*a;gx.b=*b;gx.from=(uint8_t)from;gx.to=(uint8_t)to;gx.duration=(uint8_t)duration;
+ gx.total=gx.left=GX_BLOCKS[duration];gx.midpoint=0;gx.fresh=(uint8_t)fresh;gx.active=1;
+ for(unsigned k=0;k<12;k++)ge_ramp_set(&gx.lane[k],((uint8_t*)&gx.a)[GX_OFF[k]],((uint8_t*)&gx.b)[GX_OFF[k]],gx.total);
+ /* Reuse the DDA carry/error. Duration's full-width value is owned separately;
+  * a step is at most128 frames for the minimum one-second transition. */
+ ge_ramp_set(&gx.duration_lane,gx.a.duration,gx.b.duration,gx.total);gx.duration_value=gx.a.duration;
+ return GB_OK;
+}
+#endif
 static unsigned gx_command(const g2_packet_t*p)
 {
  unsigned field=p->memory_slot;uint32_t arg=p->morph_argument;
- if(p->memory_command==GB_MORPH_CANCEL){gx_cancel();return GB_OK;}
+ if(p->memory_command==GB_MORPH_CANCEL){gx_cancel();
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ gy_stop();
+#endif
+ return GB_OK;}
  if(p->memory_command==GB_MORPH_EDIT){
   if(field>25||arg>65535)return GB_INVALID;
   int32_t delta=(int16_t)arg;if(!delta||delta< -4000||delta>4000)return GB_INVALID;
@@ -36,14 +55,24 @@ static unsigned gx_command(const g2_packet_t*p)
   else if(field==24)c.mask=(uint8_t)clamp((int32_t)c.mask+delta,0,15);
   else {int32_t ms=(int32_t)((c.duration*1000u+FS-1)/FS);ms=clamp(ms+delta*10,1,4000);c.duration=(uint32_t)ms*FS/1000u;if(c.duration<CTL)c.duration=CTL;}
   if(!ga_configure(&c))return GB_INVALID;
-  gx_cancel();return GB_OK;
+  gx_cancel();
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ gy_stop();
+#endif
+ return GB_OK;
  }
  if(p->memory_command!=GB_MORPH_START||field>3||arg>31u||(arg>>2)>5)return GB_INVALID;
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ if(gy_running())return GB_BUSY;
+#endif
  if(gx.active)return GB_BUSY;
  unsigned to=arg&3u,duration=arg>>2;
  if(ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED)return GB_BLOCKED;
  if(field==to)return GB_INVALID;
  if(!(gb.valid>>field&1u)||!(gb.valid>>to&1u))return GB_EMPTY;
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ return gx_begin(&gb.slot[field],&gb.slot[to],field,to,duration,1);
+#else
  if(!gx_valid(&gb.slot[field])||!gx_valid(&gb.slot[to]))return GB_INVALID;
  if(!ga_configure(&gb.slot[field]))return GB_INVALID;
  gx.a=gb.slot[field];gx.b=gb.slot[to];gx.from=(uint8_t)field;gx.to=(uint8_t)to;gx.duration=(uint8_t)duration;
@@ -53,6 +82,7 @@ static unsigned gx_command(const g2_packet_t*p)
   * a step is at most128 frames for the minimum one-second transition. */
  ge_ramp_set(&gx.duration_lane,gx.a.duration,gx.b.duration,gx.total);gx.duration_value=gx.a.duration;
  return GB_OK;
+#endif
 }
 static void gx_block(unsigned valid,unsigned tick)
 {

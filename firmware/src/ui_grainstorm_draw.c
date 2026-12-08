@@ -21,6 +21,9 @@ static struct {ga_config_t config;uint32_t serial,age;uint8_t page,state,command
 #if FELUCCA_GRAINSTORM_MORPH
  uint32_t morph;uint8_t morph_from,morph_to,morph_duration,edit_feedback;
 #endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ gy_step_t score[8];uint32_t sequence,sequence_step;uint8_t sequence_selection;
+#endif
 } g2_graph;
 static void g2_arrow(unsigned source,const ga_config_t*c)
 {
@@ -145,6 +148,31 @@ static void gx_draw(unsigned state)
  cv_text_in(0,109,240,&AF_S,"K4 LEFT CANCEL / RIGHT START",T_DIM,T_BG);
 }
 #endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+static void gy_draw(const page_t*p,unsigned state)
+{
+ char text[40];unsigned selected=g2_ui.sequence_selection;uint32_t seq=g2_ui.view.sequence;
+ cv_text(8,0,&AF_S,p->title,T_TEXT);cv_text_r(232,0,&AF_S,g2_status_name(state),T_THEME,T_BG);
+ if(p->graph==GR_STORM_SEQUENCE){
+  for(unsigned i=0;i<8;i++){
+   int x=8+(int)i*28;char n[2]={(char)('1'+i),0},a[2]={state>=6?'?':"-WRMG"[g2_ui.view.score[i].action<=4?g2_ui.view.score[i].action:0],0};
+   cv_frame(x,22,25,42,i==selected?T_THEME:T_DIM);cv_text_in(x,24,25,&AF_S,n,T_TEXT,T_BG);cv_text_in(x,45,25,&AF_S,a,T_DIM,T_BG);
+   if(state<6&&(seq&1u)&&(seq>>1&7u)==i)cv_rect(x,66,25,2,T_THEME);
+  }
+  if(state>=6)str_cpy(text,"RUN UNAVAILABLE",sizeof text);
+  else if(seq&64u)str_cpy(text,"SCORE FAULT",sizeof text);
+  else if(seq&1u){str_cpy(text,"RUN 1 LOOP ",sizeof text);text[4]=(char)('1'+(seq>>1&7u));if(!(seq&32u))str_cpy(text+6,"ONCE ",sizeof text-6);str_cpy(text+str_len(text),gy_name(gy_unpack(g2_ui.view.sequence_step).action),sizeof text-str_len(text));}
+  else str_cpy(text,"RUN IDLE",sizeof text);
+  cv_text_in(0,76,240,&AF_S,text,T_TEXT,T_BG);
+ }else{
+  str_cpy(text,"EDIT STEP 1",sizeof text);text[10]=(char)('1'+selected);cv_text_in(0,26,240,&AF_S,text,T_THEME,T_BG);
+  cv_text_in(0,50,240,&AF_S,state>=6?"UNKNOWN":gy_name(g2_ui.view.score[selected].action),T_TEXT,T_BG);
+  cv_text_in(0,73,240,&AF_S,"EDIT APPLIES TO NEXT START",T_DIM,T_BG);
+ }
+ cv_text_in(0,94,240,&AF_S,gb_result_name(state),T_DIM,T_BG);
+ cv_text_in(0,109,240,&AF_S,p->graph==GR_STORM_SEQUENCE?"K2 LEFT STOP / RIGHT START":"ARP: NAVIGATE BACK TO SCORE",T_DIM,T_BG);
+}
+#endif
 static void g2_controls(const page_t*p)
 {
  const ga_config_t*c=&g2_ui.desired;
@@ -167,6 +195,16 @@ static void g2_controls(const page_t*p)
 #endif
 #endif
   char value[16],label[16],key[3]={'K',(char)('1'+k),0};int v=0,hi=127;
+#if FELUCCA_GRAINSTORM_SEQUENCE
+  if(p->graph==GR_STORM_SEQUENCE){static const char*const labels[]={"STEP","ACTION","MODE","PAGE"};str_cpy(label,labels[k],sizeof label);if(k==0){g2_number(value,g2_ui.sequence_selection+1u);v=g2_ui.sequence_selection;hi=7;}else str_cpy(value,k==1?"R / L":k==2?(g2_ui.view.sequence&16u?"LOOP":"ONCE"):"EDIT",sizeof value);}else
+  if(p->graph==GR_STORM_STEP_EDIT){
+   gy_step_t s=g2_ui.view.score[g2_ui.sequence_selection];
+   if(k==0){str_cpy(label,"TYPE",sizeof label);str_cpy(value,gy_name(s.action),sizeof value);v=s.action;hi=4;}
+   else if(k==1){str_cpy(label,s.action==GY_MORPH?"FROM":s.action==GY_GESTURE?"GESTURE":"MEMORY",sizeof label);if(s.action==GY_GESTURE){str_cpy(value,ge_name(s.a),sizeof value);v=s.a;hi=6;}else if(s.action==GY_RECALL||s.action==GY_MORPH){value[0]=(char)('A'+s.a);value[1]=0;v=s.a;hi=3;}else str_cpy(value,"--",sizeof value);}
+   else if(k==2){str_cpy(label,"TO",sizeof label);if(s.action==GY_MORPH){value[0]=(char)('A'+s.b);value[1]=0;v=s.b;hi=3;}else str_cpy(value,"--",sizeof value);}
+   else {str_cpy(label,"SECONDS",sizeof label);g2_number(value,GX_SECONDS[s.duration<6?s.duration:0]);v=s.duration;hi=5;}
+  }else
+#endif
 #if FELUCCA_GRAINSTORM_MORPH
   if(p->graph==GR_STORM_MORPH){static const char*const labels[]={"FROM","TO","SECONDS","ACTION"};str_cpy(label,labels[k],sizeof label);if(k<2){value[0]=(char)('A'+(k?g2_ui.morph_to:g2_ui.morph_from));value[1]=0;v=k?g2_ui.morph_to:g2_ui.morph_from;hi=3;}else if(k==2){g2_number(value,GX_SECONDS[g2_ui.morph_duration]);v=g2_ui.morph_duration;hi=5;}else str_cpy(value,"R / L",sizeof value);}else
 #endif
@@ -241,7 +279,11 @@ static void g2_draw(void)
  unsigned legacy=g2_legacy_mask(),shown=applied|(legacy<<2);
 #if FELUCCA_GRAINSTORM_MORPH
  unsigned edit_feedback=g2_ui.morph_context&&(g2_ui.memory_pending||g2_ui.memory_notice==GB_BUSY)&&(gx_ui_field(p,0)>=0||gx_ui_field(p,1)>=0);
- unsigned config_same=p->graph==GR_STORM_MORPH||g2_config_equal(&g2_graph.config,&g2_ui.desired);
+ unsigned config_same=
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ p->graph==GR_STORM_SEQUENCE||p->graph==GR_STORM_STEP_EDIT||
+#endif
+ p->graph==GR_STORM_MORPH||g2_config_equal(&g2_graph.config,&g2_ui.desired);
 #else
 #define config_same g2_config_equal(&g2_graph.config,&g2_ui.desired)
 #endif
@@ -266,6 +308,9 @@ static void g2_draw(void)
  extra|=g2_graph.edit_feedback!=edit_feedback||(edit_feedback&&(g2_graph.memory_notice!=g2_ui.memory_notice||g2_graph.memory_pending!=!!g2_ui.memory_pending));
  if(p->graph==GR_STORM_MORPH)extra|=g2_graph.morph!=g2_ui.view.morph||g2_graph.morph_from!=g2_ui.morph_from||g2_graph.morph_to!=g2_ui.morph_to||g2_graph.morph_duration!=g2_ui.morph_duration||g2_graph.memory!=g2_ui.view.memory||g2_graph.memory_notice!=g2_ui.memory_notice||g2_graph.memory_pending!=!!g2_ui.memory_pending;
 #endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ if(p->graph==GR_STORM_SEQUENCE||p->graph==GR_STORM_STEP_EDIT)extra|=g2_graph.sequence!=g2_ui.view.sequence||g2_graph.sequence_step!=g2_ui.view.sequence_step||g2_graph.sequence_selection!=g2_ui.sequence_selection||memcmp(g2_graph.score,g2_ui.view.score,sizeof g2_graph.score)||g2_graph.memory_notice!=g2_ui.memory_notice||g2_graph.memory_pending!=!!g2_ui.memory_pending;
+#endif
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&config_same&&!extra)return;
 #else
 #if FELUCCA_GRAINSTORM_MEMORY
@@ -275,6 +320,9 @@ static void g2_draw(void)
  extra|=g2_graph.edit_feedback!=edit_feedback||(edit_feedback&&(g2_graph.memory_notice!=g2_ui.memory_notice||g2_graph.memory_pending!=!!g2_ui.memory_pending));
  if(p->graph==GR_STORM_MORPH)extra|=g2_graph.morph!=g2_ui.view.morph||g2_graph.morph_from!=g2_ui.morph_from||g2_graph.morph_to!=g2_ui.morph_to||g2_graph.morph_duration!=g2_ui.morph_duration||g2_graph.memory!=g2_ui.view.memory||g2_graph.memory_notice!=g2_ui.memory_notice||g2_graph.memory_pending!=!!g2_ui.memory_pending;
 #endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ if(p->graph==GR_STORM_SEQUENCE||p->graph==GR_STORM_STEP_EDIT)extra|=g2_graph.sequence!=g2_ui.view.sequence||g2_graph.sequence_step!=g2_ui.view.sequence_step||g2_graph.sequence_selection!=g2_ui.sequence_selection||memcmp(g2_graph.score,g2_ui.view.score,sizeof g2_graph.score)||g2_graph.memory_notice!=g2_ui.memory_notice||g2_graph.memory_pending!=!!g2_ui.memory_pending;
+#endif
  if(!ui.force&&g2_graph.valid&&g2_graph.page==p->graph&&g2_graph.state==state&&g2_graph.command==command&&g2_graph.applied==shown&&g2_config_equal(&g2_graph.config,&g2_ui.desired)&&(!info||(g2_graph.serial==g2_ui.view.serial&&g2_graph.age==age)))return;
 #endif
 #if FELUCCA_GRAINSTORM_MEMORY
@@ -282,6 +330,9 @@ static void g2_draw(void)
 #endif
 #if FELUCCA_GRAINSTORM_MORPH
  g2_graph.edit_feedback=(uint8_t)edit_feedback;g2_graph.morph=g2_ui.view.morph;g2_graph.morph_from=g2_ui.morph_from;g2_graph.morph_to=g2_ui.morph_to;g2_graph.morph_duration=g2_ui.morph_duration;
+#endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+ for(unsigned i=0;i<8;i++)g2_graph.score[i]=g2_ui.view.score[i];g2_graph.sequence=g2_ui.view.sequence;g2_graph.sequence_step=g2_ui.view.sequence_step;g2_graph.sequence_selection=g2_ui.sequence_selection;
 #endif
  g2_graph.config=g2_ui.desired;g2_graph.page=p->graph;g2_graph.state=state;g2_graph.command=command;g2_graph.applied=shown;g2_graph.serial=g2_ui.view.serial;g2_graph.age=age;g2_graph.valid=1;
 #if FELUCCA_GRAINSTORM_CONDUCTING
@@ -327,6 +378,9 @@ static void g2_draw(void)
   }else if(!pass&&p->graph==GR_STORM_MEMORY){gb_draw(state);
 #if FELUCCA_GRAINSTORM_MORPH
   }else if(!pass&&p->graph==GR_STORM_MORPH){gx_draw(state);
+#if FELUCCA_GRAINSTORM_SEQUENCE
+  }else if(!pass&&(p->graph==GR_STORM_SEQUENCE||p->graph==GR_STORM_STEP_EDIT)){gy_draw(p,state);
+#endif
 #endif
 #endif
 #endif

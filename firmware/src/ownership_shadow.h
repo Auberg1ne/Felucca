@@ -89,6 +89,18 @@ static void gs_scope(unsigned);
 #else
 #define GS_LINK(s,t,p) GM_LINK(s,t,p)
 #endif
+#ifndef FELUCCA_GRAINSTORM_SEQUENCE
+#define FELUCCA_GRAINSTORM_SEQUENCE 0
+#endif
+#if FELUCCA_GRAINSTORM_SEQUENCE
+#if !FELUCCA_GRAINSTORM_MORPH
+#error "SEQUENCE requires MORPH and all its dependencies"
+#endif
+static unsigned gy_running(void);
+static void gy_stop(void);
+static void gy_reset(unsigned);
+static void gy_block(unsigned);
+#endif
 #ifndef FELUCCA_GRAINSTORM_MORPH
 #define FELUCCA_GRAINSTORM_MORPH 0
 #endif

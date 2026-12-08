@@ -1,0 +1,192 @@
+{
+  "parent": "13da3e5e3be454c25f1981eb1ded90386bcefe64",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "branch": "feat/grainstorm-performance-p53-sequence",
+  "status": "HOST PASS; FM1/physical unqualified",
+  "results": {
+    "control": {
+      "sha256": "06cc784640d07adc9cc88b04c522a6253cf5ca08d2b5f606bdc796bd1d8f4ebc",
+      "evidence_path": "control/results.json",
+      "functional": "SEQUENCE actual checks=4112434 all actions/references/spans, exact ONCE/LOOP/partial boundaries, endpoint-before-entry, immutable snapshots, overrides, fences and10000 cycles PASS state=204 step=4\n"
+    },
+    "ui": {
+      "sha256": "5106bb6d5254bbee6ba80f1b5f8b22e88eb6e65ae3d70f8b5c42d0309f9e2175",
+      "evidence_path": "ui/results.json",
+      "functional": "SEQUENCE UI checks=2930933 cold editing/PLAY, cells, action refs, immutable active/edit display,100 cached evolving snapshots, live overrides, BUSY, navigation and project fencing PASS\n"
+    },
+    "compat": {
+      "sha256": "aa67deb917f414109b12bc3d19ee4b631e633456b4b264f8c3f1e73e0d285706",
+      "evidence_path": "compat/results.json",
+      "pcm_pairs": 96,
+      "default_off": "IDENTICAL ordinary, ALPHA, and ALPHA+T2+T3 profiles"
+    },
+    "audio": {
+      "sha256": "8a8be75c1f2deddbfa47b0bac59d5501860188f744c16bf8f7c47c8a82d90af5",
+      "evidence_path": "audio/results.json"
+    },
+    "cpu2": {
+      "sha256": "6e5ece1ca029d0fd5e4875dc3076ce6b5f0e0c2afa43e2cad8a29c4e4ac1e412",
+      "evidence_path": "cpu2/results.json",
+      "histories": 864
+    },
+    "cpu2-midpoint-final": {
+      "sha256": "de2262538a1e9f09b0fa5aaa88039a42d22dd743320841068fffbdd4ebbacc01",
+      "evidence_path": "cpu2-midpoint-final/results.json",
+      "histories": 144
+    },
+    "performance": {
+      "sha256": "ef4570830ca7c2a94e13f3dc870336df2c2a0967cd570435ff17e8b394c40320",
+      "evidence_path": "performance/results.json"
+    },
+    "existing": {
+      "sha256": "8f2289888388207cd24158d18afb5c88d974760f14e70afe56a1c1c63ae99cac",
+      "evidence_path": "existing/results.json",
+      "outputs": {
+        "grainstorm_t2_measure": "T2 strict checks=16258904 stats=112 stack=16\n",
+        "grainstorm_t2_hal": "T2 actual HAL: receipt, stack sweeps, wrap, refusal, timeout, hold and bad-job PASS\n",
+        "grainstorm_t2_audio": "actual IRQ exclusive=3333 max=3333 halves=4 shed=1 PCM=662fc000\n",
+        "grainstorm_t3_snapshot": "T3 snapshot: 100000 concurrent coherent packets, boundary/status/formatter PASS; packet=204 mailbox=212 view=252\n",
+        "grainstorm_t3_capture": "T3 actual capture: 100000 bounded publications and foreground takes PASS; ns/pair=40.670 state=464\n",
+        "grainstorm_t1": "T1: 18412832 checks, four modes, scoped cancellation, wet tails, unrelated owner, stale ticket; state=56\n",
+        "ownership_lifecycle": "controlled lifecycle: 738596 checks PCM=9c21b9a811ff9a67 state=6\n",
+        "grain_short_envelope": "short envelope: 1851392 cases; 152924099 checks; Hann silent 306 -> 0 / 7232; all128 windows; 278528 changed short renders; squared error 5600216864267332 -> 4037394206439142; decoder/state exact\n",
+        "grain_stutter_gate": "rate,gate,period,on,fade,old_jump,new_jump\n0,0,1652,0,0,0,0\n0,1,1652,13,7,16384,2341\n0,64,1652,832,64,16384,256\n0,126,1652,1638,14,16384,1171\n0,127,1652,1652,0,0,0\n127,0,128,0,0,0,0\n127,1,128,1,2,16384,8192\n127,64,128,64,32,16384,512\n127,126,128,126,2,16384,8192\n127,127,128,128,0,0,0\nSTUTTER gate: 42069041 checks; 16384 rate/gate settings; unity/support/centroid/signed symmetry/block and uint32 wrap passed\n",
+        "grain_filter_mod": "Filter matrix: 496437 strict checks passed; destination IDs2/26, full bipolar base/depth sweep, dry-zero identity, resonant state/canaries and base restore\n",
+        "grain_filter_transition": "type=0 modulation=0 res=0 target=-50 first-edge=0 max-step=118\ntype=0 modulation=0 res=0 target=-25 first-edge=0 max-step=124\ntype=0 modulation=0 res=0 target=-1 first-edge=0 max-step=126\ntype=0 modulation=0 res=0 target=1 first-edge=0 max-step=126\ntype=0 modulation=0 res=0 target=25 first-edge=0 max-step=124\ntype=0 modulation=0 res=0 target=50 first-edge=0 max-step=118\ntype=0 modulation=0 res=127 target=-50 first-edge=0 max-step=528\ntype=0 modulation=0 res=127 target=-25 first-edge=0 max-step=558\ntype=0 modulation=0 res=127 target=-1 first-edge=0 max-step=514\ntype=0 modulation=0 res=127 target=1 first-edge=0 max-step=514\ntype=0 modulation=0 res=127 target=25 first-edge=0 max-step=558\ntype=0 modulation=0 res=127 target=50 first-edge=0 max-step=528\ntype=0 modulation=1 res=0 target=-50 first-edge=0 max-step=118\ntype=0 modulation=1 res=0 target=-25 first-edge=0 max-step=124\ntype=0 modulation=1 res=0 target=-1 first-edge=0 max-step=126\ntype=0 modulation=1 res=0 target=1 first-edge=0 max-step=126\ntype=0 modulation=1 res=0 target=25 first-edge=0 max-step=124\ntype=0 modulation=1 res=0 target=50 first-edge=0 max-step=118\ntype=0 modulation=1 res=127 target=-50 first-edge=0 max-step=528\ntype=0 modulation=1 res=127 target=-25 first-edge=0 max-step=558\ntype=0 modulation=1 res=127 target=-1 first-edge=0 max-step=514\ntype=0 modulation=1 res=127 target=1 first-edge=0 max-step=514\ntype=0 modulation=1 res=127 target=25 first-edge=0 max-step=558\ntype=0 modulation=1 res=127 target=50 first-edge=0 max-step=528\ntype=1 modulation=0 res=0 target=-50 first-edge=0 max-step=118\ntype=1 modulation=0 res=0 target=-25 first-edge=0 max-step=124\ntype=1 modulation=0 res=0 target=-1 first-edge=0 max-step=126\ntype=1 modulation=0 res=0 target=1 first-edge=0 max-step=126\ntype=1 modulation=0 res=0 target=25 first-edge=0 max-step=124\ntype=1 modulation=0 res=0 target=50 first-edge=0 max-step=118\ntype=1 modulation=0 res=127 target=-50 first-edge=0 max-step=528\ntype=1 modulation=0 res=127 target=-25 first-edge=0 max-step=558\ntype=1 modulation=0 res=127 target=-1 first-edge=0 max-step=514\ntype=1 modulation=0 res=127 target=1 first-edge=0 max-step=514\ntype=1 modulation=0 res=127 target=25 first-edge=0 max-step=558\ntype=1 modulation=0 res=127 target=50 first-edge=0 max-step=528\ntype=1 modulation=1 res=0 target=-50 first-edge=0 max-step=118\ntype=1 modulation=1 res=0 target=-25 first-edge=0 max-step=124\ntype=1 modulation=1 res=0 target=-1 first-edge=0 max-step=126\ntype=1 modulation=1 res=0 target=1 first-edge=0 max-step=126\ntype=1 modulation=1 res=0 target=25 first-edge=0 max-step=124\ntype=1 modulation=1 res=0 target=50 first-edge=0 max-step=118\ntype=1 modulation=1 res=127 target=-50 first-edge=0 max-step=528\ntype=1 modulation=1 res=127 target=-25 first-edge=0 max-step=558\ntype=1 modulation=1 res=127 target=-1 first-edge=0 max-step=514\ntype=1 modulation=1 res=127 target=1 first-edge=0 max-step=514\ntype=1 modulation=1 res=127 target=25 first-edge=0 max-step=558\ntype=1 modulation=1 res=127 target=50 first-edge=0 max-step=528\ntype=2 modulation=0 res=0 target=-50 first-edge=0 max-step=118\ntype=2 modulation=0 res=0 target=-25 first-edge=0 max-step=124\ntype=2 modulation=0 res=0 target=-1 first-edge=0 max-step=126\ntype=2 modulation=0 res=0 target=1 first-edge=0 max-step=126\ntype=2 modulation=0 res=0 target=25 first-edge=0 max-step=124\ntype=2 modulation=0 res=0 target=50 first-edge=0 max-step=118\ntype=2 modulation=0 res=127 target=-50 first-edge=0 max-step=528\ntype=2 modulation=0 res=127 target=-25 first-edge=0 max-step=558\ntype=2 modulation=0 res=127 target=-1 first-edge=0 max-step=514\ntype=2 modulation=0 res=127 target=1 first-edge=0 max-step=514\ntype=2 modulation=0 res=127 target=25 first-edge=0 max-step=558\ntype=2 modulation=0 res=127 target=50 first-edge=0 max-step=528\ntype=2 modulation=1 res=0 target=-50 first-edge=0 max-step=118\ntype=2 modulation=1 res=0 target=-25 first-edge=0 max-step=124\ntype=2 modulation=1 res=0 target=-1 first-edge=0 max-step=126\ntype=2 modulation=1 res=0 target=1 first-edge=0 max-step=126\ntype=2 modulation=1 res=0 target=25 first-edge=0 max-step=124\ntype=2 modulation=1 res=0 target=50 first-edge=0 max-step=118\ntype=2 modulation=1 res=127 target=-50 first-edge=0 max-step=528\ntype=2 modulation=1 res=127 target=-25 first-edge=0 max-step=558\ntype=2 modulation=1 res=127 target=-1 first-edge=0 max-step=514\ntype=2 modulation=1 res=127 target=1 first-edge=0 max-step=514\ntype=2 modulation=1 res=127 target=25 first-edge=0 max-step=558\ntype=2 modulation=1 res=127 target=50 first-edge=0 max-step=528\ntype=3 modulation=0 res=0 target=-50 first-edge=0 max-step=118\ntype=3 modulation=0 res=0 target=-25 first-edge=0 max-step=124\ntype=3 modulation=0 res=0 target=-1 first-edge=0 max-step=126\ntype=3 modulation=0 res=0 target=1 first-edge=0 max-step=126\ntype=3 modulation=0 res=0 target=25 first-edge=0 max-step=124\ntype=3 modulation=0 res=0 target=50 first-edge=0 max-step=118\ntype=3 modulation=0 res=127 target=-50 first-edge=0 max-step=528\ntype=3 modulation=0 res=127 target=-25 first-edge=0 max-step=558\ntype=3 modulation=0 res=127 target=-1 first-edge=0 max-step=514\ntype=3 modulation=0 res=127 target=1 first-edge=0 max-step=514\ntype=3 modulation=0 res=127 target=25 first-edge=0 max-step=558\ntype=3 modulation=0 res=127 target=50 first-edge=0 max-step=528\ntype=3 modulation=1 res=0 target=-50 first-edge=0 max-step=118\ntype=3 modulation=1 res=0 target=-25 first-edge=0 max-step=124\ntype=3 modulation=1 res=0 target=-1 first-edge=0 max-step=126\ntype=3 modulation=1 res=0 target=1 first-edge=0 max-step=126\ntype=3 modulation=1 res=0 target=25 first-edge=0 max-step=124\ntype=3 modulation=1 res=0 target=50 first-edge=0 max-step=118\ntype=3 modulation=1 res=127 target=-50 first-edge=0 max-step=528\ntype=3 modulation=1 res=127 target=-25 first-edge=0 max-step=558\ntype=3 modulation=1 res=127 target=-1 first-edge=0 max-step=514\ntype=3 modulation=1 res=127 target=1 first-edge=0 max-step=514\ntype=3 modulation=1 res=127 target=25 first-edge=0 max-step=558\ntype=3 modulation=1 res=127 target=50 first-edge=0 max-step=528\nGRAIN zero transition: 3553312 checks; worst first edge=0\n",
+        "grain_filter_response": "cutoff | 100 Hz | 1000 Hz | 5000 Hz | 20000 Hz | 21000 Hz\n   -50 | 0.89398 | 0.07789 | 0.00926 | 0.00887 | 0.00894\n   -25 | 0.99184 | 0.54916 | 0.04305 | 0.00236 | 0.00259\n    -1 | 0.99940 | 0.94339 | 0.38051 | 0.00196 | 0.00080\n    +0 | 1.00000 | 1.00000 | 1.00000 | 1.00000 | 1.00000\n    +1 | 0.16473 | 0.95075 | 0.99809 | 0.99999 | 0.99999\n   +25 | 0.01071 | 0.52307 | 0.96749 | 0.99990 | 0.99998\n   +50 | 0.00054 | 0.05061 | 0.59150 | 0.99793 | 0.99946\nPASS: 612 checks; negative LP lowers cutoff, positive HP raises cutoff; HP treble and exact bypass\n",
+        "browser": "Browser matrix: exact 30-entry firmware/mock parity, stable old IDs, all personality labels and bounded enum transport passed\n",
+        "mmio": "PASS"
+      }
+    },
+    "regression": {
+      "sha256": "15fd5e4d1a66b42c22703fd913700792f9e2be7bab27044c5f458d1b7a3b7bf2",
+      "evidence_path": "regression/results.json",
+      "outputs": {
+        "owners": "SEQUENCE shared-owner checks=11351 LIVE+SEQ+STORM, immutable accepted pitch/deadline, no added RNG/admission, inactive score STOP preserves manual MORPH, global scoped STOP PASS\n",
+        "morph": "MORPH actual checks=21094989 all12 ordered pairs/six spans, midpoint/history, immutable endpoints, edits, six gestures/RETURN/CANCEL, fences and10000 cycles PASS state=184\n",
+        "memory": "MEMORY actual checks=194780380 slots=128 state=136 mailbox=212 foreground=220 status=132 PASS\n",
+        "gestures": "Conduct actual checks=52758073 runtime=40 mailbox=40 base=32 PASS\n",
+        "zero": "Conduct zero/lifecycle checks=20216520 effective ENERGY/MOTION/CHAOS/SPACE, retained seeds/notes, base/effective SPACE and10000 runtime cycles PASS\n"
+      }
+    },
+    "resources": {
+      "sha256": "1427d6b7565f06796b9831ad7faf82c13a782f6a31c4d82a4ef658b37a38c375",
+      "evidence_path": "resources/results.json"
+    },
+    "morph-compat": {
+      "sha256": "175d6b788365cbc0163b715572840bc81524a4e70f7b0c09d7dcc8340b02749e",
+      "evidence_path": "morph-compat/results.json",
+      "exact_parent": "540 short +9 full-length positive-MORPH/legacy histories byte-identical to P5.2"
+    }
+  },
+  "prior_ui": "MORPH actual UI checks=11732455 endpoints/selections, acknowledged start/refusal,1000 cached evolving-base frames, current-base encoder deltas/BUSY, MEMORY and STOP PASS\n",
+  "mailbox_asan_ubsan": "SEQUENCE SPSC100000 concurrent actions, coherent score/receipt, generation-bound edits, cold defaults, BUSY, STOP and saturation PASS accepted=49558 stale=884\n",
+  "mailbox_tsan": "SEQUENCE SPSC100000 concurrent actions, coherent score/receipt, generation-bound edits, cold defaults, BUSY, STOP and saturation PASS accepted=49558 stale=884\n",
+  "assets": {
+    "felucca_fm6.h": "d1859b8194443ecbe099505909d6ea4db866d919100c81d738bb06d56004f791",
+    "felucca_tables.h": "a975289289c52b9f9fd2ff985a147b199f8a3afa9fb416e95f99cb83131993cb",
+    "felucca_samples.h": "9643f0d8d1ed7c5d0b07dafa1013634ec172120393804858561b201bc0c755c4",
+    "ui_palettes.h": "3ab9b774ff6e5582470e5f11af467d9b3d4b2861a70a26f25bcdc2ca8f3c22fa",
+    "ui_keycaps.h": "ed629fcccd0b84da40f46b23989ebbb838858eee06ecbf872c183be5244d82b8",
+    "ui_icons.h": "85947fe4a0307f806613870ad117c1fe4d4c7256786843ea88d14d104c7687aa",
+    "ui_fonts.h": "ed8e12f573182d37c31f7bd87c67d505226ebf481123ada1da338b8d0b5375c1"
+  },
+  "gates": {
+    "disabled": "PASS",
+    "enabled": "PASS",
+    "bad-value": "SEQUENCE must be 0/1 and requires MORPH and all its dependencies",
+    "missing-dependency": "SEQUENCE must be 0/1 and requires MORPH and all its dependencies"
+  },
+  "mmio": {
+    "actual_repository_mmio_check": "PASS",
+    "errors": []
+  },
+  "preservation": {
+    "worktrees": 25,
+    "prior_archives": 16,
+    "status": "PASS",
+    "manifest_sha256": "994b49dfdd5c040cf1a6c42e693ef7a94cfecbd37350dbad8de4218061243e62"
+  },
+  "native_delta": {
+    "profile": "GCC -Os full matched UI harness; not FM1",
+    "text": 3952,
+    "rodata": 192,
+    "data_rel_ro": 128,
+    "data": 0,
+    "bss": 352,
+    "gy_bytes": 204,
+    "gx_bytes_unchanged": 184,
+    "new_per_sample_work": 0
+  },
+  "evidence_archive": {
+    "path": "/workspace/artifacts/grainstorm-performance-p53-sequence/host-evidence.tar.gz",
+    "bytes": 4667762,
+    "sha256": "31a210504ea7a8a2c709f04453e2e2213880e525b5e1d1e50c55af6f4e4c736b"
+  },
+  "screens": {
+    "docs/grainstorm-p53-screens/step-morph.png": "f227f840af7011495d495a8a5b559ff0a79d3669759c5ebd0e4f5ee52db957c2",
+    "docs/grainstorm-p53-screens/step-gesture.png": "5b32a9bfb28f60cc340605b3f47a852cd159fdb567e35c59f3189f556914e4ff",
+    "docs/grainstorm-p53-screens/sequence-live-morph-refused.png": "1dd94f413af7c8b5020f6c0df1ba0fa58335ac024c8607fe31666773c5dea41d",
+    "docs/grainstorm-p53-screens/sequence-gesture.png": "f260726a24e2b48824047818012f6b25d07c7e620d098ef77436da6b921d6876",
+    "docs/grainstorm-p53-screens/sequence-stopped-overlay-retained.png": "b9d8eb877cb5c0be1533d02384cface0de16d9b086216f5fc699cdedefc153b3",
+    "docs/grainstorm-p53-screens/sequence-edited.png": "d5bb3b47b97d89f2187cb6afc959fa617b4096f4360b55df8eb20e6387215938",
+    "docs/grainstorm-p53-screens/sequence-stale.png": "88449a423372c74c190ad48fafaa70a73d3c1c1e95ae3d3f818090fd80a6ce90",
+    "docs/grainstorm-p53-screens/sequence-cold-empty.png": "6a1a02c89f28cadde6b11bf648b42a058d5ef5350f6e0c82d5ae0da878f0e97b",
+    "docs/grainstorm-p53-screens/sequence-project-cleared.png": "725e4c95a6c35182a40a42bef3e21888333bc823e8fa5a409033494f61177056",
+    "docs/grainstorm-p53-screens/sequence-next-loop.png": "6194cfed0914af44472af3077de6965aa02d69bf36dfa79bca3daa3464ff3b2a",
+    "docs/grainstorm-p53-screens/sequence-latched-versus-edit.png": "a69e1ca2b7c3d0ce453bdff89f9a3d385bac48f9fedbf6946a6667973ca75538",
+    "docs/grainstorm-p53-screens/sequence-pending.png": "fa419c243a6f06059dd042b5eb33de6f6a0da5e60057297f7f6de23ca5c87090",
+    "docs/grainstorm-p53-screens/sequence-recall.png": "e8ed2e418612ff794f7256c3206f494a06b424cf23368c078e83aa3bca4c0406",
+    "docs/grainstorm-p53-screens/step-wait-cold.png": "5301905e26686978d1857401a444dfa56448bb9641828c28a3971517733c84a6"
+  },
+  "limitations": [
+    "No target build/timing/stack evidence",
+    "Physical P4.2/P4.4/P4.6/P5/P5.1/P5.2/P5.3 acceptance pending",
+    "Historical original24-file manifest unavailable",
+    "Legacy whole-DSP sanitizer signed-overflow/shift exclusions; no such exclusions on new mailbox helper",
+    "Actual target factory comparison pending; all7 host headers match parent"
+  ],
+  "final_diff_scope": [
+    "firmware/src/grainstorm_alpha.h",
+    "firmware/src/grainstorm_conduct.h",
+    "firmware/src/grainstorm_control.h",
+    "firmware/src/grainstorm_mailbox.h",
+    "firmware/src/grainstorm_memory.h",
+    "firmware/src/grainstorm_morph.h",
+    "firmware/src/grainstorm_sequence.h",
+    "firmware/src/grainstorm_sequence_format.h",
+    "firmware/src/ownership_shadow.h",
+    "firmware/src/params.c",
+    "firmware/src/ui_grainstorm.c",
+    "firmware/src/ui_grainstorm_draw.c",
+    "tools/build.py",
+    "tests/grainstorm_sequence_mailbox_test.c",
+    "tests/grainstorm_sequence_test.c",
+    "tests/run_grainstorm_sequence_performance.py",
+    "tests/run_grainstorm_sequence_cpu2.py",
+    "tests/grainstorm_sequence_ui_test.c",
+    "tests/run_grainstorm_sequence_ui.py",
+    "tests/run_grainstorm_sequence_compat.py",
+    "tests/run_grainstorm_sequence_morph_compat.py",
+    "tests/run_grainstorm_sequence_audio.py",
+    "tests/grainstorm_sequence_owners_test.c",
+    "tests/run_grainstorm_sequence_resources.py",
+    "tests/run_grainstorm_sequence.py",
+    "tests/grainstorm_sequence_performance_test.c"
+  ],
+  "final_runtime_runner": {
+    "functional": "SEQUENCE actual checks=4112434 all actions/references/spans, exact ONCE/LOOP/partial boundaries, endpoint-before-entry, immutable snapshots, overrides, fences and10000 cycles PASS state=204 step=4\n",
+    "owners": "SEQUENCE shared-owner checks=11351 LIVE+SEQ+STORM, immutable accepted pitch/deadline, no added RNG/admission, inactive score STOP preserves manual MORPH, global scoped STOP PASS\n",
+    "morph": "MORPH actual checks=21094989 all12 ordered pairs/six spans, midpoint/history, immutable endpoints, edits, six gestures/RETURN/CANCEL, fences and10000 cycles PASS state=184\n",
+    "memory": "MEMORY actual checks=194780380 slots=128 state=136 mailbox=212 foreground=220 status=132 PASS\n",
+    "gestures": "Conduct actual checks=52758073 runtime=40 mailbox=40 base=32 PASS\n",
+    "zero": "Conduct zero/lifecycle checks=20216520 effective ENERGY/MOTION/CHAOS/SPACE, retained seeds/notes, base/effective SPACE and10000 runtime cycles PASS\n",
+    "mailbox": "SEQUENCE SPSC100000 concurrent actions, coherent score/receipt, generation-bound edits, cold defaults, BUSY, STOP and saturation PASS accepted=27487 stale=348\n",
+    "mailbox-tsan": "SEQUENCE SPSC100000 concurrent actions, coherent score/receipt, generation-bound edits, cold defaults, BUSY, STOP and saturation PASS accepted=39230 stale=374\n"
+  },
+  "strict_storage_editor": {
+    "nor": "empty flash loads nothing                      ok\nsave A                                         ok\nload returns A                                 ok\nsave B                                         ok\nload returns B (newer seq)                     ok\ntorn save keeps B                              ok\nheader not written keeps B                     ok\nsave A again                                   ok\nload returns A                                 ok\nboth copies corrupt -> nothing                 ok\nother objects untouched                        ok\nsettings save/load                             ok\nCRC-32 is zlib's (check value 0xCBF43926)      ok\nnewer copy rotten -> the older one loads       ok\nsave over the rotten copy                      ok\n... loads the new data                         ok\nboth headers broken -> nothing                 ok\ndata stays in the Felucca regions              ok\nFM6 user preset patches (and the retired bank) in the sectors 0x9F000 / 0xFE000 ok\nthe autosave in its own sectors 0xE5000 / 0xE6000, nothing else touched ok\na bank copy does not read as the patches object (its type) ok\nst_save_to: the first patches write into A, the bank's older copy; the bank's B still loads ok\nthe next save goes to B (over the bank), A/B as any object ok\nFM6 patches: the sector tails stay erased      ok\nevery payload/header byte cut keeps old data   ok\nerase failure keeps old data                   ok\nwrite protection is a save error               ok\nsave sequence wraps                            ok\nwrapped sequence loads new data                ok\nsave after sequence wrap                       ok\ninvalid object load does no flash access       ok\ninvalid object save does no flash access       ok\nwrapped object rejected                        ok\nsmall destination rejects whole object         ok\noversized save rejected                        ok\nstorage test passed\n",
+    "persistence": "GRC persistence: 109035 checks passed; historical mapping, formats13/8/9, atomic imports and C round trips\n",
+    "editor": "GRC editor: 2663 checks passed; headless scalar, legacy bulk refusal, defaults and undo\n"
+  }
+}
