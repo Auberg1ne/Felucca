@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "metadata": {
+    "descriptors": 119,
+    "presets": 20,
+    "checked_values": 2380,
+    "sources": 11,
+    "destinations": 30
+  },
+  "channels": 4,
+  "all_personality_D_labels": "PASS",
+  "four_channel_edit_retention": "PASS",
+  "negative_matrix_amount": "PASS",
+  "factory_and_user_sample_metadata": "PASS",
+  "extraction_launch": "PASS",
+  "runtime_requests_local_only": true,
+  "audio_or_wasm_requests": false,
+  "physical_MIDI_requests": 0,
+  "page_errors": [],
+  "browser_sandbox": false,
+  "hardware_tested": false
+}

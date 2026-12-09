@@ -1,0 +1,11 @@
+{
+  "result": "ELIGIBLE_SOURCE_ONLY_WITH_NOTICES",
+  "source_code_included": true,
+  "compiled_application_binaries": 0,
+  "audio_recordings_and_encoded_streams": 0,
+  "uncleared_artwork": 0,
+  "screenshots": "fresh editor-only captures",
+  "licensed_font": "Fukiai MIT; licence included",
+  "visual_layout_modified": false,
+  "public_push_authorized": false
+}

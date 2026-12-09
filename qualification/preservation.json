@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "unchanged_existing_worktrees": 33,
+  "complete_review_commit": "92682cce76b8b9b62b1fd2074bde5db9154221b6",
+  "complete_review_tracked_files_unchanged": 110,
+  "source_V14_clean": true,
+  "historical_24_manifest": "unavailable; not claimed verified",
+  "differences": []
+}
