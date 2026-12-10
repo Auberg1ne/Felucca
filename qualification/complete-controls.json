@@ -1,0 +1,70 @@
+{
+  "result": "PASS",
+  "baseline": "1f13685181957aa1cbda66aa0ee9fa9d05edd7b9",
+  "control_sets_and_ranges": "exact before/after match across all4 personalities",
+  "controls_per_personality": [
+    102,
+    102,
+    102,
+    102
+  ],
+  "tab_ids": "unchanged; all8 exercised",
+  "four_channel_edit_retention": "PASS",
+  "four_actual_factory_UI_loads": "PASS",
+  "mode_wording": "offline correctly identified; no polling claim",
+  "native_images": "5 static240x240 concepts, NOT firmware screenshots",
+  "browser_sandbox": false,
+  "hardware_tested": false,
+  "page_errors": [],
+  "sizes": {
+    "before": {
+      "1440": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 1355
+      },
+      "1920": {
+        "width": 1920,
+        "scrollWidth": 1920,
+        "height": 1355
+      }
+    },
+    "after": {
+      "1440": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 1747
+      },
+      "1920": {
+        "width": 1920,
+        "scrollWidth": 1920,
+        "height": 1543
+      }
+    }
+  },
+  "screenshots": [
+    "before-sound-1440x900.png",
+    "before-sound-1920x1080.png",
+    "before-cloud.png",
+    "before-frozen.png",
+    "before-stutter.png",
+    "before-shimmer.png",
+    "before-sequencer.png",
+    "before-tracks.png",
+    "after-sound-1440x900.png",
+    "after-sound-1920x1080.png",
+    "after-cloud.png",
+    "after-frozen.png",
+    "after-stutter.png",
+    "after-shimmer.png",
+    "after-sequencer.png",
+    "after-tracks.png",
+    "after-responsive-375.png",
+    "after-responsive-768.png",
+    "native-concept-home.png",
+    "native-concept-grain.png",
+    "native-concept-env.png",
+    "native-concept-mod.png",
+    "native-concept-mixer.png"
+  ]
+}

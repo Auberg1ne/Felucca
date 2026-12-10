@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "baseline_and_candidate_values": [
+    [
+      "20",
+      "30",
+      "31",
+      "0"
+    ],
+    [
+      "20",
+      "30",
+      "31",
+      "0"
+    ]
+  ],
+  "wheel_shift_reset": "exact [20,30,31,0] on both",
+  "focus_visible": "PASS",
+  "tab_arrow_navigation": "PASS",
+  "site_only_launcher_routes": "PASS",
+  "review_native_entries": 128,
+  "hardware_tested": false
+}

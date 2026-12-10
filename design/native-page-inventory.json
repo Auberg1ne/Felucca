@@ -1,0 +1,4650 @@
+{
+  "references": {
+    "mod119": "a8098663a86c91024969160e08d7f7f633edb3e6",
+    "grainstorm-p53": "3d4ef1b5067a6444a0bf8f864bb9f620ccb49edb"
+  },
+  "source_sha256": {
+    "mod119/firmware/src/params.c": "9b3312e19d720113c6728ccf48740ddfa8c4e714330515524bda1ce8b3958de7",
+    "mod119/firmware/src/ui.c": "b3c10bbe141f59c4505823bc3f3d37f005d1bd02ae9c85b6eff15a9c4513d3ba",
+    "mod119/firmware/src/ui_input.c": "d09d86c9997c2fb94d4d47cf1298f34d0e6ecd9c93dc0c5a82149da545fba938",
+    "mod119/firmware/src/ui_menu.c": "92c3f85b5cb04851240a3959def956bb550106eb33e9fee3f99cc8405c2224e2",
+    "mod119/firmware/src/menu_items.c": "5ee5410dd46f3a73bb472ecf03e767cc09d65e6100796194f7efaf87cd639400",
+    "mod119/firmware/src/core.h": "b0804ef0e90312fb3602d68f694963d89fb3ba99ed54dcbf4468df2bb86aac7a",
+    "mod119/firmware/src/fx.c": "969e732b428b0e003a215150ef3e4c7295d2e248e02092d16f0e9517a302c5ca",
+    "mod119/firmware/src/home_levels.h": "3139c2433dc7e1213fe2cf84793016a2286f81e6553b6592523bbab12042e4ba",
+    "grainstorm-p53/firmware/src/params.c": "cb87d20422b2a7da968fe735bbb58781d8f8f445556450d3845698c593ee3058",
+    "grainstorm-p53/firmware/src/ui.c": "bd49210b58c401d827a8256b567484affb7519853f0b4b152c9fe0c42e3e8226",
+    "grainstorm-p53/firmware/src/ui_input.c": "c2b3e5bc208d295e022a3cb816579a61e0e4c8a239d85863decc245010c8ba5a",
+    "grainstorm-p53/firmware/src/ui_menu.c": "92c3f85b5cb04851240a3959def956bb550106eb33e9fee3f99cc8405c2224e2",
+    "grainstorm-p53/firmware/src/menu_items.c": "5ee5410dd46f3a73bb472ecf03e767cc09d65e6100796194f7efaf87cd639400",
+    "grainstorm-p53/firmware/src/core.h": "b0804ef0e90312fb3602d68f694963d89fb3ba99ed54dcbf4468df2bb86aac7a",
+    "grainstorm-p53/firmware/src/fx.c": "0f16b1a345007189c5a889db00f08c5b6ca5dab5056db01566fd1c79d899243f",
+    "grainstorm-p53/firmware/src/home_levels.h": "3139c2433dc7e1213fe2cf84793016a2286f81e6553b6592523bbab12042e4ba",
+    "grainstorm-p53/firmware/src/ui_grainstorm.c": "4b1366e3df36149a131c54a2d94ffebf5d01a09e2c5d87c45ce783cdb3557e56",
+    "grainstorm-p53/firmware/src/ui_grainstorm_draw.c": "9eb3e57cc9569af6e9c2c0a169acee4e25ee67e3e7d358796c9474de0c95e16d",
+    "mod119/firmware/src/ui_help.c": "8365ededc5b757e0199ea64f3a0e778f4fd18232dab97e39e6b6117d1ccf5503",
+    "mod119/firmware/src/ui_layer.c": "378aa2e22b3a53696e8a94a05dc255a42525e8f163c4bd647d2087554c3a9e45",
+    "mod119/firmware/src/ui_draw.c": "cf40f16f4c01856b9cb2d57f7384f6d751dddc296f508c13ef20fc00d596b891",
+    "mod119/firmware/src/ui_events.c": "c8eb64046065707f6fab5801cfd61d0d66b35e06ebae999266471043d1414486",
+    "mod119/firmware/src/home_scientists.c": "af19c16a43a5d0bc1be0433149b15c6dea62fb7637d04cdaefd2934482b6310e",
+    "grainstorm-p53/firmware/src/grainstorm_t3_view.h": "9b42241ada8b6a84195c6b89ce068d72299f324a72df9c4f655b0cdc6ac4f2f4",
+    "grainstorm-p53/firmware/src/grainstorm_t3_format.h": "ea350b0aeeb3ff72759fabf2c34e88bf9b771290a97cda7f4234302cad9d9869",
+    "grainstorm-p53/firmware/src/ui_draw.c": "665e98b65154039d1fb94b8226e4975ebd2f01560de8984cc4a9b459eb49e761",
+    "mod119/firmware/src/ui_name.c": "8ae3eeb90a6841f30b3c24d8e7db403a03d490eccdff936e4bc8773bf2bc6f73"
+  },
+  "pages": [
+    {
+      "title": "ENV",
+      "family": "FAM_ENV",
+      "scope": "SC_TRACK",
+      "graph": "GR_ADSR",
+      "ids": [
+        "P_ATK",
+        "P_DEC",
+        "P_SUS",
+        "P_REL"
+      ],
+      "source": "mod119/firmware/src/params.c:516",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / ENV",
+      "concepts": [
+        "env",
+        "env-row2"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 1,
+          "label": "ATK",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 2,
+          "label": "DEC",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 3,
+          "label": "SUS",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 4,
+          "label": "REL",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "ENV DEST",
+      "family": "FAM_ENV",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_ED_FLT",
+        "P_ED_PIT",
+        "P_ED_SHP",
+        "P_ESYNC"
+      ],
+      "source": "mod119/firmware/src/params.c:517",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "merged into ENV grid row 2",
+      "web": "Sound / ENV destinations",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 5,
+          "label": "FLT",
+          "min": -64,
+          "max": 63
+        },
+        {
+          "id": 6,
+          "label": "PIT",
+          "min": -64,
+          "max": 63
+        },
+        {
+          "id": 7,
+          "label": "SHP",
+          "min": -64,
+          "max": 63
+        },
+        {
+          "id": 102,
+          "label": "ESYNC",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "title": "LFO",
+      "family": "FAM_LFO",
+      "scope": "SC_TRACK",
+      "graph": "GR_LFO",
+      "ids": [
+        "P_LRATE",
+        "P_LWAVE",
+        "P_LPHASE",
+        "P_LFADE"
+      ],
+      "source": "mod119/firmware/src/params.c:519",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / LFO + GRAIN SETTINGS",
+      "concepts": [
+        "lfo",
+        "lfo-row2",
+        "lfo-row3"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 9,
+          "label": "RATE",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 10,
+          "label": "WAVE",
+          "min": 0,
+          "max": 4
+        },
+        {
+          "id": 11,
+          "label": "PHS",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 12,
+          "label": "FADE",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "LFO 2",
+      "family": "FAM_LFO",
+      "scope": "SC_TRACK",
+      "graph": "GR_LFO",
+      "ids": [
+        "P_LSYNC",
+        "P_LTRIG",
+        "P_LPOL",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:520",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "merged into LFO grid row 2; not LFO2 source",
+      "web": "Sound / GRAIN SETTINGS (same LFO)",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 91,
+          "label": "SYNC",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": 92,
+          "label": "TRIG",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": 93,
+          "label": "POL",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "LFO DEST",
+      "family": "FAM_LFO",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_LD_PIT",
+        "P_LD_FLT",
+        "P_LD_SHP",
+        "P_LD_AMP"
+      ],
+      "source": "mod119/firmware/src/params.c:521",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "merged into LFO grid row 3",
+      "web": "Sound / LFO destinations",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 13,
+          "label": "PIT",
+          "min": -64,
+          "max": 63
+        },
+        {
+          "id": 14,
+          "label": "FLT",
+          "min": -64,
+          "max": 63
+        },
+        {
+          "id": 15,
+          "label": "SHP",
+          "min": -64,
+          "max": 63
+        },
+        {
+          "id": 16,
+          "label": "AMP",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "MOD",
+      "family": "FAM_LFO",
+      "scope": "SC_TRACK",
+      "graph": "GR_MOD",
+      "ids": [
+        "0xFF",
+        "P_M1SRC",
+        "P_M1DST",
+        "P_M1AMT"
+      ],
+      "source": "mod119/firmware/src/params.c:522",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / MOD",
+      "concepts": [
+        "mod"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "id": 49,
+          "label": "SRC1",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": 50,
+          "label": "DST1",
+          "min": 0,
+          "max": 29
+        },
+        {
+          "id": 51,
+          "label": "AMT1",
+          "min": -64,
+          "max": 63
+        }
+      ]
+    },
+    {
+      "title": "FX",
+      "family": "FAM_FX",
+      "scope": "SC_TRACK",
+      "graph": "GR_FX",
+      "ids": [
+        "P_DIST",
+        "P_CHOR",
+        "P_DLY",
+        "P_REV"
+      ],
+      "source": "mod119/firmware/src/params.c:523",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / FX track/master + GRAIN SETTINGS INSERT",
+      "concepts": [
+        "fx"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 33,
+          "label": "DST",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 34,
+          "label": "CHO",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 35,
+          "label": "DLY",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 36,
+          "label": "REV",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "SLICER",
+      "family": "FAM_FX",
+      "scope": "SC_TRACK",
+      "graph": "GR_SLCR",
+      "ids": [
+        "P_SLCR",
+        "P_SLPAT",
+        "P_SLRATE",
+        "P_SLDEPTH"
+      ],
+      "source": "mod119/firmware/src/params.c:524",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / FX track/master + GRAIN SETTINGS INSERT",
+      "concepts": [
+        "slicer"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 45,
+          "label": "SLCR",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": 46,
+          "label": "PAT",
+          "min": 1,
+          "max": 16
+        },
+        {
+          "id": 47,
+          "label": "RATE",
+          "min": 0,
+          "max": 5
+        },
+        {
+          "id": 48,
+          "label": "DEPTH",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "INSERT",
+      "family": "FAM_FX",
+      "scope": "SC_TRACK",
+      "graph": "GR_INS",
+      "ids": [
+        "P_ITYPE",
+        "P_IA",
+        "P_IB",
+        "P_IC"
+      ],
+      "source": "mod119/firmware/src/params.c:525",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / FX track/master + GRAIN SETTINGS INSERT",
+      "concepts": [
+        "insert"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 96,
+          "label": "INSRT",
+          "min": 0,
+          "max": 8
+        },
+        {
+          "id": 97,
+          "label": "INS A",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 98,
+          "label": "INS B",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 99,
+          "label": "INS C",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "INSERT 2",
+      "family": "FAM_FX",
+      "scope": "SC_TRACK",
+      "graph": "GR_INS",
+      "ids": [
+        "P_IMIX",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:526",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / FX track/master + GRAIN SETTINGS INSERT",
+      "concepts": [
+        "insert-2"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 100,
+          "label": "MIX",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "DLY",
+      "family": "FAM_FX",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_NONE",
+      "ids": [
+        "G_DTIME",
+        "G_DFDBK",
+        "G_DCOLOR",
+        "G_DMIX"
+      ],
+      "source": "mod119/firmware/src/params.c:527",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / FX track/master + GRAIN SETTINGS INSERT",
+      "concepts": [
+        "dly"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "G_DTIME"
+        },
+        {
+          "context": "G_DFDBK"
+        },
+        {
+          "context": "G_DCOLOR"
+        },
+        {
+          "context": "G_DMIX"
+        }
+      ]
+    },
+    {
+      "title": "REVERB",
+      "family": "FAM_FX",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_NONE",
+      "ids": [
+        "G_RTYPE",
+        "G_RSIZE",
+        "G_RDAMP",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:528",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / FX track/master + GRAIN SETTINGS INSERT",
+      "concepts": [
+        "reverb"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "G_RTYPE"
+        },
+        {
+          "context": "G_RSIZE"
+        },
+        {
+          "context": "G_RDAMP"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "CHORUS",
+      "family": "FAM_FX",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_NONE",
+      "ids": [
+        "G_CRATE",
+        "G_CDEPTH",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:529",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / FX track/master + GRAIN SETTINGS INSERT",
+      "concepts": [
+        "chorus"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "G_CRATE"
+        },
+        {
+          "context": "G_CDEPTH"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "SCL",
+      "family": "FAM_SCL",
+      "scope": "SC_TRACK",
+      "graph": "GR_SCALE",
+      "ids": [
+        "P_ROOT",
+        "P_SCALE",
+        "P_QUANT",
+        "P_TRANS"
+      ],
+      "source": "mod119/firmware/src/params.c:530",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "hidden in GRAIN-only profile",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 25,
+          "label": "ROOT",
+          "min": 0,
+          "max": 11
+        },
+        {
+          "id": 26,
+          "label": "SCL",
+          "min": 0,
+          "max": 15
+        },
+        {
+          "id": 27,
+          "label": "QNT",
+          "min": 0,
+          "max": 4
+        },
+        {
+          "id": 28,
+          "label": "TRN",
+          "min": -24,
+          "max": 24
+        }
+      ]
+    },
+    {
+      "title": "CHORD",
+      "family": "FAM_SCL",
+      "scope": "SC_TRACK",
+      "graph": "GR_CHORD",
+      "ids": [
+        "P_CHRD",
+        "P_VOIC",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:531",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "hidden in GRAIN-only profile",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 81,
+          "label": "CHRD",
+          "min": 0,
+          "max": 9
+        },
+        {
+          "id": 82,
+          "label": "VOIC",
+          "min": 0,
+          "max": 4
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "EDIT 1",
+      "family": "FAM_EDIT",
+      "scope": "SC_ENGINE",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_E0",
+        "P_E1",
+        "P_E2",
+        "P_E3"
+      ],
+      "source": "mod119/firmware/src/params.c:532",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / GRAIN source controls",
+      "concepts": [
+        "edit-1",
+        "edit-1-row2",
+        "edit-1-row3"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 110,
+          "label": "SRC",
+          "min": 0,
+          "max": 14
+        },
+        {
+          "id": 111,
+          "label": "POS",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 112,
+          "label": "SIZE",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 113,
+          "label": "DENS",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "EDIT 2",
+      "family": "FAM_EDIT",
+      "scope": "SC_ENGINE",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_E4",
+        "P_E5",
+        "P_E6",
+        "P_E7"
+      ],
+      "source": "mod119/firmware/src/params.c:533",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / GRAIN and personality/filter controls",
+      "concepts": [
+        "edit-2",
+        "edit-2-row2",
+        "edit-2-row3"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 114,
+          "label": "PTCH",
+          "min": -24,
+          "max": 24
+        },
+        {
+          "id": 115,
+          "label": "SPRD",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 116,
+          "label": "RAND",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 117,
+          "label": "TONE",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "PERS",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_GTYPE",
+        "P_GA",
+        "P_GB",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:534",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "merged into GRAIN grid page 2",
+      "web": "Sound / personality D",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 103,
+          "label": "TYPE",
+          "min": 0,
+          "max": 3
+        },
+        {
+          "id": 104,
+          "label": "DRIFT",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 105,
+          "label": "WIDTH",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "FILTER",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_GCUT",
+        "P_GRES",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:535",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "merged into GRAIN grid page 2",
+      "web": "Sound / filter/window",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 106,
+          "label": "CUTOFF",
+          "min": -50,
+          "max": 50
+        },
+        {
+          "id": 107,
+          "label": "RESONANCE",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "A-FILT",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_FTYPE",
+        "P_E4",
+        "P_E5",
+        "P_E7"
+      ],
+      "source": "mod119/firmware/src/params.c:536",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "ANALOG only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 101,
+          "label": "TYPE",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": 114,
+          "label": "PTCH",
+          "min": -24,
+          "max": 24
+        },
+        {
+          "id": 115,
+          "label": "SPRD",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 117,
+          "label": "TONE",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "LANES",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_LN0",
+        "P_LN1",
+        "P_LN2",
+        "P_LN3"
+      ],
+      "source": "mod119/firmware/src/params.c:537",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "DRUM only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 83,
+          "label": "KICK",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 84,
+          "label": "SNARE",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 85,
+          "label": "CLAP",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 86,
+          "label": "HATCL",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "LANES 2",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_LN4",
+        "P_LN5",
+        "P_LN6",
+        "P_LN7"
+      ],
+      "source": "mod119/firmware/src/params.c:538",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "DRUM only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 87,
+          "label": "HATOP",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 88,
+          "label": "TOM",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 89,
+          "label": "RIM",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 90,
+          "label": "BELL",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "SLICES",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_SLICES",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:539",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "SLICE only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "OPERATOR",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_FMOP",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:540",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "FM6 only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "OP ENV",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_FMENV",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:541",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "FM6 only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "OPERATOR 2",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_FMOP2",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:542",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "FM6 only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "OP1 ENV",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_ADSR",
+      "ids": [
+        "P_FM1_ATK",
+        "P_FM1_DEC",
+        "P_FM1_SUS",
+        "P_FM1_REL"
+      ],
+      "source": "mod119/firmware/src/params.c:543",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "DIGITAL only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 61,
+          "label": "ATK",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 62,
+          "label": "DEC",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 63,
+          "label": "SUS",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 64,
+          "label": "REL",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "OP2 ENV",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_ADSR",
+      "ids": [
+        "P_FM2_ATK",
+        "P_FM2_DEC",
+        "P_FM2_SUS",
+        "P_FM2_REL"
+      ],
+      "source": "mod119/firmware/src/params.c:544",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "DIGITAL only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 66,
+          "label": "ATK",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 67,
+          "label": "DEC",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 68,
+          "label": "SUS",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 69,
+          "label": "REL",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "OP3 ENV",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_ADSR",
+      "ids": [
+        "P_FM3_ATK",
+        "P_FM3_DEC",
+        "P_FM3_SUS",
+        "P_FM3_REL"
+      ],
+      "source": "mod119/firmware/src/params.c:545",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "DIGITAL only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 71,
+          "label": "ATK",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 72,
+          "label": "DEC",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 73,
+          "label": "SUS",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 74,
+          "label": "REL",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "OP4 ENV",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_ADSR",
+      "ids": [
+        "P_FM4_ATK",
+        "P_FM4_DEC",
+        "P_FM4_SUS",
+        "P_FM4_REL"
+      ],
+      "source": "mod119/firmware/src/params.c:546",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "DIGITAL only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 76,
+          "label": "ATK",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 77,
+          "label": "DEC",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 78,
+          "label": "SUS",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 79,
+          "label": "REL",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "OP LEVEL",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_FM1_LEVEL",
+        "P_FM2_LEVEL",
+        "P_FM3_LEVEL",
+        "P_FM4_LEVEL"
+      ],
+      "source": "mod119/firmware/src/params.c:547",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "DIGITAL only",
+      "web": "Not exposed for GRAIN-only offline profile",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 65,
+          "label": "LVL",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 70,
+          "label": "LVL",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 75,
+          "label": "LVL",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 80,
+          "label": "LVL",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "VOICE",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_VOICE",
+        "P_GLIDE",
+        "P_GLMODE",
+        "P_PRIO"
+      ],
+      "source": "mod119/firmware/src/params.c:548",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "GRAIN grid hides this EDIT page",
+      "web": "Sound / VOICE",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 37,
+          "label": "VCE",
+          "min": 0,
+          "max": 3
+        },
+        {
+          "id": 38,
+          "label": "GLD",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 41,
+          "label": "GLMOD",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": 42,
+          "label": "PRIO",
+          "min": 0,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "title": "VOICE 2",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_ALLOC",
+        "P_DETUNE",
+        "P_PAN",
+        "P_MUTE"
+      ],
+      "source": "mod119/firmware/src/params.c:549",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "GRAIN grid hides this EDIT page",
+      "web": "Sound / VOICE",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 43,
+          "label": "ALLOC",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": 44,
+          "label": "DTUNE",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 39,
+          "label": "PAN",
+          "min": -64,
+          "max": 63
+        },
+        {
+          "id": 40,
+          "label": "MUTE",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "title": "VOICE 3",
+      "family": "FAM_EDIT",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_SPRD",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:550",
+      "reference": "mod119",
+      "visibility": "excluded",
+      "reason": "GRAIN grid hides this EDIT page",
+      "web": "Sound / V-SPRD",
+      "concepts": [],
+      "parameter_contracts": [
+        {
+          "id": 95,
+          "label": "SPRD",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "SONG",
+      "family": "FAM_GLO",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_SONG",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:552",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Projects / song (capability gated)",
+      "concepts": [
+        "song"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "USER",
+      "family": "FAM_SAVE",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_USER",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:555",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Library / device bank (unsupported in offline119)",
+      "concepts": [
+        "user"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "PRESETS",
+      "family": "FAM_SAVE",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_BROWSE",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:556",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / 20 factory definitions",
+      "concepts": [
+        "presets"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "PHRASES",
+      "family": "FAM_SAVE",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_PATS",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:557",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "No dedicated offline phrase loader",
+      "concepts": [
+        "phrases"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "PROJECT",
+      "family": "FAM_SAVE",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_SLOTS",
+      "ids": [
+        "G_SLOT",
+        "0xFF",
+        "G_LOAD",
+        "G_SAVE"
+      ],
+      "source": "mod119/firmware/src/params.c:559",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Projects / device slots (capability gated)",
+      "concepts": [
+        "project"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "G_SLOT"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "G_LOAD"
+        },
+        {
+          "context": "G_SAVE"
+        }
+      ]
+    },
+    {
+      "title": "TOOLS",
+      "family": "FAM_SAVE",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_TOOLS",
+      "ids": [
+        "G_CLRSEQ",
+        "G_INITSND",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:560",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound init / sequencer clear, existing confirm",
+      "concepts": [
+        "tools"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "G_CLRSEQ"
+        },
+        {
+          "context": "G_INITSND"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "ARP",
+      "family": "FAM_ARP",
+      "scope": "SC_TRACK",
+      "graph": "GR_ARP",
+      "ids": [
+        "P_AMODE",
+        "P_ARATE",
+        "P_AOCT",
+        "P_AGATE"
+      ],
+      "source": "mod119/firmware/src/params.c:561",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / ARP",
+      "concepts": [
+        "arp"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 17,
+          "label": "MODE",
+          "min": 0,
+          "max": 14
+        },
+        {
+          "id": 18,
+          "label": "RATE",
+          "min": 0,
+          "max": 9
+        },
+        {
+          "id": 19,
+          "label": "OCT",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": 20,
+          "label": "GATE",
+          "min": 1,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "title": "ARP 2",
+      "family": "FAM_ARP",
+      "scope": "SC_TRACK",
+      "graph": "GR_NONE",
+      "ids": [
+        "P_ASWING",
+        "P_APROB",
+        "P_AHOLD",
+        "P_AORDER"
+      ],
+      "source": "mod119/firmware/src/params.c:562",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sound / ARP",
+      "concepts": [
+        "arp-2"
+      ],
+      "parameter_contracts": [
+        {
+          "id": 21,
+          "label": "SWG",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": 22,
+          "label": "PROB",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "id": 23,
+          "label": "HOLD",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": 24,
+          "label": "ORD",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "title": "STEP",
+      "family": "FAM_SEQ",
+      "scope": "SC_STEP",
+      "graph": "GR_ROLL",
+      "ids": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "source": "mod119/firmware/src/params.c:563",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sequencer / grid + tables",
+      "concepts": [
+        "step"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0"
+        },
+        {
+          "context": "1"
+        },
+        {
+          "context": "2"
+        },
+        {
+          "context": "3"
+        }
+      ]
+    },
+    {
+      "title": "DETAIL",
+      "family": "FAM_SEQ",
+      "scope": "SC_STEP",
+      "graph": "GR_ROLL",
+      "ids": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "source": "mod119/firmware/src/params.c:564",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sequencer / row fields",
+      "concepts": [
+        "detail"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0"
+        },
+        {
+          "context": "1"
+        },
+        {
+          "context": "2"
+        },
+        {
+          "context": "3"
+        }
+      ]
+    },
+    {
+      "title": "AUTOMATION",
+      "family": "FAM_SEQ",
+      "scope": "SC_TRACK",
+      "graph": "GR_EVENTS",
+      "ids": [
+        "0xFF",
+        "0xFF",
+        "0xFF",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:566",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Sequencer / motion (capability gated)",
+      "concepts": [
+        "automation"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "MIXER",
+      "family": "FAM_TRK",
+      "scope": "SC_TRK",
+      "graph": "GR_TRK",
+      "ids": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "source": "mod119/firmware/src/params.c:570",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Tracks / four strips",
+      "concepts": [
+        "mixer"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "0"
+        },
+        {
+          "context": "1"
+        },
+        {
+          "context": "2"
+        },
+        {
+          "context": "3"
+        }
+      ]
+    },
+    {
+      "title": "CLOCK",
+      "family": "FAM_TRK",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_NONE",
+      "ids": [
+        "G_BPM",
+        "G_SWING",
+        "G_CLOCK",
+        "0xFF"
+      ],
+      "source": "mod119/firmware/src/params.c:571",
+      "reference": "mod119",
+      "visibility": "visible",
+      "reason": "GRAIN-only navigation",
+      "web": "Settings / GLOBAL",
+      "concepts": [
+        "clock"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "G_BPM"
+        },
+        {
+          "context": "G_SWING"
+        },
+        {
+          "context": "G_CLOCK"
+        },
+        {
+          "context": "0xFF"
+        }
+      ]
+    },
+    {
+      "title": "STORM",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:598",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-main"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "STORM LINKS 1",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_L1",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:599",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-l1"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "STORM LINKS 2",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_L2",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:600",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-l2"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "STORM INFO",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_INFO",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:601",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-info"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "RELATION",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_REL",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:604",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-rel"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "FOCUS",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_FOCUS",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:607",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-focus"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "CONDUCTOR",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_CONDUCTOR",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:610",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-conductor"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "GESTURES",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_GESTURES",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:613",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-gestures"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "MEMORY",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_MEMORY",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:615",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-memory"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "MORPH",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_MORPH",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:617",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-morph"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "SEQUENCE",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_SEQUENCE",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:619",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-sequence"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    },
+    {
+      "title": "STEP EDIT",
+      "family": "FAM_ARP",
+      "scope": "SC_GLOBAL",
+      "graph": "GR_STORM_STEP_EDIT",
+      "ids": [
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      "source": "grainstorm-p53/firmware/src/params.c:620",
+      "reference": "grainstorm-p53",
+      "visibility": "conditional",
+      "reason": "P5.3 feature gates; ALPHA navigation hides legacy ARP pages",
+      "web": "Static future web proposal only",
+      "concepts": [
+        "storm-step_edit"
+      ],
+      "parameter_contracts": [
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        },
+        {
+          "context": "255"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "DISPLAY": [
+      "COLOR",
+      "STYLE",
+      "LARGE",
+      "ANIM",
+      "LEDS",
+      "SCREEN OFF",
+      "SCOPE",
+      "HOME"
+    ],
+    "CONTROL": [
+      "HOLD",
+      "KNOB ACCEL",
+      "FX LATCH",
+      "BPM LOCK",
+      "SCALE LEDS",
+      "STEP PREVIEW",
+      "CHORD ENTRY",
+      "SELECT"
+    ],
+    "AUDIO": [
+      "SPEAKER EQ",
+      "USB LEVEL",
+      "CLICK",
+      "CLICK LEVEL",
+      "COUNT-IN",
+      "TUNE"
+    ],
+    "MIDI": [
+      "MIDI IN",
+      "T1 CHANNEL",
+      "T2 CHANNEL",
+      "T3 CHANNEL",
+      "T4 CHANNEL",
+      "AUTO SELECT",
+      "SCREEN WAKE",
+      "LEARN CLEAR"
+    ],
+    "SYSTEM": [
+      "USB SERIAL",
+      "RESTORE LAST",
+      "HELP",
+      "2ND CORE",
+      "CALIBRATION",
+      "INFO",
+      "ABOUT"
+    ]
+  },
+  "concepts": [
+    {
+      "id": "env",
+      "title": "ENV",
+      "controls": [
+        "ATK",
+        "DEC",
+        "SUS",
+        "REL"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:516",
+      "rows": [
+        [
+          "ATK",
+          "DEC",
+          "SUS",
+          "REL"
+        ],
+        [
+          "FLT",
+          "PIT",
+          "SHP",
+          "SYNC"
+        ]
+      ]
+    },
+    {
+      "id": "env-row2",
+      "title": "ENV",
+      "controls": [
+        "FLT",
+        "PIT",
+        "SHP",
+        "SYNC"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Selected row 2 / encoder columns K1\u2013K4",
+      "source": "mod119/firmware/src/params.c:577",
+      "rows": [
+        [
+          "ATK",
+          "DEC",
+          "SUS",
+          "REL"
+        ],
+        [
+          "FLT",
+          "PIT",
+          "SHP",
+          "SYNC"
+        ]
+      ]
+    },
+    {
+      "id": "lfo",
+      "title": "LFO",
+      "controls": [
+        "RATE",
+        "WAVE",
+        "PHS",
+        "FADE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:519",
+      "rows": [
+        [
+          "RATE",
+          "WAVE",
+          "PHS",
+          "FADE"
+        ],
+        [
+          "SYNC",
+          "TRIG",
+          "POL",
+          "\u2014"
+        ],
+        [
+          "PIT",
+          "FLT",
+          "SHP",
+          "AMP"
+        ]
+      ]
+    },
+    {
+      "id": "lfo-row2",
+      "title": "LFO",
+      "controls": [
+        "SYNC",
+        "TRIG",
+        "POL",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Selected row 2 / encoder columns K1\u2013K4",
+      "source": "mod119/firmware/src/params.c:577",
+      "rows": [
+        [
+          "RATE",
+          "WAVE",
+          "PHS",
+          "FADE"
+        ],
+        [
+          "SYNC",
+          "TRIG",
+          "POL",
+          "\u2014"
+        ],
+        [
+          "PIT",
+          "FLT",
+          "SHP",
+          "AMP"
+        ]
+      ]
+    },
+    {
+      "id": "lfo-row3",
+      "title": "LFO",
+      "controls": [
+        "PIT",
+        "FLT",
+        "SHP",
+        "AMP"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Selected row 3 / encoder columns K1\u2013K4",
+      "source": "mod119/firmware/src/params.c:577",
+      "rows": [
+        [
+          "RATE",
+          "WAVE",
+          "PHS",
+          "FADE"
+        ],
+        [
+          "SYNC",
+          "TRIG",
+          "POL",
+          "\u2014"
+        ],
+        [
+          "PIT",
+          "FLT",
+          "SHP",
+          "AMP"
+        ]
+      ]
+    },
+    {
+      "id": "mod",
+      "title": "MOD",
+      "controls": [
+        "SLOT",
+        "SRC",
+        "DST",
+        "AMT"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:522",
+      "rows": null
+    },
+    {
+      "id": "fx",
+      "title": "FX",
+      "controls": [
+        "DST",
+        "CHO",
+        "DLY",
+        "REV"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:523",
+      "rows": null
+    },
+    {
+      "id": "slicer",
+      "title": "SLICER",
+      "controls": [
+        "SLCR",
+        "PAT",
+        "RATE",
+        "DEPTH"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:524",
+      "rows": null
+    },
+    {
+      "id": "insert",
+      "title": "INSERT",
+      "controls": [
+        "INSRT",
+        "INS A",
+        "INS B",
+        "INS C"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:525",
+      "rows": null
+    },
+    {
+      "id": "insert-2",
+      "title": "INSERT 2",
+      "controls": [
+        "MIX",
+        "\u2014",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:526",
+      "rows": null
+    },
+    {
+      "id": "dly",
+      "title": "DLY",
+      "controls": [
+        "TIME",
+        "FDBK",
+        "COLR",
+        "MIX"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:527",
+      "rows": null
+    },
+    {
+      "id": "reverb",
+      "title": "REVERB",
+      "controls": [
+        "TYPE",
+        "SIZE",
+        "DAMP",
+        "\u2014"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:528",
+      "rows": null
+    },
+    {
+      "id": "chorus",
+      "title": "CHORUS",
+      "controls": [
+        "CRT",
+        "CDP",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:529",
+      "rows": null
+    },
+    {
+      "id": "edit-1",
+      "title": "GRAIN 1",
+      "controls": [
+        "SRC",
+        "POS",
+        "SIZE",
+        "DENS"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "ENGINE \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:532",
+      "rows": [
+        [
+          "SRC",
+          "POS",
+          "SIZE",
+          "DENS"
+        ],
+        [
+          "PTCH",
+          "SPRD",
+          "RAND",
+          "TONE"
+        ],
+        [
+          "STRETCH",
+          "WIN",
+          "\u2014",
+          "\u2014"
+        ]
+      ]
+    },
+    {
+      "id": "edit-1-row2",
+      "title": "GRAIN 1",
+      "controls": [
+        "PTCH",
+        "SPRD",
+        "RAND",
+        "TONE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Selected row 2 / encoder columns K1\u2013K4",
+      "source": "mod119/firmware/src/params.c:577",
+      "rows": [
+        [
+          "SRC",
+          "POS",
+          "SIZE",
+          "DENS"
+        ],
+        [
+          "PTCH",
+          "SPRD",
+          "RAND",
+          "TONE"
+        ],
+        [
+          "STRETCH",
+          "WIN",
+          "\u2014",
+          "\u2014"
+        ]
+      ]
+    },
+    {
+      "id": "edit-1-row3",
+      "title": "GRAIN 1",
+      "controls": [
+        "STRETCH",
+        "WIN",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Selected row 3 / encoder columns K1\u2013K4",
+      "source": "mod119/firmware/src/params.c:577",
+      "rows": [
+        [
+          "SRC",
+          "POS",
+          "SIZE",
+          "DENS"
+        ],
+        [
+          "PTCH",
+          "SPRD",
+          "RAND",
+          "TONE"
+        ],
+        [
+          "STRETCH",
+          "WIN",
+          "\u2014",
+          "\u2014"
+        ]
+      ]
+    },
+    {
+      "id": "edit-2",
+      "title": "GRAIN 2",
+      "controls": [
+        "TYPE",
+        "B",
+        "C",
+        "D EFFECT"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "ENGINE \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:533",
+      "rows": [
+        [
+          "TYPE",
+          "B",
+          "C",
+          "D EFFECT"
+        ],
+        [
+          "CUTOFF",
+          "RESONANCE",
+          "\u2014",
+          "\u2014"
+        ],
+        [
+          "VOICE",
+          "DETUNE",
+          "V-SPRD",
+          "\u2014"
+        ]
+      ]
+    },
+    {
+      "id": "edit-2-row2",
+      "title": "GRAIN 2",
+      "controls": [
+        "CUTOFF",
+        "RESONANCE",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Selected row 2 / encoder columns K1\u2013K4",
+      "source": "mod119/firmware/src/params.c:577",
+      "rows": [
+        [
+          "TYPE",
+          "B",
+          "C",
+          "D EFFECT"
+        ],
+        [
+          "CUTOFF",
+          "RESONANCE",
+          "\u2014",
+          "\u2014"
+        ],
+        [
+          "VOICE",
+          "DETUNE",
+          "V-SPRD",
+          "\u2014"
+        ]
+      ]
+    },
+    {
+      "id": "edit-2-row3",
+      "title": "GRAIN 2",
+      "controls": [
+        "VOICE",
+        "DETUNE",
+        "V-SPRD",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Selected row 3 / encoder columns K1\u2013K4",
+      "source": "mod119/firmware/src/params.c:577",
+      "rows": [
+        [
+          "TYPE",
+          "B",
+          "C",
+          "D EFFECT"
+        ],
+        [
+          "CUTOFF",
+          "RESONANCE",
+          "\u2014",
+          "\u2014"
+        ],
+        [
+          "VOICE",
+          "DETUNE",
+          "V-SPRD",
+          "\u2014"
+        ]
+      ]
+    },
+    {
+      "id": "song",
+      "title": "SONG",
+      "controls": [
+        "SECTION",
+        "TRACK",
+        "PATTERN",
+        "REPEATS"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:552",
+      "rows": null
+    },
+    {
+      "id": "user",
+      "title": "USER",
+      "controls": [
+        "SLOT",
+        "LOAD",
+        "ERASE",
+        "SAVE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:555",
+      "rows": null
+    },
+    {
+      "id": "presets",
+      "title": "PRESETS",
+      "controls": [
+        "PRESET",
+        "ENGINE",
+        "FAV",
+        "LIST"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:556",
+      "rows": null
+    },
+    {
+      "id": "phrases",
+      "title": "PHRASES",
+      "controls": [
+        "PATTERN",
+        "LOAD",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:557",
+      "rows": null
+    },
+    {
+      "id": "project",
+      "title": "PROJECT",
+      "controls": [
+        "SLOT",
+        "ERASE",
+        "LOAD",
+        "SAVE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:559",
+      "rows": null
+    },
+    {
+      "id": "tools",
+      "title": "TOOLS",
+      "controls": [
+        "CLRSQ",
+        "INIT",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:560",
+      "rows": null
+    },
+    {
+      "id": "arp",
+      "title": "ARP",
+      "controls": [
+        "MODE",
+        "RATE",
+        "OCT",
+        "GATE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:561",
+      "rows": null
+    },
+    {
+      "id": "arp-2",
+      "title": "ARP 2",
+      "controls": [
+        "SWG",
+        "PROB",
+        "HOLD",
+        "ORD"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "TRACK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:562",
+      "rows": null
+    },
+    {
+      "id": "step",
+      "title": "STEP",
+      "controls": [
+        "STEP",
+        "NOTE",
+        "TIME / LEN",
+        "ACC / SLIDE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "STEP \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:563",
+      "rows": null
+    },
+    {
+      "id": "detail",
+      "title": "DETAIL",
+      "controls": [
+        "CHANCE",
+        "RATCH",
+        "NUDGE",
+        "VEL"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "STEP \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:564",
+      "rows": null
+    },
+    {
+      "id": "automation",
+      "title": "AUTOMATION",
+      "controls": [
+        "ROW",
+        "STEP",
+        "PARAM",
+        "VALUE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Context: PLAY/QNT use K4; +ADD uses K2/K3; busy refuses edits",
+      "source": "mod119/firmware/src/params.c:566",
+      "rows": null
+    },
+    {
+      "id": "mixer",
+      "title": "MIXER",
+      "controls": [
+        "LEVEL",
+        "PAN",
+        "REV SEND",
+        "MUTE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "TRK \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:570",
+      "rows": null
+    },
+    {
+      "id": "clock",
+      "title": "CLOCK",
+      "controls": [
+        "BPM",
+        "SWG",
+        "CLK",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "GLOBAL \u2022 illustrative settings",
+      "source": "mod119/firmware/src/params.c:571",
+      "rows": null
+    },
+    {
+      "id": "personality-cloud",
+      "title": "CLOUD PAD",
+      "controls": [
+        "TYPE",
+        "DRIFT",
+        "WIDTH",
+        "SPREAD"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "A selector \u2022 B/C character \u2022 D effect (ID118)",
+      "source": "mod119/firmware/src/params.c:25",
+      "rows": null
+    },
+    {
+      "id": "personality-frozen",
+      "title": "FROZEN",
+      "controls": [
+        "TYPE",
+        "HOLD",
+        "MOTION",
+        "DRIFT"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "A selector \u2022 B/C character \u2022 D effect (ID118)",
+      "source": "mod119/firmware/src/params.c:25",
+      "rows": null
+    },
+    {
+      "id": "personality-stutter",
+      "title": "STUTTER",
+      "controls": [
+        "TYPE",
+        "RATE",
+        "GATE",
+        "CHAOS"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "A selector \u2022 B/C character \u2022 D effect (ID118)",
+      "source": "mod119/firmware/src/params.c:25",
+      "rows": null
+    },
+    {
+      "id": "personality-shimmer",
+      "title": "SHIMMER",
+      "controls": [
+        "TYPE",
+        "INTERVAL",
+        "HARMONICS",
+        "SPARKLE"
+      ],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "A selector \u2022 B/C character \u2022 D effect (ID118)",
+      "source": "mod119/firmware/src/params.c:25",
+      "rows": null
+    },
+    {
+      "id": "insert-off",
+      "title": "INSERT / OFF",
+      "controls": [
+        "TYPE",
+        "A",
+        "B",
+        "C"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "insert-soft",
+      "title": "INSERT / SOFT",
+      "controls": [
+        "TYPE",
+        "DRIVE",
+        "TONE",
+        "LEVEL"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "insert-hard",
+      "title": "INSERT / HARD",
+      "controls": [
+        "TYPE",
+        "DRIVE",
+        "TONE",
+        "LEVEL"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "insert-fold",
+      "title": "INSERT / FOLD",
+      "controls": [
+        "TYPE",
+        "DRIVE",
+        "TONE",
+        "LEVEL"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "insert-fuzz",
+      "title": "INSERT / FUZZ",
+      "controls": [
+        "TYPE",
+        "DRIVE",
+        "TONE",
+        "LEVEL"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "insert-crush",
+      "title": "INSERT / CRUSH",
+      "controls": [
+        "TYPE",
+        "BITS",
+        "RATE",
+        "LPF"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "insert-phasr",
+      "title": "INSERT / PHASR",
+      "controls": [
+        "TYPE",
+        "RATE",
+        "DEPTH",
+        "FDBK"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "insert-flang",
+      "title": "INSERT / FLANG",
+      "controls": [
+        "TYPE",
+        "RATE",
+        "DEPTH",
+        "FDBK"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "insert-chor",
+      "title": "INSERT / CHOR",
+      "controls": [
+        "TYPE",
+        "RATE",
+        "DEPTH",
+        "FDBK"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Track-local \u2022 A/B/C raw 0\u2013127 \u2022 MIX on INSERT 2",
+      "source": "mod119/firmware/src/params.c:198",
+      "rows": null
+    },
+    {
+      "id": "reverb-room",
+      "title": "REVERB / ROOM",
+      "controls": [
+        "TYPE",
+        "SIZE",
+        "DAMP",
+        "\u2014"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Shared return \u2022 illustrative decay, not a meter",
+      "source": "mod119/firmware/src/params.c:71",
+      "rows": null
+    },
+    {
+      "id": "reverb-spring",
+      "title": "REVERB / SPRING",
+      "controls": [
+        "TYPE",
+        "SIZE",
+        "DAMP",
+        "\u2014"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Shared return \u2022 illustrative decay, not a meter",
+      "source": "mod119/firmware/src/params.c:71",
+      "rows": null
+    },
+    {
+      "id": "reverb-hall",
+      "title": "REVERB / HALL",
+      "controls": [
+        "TYPE",
+        "SIZE",
+        "DAMP",
+        "\u2014"
+      ],
+      "group": "fx",
+      "state": "STATIC",
+      "note": "Shared return \u2022 illustrative decay, not a meter",
+      "source": "mod119/firmware/src/params.c:71",
+      "rows": null
+    },
+    {
+      "id": "menu-display",
+      "title": "DISPLAY",
+      "controls": [],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Source-visible rows only \u2022 ALGORITHM tab / PRESETS row / OCT\u2212/+ value or action",
+      "source": "mod119/firmware/src/menu_items.c:40",
+      "rows": [
+        [
+          "ANIM"
+        ],
+        [
+          "LEDS"
+        ],
+        [
+          "SCREEN OFF"
+        ]
+      ]
+    },
+    {
+      "id": "menu-control",
+      "title": "CONTROL",
+      "controls": [],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Source-visible rows only \u2022 ALGORITHM tab / PRESETS row / OCT\u2212/+ value or action",
+      "source": "mod119/firmware/src/menu_items.c:40",
+      "rows": [
+        [
+          "HOLD"
+        ],
+        [
+          "KNOB ACCEL"
+        ],
+        [
+          "FX LATCH"
+        ],
+        [
+          "BPM LOCK"
+        ],
+        [
+          "SCALE LEDS"
+        ],
+        [
+          "STEP PREVIEW"
+        ]
+      ]
+    },
+    {
+      "id": "menu-audio",
+      "title": "AUDIO",
+      "controls": [],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Source-visible rows only \u2022 ALGORITHM tab / PRESETS row / OCT\u2212/+ value or action",
+      "source": "mod119/firmware/src/menu_items.c:40",
+      "rows": [
+        [
+          "SPEAKER EQ"
+        ],
+        [
+          "USB LEVEL"
+        ],
+        [
+          "CLICK"
+        ],
+        [
+          "CLICK LEVEL"
+        ],
+        [
+          "COUNT-IN"
+        ],
+        [
+          "TUNE"
+        ]
+      ]
+    },
+    {
+      "id": "menu-midi",
+      "title": "MIDI",
+      "controls": [],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Source-visible rows only \u2022 ALGORITHM tab / PRESETS row / OCT\u2212/+ value or action",
+      "source": "mod119/firmware/src/menu_items.c:40",
+      "rows": [
+        [
+          "MIDI IN"
+        ],
+        [
+          "T1 CHANNEL"
+        ],
+        [
+          "T2 CHANNEL"
+        ],
+        [
+          "T3 CHANNEL"
+        ],
+        [
+          "T4 CHANNEL"
+        ],
+        [
+          "LEARN CLEAR"
+        ]
+      ]
+    },
+    {
+      "id": "menu-system",
+      "title": "SYSTEM",
+      "controls": [],
+      "group": "instrument",
+      "state": "STATIC",
+      "note": "Source-visible rows only \u2022 ALGORITHM tab / PRESETS row / OCT\u2212/+ value or action",
+      "source": "mod119/firmware/src/menu_items.c:40",
+      "rows": [
+        [
+          "USB SERIAL"
+        ],
+        [
+          "RESTORE LAST"
+        ],
+        [
+          "HELP"
+        ],
+        [
+          "2ND CORE"
+        ],
+        [
+          "CALIBRATION"
+        ],
+        [
+          "INFO"
+        ],
+        [
+          "ABOUT"
+        ]
+      ]
+    },
+    {
+      "id": "system-calibration",
+      "title": "CALIBRATION",
+      "controls": [],
+      "group": "instrument",
+      "state": "PRESS",
+      "note": "Teach button / any piano key cancels / 30s inactivity restores old mapping",
+      "source": "mod119/firmware/src/ui_input.c:1825",
+      "rows": null
+    },
+    {
+      "id": "system-info",
+      "title": "INFO",
+      "controls": [],
+      "group": "instrument",
+      "state": "REFERENCE",
+      "note": "FIRMWARE / USB / CPU are read-only; unavailable data is not zero",
+      "source": "mod119/firmware/src/ui_menu.c:395",
+      "rows": null
+    },
+    {
+      "id": "system-about",
+      "title": "ABOUT",
+      "controls": [],
+      "group": "instrument",
+      "state": "REFERENCE",
+      "note": "PRESETS scroll credits / OCT\u2212 back / HOME close",
+      "source": "mod119/firmware/src/ui_menu.c:111",
+      "rows": null
+    },
+    {
+      "id": "storm-main",
+      "title": "STORM",
+      "controls": [
+        "PLAY/STOP",
+        "ENERGY",
+        "ENGINES",
+        "DURATION"
+      ],
+      "group": "storm",
+      "state": "PLAYING",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:598",
+      "rows": null
+    },
+    {
+      "id": "storm-l1",
+      "title": "STORM LINKS 1",
+      "controls": [
+        "G1 TARGET",
+        "G1 PROB",
+        "G2 TARGET",
+        "G2 PROB"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:599",
+      "rows": null
+    },
+    {
+      "id": "storm-l2",
+      "title": "STORM LINKS 2",
+      "controls": [
+        "G3 TARGET",
+        "G3 PROB",
+        "G4 TARGET",
+        "G4 PROB"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:600",
+      "rows": null
+    },
+    {
+      "id": "storm-info",
+      "title": "STORM INFO",
+      "controls": [
+        "ARP OFF",
+        "ARP HOLD OFF",
+        "HOLD R/L",
+        "RELEASE R/L"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:601",
+      "rows": [
+        [
+          "RUNTIME: STATIC"
+        ],
+        [
+          "HOLD: UNAVAILABLE"
+        ],
+        [
+          "SEEDS: UNAVAILABLE"
+        ],
+        [
+          "RELEASE: UNAVAILABLE"
+        ]
+      ]
+    },
+    {
+      "id": "storm-rel",
+      "title": "RELATION",
+      "controls": [
+        "SOURCE",
+        "RELATION",
+        "INTERVAL",
+        "LINK TO*"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "P5.3 / conditional \u2022 * LINK TO read-only",
+      "source": "grainstorm-p53/firmware/src/params.c:604",
+      "rows": null
+    },
+    {
+      "id": "storm-focus",
+      "title": "FOCUS",
+      "controls": [
+        "G1 FOCUS",
+        "G2 FOCUS",
+        "G3 FOCUS",
+        "G4 FOCUS"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:607",
+      "rows": null
+    },
+    {
+      "id": "storm-conductor",
+      "title": "CONDUCTOR",
+      "controls": [
+        "ENERGY",
+        "MOTION",
+        "CHAOS",
+        "SPACE"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:610",
+      "rows": null
+    },
+    {
+      "id": "storm-gestures",
+      "title": "GESTURES",
+      "controls": [
+        "SELECT",
+        "TRIGGER/CANCEL",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:613",
+      "rows": null
+    },
+    {
+      "id": "storm-memory",
+      "title": "MEMORY",
+      "controls": [
+        "SLOT",
+        "CAPTURE",
+        "RECALL",
+        "CLEAR ARM/OK"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:615",
+      "rows": null
+    },
+    {
+      "id": "storm-morph",
+      "title": "MORPH",
+      "controls": [
+        "FROM",
+        "TO",
+        "SECONDS",
+        "START/CANCEL"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:617",
+      "rows": null
+    },
+    {
+      "id": "storm-sequence",
+      "title": "SEQUENCE",
+      "controls": [
+        "STEP",
+        "RUN/STOP",
+        "LOOP/ONCE",
+        "STEP EDIT"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:619",
+      "rows": null
+    },
+    {
+      "id": "storm-step_edit",
+      "title": "STEP EDIT",
+      "controls": [
+        "TYPE",
+        "FROM / ARG",
+        "TO",
+        "SECONDS"
+      ],
+      "group": "storm",
+      "state": "STATIC",
+      "note": "Independent P5.3 visual reference",
+      "source": "grainstorm-p53/firmware/src/params.c:620",
+      "rows": null
+    },
+    {
+      "id": "storm-state-idle",
+      "title": "STORM",
+      "controls": [
+        "PLAY/STOP",
+        "ENERGY",
+        "ENGINES",
+        "DURATION"
+      ],
+      "group": "storm",
+      "state": "IDLE",
+      "note": "Static status treatment \u2022 not a running STORM instance",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c:g2_draw",
+      "rows": null
+    },
+    {
+      "id": "storm-state-starting",
+      "title": "STORM",
+      "controls": [
+        "PLAY/STOP",
+        "ENERGY",
+        "ENGINES",
+        "DURATION"
+      ],
+      "group": "storm",
+      "state": "STARTING",
+      "note": "Static status treatment \u2022 not a running STORM instance",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c:g2_draw",
+      "rows": null
+    },
+    {
+      "id": "storm-state-draining",
+      "title": "STORM",
+      "controls": [
+        "PLAY/STOP",
+        "ENERGY",
+        "ENGINES",
+        "DURATION"
+      ],
+      "group": "storm",
+      "state": "DRAINING",
+      "note": "Static status treatment \u2022 not a running STORM instance",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c:g2_draw",
+      "rows": null
+    },
+    {
+      "id": "storm-state-blocked",
+      "title": "STORM",
+      "controls": [
+        "PLAY/STOP",
+        "ENERGY",
+        "ENGINES",
+        "DURATION"
+      ],
+      "group": "storm",
+      "state": "BLOCKED",
+      "note": "Static status treatment \u2022 not a running STORM instance",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c:g2_draw",
+      "rows": null
+    },
+    {
+      "id": "storm-state-fault",
+      "title": "STORM",
+      "controls": [
+        "PLAY/STOP",
+        "ENERGY",
+        "ENGINES",
+        "DURATION"
+      ],
+      "group": "storm",
+      "state": "FAULT",
+      "note": "Static status treatment \u2022 not a running STORM instance",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c:g2_draw",
+      "rows": null
+    },
+    {
+      "id": "storm-state-stale",
+      "title": "STORM",
+      "controls": [
+        "PLAY/STOP",
+        "ENERGY",
+        "ENGINES",
+        "DURATION"
+      ],
+      "group": "storm",
+      "state": "STALE",
+      "note": "Static status treatment \u2022 not a running STORM instance",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c:g2_draw",
+      "rows": null
+    },
+    {
+      "id": "storm-state-edit-pending",
+      "title": "STORM",
+      "controls": [
+        "PLAY/STOP",
+        "ENERGY",
+        "ENGINES",
+        "DURATION"
+      ],
+      "group": "storm",
+      "state": "EDIT PENDING",
+      "note": "Static status treatment \u2022 not a running STORM instance",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c:g2_draw",
+      "rows": null
+    },
+    {
+      "id": "gesture-gather",
+      "title": "GESTURES",
+      "controls": [
+        "SELECT",
+        "TRIGGER/CANCEL",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "storm",
+      "state": "GATHER",
+      "note": "K1 selection \u2022 K2 right trigger / left cancel",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:95",
+      "rows": null
+    },
+    {
+      "id": "gesture-scatter",
+      "title": "GESTURES",
+      "controls": [
+        "SELECT",
+        "TRIGGER/CANCEL",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "storm",
+      "state": "SCATTER",
+      "note": "K1 selection \u2022 K2 right trigger / left cancel",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:95",
+      "rows": null
+    },
+    {
+      "id": "gesture-rise",
+      "title": "GESTURES",
+      "controls": [
+        "SELECT",
+        "TRIGGER/CANCEL",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "storm",
+      "state": "RISE",
+      "note": "K1 selection \u2022 K2 right trigger / left cancel",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:95",
+      "rows": null
+    },
+    {
+      "id": "gesture-suspend",
+      "title": "GESTURES",
+      "controls": [
+        "SELECT",
+        "TRIGGER/CANCEL",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "storm",
+      "state": "SUSPEND",
+      "note": "K1 selection \u2022 K2 right trigger / left cancel",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:95",
+      "rows": null
+    },
+    {
+      "id": "gesture-break",
+      "title": "GESTURES",
+      "controls": [
+        "SELECT",
+        "TRIGGER/CANCEL",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "storm",
+      "state": "BREAK",
+      "note": "K1 selection \u2022 K2 right trigger / left cancel",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:95",
+      "rows": null
+    },
+    {
+      "id": "gesture-dissolve",
+      "title": "GESTURES",
+      "controls": [
+        "SELECT",
+        "TRIGGER/CANCEL",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "storm",
+      "state": "DISSOLVE",
+      "note": "K1 selection \u2022 K2 right trigger / left cancel",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:95",
+      "rows": null
+    },
+    {
+      "id": "storm-memory-empty",
+      "title": "MEMORY",
+      "controls": [
+        "SLOT",
+        "CAPTURE",
+        "RECALL",
+        "CLEAR ARM/OK"
+      ],
+      "group": "storm",
+      "state": "EMPTY",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": null
+    },
+    {
+      "id": "storm-memory-clear-armed",
+      "title": "MEMORY",
+      "controls": [
+        "SLOT",
+        "CAPTURE",
+        "RECALL",
+        "CLEAR ARM/OK"
+      ],
+      "group": "storm",
+      "state": "CLEAR ARMED",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": null
+    },
+    {
+      "id": "storm-memory-busy-refused",
+      "title": "MEMORY",
+      "controls": [
+        "SLOT",
+        "CAPTURE",
+        "RECALL",
+        "CLEAR ARM/OK"
+      ],
+      "group": "storm",
+      "state": "BUSY / REFUSED",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": null
+    },
+    {
+      "id": "storm-morph-active",
+      "title": "MORPH",
+      "controls": [
+        "FROM",
+        "TO",
+        "SECONDS",
+        "START/CANCEL"
+      ],
+      "group": "storm",
+      "state": "ACTIVE",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": null
+    },
+    {
+      "id": "storm-morph-empty-endpoint",
+      "title": "MORPH",
+      "controls": [
+        "FROM",
+        "TO",
+        "SECONDS",
+        "START/CANCEL"
+      ],
+      "group": "storm",
+      "state": "EMPTY ENDPOINT",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": null
+    },
+    {
+      "id": "storm-sequence-once",
+      "title": "SEQUENCE",
+      "controls": [
+        "STEP",
+        "RUN/STOP",
+        "LOOP/ONCE",
+        "STEP EDIT"
+      ],
+      "group": "storm",
+      "state": "ONCE",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": null
+    },
+    {
+      "id": "storm-sequence-loop",
+      "title": "SEQUENCE",
+      "controls": [
+        "STEP",
+        "RUN/STOP",
+        "LOOP/ONCE",
+        "STEP EDIT"
+      ],
+      "group": "storm",
+      "state": "LOOP",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": null
+    },
+    {
+      "id": "storm-sequence-score-fault",
+      "title": "SEQUENCE",
+      "controls": [
+        "STEP",
+        "RUN/STOP",
+        "LOOP/ONCE",
+        "STEP EDIT"
+      ],
+      "group": "storm",
+      "state": "SCORE FAULT",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": null
+    },
+    {
+      "id": "storm-storm-info-hold-pending",
+      "title": "STORM INFO",
+      "controls": [
+        "ARP OFF",
+        "ARP HOLD OFF",
+        "HOLD R/L",
+        "RELEASE R/L"
+      ],
+      "group": "storm",
+      "state": "HOLD PENDING",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": [
+        [
+          "RUNTIME: STATIC"
+        ],
+        [
+          "HOLD: UNAVAILABLE"
+        ],
+        [
+          "SEEDS: UNAVAILABLE"
+        ],
+        [
+          "RELEASE: UNAVAILABLE"
+        ]
+      ]
+    },
+    {
+      "id": "storm-storm-info-release-pending",
+      "title": "STORM INFO",
+      "controls": [
+        "ARP OFF",
+        "ARP HOLD OFF",
+        "HOLD R/L",
+        "RELEASE R/L"
+      ],
+      "group": "storm",
+      "state": "RELEASE PENDING",
+      "note": "Acknowledged state required \u2022 illustrative only",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm_draw.c",
+      "rows": [
+        [
+          "RUNTIME: STATIC"
+        ],
+        [
+          "HOLD: UNAVAILABLE"
+        ],
+        [
+          "SEEDS: UNAVAILABLE"
+        ],
+        [
+          "RELEASE: UNAVAILABLE"
+        ]
+      ]
+    },
+    {
+      "id": "storm-step-empty",
+      "title": "STEP EDIT",
+      "controls": [
+        "TYPE",
+        "\u2014",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "storm",
+      "state": "EMPTY",
+      "note": "EMPTY has no editable argument, target or duration",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:158",
+      "rows": null
+    },
+    {
+      "id": "storm-step-wait",
+      "title": "STEP EDIT",
+      "controls": [
+        "TYPE",
+        "\u2014",
+        "\u2014",
+        "SECONDS"
+      ],
+      "group": "storm",
+      "state": "WAIT",
+      "note": "Args disabled for EMPTY / WAIT \u2022 edits apply next START",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:158",
+      "rows": null
+    },
+    {
+      "id": "storm-step-recall",
+      "title": "STEP EDIT",
+      "controls": [
+        "TYPE",
+        "MEMORY",
+        "\u2014",
+        "SECONDS"
+      ],
+      "group": "storm",
+      "state": "RECALL",
+      "note": "Args disabled for EMPTY / WAIT \u2022 edits apply next START",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:158",
+      "rows": null
+    },
+    {
+      "id": "storm-step-morph",
+      "title": "STEP EDIT",
+      "controls": [
+        "TYPE",
+        "FROM",
+        "TO",
+        "SECONDS"
+      ],
+      "group": "storm",
+      "state": "MORPH",
+      "note": "Args disabled for EMPTY / WAIT \u2022 edits apply next START",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:158",
+      "rows": null
+    },
+    {
+      "id": "storm-step-gesture",
+      "title": "STEP EDIT",
+      "controls": [
+        "TYPE",
+        "GESTURE",
+        "\u2014",
+        "SECONDS"
+      ],
+      "group": "storm",
+      "state": "GESTURE",
+      "note": "Args disabled for EMPTY / WAIT \u2022 edits apply next START",
+      "source": "grainstorm-p53/firmware/src/ui_grainstorm.c:158",
+      "rows": null
+    },
+    {
+      "id": "home-idle",
+      "title": "HOME",
+      "controls": [
+        "CH1",
+        "CH2",
+        "CH3",
+        "CH4"
+      ],
+      "group": "home",
+      "state": "IDLE",
+      "note": "Decorative storyboard \u2022 no measured activity",
+      "source": "mod119/firmware/src/home_levels.h:10",
+      "rows": null
+    },
+    {
+      "id": "home-active",
+      "title": "HOME",
+      "controls": [
+        "CH1",
+        "CH2",
+        "CH3",
+        "CH4"
+      ],
+      "group": "home",
+      "state": "ACTIVE",
+      "note": "Decorative storyboard \u2022 no measured activity",
+      "source": "mod119/firmware/src/home_levels.h:10",
+      "rows": null
+    },
+    {
+      "id": "home-energetic",
+      "title": "HOME",
+      "controls": [
+        "CH1",
+        "CH2",
+        "CH3",
+        "CH4"
+      ],
+      "group": "home",
+      "state": "ENERGETIC",
+      "note": "Decorative storyboard \u2022 no measured activity",
+      "source": "mod119/firmware/src/home_levels.h:10",
+      "rows": null
+    },
+    {
+      "id": "boot",
+      "title": "COFFEE GRAINS",
+      "controls": [],
+      "group": "home",
+      "state": "BOOT",
+      "note": "Procedural fallback \u2022 no original splash artwork",
+      "source": "mod119/firmware/src/main.c",
+      "rows": null
+    },
+    {
+      "id": "sample-source",
+      "title": "SAMPLE SOURCE",
+      "controls": [
+        "SRC",
+        "POS",
+        "SIZE",
+        "DENS"
+      ],
+      "group": "instrument",
+      "state": "REFERENCE",
+      "note": "Context illustration; confirmation uses physical source workflow",
+      "source": "mod119/firmware/src/params.c:579",
+      "rows": null
+    },
+    {
+      "id": "project-confirm",
+      "title": "PROJECT CONFIRM",
+      "controls": [],
+      "group": "instrument",
+      "state": "REFERENCE",
+      "note": "Source-dependent action overlay \u2022 no new encoder assignment proposed",
+      "source": "mod119/firmware/src/ui.c",
+      "rows": null
+    },
+    {
+      "id": "save-confirm",
+      "title": "SAVE CONFIRM",
+      "controls": [],
+      "group": "instrument",
+      "state": "REFERENCE",
+      "note": "Source-dependent action overlay \u2022 no new encoder assignment proposed",
+      "source": "mod119/firmware/src/ui.c",
+      "rows": null
+    },
+    {
+      "id": "layer-fx",
+      "title": "FX HOLD",
+      "controls": [
+        "FILTER",
+        "CRUSH",
+        "THROW",
+        "DEPTH / SHIMR"
+      ],
+      "group": "instrument",
+      "state": "HELD LAYER",
+      "note": "FX held / latched keys; K4 SHIMR when harmonic mode, otherwise DEPTH",
+      "source": "mod119/firmware/src/ui_layer.c:59",
+      "rows": null
+    },
+    {
+      "id": "layer-global",
+      "title": "GLO SET",
+      "controls": [
+        "T1 LEVEL",
+        "T2 LEVEL",
+        "T3 LEVEL",
+        "T4 LEVEL"
+      ],
+      "group": "instrument",
+      "state": "HELD LAYER",
+      "note": "KEYS solo/mute/fill/tap / PLAY restart",
+      "source": "mod119/firmware/src/ui_layer.c:59",
+      "rows": null
+    },
+    {
+      "id": "layer-scale",
+      "title": "SCL SET",
+      "controls": [
+        "ROOT",
+        "SCALE",
+        "CHORD",
+        "VOICING"
+      ],
+      "group": "instrument",
+      "state": "HELD LAYER",
+      "note": "Held-layer shortcut, not a visible SCL page in GRAIN-only",
+      "source": "mod119/firmware/src/ui_layer.c:59",
+      "rows": null
+    },
+    {
+      "id": "layer-edit",
+      "title": "EDIT SET",
+      "controls": [
+        "ENGINE",
+        "SOUND",
+        "\u2014",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "HELD LAYER",
+      "note": "K1/K2 only in layer_knob; favorite by key shortcut, not K3",
+      "source": "mod119/firmware/src/ui_layer.c:59",
+      "rows": null
+    },
+    {
+      "id": "layer-sequence",
+      "title": "SEQ TOOLS",
+      "controls": [
+        "LENGTH",
+        "DIV",
+        "SWING",
+        "GATE"
+      ],
+      "group": "instrument",
+      "state": "HELD LAYER",
+      "note": "KEYS tools / OCT\u2212 undo",
+      "source": "mod119/firmware/src/ui_layer.c:59",
+      "rows": null
+    },
+    {
+      "id": "layer-record",
+      "title": "REC SET",
+      "controls": [
+        "CLICK",
+        "COUNT-IN",
+        "LEVEL",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "HELD LAYER",
+      "note": "KEYS recording / OCT\u2212 undo",
+      "source": "mod119/firmware/src/ui_layer.c:59",
+      "rows": null
+    },
+    {
+      "id": "confirm-clear-track",
+      "title": "CLEAR TRACK 1?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-overwrite-project",
+      "title": "OVERWRITE PROJECT A?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-delete-section",
+      "title": "DELETE SECTION?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-clear-song",
+      "title": "CLEAR SONG ORDER?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-init",
+      "title": "INITIALIZE SOUND?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-clean",
+      "title": "CLEAN INIT SOUND?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-motion",
+      "title": "CLEAR T1 AUTOMATION?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-overwrite-user",
+      "title": "OVERWRITE USER 1?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-erase-project",
+      "title": "ERASE PROJECT A?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-erase-user",
+      "title": "ERASE USER 1?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-phrase",
+      "title": "REPLACE T1 SEQUENCE?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "confirm-sequence",
+      "title": "CLEAR T1 SEQUENCE?",
+      "controls": [],
+      "group": "confirmation",
+      "state": "CONFIRMATION",
+      "note": "OCT\u2212 NO / OCT+ YES \u2022 source action unchanged",
+      "source": "mod119/firmware/src/ui_draw.c:1537",
+      "rows": null
+    },
+    {
+      "id": "sequence-euclid",
+      "title": "EUCLID",
+      "controls": [
+        "HITS",
+        "STEPS",
+        "ROTATE",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "SEQ TOOL",
+      "note": "Existing SEQ held-layer tool / no new sequencing",
+      "source": "mod119/firmware/src/ui_help.c:69",
+      "rows": null
+    },
+    {
+      "id": "user-name",
+      "title": "USER NAME",
+      "controls": [
+        "CURSOR",
+        "CHARACTER",
+        "CATEGORY",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "NAME",
+      "note": "12 chars \u2022 keys ABC/123 \u2022 OCT+ writes stopped / OCT\u2212 cancels",
+      "source": "mod119/firmware/src/ui_name.c:5",
+      "rows": null
+    },
+    {
+      "id": "project-name",
+      "title": "PROJECT NAME",
+      "controls": [
+        "CURSOR",
+        "CHARACTER",
+        "RANDOM NAME",
+        "\u2014"
+      ],
+      "group": "instrument",
+      "state": "NAME",
+      "note": "12 chars \u2022 keys ABC/123 \u2022 OCT+ writes stopped / OCT\u2212 cancels",
+      "source": "mod119/firmware/src/ui_name.c:5",
+      "rows": null
+    },
+    {
+      "id": "diagnostic-t3-1",
+      "title": "T3 1/3 STATE",
+      "controls": [],
+      "group": "diagnostic",
+      "state": "UNAVAILABLE",
+      "note": "FELUCCA_TARGET_T3 gated \u2022 auto 6s pages / foreground only",
+      "source": "grainstorm-p53/firmware/src/grainstorm_t3_format.h:35",
+      "rows": [
+        [
+          "T3 1/3 STATE"
+        ],
+        [
+          "SNAPSHOT"
+        ],
+        [
+          "AGE ms"
+        ],
+        [
+          "T1 TEST"
+        ],
+        [
+          "T1 PHASE"
+        ],
+        [
+          "DONE/SEEN MASK"
+        ],
+        [
+          "T1 FAILURES"
+        ],
+        [
+          "OWNERSHIP"
+        ],
+        [
+          "C0 USER B"
+        ],
+        [
+          "C0 SUPER B"
+        ],
+        [
+          "C1 USER B"
+        ],
+        [
+          "C1 SUPER B"
+        ],
+        [
+          "WM FAULT"
+        ],
+        [
+          "GUARD FAULT"
+        ]
+      ]
+    },
+    {
+      "id": "diagnostic-t3-2",
+      "title": "T3 2/3 IRQ",
+      "controls": [],
+      "group": "diagnostic",
+      "state": "UNAVAILABLE",
+      "note": "FELUCCA_TARGET_T3 gated \u2022 auto 6s pages / foreground only",
+      "source": "grainstorm-p53/firmware/src/grainstorm_t3_format.h:35",
+      "rows": [
+        [
+          "T3 2/3 IRQ"
+        ],
+        [
+          "SNAPSHOT"
+        ],
+        [
+          "AGE ms"
+        ],
+        [
+          "C IRQ MAX ticks"
+        ],
+        [
+          "C IRQ MAX us"
+        ],
+        [
+          "DEADLINE ticks"
+        ],
+        [
+          "FULL BOUND"
+        ],
+        [
+          "FULL ticks"
+        ],
+        [
+          "IRQ STATUS"
+        ],
+        [
+          "MEAS OVERRUNS"
+        ],
+        [
+          "LATENESS"
+        ],
+        [
+          "IRQ SAMPLES"
+        ],
+        [
+          "NEST MAX ticks"
+        ],
+        [
+          "C1 RECEIPT"
+        ]
+      ]
+    },
+    {
+      "id": "diagnostic-t3-3",
+      "title": "T3 3/3 CPU2",
+      "controls": [],
+      "group": "diagnostic",
+      "state": "UNAVAILABLE",
+      "note": "FELUCCA_TARGET_T3 gated \u2022 auto 6s pages / foreground only",
+      "source": "grainstorm-p53/firmware/src/grainstorm_t3_format.h:35",
+      "rows": [
+        [
+          "T3 3/3 CPU2"
+        ],
+        [
+          "SNAPSHOT"
+        ],
+        [
+          "AGE ms"
+        ],
+        [
+          "C1 STATE"
+        ],
+        [
+          "C1 JOBS"
+        ],
+        [
+          "C1 COMPLETIONS"
+        ],
+        [
+          "C1 WAITS"
+        ],
+        [
+          "C1 WAIT POLLS"
+        ],
+        [
+          "WAIT MAX ticks"
+        ],
+        [
+          "FALLBACKS"
+        ],
+        [
+          "TIMEOUTS"
+        ],
+        [
+          "BAD JOBS"
+        ],
+        [
+          "RECEIPT ERR"
+        ],
+        [
+          "JOB OVERRUNS"
+        ]
+      ]
+    },
+    {
+      "id": "system-calibration-turn",
+      "title": "CALIBRATION",
+      "controls": [],
+      "group": "instrument",
+      "state": "TURN RIGHT",
+      "note": "Teach encoder direction / any piano key cancels / 30s timeout",
+      "source": "mod119/firmware/src/ui_input.c:1883",
+      "rows": null
+    }
+  ],
+  "exclusions": [
+    {
+      "surface": "Other-engine EDIT pages",
+      "reason": "Listed in pages with explicit exclusion; absent from GRAIN-only navigation"
+    },
+    {
+      "surface": "Second independent LFO",
+      "reason": "Not implemented; LFO 2 page is existing LFO settings"
+    },
+    {
+      "surface": "Native sample upload manager",
+      "reason": "No equivalent web-style manager in PAGES; SRC selection and source editing represented"
+    },
+    {
+      "surface": "HOLD curve editor / DNA / GEL / IMITATE / INTERRUPT / REST",
+      "reason": "Not present in P5.3 controls; no visual control invented"
+    },
+    {
+      "surface": "Scientist splash frames",
+      "reason": "Redistribution not established; original procedural fallback only"
+    },
+    {
+      "surface": "Physical display fidelity",
+      "reason": "Static browser-rendered proposals, not firmware or LCD captures"
+    },
+    {
+      "surface": "Hardware connection/backup success",
+      "reason": "No attached device or writable simulator; preserve and show unavailable"
+    },
+    {
+      "surface": "Calibration physical measurements",
+      "reason": "System action concept only; no target calibration or readings fabricated"
+    }
+  ],
+  "hidden_menu_rows": [
+    "COLOR",
+    "STYLE",
+    "LARGE",
+    "SCOPE",
+    "HOME",
+    "CHORD ENTRY",
+    "SELECT",
+    "AUTO SELECT",
+    "SCREEN WAKE"
+  ]
+}

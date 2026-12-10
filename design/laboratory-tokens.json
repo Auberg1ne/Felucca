@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "colors": {
     "roast": "#211C18",
     "lab": "#303D35",
@@ -27,5 +27,19 @@
     "width": 240,
     "height": 240,
     "minimum_reference_label_px": 11
+  },
+  "typography": {
+    "brand": "24px / 700",
+    "section": "12px / 700, .09em tracking",
+    "body": "14px / 1.45",
+    "value": "tabular numerals",
+    "native": "11px labels, 13px values, 20px focal values"
+  },
+  "roles": {
+    "focus": "amber outline 2px, offset 3px",
+    "error": "amber + explicit text, never color alone",
+    "illustration": "schematic labelled, no measurement implication",
+    "channel": "selected accent follows TYPE, never fixed by channel",
+    "inactive": "muted text; native controls retain browser disabled semantics"
   }
 }

@@ -1,0 +1,1422 @@
+{
+  "result": "PASS",
+  "kind": "browser-rasterized static source SVG, not firmware",
+  "native": 128,
+  "dimensions": [
+    240,
+    240
+  ],
+  "minimum_label_px": 11,
+  "records": [
+    {
+      "id": "env",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "env-row2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "lfo",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "lfo-row2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "lfo-row3",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "mod",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "fx",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "slicer",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "dly",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "reverb",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "chorus",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "edit-1",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "edit-1-row2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "edit-1-row3",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "edit-2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "edit-2-row2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "edit-2-row3",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "song",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "user",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "presets",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "phrases",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "project",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "tools",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "arp",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "arp-2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "step",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "detail",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "automation",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "mixer",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "clock",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "personality-cloud",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "personality-frozen",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "personality-stutter",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "personality-shimmer",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-off",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-soft",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-hard",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-fold",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-fuzz",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-crush",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-phasr",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-flang",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "insert-chor",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "reverb-room",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "reverb-spring",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "reverb-hall",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "menu-display",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "menu-control",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "menu-audio",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "menu-midi",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "menu-system",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "system-calibration",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "system-info",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "system-about",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-main",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-l1",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-l2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-info",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-rel",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-focus",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-conductor",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-gestures",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-memory",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-morph",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-sequence",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-step_edit",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-state-idle",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-state-starting",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-state-draining",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-state-blocked",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-state-fault",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-state-stale",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-state-edit-pending",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "gesture-gather",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "gesture-scatter",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "gesture-rise",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "gesture-suspend",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "gesture-break",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "gesture-dissolve",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-memory-empty",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-memory-clear-armed",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-memory-busy-refused",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-morph-active",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-morph-empty-endpoint",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-sequence-once",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-sequence-loop",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-sequence-score-fault",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-storm-info-hold-pending",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-storm-info-release-pending",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-step-empty",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-step-wait",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-step-recall",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-step-morph",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "storm-step-gesture",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "home-idle",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "home-active",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "home-energetic",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "boot",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "sample-source",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "project-confirm",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "save-confirm",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "layer-fx",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "layer-global",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "layer-scale",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "layer-edit",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "layer-sequence",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "layer-record",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-clear-track",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-overwrite-project",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-delete-section",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-clear-song",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-init",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-clean",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-motion",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-overwrite-user",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-erase-project",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-erase-user",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-phrase",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "confirm-sequence",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "sequence-euclid",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "user-name",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "project-name",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "diagnostic-t3-1",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "diagnostic-t3-2",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "diagnostic-t3-3",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    },
+    {
+      "id": "system-calibration-turn",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240
+      },
+      "min_font_px": 11,
+      "outside": []
+    }
+  ],
+  "page_errors": [],
+  "hardware_tested": false
+}

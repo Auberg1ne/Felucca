@@ -1,0 +1,1 @@
+{"result": "PASS", "application_delta": "two additive static presentation blocks only", "unchanged_application_includes": ["119 descriptors", "20 presets", "control listeners including wheel/Shift/reset", "transport", "polling", "storage guards", "native browser dialogs"], "immutable_assets_and_modules": 7}

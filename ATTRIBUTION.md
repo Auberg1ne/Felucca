@@ -17,3 +17,7 @@ Inter Tight variable font (SIL Open Font License 1.1):
 Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
 
 Exact font bytes are retained from the accessible instrument font asset. Full licence: site/fonts/OFL-InterTight.txt. System fallback fonts are not redistributed. The original editor/backup/transport copyright and Fukiai MIT notices remain unchanged.
+
+## V1.5b.2 complete laboratory concepts
+
+New recognition diagrams, source-indexed SVG concepts, static STORM web reference and illustrative HOME motion study are original procedural GPL-3.0-only source included in this branch. Their screenshots contain only these schematic graphics and the existing licensed editor/fonts. MOD119/P5.3 source-derived control metadata retains source/copyright attribution above; the independent firmware branches are not integrated. See `docs/complete-laboratory/assets.md`. No scientist artwork, recordings, encoded audio or WASM is added. Font binaries and their notices are unchanged.

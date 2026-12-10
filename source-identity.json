@@ -1,17 +1,17 @@
 {
-  "implementation_parent": "1f13685181957aa1cbda66aa0ee9fa9d05edd7b9",
-  "branch": "feat/coffee-grains-laboratory-editor",
-  "scope": "independent source-only editor visual refinement",
+  "implementation_parent": "c466a8e17759e86b519c3c3949c249cdd7738637",
+  "branch": "feat/coffee-grains-laboratory-complete-ui",
+  "scope": "complete editor presentation and static native/Storm/Home concepts",
   "firmware_reconstructed": false,
   "protocol_blocks": "byte-identical to parent",
   "descriptor_count": 119,
   "factory_presets": 20,
   "DSP_or_persistence_modified": false,
   "source_files": {
-    "site/editor.html": "97ab6ca2340977714dcbf7fb92ad95bcdd4bdf59eded7023a9b2732e995dace6",
+    "site/editor.html": "60cb53b531bad803bbd3ba97e87dc737062790cf5c129fdfb4c062cdc5fbd2c9",
     "site/fm1backup.js": "0cf1ccfc6655856c5fe5d331b2c5350da8b0e81af3a43ec84d57ca3d73f07071",
     "site/emu/editor_transport.js": "408c76b8d8c7df20342bed22a578cc2efcbd9a2b9bb0e7bc05dc0f565c181ac4",
-    "site/laboratory.css": "57969ab2a2a254b0618d5535091cf5b2f70f6438e49212cbaed67dbfb5950ad3",
+    "site/laboratory.css": "afb6a987050819a0485988c9e48690cfa20210bdd9023ccf4d33e2cdbdf45ca8",
     "site/laboratory-tokens.css": "71ff2c707b1d23cb63a11742b07681504b7e7aa1e515a84ecd0877cbc630ce0b",
     "site/fonts/InterTight.ttf": "b81b73dcb64df3c230cabade7df6c5773bf863233f24c9ee51087519f1f88b6f",
     "site/fukiai.ttf": "312bc6abd697ba7783e3ce36250b819659998b0a778bcab259941856472be37a"
@@ -20,5 +20,9 @@
     "GPL-3.0-only source",
     "MIT Fukiai",
     "SIL OFL1.1 Inter Tight"
-  ]
+  ],
+  "references": {
+    "mod119": "a8098663a86c91024969160e08d7f7f633edb3e6",
+    "grainstorm-p53": "3d4ef1b5067a6444a0bf8f864bb9f620ccb49edb"
+  }
 }

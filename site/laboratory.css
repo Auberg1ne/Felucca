@@ -71,3 +71,36 @@ footer{font-size:11px;border-top:1px solid var(--line);padding-top:12px;color:va
 @media(min-width:1500px){main{padding-left:32px;padding-right:32px}.groups{columns:260px}}
 @media(max-width:600px){main{padding:12px}h1{font-size:20px}.lab-brand{gap:9px}.lab-seal{width:36px;height:36px}.lab-subtitle{font-size:9px}.top{position:static}.tabs{gap:3px}.tabs button{padding:5px 7px;font-size:12px}.groups{columns:auto}#trackbtns button{min-width:58px}.row{min-height:30px}.browser{gap:10px}#steps input[type=text]{width:75px}#steps input[type=number]{width:40px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* V1.5b.2: workstation hierarchy, no transport or native-input replacement. */
+.lab-legend{font-size:11px;line-height:1.45;color:var(--lab-muted);margin:7px 0 10px;max-width:48ch}
+.group[data-lab-group^="FX"]{border-top:3px solid var(--lab-caramel);background:linear-gradient(125deg,#35362a,var(--lab-panel) 65%)}
+.group[data-lab-group="FX / MASTER"]{border-top-color:var(--lab-teal)}
+.group[data-lab-group="MOD"]{border-top:3px solid var(--lab-teal)}
+.group[data-lab-group="ENV"],.group[data-lab-group="LFO"]{border-top:3px solid var(--accent)}
+.group h3{margin-top:11px;padding:4px 5px;border-left:2px solid var(--line);background:var(--lab-well)}
+#p-library .libcols{gap:16px}#libpane,#bankside{min-width:0}
+#p-samples,#p-projects,#p-settings,#p-library{border-top:2px solid var(--lab-teal);padding-top:12px}
+#backup-panel,#songchain{padding:12px;border:1px solid var(--line);background:var(--lab-panel);border-radius:5px}
+#sysinfo{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#sysinfo td{padding:6px;border-bottom:1px solid var(--line)}
+#p-fm6 .hint,#hint{padding:12px;border-left:3px solid var(--lab-amber);background:var(--lab-panel);line-height:1.5}
+#status:not(:empty){border-left:2px solid var(--lab-amber);padding-left:8px}
+button[aria-pressed="true"]{border-color:var(--lab-teal)}
+@media(min-width:1000px){.groups{columns:280px;column-gap:14px}.group{padding:12px}.row{min-height:28px}.row.modrow{min-height:36px}}
+@media(max-width:600px){.libcols{display:block!important}.libcols>*{width:auto!important}#p-library .bar{flex-wrap:wrap}.list{max-width:100%;overflow:auto}.mixer{padding:6px}.slots{max-width:100%;overflow:auto}}
+.lab-schematic{margin:4px 0 10px;padding:5px 8px;background:var(--lab-well);border:1px solid var(--line);border-radius:3px;color:var(--accent)}
+.lab-schematic svg{display:block;width:100%;height:32px;fill:none;stroke:currentColor;stroke-width:1.5}
+.lab-schematic figcaption{font-size:10px;letter-spacing:.08em;color:var(--lab-muted);text-align:right;margin-top:3px}
+[data-lab-group^="FX"] .lab-schematic{color:var(--lab-caramel)}
+[data-lab-group="FX / MASTER"] .lab-schematic{color:var(--lab-teal)}
+/* TYPE-driven motifs; schematic only. Unsupported CSS d falls back to the original static drawing. */
+body[data-personality="0"] [data-lab-group="GRAIN"] .lab-schematic path{d:path("M10 20Q30 0 50 16T90 16T130 16T170 16T210 16 M30 22h3m39 -12h4m53 13h3m45 -15h3")}
+body[data-personality="1"] [data-lab-group="GRAIN"] .lab-schematic path{d:path("M30 4L42 16L30 28L18 16Z M80 4L92 16L80 28L68 16Z M130 4L142 16L130 28L118 16Z M180 4L192 16L180 28L168 16Z")}
+body[data-personality="2"] [data-lab-group="GRAIN"] .lab-schematic path{d:path("M10 24V6H25V24H45V6H60V24H90V6H110V24H135V6H150V24H180V6H200V24")}
+body[data-personality="3"] [data-lab-group="GRAIN"] .lab-schematic path{d:path("M25 5V27M14 16H36M80 9V23M73 16H87M130 2V30M116 16H144M185 7V25M176 16H194")}
+@media(min-width:1000px){.groups{columns:260px}}
+/* Compact recognition strips preserve parameter space on narrow and desktop layouts. */
+.lab-legend{margin:4px 0 6px;line-height:1.3}
+.lab-schematic{padding:3px 6px;margin:3px 0 6px}
+.lab-schematic svg{height:22px}
+.lab-schematic figcaption{font-size:10px;margin-top:1px;letter-spacing:.03em}
+@media(min-width:1000px){.group{padding:10px}.row{min-height:26px}.row.modrow{min-height:34px}}

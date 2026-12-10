@@ -1,0 +1,256 @@
+{
+  "parent": "c466a8e17759e86b519c3c3949c249cdd7738637",
+  "hardware_tested": false,
+  "native": "static SVG proposals, not firmware",
+  "scroll": {
+    "1440/sound": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1589,
+      "viewport": 900
+    },
+    "1440/fm6": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/sequencer": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1153,
+      "viewport": 900
+    },
+    "1440/tracks": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/library": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/samples": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/projects": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/settings": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1920/sound": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1334,
+      "viewport": 1080
+    },
+    "1920/fm6": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/sequencer": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1128,
+      "viewport": 1080
+    },
+    "1920/tracks": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/library": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/samples": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/projects": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/settings": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "768/sound": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 2857,
+      "viewport": 900
+    },
+    "768/fm6": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 900,
+      "viewport": 900
+    },
+    "768/sequencer": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 1247,
+      "viewport": 900
+    },
+    "768/tracks": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 984,
+      "viewport": 900
+    },
+    "768/library": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 938,
+      "viewport": 900
+    },
+    "768/samples": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 900,
+      "viewport": 900
+    },
+    "768/projects": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 900,
+      "viewport": 900
+    },
+    "768/settings": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 966,
+      "viewport": 900
+    },
+    "375/sound": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 5321,
+      "viewport": 900
+    },
+    "375/fm6": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 900,
+      "viewport": 900
+    },
+    "375/sequencer": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1438,
+      "viewport": 900
+    },
+    "375/tracks": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1098,
+      "viewport": 900
+    },
+    "375/library": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1054,
+      "viewport": 900
+    },
+    "375/samples": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 900,
+      "viewport": 900
+    },
+    "375/projects": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 900,
+      "viewport": 900
+    },
+    "375/settings": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1046,
+      "viewport": 900
+    }
+  },
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Reset the sound to the engine defaults? The sequence stays (hold SAVE on the device to undo)."
+    }
+  ],
+  "native_bounds": [],
+  "local_library_count": "1 / 1",
+  "native_outside": [],
+  "page_errors": [],
+  "screenshots": [
+    "landing.png",
+    "web-sound-1440.png",
+    "web-fm6-1440.png",
+    "web-sequencer-1440.png",
+    "web-tracks-1440.png",
+    "web-library-1440.png",
+    "web-samples-1440.png",
+    "web-projects-1440.png",
+    "web-settings-1440.png",
+    "web-sound-1920.png",
+    "web-fm6-1920.png",
+    "web-sequencer-1920.png",
+    "web-tracks-1920.png",
+    "web-library-1920.png",
+    "web-samples-1920.png",
+    "web-projects-1920.png",
+    "web-settings-1920.png",
+    "web-sound-768.png",
+    "web-fm6-768.png",
+    "web-sequencer-768.png",
+    "web-tracks-768.png",
+    "web-library-768.png",
+    "web-samples-768.png",
+    "web-projects-768.png",
+    "web-settings-768.png",
+    "web-sound-375.png",
+    "web-fm6-375.png",
+    "web-sequencer-375.png",
+    "web-tracks-375.png",
+    "web-library-375.png",
+    "web-samples-375.png",
+    "web-projects-375.png",
+    "web-settings-375.png",
+    "web-personality-cloud.png",
+    "web-personality-frozen.png",
+    "web-personality-stutter.png",
+    "web-personality-shimmer.png",
+    "web-library-populated.png",
+    "hardware-disconnected.png",
+    "simulator-unavailable.png",
+    "historical.png",
+    "storm-web-reference.png",
+    "home-storyboard.png",
+    "approved-parent-sound.png"
+  ],
+  "result": "PASS"
+}

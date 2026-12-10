@@ -1,0 +1,329 @@
+{
+  "result": "PASS",
+  "branch": "feat/coffee-grains-laboratory-complete-ui",
+  "parent": "c466a8e17759e86b519c3c3949c249cdd7738637",
+  "references": {
+    "mod119": "a8098663a86c91024969160e08d7f7f633edb3e6",
+    "grainstorm-p53": "3d4ef1b5067a6444a0bf8f864bb9f620ccb49edb"
+  },
+  "checks": {
+    "protocol": {
+      "result": "PASS",
+      "evidence": "qualification/complete-protocol.json",
+      "checks": 554
+    },
+    "presentation-helper": {
+      "result": "PASS",
+      "evidence": "qualification/complete-presentation-helper.json",
+      "checks": 23
+    },
+    "application-delta": {
+      "result": "PASS",
+      "evidence": "qualification/complete-application-delta.json",
+      "checks": null
+    },
+    "source-inventory": {
+      "result": "PASS",
+      "evidence": "qualification/complete-source-inventory.json",
+      "checks": 518
+    },
+    "controls": {
+      "result": "PASS",
+      "evidence": "qualification/complete-controls.json",
+      "checks": null,
+      "note": "In-session before/after 102-control comparison; final application-delta proves all non-additive code unchanged."
+    },
+    "modes": {
+      "result": "PASS",
+      "evidence": "qualification/complete-modes.json",
+      "checks": null
+    },
+    "inputs": {
+      "result": "PASS",
+      "evidence": "qualification/complete-inputs.json",
+      "checks": null
+    },
+    "web": {
+      "result": "PASS",
+      "evidence": "qualification/complete-web.json",
+      "checks": null
+    },
+    "native": {
+      "result": "PASS",
+      "evidence": "qualification/complete-native.json",
+      "checks": null
+    },
+    "package-extraction": {
+      "result": "PASS",
+      "evidence": "qualification/complete-package.json"
+    }
+  },
+  "preserved": {
+    "descriptors": 119,
+    "factory_presets": 20,
+    "personalities": 4,
+    "channels": 4,
+    "routes_per_channel": 4,
+    "rendered_controls_per_personality": [
+      102,
+      102,
+      102,
+      102
+    ],
+    "protocol_stable_backup_readonly": "byte-identical"
+  },
+  "coverage": {
+    "source_page_definitions": 59,
+    "native_concepts": 128,
+    "fx_pages": 7,
+    "fx_concepts": 19,
+    "storm_pages": 12,
+    "storm_concepts": 40,
+    "native_size": [
+      240,
+      240
+    ],
+    "native_min_label_px": 11,
+    "native_text_outside_frame": 0,
+    "web_widths": [
+      1440,
+      1920,
+      768,
+      375
+    ],
+    "browser_capture_count": 44,
+    "browser_capture_scope": "42 editor/parent/capability captures + 2 static proposal pages"
+  },
+  "limits": [
+    "native concepts are not firmware captures",
+    "HOME movement and STORM proposal are illustrative",
+    "browser-native dialogs preserved; actual cancellation recorded, no counterfeit OS screenshot",
+    "offline119 unsupported bank/sample/backup writes are not emulated",
+    "no target/LCD/hardware/timing qualification",
+    "historical 24-file manifest unavailable",
+    "inherited signed-shift effects UBSan issue remains outside scope"
+  ],
+  "publication": "eligible source-only; local commit only; push not authorized",
+  "scroll": {
+    "1440/sound": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1589,
+      "viewport": 900
+    },
+    "1440/fm6": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/sequencer": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1153,
+      "viewport": 900
+    },
+    "1440/tracks": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/library": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/samples": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/projects": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1440/settings": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "viewport": 900
+    },
+    "1920/sound": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1334,
+      "viewport": 1080
+    },
+    "1920/fm6": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/sequencer": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1128,
+      "viewport": 1080
+    },
+    "1920/tracks": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/library": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/samples": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/projects": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "1920/settings": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "viewport": 1080
+    },
+    "768/sound": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 2857,
+      "viewport": 900
+    },
+    "768/fm6": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 900,
+      "viewport": 900
+    },
+    "768/sequencer": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 1247,
+      "viewport": 900
+    },
+    "768/tracks": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 984,
+      "viewport": 900
+    },
+    "768/library": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 938,
+      "viewport": 900
+    },
+    "768/samples": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 900,
+      "viewport": 900
+    },
+    "768/projects": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 900,
+      "viewport": 900
+    },
+    "768/settings": {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 966,
+      "viewport": 900
+    },
+    "375/sound": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 5321,
+      "viewport": 900
+    },
+    "375/fm6": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 900,
+      "viewport": 900
+    },
+    "375/sequencer": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1438,
+      "viewport": 900
+    },
+    "375/tracks": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1098,
+      "viewport": 900
+    },
+    "375/library": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1054,
+      "viewport": 900
+    },
+    "375/samples": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 900,
+      "viewport": 900
+    },
+    "375/projects": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 900,
+      "viewport": 900
+    },
+    "375/settings": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1046,
+      "viewport": 900
+    }
+  },
+  "approved_parent_sound_1440_height": 1338,
+  "resources": {
+    "presentation_file_bytes": {
+      "site/editor.html": {
+        "parent_bytes": 343114,
+        "candidate_bytes": 344955,
+        "delta": 1841
+      },
+      "site/laboratory.css": {
+        "parent_bytes": 7394,
+        "candidate_bytes": 10758,
+        "delta": 3364
+      },
+      "site/laboratory-tokens.css": {
+        "parent_bytes": 644,
+        "candidate_bytes": 644,
+        "delta": 0
+      },
+      "design/laboratory-tokens.json": {
+        "parent_bytes": 625,
+        "candidate_bytes": 1182,
+        "delta": 557
+      }
+    },
+    "target_flash_or_RAM": "not applicable: no firmware integration",
+    "measurement_polling_or_transport_added": false,
+    "review_asset_bytes": 10712285
+  }
+}

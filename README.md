@@ -1,35 +1,43 @@
-# COFFEE GRAINS / LABORATORY EDITOR
+# COFFEE GRAINS / COMPLETE LABORATORY REVIEW
 
-**V1.5b.1 visual candidate — offline and silent.** Editor-only branch from published source-only commit `1f13685181957aa1cbda66aa0ee9fa9d05edd7b9`. This is not reconstructed firmware. No audio, compiled simulator, factory recordings or unverified artwork is bundled.
+**V1.5b.2 — working offline/silent editor plus static native proposals.** Editor-only branch `feat/coffee-grains-laboratory-complete-ui`, exact parent `c466a8e17759e86b519c3c3949c249cdd7738637`. No firmware reconstruction, audio, WASM or restricted artwork.
 
-## Start locally
+## Launch
 
-Extract the review ZIP, open a terminal in its folder and run:
+Extract the complete ZIP first. In its folder run:
 
 ```sh
-python3 start-review.py
+python3 start-review.py --review
 ```
 
-Windows: START-WINDOWS.cmd or `py -3 start-review.py`. macOS/Linux: `python3 start-review.py`. Use `--port 8766` if8765 is occupied. No npm/compiler/MIDI device is needed to review. Keep the terminal open; Ctrl+C stops it.
+Windows: `py -3 start-review.py --review`; macOS/Linux: `python3 start-review.py --review`. Python standard library only. Keep the terminal open; Ctrl+C stops it. Use `--port 8766` if needed. No npm, compiler or MIDI device is required.
 
-The launcher opens `http://127.0.0.1:8765/editor.html?mock=1`. Click **Load offline editor**, wait for the offline-ready message, then use the existing controls and CH1–CH4 buttons. There is **no sound**. Device parameter edits are RAM-only; local browser-library storage is separate.
+Open `http://127.0.0.1:8765/review.html` for the index, or `http://127.0.0.1:8765/editor.html?mock=1` for the working editor. Click **Load offline editor**. The unchanged default launcher and existing platform shortcuts still open the editor directly.
 
-All119 descriptors, four personalities, four modulation routes and20 preset definitions remain. The original safeguards still apply: set D=0 and WIN=64 deliberately before protected legacy preset/library replacement when required. User-bank, sample-upload and full backup writes are not emulated. No writable simulator bridge. Unsupported legacy tabs/capabilities remain visible as inherited; this slice does not add their missing engines.
+## Review surfaces
 
-## Visual review
+- [Technical report and reproduction commands](docs/complete-laboratory-ui.md).
+- [Complete source coverage matrix](docs/complete-laboratory/coverage.md).
+- [Fresh machine-readable results](qualification/complete-results.json).
+- [Before/after web contact sheet](site/review-assets/web-contact-sheet.jpg).
+- [Complete native contact sheet](site/review-assets/native-contact-sheet.jpg).
+- [FX LAB contact sheet](site/review-assets/fx-contact-sheet.jpg).
+- [GRAINSTORM contact sheet](site/review-assets/storm-contact-sheet.jpg).
+- [Individual screenshots](site/review-assets/) — eight actual editor tabs at four widths; 128 native static concepts.
+- Running index links the native gallery, future STORM web concept, HOME motion study, SVG source and coverage.
 
-- [Design/qualification report](docs/laboratory-editor.md)
-- [Before/after contact sheet](editor-contact-sheet.jpg)
-- [Actual editor screenshots](docs/screenshots/laboratory/)
-- [Five240×240 native concept images](docs/native-concepts/)
-- Live static concept sheet after launch: `http://127.0.0.1:8765/lab-native-concepts.html`
-- [Shared palette/spacing tokens](design/laboratory-tokens.json) and RGB565 **reference** data; not firmware palettes.
-- [Fresh machine-readable results](qualification/laboratory-results.json). The original V1.5a qualification files/screenshots remain historical baseline evidence, not fresh tests of these changes.
+The native concepts are **not firmware screenshots**. STORM is a separate, disabled static proposal with no transport. HOME movement is illustrative, not audio activity. No native firmware is installed or modified.
 
-The existing editor is refined, not replaced: same controls/IDs/ranges, architecture, negotiation and safety gates. New panel grouping, laboratory palette, fonts, mode labels and personality accents are presentation-only. Native images are illustrative design references, not firmware screenshots or measured activity. No final HOME animation has been implemented.
+## Preserved behavior
 
-Source licences/attribution: [ATTRIBUTION.md](ATTRIBUTION.md), GPLv3 [LICENSE](LICENSE), MIT [FUKIAI-LICENSE.txt](FUKIAI-LICENSE.txt), SIL OFL [Inter Tight licence](site/fonts/OFL-InterTight.txt). Original copyright notices remain. No external fonts/CDN downloads are required.
+119 descriptors, 20 factory definitions, four personalities, four channels, four modulation routes, current factory sample references and USR1–USR8 remain unchanged. Protocol, command82, D/WIN guards, backup and read-only simulator modules remain unchanged. Existing range/select controls retain keyboard, wheel, Shift-step and double-click reset behavior.
 
-The inherited signed-shift effects UBSan issue remains outside this editor-only task. Physical hardware, native LCD, real-time timing and OTA profiles are not qualified here. Do not flash anything for this visual review.
+Device parameter edits in offline mode are RAM-only. Browser library storage is separate. Deliberately set D=0 and WIN=64 before protected legacy preset/library replacement when required. User-bank, sample-upload and full backup writes are not emulated. Unsupported pages show their actual capability hints. Simulator mode is read-only. Physical connection and OTA0/OTA1 target operation are not qualified by this package.
 
-No push/publication is authorized by this local package. If Codex file downloads are unavailable, publishing a dedicated source-only review checkpoint to GitHub will need separate authorization; a workspace path is not a public URL.
+Native confirms/prompt/file pickers remain browser/OS-provided. Their behavior is preserved; screenshots do not counterfeit OS dialogs. See the report for the recorded cancellation test.
+
+[GPLv3 source](LICENSE), [Fukiai MIT notice](FUKIAI-LICENSE.txt), [Inter Tight OFL](site/fonts/OFL-InterTight.txt), [attribution](ATTRIBUTION.md) and [asset inventory](docs/complete-laboratory/assets.md). Inter Tight copyright is **2022 The Inter Project Authors**. No system font binaries are included.
+
+Earlier V1.5a/b.1 reports and images are preserved as historical evidence. The inherited effects signed-shift UBSan issue remains outside this presentation-only task. Physical LCD, native stack/timing and firmware fit remain unqualified.
+
+Prepared locally for review. **No push is authorized automatically.** A Codex workspace path is not a public download link. After explicit publication approval, the dedicated GitHub branch can provide Download ZIP; previous review branches remain separate.

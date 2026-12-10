@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "kind": "precommit source snapshot extraction; exact committed archive verified separately after commit",
+  "evidence": "tools/check_review_archive.py; 10 actual launcher routes; all source checksums",
+  "audio_or_WASM": false
+}

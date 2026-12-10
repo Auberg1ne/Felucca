@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "dark_OS_palette": "roast, not black",
+  "sizes": {
+    "1440": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1888
+    },
+    "1920": {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1625
+    },
+    "375": {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 5479
+    }
+  },
+  "historical_mock_label": "PASS",
+  "hardware_no_false_connection": "PASS",
+  "invalid_readonly_bridge_no_false_ready": "PASS",
+  "native_concepts": 5,
+  "native_dimensions": [
+    240,
+    240
+  ],
+  "page_errors": [],
+  "hardware_tested": false,
+  "browser_sandbox": false
+}
