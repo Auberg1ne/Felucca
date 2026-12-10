@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "checks": 21,
+  "native_rgb": {
+    "ROAST": [
+      33,
+      28,
+      24
+    ],
+    "GREEN": [
+      40,
+      49,
+      42
+    ],
+    "CREAM": [
+      244,
+      234,
+      216
+    ],
+    "CARAMEL": [
+      197,
+      141,
+      80
+    ],
+    "TEAL": [
+      131,
+      182,
+      163
+    ],
+    "AMBER": [
+      229,
+      183,
+      93
+    ]
+  },
+  "contrasts": [
+    {
+      "pair": "body text",
+      "contrast": 14.300304553772866,
+      "minimum": 12.0
+    },
+    {
+      "pair": "body text on a surface",
+      "contrast": 11.453533557735117,
+      "minimum": 9.0
+    },
+    {
+      "pair": "labels",
+      "contrast": 7.682033355549046,
+      "minimum": 5.0
+    },
+    {
+      "pair": "labels on a surface",
+      "contrast": 6.152765942751055,
+      "minimum": 4.0
+    },
+    {
+      "pair": "inactive (not read)",
+      "contrast": 3.5563315506429043,
+      "minimum": 2.2
+    },
+    {
+      "pair": "1 px dividers",
+      "contrast": 1.6793732379434163,
+      "minimum": 1.25
+    },
+    {
+      "pair": "values, curves",
+      "contrast": 7.408929163013362,
+      "minimum": 4.5
+    },
+    {
+      "pair": "values on a surface",
+      "contrast": 5.9340287807414285,
+      "minimum": 4.5
+    },
+    {
+      "pair": "hot value, cursor, playhead",
+      "contrast": 9.029868546341016,
+      "minimum": 4.5
+    },
+    {
+      "pair": "hot on a surface",
+      "contrast": 7.232286699108601,
+      "minimum": 4.5
+    },
+    {
+      "pair": "text on a selection",
+      "contrast": 5.158966092115858,
+      "minimum": 4.5
+    },
+    {
+      "pair": "text on a THEME fill",
+      "contrast": 7.408929163013362,
+      "minimum": 4.5
+    },
+    {
+      "pair": "gauge fill vs track",
+      "contrast": 5.158966092115858,
+      "minimum": 1.8
+    },
+    {
+      "pair": "REC (graphic)",
+      "contrast": 5.059882509319121,
+      "minimum": 3.0
+    },
+    {
+      "pair": "text on a RAISE chip or button",
+      "contrast": 7.963267006443884,
+      "minimum": 7.0
+    },
+    {
+      "pair": "text on the REC chip",
+      "contrast": 5.059882509319121,
+      "minimum": 4.5
+    },
+    {
+      "pair": "a keycap's label",
+      "contrast": 9.187107859172395,
+      "minimum": 4.5
+    },
+    {
+      "pair": "a keycap on the background",
+      "contrast": 9.187107859172395,
+      "minimum": 3.0
+    },
+    {
+      "pair": "a keycap on a surface",
+      "contrast": 7.358224278922889,
+      "minimum": 2.5
+    },
+    {
+      "pair": "an unavailable keycap's label",
+      "contrast": 3.5563315506429043,
+      "minimum": 1.8
+    },
+    {
+      "pair": "text on the ARM badge",
+      "contrast": 9.029868546341016,
+      "minimum": 4.5
+    }
+  ]
+}

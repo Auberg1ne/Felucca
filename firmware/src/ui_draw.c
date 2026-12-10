@@ -323,6 +323,18 @@ static void head_group(void)
 }
 #include "ui_grainstorm_draw.c"
 
+#if FELUCCA_NATIVE_LAB
+/* All ink fits the existing header canvas; no extra blit or refresh cadence. */
+static void ui_lab_header_rule(void)
+{
+    uint16_t ink = T_THEME;
+    if (T_BG == LAB_ROAST && TSEL->eng_req == ENGI_GRAIN)
+        ink = ui_lab_personality((unsigned)TSEL->p[P_GTYPE]);
+    cv_rect(0, H_HEAD - 1, 240, 1, T_LINE);
+    cv_rect(4, H_HEAD - 1, 24, 1, ink);
+}
+#endif
+
 static void draw_head(void)
 {
     static int16_t metro_x = -1;                       /* the metronome's ink as drawn (-1: hidden), its beat */
@@ -340,6 +352,9 @@ static void draw_head(void)
                    (slot ? str_hash(11u, sl) : 0u) + (uint32_t)midi_lit(song.sel) * 15485863u;   /* (1.5.5) */
 #if FELUCCA_GRAINSTORM_ALPHA
     sig += g2_status_code(fm1_ms)*32452843u;
+#endif
+#if FELUCCA_NATIVE_LAB
+    sig += (uint32_t)TSEL->p[P_GTYPE] * 49979687u;
 #endif
     int msg = ui.msg_t || ui.layer;
     int centre = !msg || ui.bpm_t || ui.layer == LAYER_GLO;   /* the BPM being changed: it stays, the message right */
@@ -423,6 +438,9 @@ static void draw_head(void)
         storm[2]=code[g2_status_code(fm1_ms)];
         cv_text(54,HEAD_SY,&AF_S,storm,T_THEME);
     }
+#endif
+#if FELUCCA_NATIVE_LAB
+    ui_lab_header_rule();
 #endif
     cv_blit(0, Y_HEAD);
 }

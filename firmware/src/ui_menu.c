@@ -174,6 +174,9 @@ static void menu_head(void)
         draw_rec_mark(x - 20, T_BG);
         menu_dots();
     }
+#if FELUCCA_NATIVE_LAB
+    ui_lab_header_rule();
+#endif
     cv_blit(0, Y_HEAD);
 }
 

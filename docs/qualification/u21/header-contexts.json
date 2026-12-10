@@ -1,0 +1,261 @@
+{
+  "visible_native_pages": [
+    {
+      "page_id": 0,
+      "title": "ENV",
+      "graph": 1,
+      "capture": "page-00.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 2,
+      "title": "LFO",
+      "graph": 2,
+      "capture": "page-02.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 5,
+      "title": "MOD",
+      "graph": 13,
+      "capture": "page-05.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 6,
+      "title": "FX",
+      "graph": 6,
+      "capture": "page-06.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 7,
+      "title": "SLICER",
+      "graph": 12,
+      "capture": "page-07.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 8,
+      "title": "INSERT",
+      "graph": 23,
+      "capture": "page-08.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 9,
+      "title": "INSERT 2",
+      "graph": 23,
+      "capture": "page-09.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 10,
+      "title": "DLY",
+      "graph": 0,
+      "capture": "page-10.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 11,
+      "title": "REVERB",
+      "graph": 0,
+      "capture": "page-11.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 12,
+      "title": "CHORUS",
+      "graph": 0,
+      "capture": "page-12.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 15,
+      "title": "EDIT 1",
+      "graph": 0,
+      "capture": "page-15.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 16,
+      "title": "EDIT 2",
+      "graph": 0,
+      "capture": "page-16.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 34,
+      "title": "SONG",
+      "graph": 15,
+      "capture": "page-34.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 35,
+      "title": "USER",
+      "graph": 10,
+      "capture": "page-35.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 36,
+      "title": "PRESETS",
+      "graph": 8,
+      "capture": "page-36.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 37,
+      "title": "PHRASES",
+      "graph": 14,
+      "capture": "page-37.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 38,
+      "title": "PROJECT",
+      "graph": 9,
+      "capture": "page-38.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 39,
+      "title": "TOOLS",
+      "graph": 16,
+      "capture": "page-39.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 42,
+      "title": "STEP",
+      "graph": 7,
+      "capture": "page-42.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 43,
+      "title": "DETAIL",
+      "graph": 7,
+      "capture": "page-43.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 44,
+      "title": "AUTOMATION",
+      "graph": 19,
+      "capture": "page-44.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 45,
+      "title": "MIXER",
+      "graph": 11,
+      "capture": "page-45.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 46,
+      "title": "CLOCK",
+      "graph": 0,
+      "capture": "page-46.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 47,
+      "title": "STORM",
+      "graph": 24,
+      "capture": "page-47.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 48,
+      "title": "STORM LINKS 1",
+      "graph": 25,
+      "capture": "page-48.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 49,
+      "title": "STORM LINKS 2",
+      "graph": 26,
+      "capture": "page-49.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 50,
+      "title": "STORM INFO",
+      "graph": 27,
+      "capture": "page-50.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 51,
+      "title": "RELATION",
+      "graph": 28,
+      "capture": "page-51.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 52,
+      "title": "FOCUS",
+      "graph": 29,
+      "capture": "page-52.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 53,
+      "title": "CONDUCTOR",
+      "graph": 30,
+      "capture": "page-53.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 54,
+      "title": "GESTURES",
+      "graph": 31,
+      "capture": "page-54.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 55,
+      "title": "MEMORY",
+      "graph": 32,
+      "capture": "page-55.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 56,
+      "title": "MORPH",
+      "graph": 33,
+      "capture": "page-56.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 57,
+      "title": "SEQUENCE",
+      "graph": 34,
+      "capture": "page-57.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    },
+    {
+      "page_id": 58,
+      "title": "STEP EDIT",
+      "graph": 35,
+      "capture": "page-58.png",
+      "header": "draw_head or existing graphical-page specialized header"
+    }
+  ],
+  "additional": [
+    "four channels x four actual GTYPE values",
+    "scientist HOME, T3 disabled only for visual capture",
+    "settings header",
+    "ABOUT/CREDITS and INFO header bounds",
+    "confirmation header"
+  ],
+  "actual_capture_contexts": 54,
+  "native_pixels": [
+    240,
+    240
+  ]
+}

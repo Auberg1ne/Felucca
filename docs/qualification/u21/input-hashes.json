@@ -1,0 +1,10 @@
+{
+  "firmware/src/gfx.c": "2392705fca47b8c774d83a236bb2067bf3f2d49748df3eb0ae79df871a6f759b",
+  "firmware/src/ui_draw.c": "8dc37eb1b7ca79a2d2d6bf203689d24f9c4060af8aa299b91950862bec817618",
+  "firmware/src/ui_menu.c": "c2b996a42a3bbaeb9e5ac0e3036045db035b922a2a850e54e5692be983efe791",
+  "firmware/src/home_scientists.c": "fa88a42b4db8971c42d458401b5edd6ea186b5b89f9b862ff8676044bdcabc92",
+  "firmware/src/ui_laboratory.h": "53c0061fca4fefe516846bc949174e160ce44dcfcdeb7104a43876d543a184fb",
+  "tools/build.py": "4d98cbf696cfb715e1fc966deb03e8e27e2c9ed2886920d06ac07dc72bf77d79",
+  "tests/u21_native_ui_test.c": "8a2d49a32635d97524a7020874080a7c0bd1b82035d090603f4aac0999c0cc9b",
+  "tests/u21_palette_test.py": "90dc4e9c708321107e13bb0dcd3d893a9a54e1a8d7cc67620c848d27ddab59f9"
+}

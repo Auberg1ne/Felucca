@@ -1,0 +1,32 @@
+{
+  "status": "PASS_HOST_PENDING_TARGET",
+  "phase_a": "PASS actual private OTA0 hashes/CRCs/SFC decrypt/SDK pins/exact package regeneration",
+  "firmware_base": "8ba6137b197d97c6d88ef7e89f243f07eadbe4a3",
+  "evidence_only_parent": "366fe48070364b47cd5a2c05ef3946fd50f921b5",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "compile_gate": "FELUCCA_NATIVE_LAB=0 default",
+  "exact_pcm_state_pairs": 96,
+  "ui_strict_checks": 9413,
+  "sequence_ui_checks": 2930933,
+  "cpu2_histories": 864,
+  "palette_contrast_checks": 21,
+  "real_capture_contexts": 54,
+  "native_matched_harness_delta": {
+    ".text": 309,
+    ".rodata": 0,
+    ".data.rel.ro": 32,
+    ".data": 0,
+    ".bss": 0
+  },
+  "native_data_bss_increase": 0,
+  "physical_qualification": false,
+  "target_u21_resources": null,
+  "pending": [
+    "U2 OTA0 and OTA1 PI32V2 links and +2048/+0/+0 resource gates",
+    "OTA1 two-fresh-build reproducibility",
+    "physical LCD/stack/high-water/IRQ qualification"
+  ],
+  "private_evidence": "No uploaded firmware, audio assets or screenshots copied into Git",
+  "historical_24_manifest": "unavailable; not verified",
+  "inherited_failures": "See report; no blanket clean historical-suite claim"
+}

@@ -78,6 +78,8 @@ static uint8_t cv_flip;          /* cv_alpha_hc: the cell mirrored left <-> righ
 
 #define RGB(r, g, b) ((uint16_t)((((r) >> 3) << 11) | (((g) >> 2) << 5) | ((b) >> 3)))
 
+#include "ui_laboratory.h"
+
 /* ------------------------------------------------------------- theme --- */
 /* Five stored colours per palette, the rest derived with fixed blends (tools/gen_ui_palettes.py) */
 static struct {
@@ -150,6 +152,11 @@ static void palette_set(uint32_t i)
 {
     int cust = i == NPALETTES;
     const ui_pal_t *p = cust ? &ux_cust : &UI_PALETTES[i % NPALETTES];
+#if FELUCCA_NATIVE_LAB
+    /* Existing COFFEE id 10 only. Every other palette and CUSTOM remain intact. */
+    static const ui_pal_t laboratory = {"COFFEE", LAB_ROAST, LAB_GREEN, LAB_CREAM, LAB_TEAL, LAB_AMBER};
+    if (!cust && i % NPALETTES == 10u) p = &laboratory;
+#endif
     i %= NPALETTES;
     ux.mono = !cust && i == UI_GREY_INDEX;
     ux.bg = p->bg; ux.surf = ux.style ? p->bg : p->surf; ux.text = p->text; ux.theme = p->theme; ux.accent = p->accent;

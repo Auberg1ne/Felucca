@@ -1,0 +1,43 @@
+{
+  "status": "PASS_PACKAGE_REVIEW",
+  "historical": {
+    "sha256": "e818da4da8c02b338d4407368195efae02c3d9cfdc8ceef657e7d2eda686d04f",
+    "bytes": 610090,
+    "identity": "FM-1_900",
+    "crc_and_exact_repack": "PASS",
+    "application_bytes": 517992
+  },
+  "u1": {
+    "sha256": "09cc0db9434aed90e09fbde0195056067a190c27ba0231499e79c4e1bd7b41fa",
+    "bytes": 610090,
+    "identity": "FM-1_900",
+    "crc_and_exact_repack": "PASS",
+    "application_bytes": 517992
+  },
+  "application_differences": [
+    506300,
+    506301
+  ],
+  "package_differences": [
+    0,
+    1,
+    2,
+    3,
+    69,
+    70,
+    17428,
+    17429,
+    17430,
+    17431,
+    17460,
+    17461,
+    17462,
+    17463,
+    524016,
+    524017
+  ],
+  "loader_identical": true,
+  "date_only_application_change": true,
+  "hardware_qualified": false,
+  "ota1_repeat_build": "PENDING"
+}

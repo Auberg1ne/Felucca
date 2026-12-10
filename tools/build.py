@@ -51,6 +51,11 @@ if T3 not in ("0", "1") or (T3 == "1" and T2 != "1"):
     raise SystemExit("FELUCCA_TARGET_T3 must be 0/1; T3=1 requires T2=1")
 if T3 == "1":
     CFLAGS.append("-DFELUCCA_TARGET_T3=1")
+NATIVE_LAB = os.environ.get("FELUCCA_NATIVE_LAB", "0")
+if NATIVE_LAB not in ("0", "1"):
+    raise SystemExit("FELUCCA_NATIVE_LAB must be 0 or 1")
+if NATIVE_LAB == "1":
+    CFLAGS.append("-DFELUCCA_NATIVE_LAB=1")
 ALPHA = os.environ.get("FELUCCA_GRAINSTORM_ALPHA", "0")
 if ALPHA not in ("0", "1"):
     raise SystemExit("FELUCCA_GRAINSTORM_ALPHA must be 0 or 1")

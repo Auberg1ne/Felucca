@@ -98,6 +98,9 @@ static void scientist_header(int force)
     char text[12];uint32_t sig=(song.sel&3u)|(((uint32_t)song.g[G_BPM]&1023u)<<2)|
         ((uint32_t)(song.playing!=0)<<12)|(((uint32_t)(song.octave+8)&31u)<<13)|
         ((uint32_t)batt_shown()<<18)|((uint32_t)(song.rec&15u)<<21);
+#if FELUCCA_NATIVE_LAB
+    sig ^= ((uint32_t)TSEL->p[P_GTYPE] & 3u) << 25;
+#endif
     /* Keep the existing tempo-roll history synchronized for unchanged pages. */
     if(song.g[G_BPM]!=ui.roll_bpm) {
         char before[8],after[8];fmt_int(before,ui.roll_bpm);fmt_int(after,song.g[G_BPM]);
@@ -108,6 +111,19 @@ static void scientist_header(int force)
     if(ui.msg_t){draw_head();scientist_home.head_sig=UINT32_MAX;return;}
     if(!force && sig==scientist_home.head_sig)return;
     scientist_home.head_sig=sig;
+#if FELUCCA_NATIVE_LAB
+    cv_begin(240,H_HEAD,T_BG);cv_text(4,4,&AF_S,"COFFEE GRAINS",T_TEXT);
+    if(song.rec){cv_frame(99,8,6,6,T_REC);if((song.rec>>song.sel)&1u)cv_rect(100,9,4,4,T_REC);}
+    fmt_int(text,song.g[G_BPM]);cv_text(116,4,&AF_S,text,T_THEME);
+    cv_text(145,4,&AF_S,song.playing?">":"-",T_MID);
+    text[0]='O';fmt_int(text+1,song.octave);cv_text(161,4,&AF_S,text,T_MID);
+    text[0]='C';text[1]='H';text[2]=(char)('1'+(song.sel&3u));text[3]=0;
+    cv_text(201,4,&AF_S,text,T_TEXT);
+    cv_rect(201,18,24,2,T_BG==LAB_ROAST?ui_lab_personality((unsigned)TSEL->p[P_GTYPE]):T_THEME);
+    cv_frame(231,7,7,10,T_MID);cv_rect(233,9,3,batt_level()*2,T_TEXT);
+    if(batt_shown()==4)cv_line(235,8,233,15,T_TEXT);
+    ui_lab_header_rule();
+#else
     cv_begin(240,H_HEAD,0);cv_text(4,4,&AF_S,"COFFEE GRAINS",0xffff);
     if(song.rec){cv_frame(99,8,6,6,0xf800);if((song.rec>>song.sel)&1u)cv_rect(100,9,4,4,0xf800);}
     fmt_int(text,song.g[G_BPM]);cv_text(116,4,&AF_S,text,0xbdf7);
@@ -118,6 +134,7 @@ static void scientist_header(int force)
     cv_rect(201,18,24,2,HOME_ACCENT[song.sel&3u]);
     cv_frame(231,7,7,10,0x8410);cv_rect(233,9,3,batt_level()*2,0xbdf7);
     if(batt_shown()==4)cv_line(235,8,233,15,0xffff);
+#endif
     cv_blit(0,0);
 }
 static void draw_scientists_home(void)
