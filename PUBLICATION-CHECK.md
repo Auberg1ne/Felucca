@@ -1,18 +1,9 @@
-# Focused publication eligibility check
+# Source-only publication eligibility / laboratory candidate
 
-Target: public repository Auberg1ne/Felucca; new standalone branch review/coffee-grains-v15a-editor-offline. Prepared locally only; explicit push approval is still required.
+The selected branch includes GPL editor source, immutable GPL backup/read-only protocol modules, original GPL laboratory CSS/tokens/reference-graphics source, MIT Fukiai font and SIL OFL Inter Tight font with their full licences. New screenshots contain only the licensed editor interface or original schematic native concepts. No scientist/boot/reference artwork was copied.
 
-| Included material | Basis |
-|---|---|
-| Unchanged editor.html, fm1backup.js, editor_transport.js | GPL-3.0-only source, original headers/attribution retained; complete corresponding application source is included directly |
-| Editor protocol documentation, launcher, review documentation | Source/documentation; GPL text retained |
-| Fukiai font and licence | Explicit MIT redistribution permission with copyright/licence notice retained |
-| Fresh editor-only screenshots/contact sheet | Captures of this licensed interface; no boot/scientist/simulator artwork or sound data |
+No compiled simulator/WASM, audio recordings, encoded sample streams, audition WAVs, engine binary, SDK or firmware image is included. Numerical preset definitions and source metadata are not audio. All application source and new graphical-reference source is included directly; no missing compiled application corresponding-source offer is required.
 
-Explicit exclusions: .wasm, compiled firmware/images, factory WAVs and encoded sample headers/streams, audition files, boot/scientist/reference artwork, complete-package contact sheets or simulator screenshots, source archives containing uncleared assets, SDK/toolchain binaries. Sample names and numerical preset definitions are metadata, not audio derivatives.
+Protocol blocks and119 descriptors/20 factory definitions are unchanged from the parent source-only baseline. Visual layout/mode presentation is modified, and is not represented as an untouched application. Existing original qualification files remain labelled baseline evidence.
 
-The only retained emu path is a small JavaScript read-only protocol module imported by the unchanged editor. No simulator HTML, worker, AudioWorklet, renderer, compiled application or audio asset accompanies it. The editor's literal sample-management/format code is source code, not an embedded copy of the user recordings.
-
-The old complete-package recording/artwork restrictions remain in force for that separate package and commit92682cce76b8b9b62b1fd2074bde5db9154221b6. Nothing from this check clears those assets. No dependency fetch, source availability promise for absent binaries or external media download is needed to launch this offline branch.
-
-Result: eligible for the requested source-only visual-review delivery with the included GPL/MIT conditions. This is a focused file/licence review, not a blanket legal certification of excluded material or unrelated branches. Retain the notices when redistributing. No new asset-rights blocker was found in the selected file set.
+Focused eligibility: GO for this source-only visual package with GPL/MIT/OFL notices retained. This does not clear unrelated excluded artwork or recordings. No publication has occurred or is authorized automatically; explicit push approval is still required. Native concepts are not hardware-qualified or final implementation specifications.

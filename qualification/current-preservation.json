@@ -1,0 +1,9 @@
+{
+  "scope": "accessible prior checkouts only",
+  "Felucca_H13_head": "53f73d223c633c5a40ec0a0ceb7a0f4b7e116609",
+  "Felucca_simulator_head": "c2be0a28f0f0ed2304d7294dc731ad55b6dbae28",
+  "prior_checkouts_clean": true,
+  "original_24_manifest": "unavailable, not claimed verified",
+  "firmware_or_sample_source_changes": false,
+  "public_push": false
+}

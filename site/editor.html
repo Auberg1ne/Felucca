@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Felucca Editor</title>
+<title>COFFEE GRAINS — Laboratory Editor</title>
 <style>
   /* Fukiai: Hügelton Instruments' icon font (MIT, FUKIAI-LICENSE.txt). Icons are text in .ic spans;
      they stay hidden until the face has loaded (html.fk), so a missing font never shows boxes. */
@@ -155,22 +155,24 @@
   #sysinfo th { padding-right: 16px; }
   [hidden] { display: none !important; }
 </style>
+<link rel="stylesheet" href="laboratory-tokens.css">
+<link rel="stylesheet" href="laboratory.css">
 </head>
 <body>
 <main>
   <button class="lang" id="lang"></button>
-  <h1>Felucca Editor</h1>
-  <p class="dim"><a href="../installer/" style="color:inherit" data-t="installer"></a></p>
+  <div class="lab-brand"><span class="lab-seal" aria-hidden="true">CG</span><div><h1>COFFEE GRAINS</h1><div class="lab-subtitle">LABORATORY / GRANULAR INSTRUMENT</div></div></div>
   <!-- always visible: connection, version, sync mode, the tabs and (Sound / Sequencer / Tracks) the track selector -->
   <header class="top">
     <div class="bar">
+      <span id="lab-mode" class="lab-mode" aria-live="polite"></span>
       <button id="connect" data-t="connect" data-ic="port_usb_c"></button>
       <span id="version" class="dim"></span>
       <span id="live" class="dim"></span>
       <span id="mock" class="dim" hidden data-t="mock"></span>
       <a href="?mock=1">Offline MOD119</a>
     </div>
-    <div id="status"></div>
+    <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
     <nav class="tabs" id="tabs" role="tablist">
       <button role="tab" data-tab="sound" data-t="sound" data-ic="symbol_audio"></button>
       <button role="tab" data-tab="fm6" data-t="tabFm6" data-ic="ui_knob"></button>
@@ -181,7 +183,7 @@
       <button role="tab" data-tab="projects" data-t="projects" data-ic="symbol_folder"></button>
       <button role="tab" data-tab="settings" data-t="tabSettings" data-ic="symbol_cog"></button>
     </nav>
-    <div class="trackbar" id="trackbar" hidden><span class="dim" data-t="track"></span><span class="seg" id="trackbtns" role="group"></span></div>
+    <div class="trackbar" id="trackbar" hidden><span class="dim" data-t="track"></span><span class="seg" id="trackbtns" role="group"></span><span id="lab-personality"></span></div>
   </header>
   <p class="hint" id="hint" hidden></p>
 
@@ -2939,13 +2941,13 @@ const TEXT = {
 let lang = (navigator.language || "en").toLowerCase().startsWith("ja") ? "ja" : "en";
 const t = (k) => TEXT[lang][k] ?? k;
 let lastKey = null, lastArg = "";
-function sayK(k, arg = "") { lastKey = k; lastArg = arg; $("status").textContent = t(k) + arg; }
+function sayK(k, arg = "") { lastKey = k; lastArg = arg; $("status").textContent = labStatus(k, arg); }
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach((e) => setLabel(e, t(e.dataset.t)));
   $("lang").textContent = t("other");
   setLabel($("connect"), t(dev ? "disconnect" : "connect"));
-  if (lastKey) $("status").textContent = t(lastKey) + lastArg;
+  if (lastKey) $("status").textContent = labStatus(lastKey, lastArg);
   $("libq").placeholder = t("libSearch");
   if(dev?.readonly){renderReadonlyView();return;}
   renderLive();
@@ -3026,7 +3028,7 @@ const SIM_READONLY = QS.get("simulator");
 const MOCK = !SIM_READONLY && QS.get("mock") === "1";
 const MOD119_OFFLINE = MOCK && QS.get("profile") !== "historical" && QS.get("legacy") !== "1";
 $("mock").hidden = !MOCK;
-if(typeof MOD119_OFFLINE!=="undefined" && MOD119_OFFLINE){$("mock").removeAttribute("data-t");$("mock").textContent="OFFLINE MOD119 — no hardware, audio or simulator. Edits are RAM-only; device flash/sample/backup writes unavailable. Hardware editor requires OTA1; OTA0 omits editor SysEx. Set D=0 before legacy preset/library replacement.";}
+if(typeof MOD119_OFFLINE!=="undefined" && MOD119_OFFLINE){$("mock").removeAttribute("data-t");$("mock").textContent="OFFLINE MOD119 / SILENT — Track edits are RAM-only. Flash, sample upload and backup writes are unavailable. For legacy replacement set D=0 and WIN=64. Hardware editing requires OTA1.";}
 let mock = null;
 
 /* -------------------------------------------------------------- state --- */
@@ -3227,6 +3229,7 @@ function renderReadonlyView() {
   for(const c of document.querySelectorAll("main input, main select, main button, #engine, #preset")) {
     if(c.id!=="connect" && !c.dataset.tab)c.disabled=true;
   }
+  labReflect();
 }
 async function pollSimulatorReadonly() {
   const d=dev,release=beginBusy();
@@ -3350,7 +3353,7 @@ function renderTrackbar() {
   if (box.children.length !== ntrk || box.dataset.lang !== lang) {
     box.dataset.lang = lang;
     box.replaceChildren(...Array.from({ length: ntrk }, (_, i) => el("button", { type: "button", "data-i": i,
-      onclick: () => selectTrack(i) }, String(i + 1))));
+      onclick: () => selectTrack(i) }, `CH ${i + 1}`)));
   }
   for (const b of box.children) b.setAttribute("aria-pressed", +b.dataset.i === (dev.sel || 0) ? "true" : "false");
 }
@@ -3414,10 +3417,24 @@ function buildGroups() {
   const { info } = dev;
   if (knownLayout(info) || (typeof MOD119_OFFLINE!=="undefined" && (MOD119_OFFLINE || dev?.readonly && dev.info?.stable?.count===119))) {
     const layout=LAYOUT(info.pe0);
-    if(typeof MOD119_OFFLINE!=="undefined" && (MOD119_OFFLINE || dev?.readonly && dev.info?.stable?.count===119))layout.push({t:"GRAIN",offline119:true,pages:[["PERSONALITY / D",0,[103,104,105,118]],["FILTER / WINDOW",0,[106,107,108,109]],["VOICE SPREAD",0,[95]],["LFO SETTINGS",0,[91,92,93]],["INSERT",0,[96,97,98,99,100]],["ENV SYNC",0,[102]]]});
+    if(typeof MOD119_OFFLINE!=="undefined" && (MOD119_OFFLINE || dev?.readonly && dev.info?.stable?.count===119)) {
+      const character={t:"GRAIN",offline119:true,pages:[["PERSONALITY / D",0,[103,104,105,118]],["FILTER / WINDOW",0,[106,107,108,109]],["VOICE SPREAD",0,[95]]]};
+      const settings={t:"GRAIN SETTINGS",offline119:true,pages:[["LFO SETTINGS",0,[91,92,93]],["INSERT",0,[96,97,98,99,100]],["ENV SYNC",0,[102]]]};
+      const at=layout.findIndex(g=>g.engine);
+      if(at>=0) { const engine=layout.splice(at,1)[0];layout.unshift(engine,character); }
+      else layout.push(character);
+      const fxAt=layout.findIndex(g=>g.t==="FX");
+      if(fxAt>=0) {
+        const fx=layout[fxAt];
+        layout.splice(fxAt,1,{...fx,t:"FX / TRACK",pages:fx.pages.slice(0,2)},
+          {...fx,t:"FX / MASTER",pages:fx.pages.slice(2)});
+      }
+      layout.push(settings);
+    }
     for (const g of layout) {
       const div = el("div", { class: "group" }, el("h2", { ic: HEAD_IC[g.t], text: g.engine ? `EDIT ${info.engines[dev.dump.engine] || ""}` : g.t }));
       if(g.offline119)div.classList.add("offline119");
+      div.dataset.labGroup=g.t;
       if (g.mod != null) {                          /* MOD: slot number, SRC, DST, AMT in one row */
         for (let k = 0; k < 4; k++) {
           const r = [0, 1, 2].map((j) => paramRow(0, g.mod + 3 * k + j));
@@ -3501,6 +3518,7 @@ function paramRow(s, id) {
   input.title = d.label;
   const out = el("span", { class: "v" });
   const row = el("div", { class: "row" }, el("span", { text: offline && !s && id===118 ? MOD119_PROFILE.personalities[dev.dump.p[103]].effect : offline && !s && id===95 ? "V-SPRD" : d.label }), input, out);
+  row.dataset.labKind=d.fmt===F.ONOFF ? "switch" : d.fmt===F.ENUM ? "select" : "continuous";
   if(offline && !s && id===106)row.title="Negative: low-pass closes toward -50. Zero: exact dry bypass. Positive: high-pass closes toward +50.";
   if(offline && !s && id===109)row.title="Window: 0 GAUSS, 64 HANN, 127 TUKEY; latched per grain.";
   ctl.set(k, { input, out, desc: d, scope: s, id, row });
@@ -3616,9 +3634,34 @@ $("init").addEventListener("click", async () => {
   catch (err) { report(err); } finally { releaseBusy(); }
 });
 
+/* Laboratory presentation only: no requests, parameter writes or new timers. */
+function labStatus(k, arg) {
+  if (k === "ready" && MOCK) return lang === "ja" ? "オフライン編集の準備完了 / サイレント" : "Offline editor ready · Silent / RAM-only";
+  if (k === "ready" && dev?.readonly) return lang === "ja" ? "シミュレーター / 読み取り専用" : "Simulator snapshot ready · READ ONLY";
+  return t(k) + arg;
+}
+function labReflect() {
+  const mode=MOCK ? "offline" : SIM_READONLY ? "readonly" : "hardware";
+  if(document.body.dataset.labMode!==mode)document.body.dataset.labMode=mode;
+  const state=MOCK ? (MOD119_OFFLINE ? "OFFLINE MOD119 · SILENT" : "HISTORICAL MOCK · SILENT")
+    : SIM_READONLY ? (dev?.readonly && dev.dump ? "SIMULATOR · READ ONLY" : "SIMULATOR · NOT READY")
+    : dev?.dump ? "HARDWARE · CONNECTED" : "HARDWARE · NOT CONNECTED";
+  if($("lab-mode").textContent!==state)$("lab-mode").textContent=state;
+  if (MOCK) {
+    const label=lang === "ja" ? (dev ? "編集を閉じる" : "オフライン編集を開く") : (dev ? "Close offline session" : "Load offline editor");
+    if($("connect").textContent.replace(/[\uE000-\uF8FF]/g,"").trim()!==label)setLabel($("connect"),label);
+  }
+  const grain=dev?.dump && dev.info.engines[dev.dump.engine]==="GRAIN" && (MOD119_OFFLINE || dev.info.stable?.count===119);
+  const type=grain ? Math.max(0,Math.min(3,dev.dump.p[103]|0)) : 0;
+  if(document.body.dataset.personality!==String(type))document.body.dataset.personality=String(type);
+  const label=grain ? `CH ${(dev.sel||0)+1} / ${["CLOUD PAD","FROZEN","STUTTER","SHIMMER"][type]}` : "";
+  if($("lab-personality").textContent!==label)$("lab-personality").textContent=label;
+}
+
 function refreshAll() {
   for (const [k, c] of ctl) showValue(k, c.scope ? dev.dump.g[c.id] : dev.dump.p[c.id], false);
   renderSteps();
+  labReflect();
 }
 function report(err) { if (err && err.message !== "closed") { console.warn(err); sayK("error", err.message); } }
 
@@ -4632,7 +4675,8 @@ async function op(fn) {
   try { await fn(); } catch (err) { report(err); } finally { releaseBusy(); }
 }
 function renderLive() {
-  $("live").textContent = !dev || !dev.dump ? "" : t(dev.watch ? "live" : "polling");
+  $("live").textContent = !dev || !dev.dump || MOCK || dev.readonly ? "" : t(dev.watch ? "live" : "polling");
+  labReflect();
 }
 
 /* keep-alive: PING when nothing else went out for ~1 s; after a longer gap (hidden tab, a long flash

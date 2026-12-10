@@ -1,0 +1,5 @@
+# Focused verification
+
+A ZIP candidate was extracted into a fresh temporary directory and served by start-review.py --no-browser --port 0. Chromium loaded the extracted actual editor; results.json records119 descriptors,20 preset definitions/2380 range-checked values, four channels, all four dynamic D labels, edit retention after channel changes, negative matrix amount, approved sample/user-slot metadata, and zero audio/WASM/MIDI access requests. Browser requests were restricted to that local origin. Eight new screenshots show only this cleared UI. Chromium used explicit headless/no-sandbox mode: functional evidence, not browser-security or physical hardware qualification.
+
+Every application source dependency is copied byte-for-byte from V1.4 and recorded in source-identity.json. The font has an explicit MIT grant. No simulator/audio/artwork component was copied. The full review branch/commit and all prior worktrees were checked unchanged. The unavailable historical24-file manifest is not claimed verified. Windows launcher CRLF is intentional.

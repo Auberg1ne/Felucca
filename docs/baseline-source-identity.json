@@ -1,0 +1,33 @@
+{
+  "source_commit": "84b4f7ab660ca909751559fe07d1d4eb6aa8aeb1",
+  "complete_review_commit_preserved": "92682cce76b8b9b62b1fd2074bde5db9154221b6",
+  "branch": "review/coffee-grains-v15a-editor-offline",
+  "silent_offline_review": true,
+  "editor_functionality_modified": false,
+  "files": {
+    "site/fm1backup.js": {
+      "sha256": "0cf1ccfc6655856c5fe5d331b2c5350da8b0e81af3a43ec84d57ca3d73f07071",
+      "licence": "GPL-3.0-only source/documentation"
+    },
+    "site/fukiai.ttf": {
+      "sha256": "312bc6abd697ba7783e3ce36250b819659998b0a778bcab259941856472be37a",
+      "licence": "MIT"
+    },
+    "site/EDITOR_PROTOCOL.md": {
+      "sha256": "429137e0b67bf9a63c3571e1c565a224d1f2945b3f69937eb05458e4507f7f9a",
+      "licence": "GPL-3.0-only source/documentation"
+    },
+    "site/editor.html": {
+      "sha256": "dccda31a5fafdf46fc39223d90c95ea54b1a9935fe942342bc349c81652f905c",
+      "licence": "GPL-3.0-only source/documentation"
+    },
+    "site/FUKIAI-LICENSE.txt": {
+      "sha256": "fddeab17d69ab85a8e9c593beb0e93c279a9d74ff9504e1804bba123cb63e08e",
+      "licence": "MIT"
+    },
+    "site/emu/editor_transport.js": {
+      "sha256": "408c76b8d8c7df20342bed22a578cc2efcbd9a2b9bb0e7bc05dc0f565c181ac4",
+      "licence": "GPL-3.0-only source/documentation"
+    }
+  }
+}

@@ -1,5 +1,7 @@
-# Focused verification
+# Qualification index
 
-A ZIP candidate was extracted into a fresh temporary directory and served by start-review.py --no-browser --port 0. Chromium loaded the extracted actual editor; results.json records119 descriptors,20 preset definitions/2380 range-checked values, four channels, all four dynamic D labels, edit retention after channel changes, negative matrix amount, approved sample/user-slot metadata, and zero audio/WASM/MIDI access requests. Browser requests were restricted to that local origin. Eight new screenshots show only this cleared UI. Chromium used explicit headless/no-sandbox mode: functional evidence, not browser-security or physical hardware qualification.
+laboratory-results.json is the current laboratory UI evidence. Run: node tests/protocol.mjs; node tests/presentation.mjs; python3 tests/browser.py --out /tmp/lab-browser-fresh; python3 tests/presentation.py --out /tmp/lab-presentation-fresh; python3 tools/gen_lab_tokens.py --verify. Browser tests require Playwright/Pillow/Chromium; running the review package needs only Python3 and a browser.
 
-Every application source dependency is copied byte-for-byte from V1.4 and recorded in source-identity.json. The font has an explicit MIT grant. No simulator/audio/artwork component was copied. The full review branch/commit and all prior worktrees were checked unchanged. The unavailable historical24-file manifest is not claimed verified. Windows launcher CRLF is intentional.
+The other original result/preservation/publication JSON files and baseline-v15a-README.md are retained historical V1.5a evidence. They are not freshly verified claims about unavailable old worktrees or the original24-file manifest. No missing V1.4 firmware is reconstructed.
+
+Browser runs use explicit headless/no-sandbox functional-test mode. Native concepts are original static references, not firmware/framebuffer proof. The valid read-only-ready presentation state is fixture-tested; invalid bridge behavior is browser-tested, not a live simulator handshake. The unchanged read-only module/backup/protocol blocks are byte-compared against the exact parent.

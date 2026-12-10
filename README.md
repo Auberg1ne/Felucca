@@ -1,38 +1,35 @@
-# COFFEE GRAINS — offline, silent editor visual review
+# COFFEE GRAINS / LABORATORY EDITOR
 
-This small review branch contains the **actual unchanged V1.4 web editor**, its source dependencies, a redistributable icon font and screenshots of this editor only. No simulator, audio recordings, encoded sample streams, audition WAVs, scientist/boot artwork or artwork-bearing simulator screenshots are included.
+**V1.5b.1 visual candidate — offline and silent.** Editor-only branch from published source-only commit `1f13685181957aa1cbda66aa0ee9fa9d05edd7b9`. This is not reconstructed firmware. No audio, compiled simulator, factory recordings or unverified artwork is bundled.
 
-Source: `84b4f7ab660ca909751559fe07d1d4eb6aa8aeb1`. The separate complete review commit `92682cce76b8b9b62b1fd2074bde5db9154221b6` is preserved and is not published by this branch. This is a standalone root commit, not a firmware merge.
+## Start locally
 
-## Download and launch (after push approval)
-
-On GitHub select **review/coffee-grains-v15a-editor-offline**, choose **Code → Download ZIP**, then extract it. Open a terminal in the folder containing this README:
+Extract the review ZIP, open a terminal in its folder and run:
 
 ```sh
 python3 start-review.py
 ```
 
-Windows: double-click START-WINDOWS.cmd, or `py -3 start-review.py`. macOS/Linux: `python3 start-review.py`. Python3 and a current browser are required; Chrome/Edge recommended. No npm, compiler, simulator, MIDI device or additional download is required. If port8765 is occupied use `python3 start-review.py --port 8766`. Keep the terminal open; Ctrl+C stops it.
+Windows: START-WINDOWS.cmd or `py -3 start-review.py`. macOS/Linux: `python3 start-review.py`. Use `--port 8766` if8765 is occupied. No npm/compiler/MIDI device is needed to review. Keep the terminal open; Ctrl+C stops it.
 
-The launcher opens `http://127.0.0.1:8765/editor.html?mock=1`. Press **Connect**, then wait for **Connected** and fully loaded controls. This connects to the offline mock. It is **silent**, not an audio preview, and edits to device parameters are RAM-only. The local browser library can persist separately in browser storage.
+The launcher opens `http://127.0.0.1:8765/editor.html?mock=1`. Click **Load offline editor**, wait for the offline-ready message, then use the existing controls and CH1–CH4 buttons. There is **no sound**. Device parameter edits are RAM-only; local browser-library storage is separate.
 
-## Included controls
+All119 descriptors, four personalities, four modulation routes and20 preset definitions remain. The original safeguards still apply: set D=0 and WIN=64 deliberately before protected legacy preset/library replacement when required. User-bank, sample-upload and full backup writes are not emulated. No writable simulator bridge. Unsupported legacy tabs/capabilities remain visible as inherited; this slice does not add their missing engines.
 
--119 parameter descriptors, four granular personalities and their D controls: SPREAD / DRIFT / CHAOS / SPARKLE.
-- Four channel buttons and20 factory preset definitions, including the original four plus16 FIRST ROAST candidates.
-- Existing ENV/LFO, four-route modulation matrix (sources0–10, destinations0–29), effects, mixer, ARP/SEQ and settings controls.
-- Correct factory sample **names/IDs only**, aliases and USR1–USR8 references; no sound data.
+## Visual review
 
-The existing safeguards remain. Nonzero D and WIN provenance can refuse legacy preset/library replacement: explicitly set D=0 and WIN=64 when needed before selecting another legacy preset. This deliberately changes the current sound. No gate was bypassed.
+- [Design/qualification report](docs/laboratory-editor.md)
+- [Before/after contact sheet](editor-contact-sheet.jpg)
+- [Actual editor screenshots](docs/screenshots/laboratory/)
+- [Five240×240 native concept images](docs/native-concepts/)
+- Live static concept sheet after launch: `http://127.0.0.1:8765/lab-native-concepts.html`
+- [Shared palette/spacing tokens](design/laboratory-tokens.json) and RGB565 **reference** data; not firmware palettes.
+- [Fresh machine-readable results](qualification/laboratory-results.json). The original V1.5a qualification files/screenshots remain historical baseline evidence, not fresh tests of these changes.
 
-Device-bank/sample writes and backup/restore remain unavailable in MOD119 offline mode. There is no emulated32-slot flash bank, writable simulator bridge or audible offline editing. Historical mock support remains in the unchanged source but is not current MOD119 metadata. Normal hardware connection source code remains unchanged; do not remove `?mock=1` for this offline review. No physical hardware was tested.
+The existing editor is refined, not replaced: same controls/IDs/ranges, architecture, negotiation and safety gates. New panel grouping, laboratory palette, fonts, mode labels and personality accents are presentation-only. Native images are illustrative design references, not firmware screenshots or measured activity. No final HOME animation has been implemented.
 
-## Visual differences and limitations
+Source licences/attribution: [ATTRIBUTION.md](ATTRIBUTION.md), GPLv3 [LICENSE](LICENSE), MIT [FUKIAI-LICENSE.txt](FUKIAI-LICENSE.txt), SIL OFL [Inter Tight licence](site/fonts/OFL-InterTight.txt). Original copyright notices remain. No external fonts/CDN downloads are required.
 
-The actual editor layout, controls, system fonts and MIT-licensed Fukiai icons are unchanged. No fallback styling was needed; the existing CSS already hides icon spans if the font cannot load. No COFFEE GRAINS artwork is added to the editor. Simulator pages, sounds, artwork contact sheets and simulator screenshots from the complete package are intentionally absent. The small `site/emu/editor_transport.js` file is GPL **protocol source only**, retained as the editor's existing lazy import; it provides no simulator or sound data.
+The inherited signed-shift effects UBSan issue remains outside this editor-only task. Physical hardware, native LCD, real-time timing and OTA profiles are not qualified here. Do not flash anything for this visual review.
 
-The inherited Felucca installer link has no bundled installer and returns404 locally. The source still says Felucca Editor and retains generic Connected/Polling wording; the OFFLINE MOD119 banner describes the actual mode. These existing visuals are preserved for review, not redesigned.
-
-See `screenshots/`, `editor-contact-sheet.jpg`, `qualification/results.json`, `PUBLICATION-CHECK.md` and `source-identity.json`. Inherited signed-shift UBSan effects findings remain outstanding in firmware; no DSP or new audio qualification is part of this source-only package.
-
-Publication eligibility is **source-only**, with the GPL/MIT notices retained. No push has occurred. Publishing this branch does not authorize publishing the separately restricted complete review package.
+No push/publication is authorized by this local package. If Codex file downloads are unavailable, publishing a dedicated source-only review checkpoint to GitHub will need separate authorization; a workspace path is not a public URL.

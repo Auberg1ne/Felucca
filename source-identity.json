@@ -1,33 +1,24 @@
 {
-  "source_commit": "84b4f7ab660ca909751559fe07d1d4eb6aa8aeb1",
-  "complete_review_commit_preserved": "92682cce76b8b9b62b1fd2074bde5db9154221b6",
-  "branch": "review/coffee-grains-v15a-editor-offline",
-  "silent_offline_review": true,
-  "editor_functionality_modified": false,
-  "files": {
-    "site/fm1backup.js": {
-      "sha256": "0cf1ccfc6655856c5fe5d331b2c5350da8b0e81af3a43ec84d57ca3d73f07071",
-      "licence": "GPL-3.0-only source/documentation"
-    },
-    "site/fukiai.ttf": {
-      "sha256": "312bc6abd697ba7783e3ce36250b819659998b0a778bcab259941856472be37a",
-      "licence": "MIT"
-    },
-    "site/EDITOR_PROTOCOL.md": {
-      "sha256": "429137e0b67bf9a63c3571e1c565a224d1f2945b3f69937eb05458e4507f7f9a",
-      "licence": "GPL-3.0-only source/documentation"
-    },
-    "site/editor.html": {
-      "sha256": "dccda31a5fafdf46fc39223d90c95ea54b1a9935fe942342bc349c81652f905c",
-      "licence": "GPL-3.0-only source/documentation"
-    },
-    "site/FUKIAI-LICENSE.txt": {
-      "sha256": "fddeab17d69ab85a8e9c593beb0e93c279a9d74ff9504e1804bba123cb63e08e",
-      "licence": "MIT"
-    },
-    "site/emu/editor_transport.js": {
-      "sha256": "408c76b8d8c7df20342bed22a578cc2efcbd9a2b9bb0e7bc05dc0f565c181ac4",
-      "licence": "GPL-3.0-only source/documentation"
-    }
-  }
+  "implementation_parent": "1f13685181957aa1cbda66aa0ee9fa9d05edd7b9",
+  "branch": "feat/coffee-grains-laboratory-editor",
+  "scope": "independent source-only editor visual refinement",
+  "firmware_reconstructed": false,
+  "protocol_blocks": "byte-identical to parent",
+  "descriptor_count": 119,
+  "factory_presets": 20,
+  "DSP_or_persistence_modified": false,
+  "source_files": {
+    "site/editor.html": "97ab6ca2340977714dcbf7fb92ad95bcdd4bdf59eded7023a9b2732e995dace6",
+    "site/fm1backup.js": "0cf1ccfc6655856c5fe5d331b2c5350da8b0e81af3a43ec84d57ca3d73f07071",
+    "site/emu/editor_transport.js": "408c76b8d8c7df20342bed22a578cc2efcbd9a2b9bb0e7bc05dc0f565c181ac4",
+    "site/laboratory.css": "57969ab2a2a254b0618d5535091cf5b2f70f6438e49212cbaed67dbfb5950ad3",
+    "site/laboratory-tokens.css": "71ff2c707b1d23cb63a11742b07681504b7e7aa1e515a84ecd0877cbc630ce0b",
+    "site/fonts/InterTight.ttf": "b81b73dcb64df3c230cabade7df6c5773bf863233f24c9ee51087519f1f88b6f",
+    "site/fukiai.ttf": "312bc6abd697ba7783e3ce36250b819659998b0a778bcab259941856472be37a"
+  },
+  "licences": [
+    "GPL-3.0-only source",
+    "MIT Fukiai",
+    "SIL OFL1.1 Inter Tight"
+  ]
 }
