@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED_DEPENDENCIES",
+  "problems": [
+    "PI32V2 compiler missing: /home/agent/.jieli/toolchain/pi32v2/bin/clang",
+    "PI32V2 linker missing: /home/agent/.jieli/toolchain/pi32v2/bin/ld",
+    "AC79 SDK missing: /home/agent/fw-AC79_AIoT_SDK",
+    "independently approved pin required: --compiler-sha256",
+    "independently approved pin required: --linker-sha256",
+    "independently approved pin required: --sdk-commit"
+  ],
+  "target_qualified": false,
+  "resources": null,
+  "firmware_hashes": null
+}

@@ -1,0 +1,2489 @@
+{
+  "firmware_parent": "3d4ef1b5067a6444a0bf8f864bb9f620ccb49edb",
+  "visual_reference": "54a915dde4ff737d99a5f45eb80749fe320e293d",
+  "concept_count": 128,
+  "scope": "mapping only, no graphical assets/runtime integration",
+  "shared_first_slice": {
+    "priority": 1,
+    "renderers": [
+      {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_head",
+        "line": 326
+      },
+      {
+        "file": "firmware/src/gfx.c",
+        "symbol": "palette_set",
+        "line": 149
+      },
+      {
+        "file": "firmware/src/home_scientists.c",
+        "symbol": "scientist_header",
+        "line": 96
+      },
+      {
+        "file": "firmware/src/ui_menu.c",
+        "symbol": "menu_head",
+        "line": 157
+      }
+    ],
+    "data": "Existing selected-track context and coherent confirmed STORM header state; existing typography and cached redraw signatures.",
+    "method": "Adapt existing palette/foreground header; preserve saved palette identities and all input/navigation handlers.",
+    "planning_XIP_bytes": [
+      0,
+      2048
+    ],
+    "planning_static_RAM_bytes": 0,
+    "planning_POOL_bytes": 0,
+    "planning_stack": "No new large local arrays; actual target frames/call chains must be measured.",
+    "estimates_are_not_target_measurements": true
+  },
+  "concepts": [
+    {
+      "concept": "env",
+      "title": "ENV",
+      "reference_state": "STATIC",
+      "priority": 3,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "env-row2",
+      "title": "ENV",
+      "reference_state": "STATIC",
+      "priority": 3,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "lfo",
+      "title": "LFO",
+      "reference_state": "STATIC",
+      "priority": 3,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "lfo-row2",
+      "title": "LFO",
+      "reference_state": "STATIC",
+      "priority": 3,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "lfo-row3",
+      "title": "LFO",
+      "reference_state": "STATIC",
+      "priority": 3,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "mod",
+      "title": "MOD",
+      "reference_state": "STATIC",
+      "priority": 3,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_matrix_visuals",
+        "line": 100
+      },
+      "required_data": "mod_ui_slot, four existing route triplets, signed AMT \u221264..63; mod_dst_name resolves personality and SPRD/V-SPRD.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "fx",
+      "title": "FX",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_fx",
+        "line": 449
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "slicer",
+      "title": "SLICER",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_fx",
+        "line": 449
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert",
+      "title": "INSERT",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-2",
+      "title": "INSERT 2",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "dly",
+      "title": "DLY",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "reverb",
+      "title": "REVERB",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "chorus",
+      "title": "CHORUS",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "edit-1",
+      "title": "GRAIN 1",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "edit-1-row2",
+      "title": "GRAIN 1",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "edit-1-row3",
+      "title": "GRAIN 1",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "edit-2",
+      "title": "GRAIN 2",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "edit-2-row2",
+      "title": "GRAIN 2",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "edit-2-row3",
+      "title": "GRAIN 2",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "song",
+      "title": "SONG",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_song",
+        "line": 2150
+      },
+      "required_data": "Native source bank (four GRAIN factories, 32 users), pattern/project ownership guards and selected context; not twenty review presets.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "user",
+      "title": "USER",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_user",
+        "line": 1429
+      },
+      "required_data": "Native source bank (four GRAIN factories, 32 users), pattern/project ownership guards and selected context; not twenty review presets.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "presets",
+      "title": "PRESETS",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_browse",
+        "line": 1358
+      },
+      "required_data": "Native source bank (four GRAIN factories, 32 users), pattern/project ownership guards and selected context; not twenty review presets.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "phrases",
+      "title": "PHRASES",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_pats",
+        "line": 1445
+      },
+      "required_data": "Native source bank (four GRAIN factories, 32 users), pattern/project ownership guards and selected context; not twenty review presets.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "project",
+      "title": "PROJECT",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_slots",
+        "line": 1585
+      },
+      "required_data": "Native source bank (four GRAIN factories, 32 users), pattern/project ownership guards and selected context; not twenty review presets.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "tools",
+      "title": "TOOLS",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Existing selected track/base parameter descriptors; preserve contextual K1\u2013K4 and row selection.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "arp",
+      "title": "ARP",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Existing selected track/base parameter descriptors; preserve contextual K1\u2013K4 and row selection.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "arp-2",
+      "title": "ARP 2",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Existing selected track/base parameter descriptors; preserve contextual K1\u2013K4 and row selection.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "step",
+      "title": "STEP",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_roll",
+        "line": 200
+      },
+      "required_data": "Selected track/cursor, step flags and detail fields; preserve source edit/record behavior.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "detail",
+      "title": "DETAIL",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_roll",
+        "line": 200
+      },
+      "required_data": "Selected track/cursor, step flags and detail fields; preserve source edit/record behavior.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "automation",
+      "title": "AUTOMATION",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_events",
+        "line": 1475
+      },
+      "required_data": "Existing event row context, busy protection and effective/base values.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "mixer",
+      "title": "MIXER",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/mixer_visuals.c",
+        "symbol": "draw_mixer_visuals",
+        "line": 132
+      },
+      "required_data": "Existing selected-track LEVEL/PAN/REV/MUTE; ALGORITHM selects track, not four-track knob remapping.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "clock",
+      "title": "CLOCK",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/clock_visuals.c",
+        "symbol": "draw_clock_visuals",
+        "line": 27
+      },
+      "required_data": "song.g BPM/SWING/CLOCK and existing sequencer beat publication; no new clock.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "personality-cloud",
+      "title": "CLOUD PAD",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "personality-frozen",
+      "title": "FROZEN",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "personality-stutter",
+      "title": "STUTTER",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "personality-shimmer",
+      "title": "SHIMMER",
+      "reference_state": "STATIC",
+      "priority": 2,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-off",
+      "title": "INSERT / OFF",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-soft",
+      "title": "INSERT / SOFT",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-hard",
+      "title": "INSERT / HARD",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-fold",
+      "title": "INSERT / FOLD",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-fuzz",
+      "title": "INSERT / FUZZ",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-crush",
+      "title": "INSERT / CRUSH",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-phasr",
+      "title": "INSERT / PHASR",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-flang",
+      "title": "INSERT / FLANG",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "insert-chor",
+      "title": "INSERT / CHOR",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_graph.c",
+        "symbol": "graph_insert",
+        "line": 464
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "reverb-room",
+      "title": "REVERB / ROOM",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "reverb-spring",
+      "title": "REVERB / SPRING",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "reverb-hall",
+      "title": "REVERB / HALL",
+      "reference_state": "STATIC",
+      "priority": 4,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_columns",
+        "line": 1035
+      },
+      "required_data": "Selected track DIST/INSERT/SLICER and sends; song.g global effect settings; ins_desc type-dependent labels.",
+      "method": "Retain four physical controls; optional sparse static recognition geometry. No live meter, new bypass or invented serial master chain.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "menu-display",
+      "title": "DISPLAY",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_menu.c",
+        "symbol": "draw_menu",
+        "line": 451
+      },
+      "required_data": "menu_visible, menu_get, selected menu tab/row, existing preference IDs and action state.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "menu-control",
+      "title": "CONTROL",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_menu.c",
+        "symbol": "draw_menu",
+        "line": 451
+      },
+      "required_data": "menu_visible, menu_get, selected menu tab/row, existing preference IDs and action state.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "menu-audio",
+      "title": "AUDIO",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_menu.c",
+        "symbol": "draw_menu",
+        "line": 451
+      },
+      "required_data": "menu_visible, menu_get, selected menu tab/row, existing preference IDs and action state.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "menu-midi",
+      "title": "MIDI",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_menu.c",
+        "symbol": "draw_menu",
+        "line": 451
+      },
+      "required_data": "menu_visible, menu_get, selected menu tab/row, existing preference IDs and action state.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "menu-system",
+      "title": "SYSTEM",
+      "reference_state": "STATIC",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_menu.c",
+        "symbol": "draw_menu",
+        "line": 451
+      },
+      "required_data": "menu_visible, menu_get, selected menu tab/row, existing preference IDs and action state.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "system-calibration",
+      "title": "CALIBRATION",
+      "reference_state": "PRESS",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_input.c",
+        "symbol": "setup_show",
+        "line": 1870
+      },
+      "required_data": "panel_setup PRESS/TURN RIGHT; timeout and key-cancel restore existing mapping.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "system-info",
+      "title": "INFO",
+      "reference_state": "REFERENCE",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_menu.c",
+        "symbol": "draw_menu",
+        "line": 451
+      },
+      "required_data": "menu_visible, menu_get, selected menu tab/row, existing preference IDs and action state.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "system-about",
+      "title": "ABOUT",
+      "reference_state": "REFERENCE",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_menu.c",
+        "symbol": "draw_menu",
+        "line": 451
+      },
+      "required_data": "menu_visible, menu_get, selected menu tab/row, existing preference IDs and action state.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-main",
+      "title": "STORM",
+      "reference_state": "PLAYING",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-l1",
+      "title": "STORM LINKS 1",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-l2",
+      "title": "STORM LINKS 2",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-info",
+      "title": "STORM INFO",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-rel",
+      "title": "RELATION",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_relation_draw",
+        "line": 48
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-focus",
+      "title": "FOCUS",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gf_draw",
+        "line": 61
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-conductor",
+      "title": "CONDUCTOR",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gm_draw",
+        "line": 72
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-gestures",
+      "title": "GESTURES",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "ge_draw",
+        "line": 109
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-memory",
+      "title": "MEMORY",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gb_draw",
+        "line": 120
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-morph",
+      "title": "MORPH",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gx_draw",
+        "line": 135
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-sequence",
+      "title": "SEQUENCE",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-step_edit",
+      "title": "STEP EDIT",
+      "reference_state": "STATIC",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-state-idle",
+      "title": "STORM",
+      "reference_state": "IDLE",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-state-starting",
+      "title": "STORM",
+      "reference_state": "STARTING",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-state-draining",
+      "title": "STORM",
+      "reference_state": "DRAINING",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-state-blocked",
+      "title": "STORM",
+      "reference_state": "BLOCKED",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-state-fault",
+      "title": "STORM",
+      "reference_state": "FAULT",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-state-stale",
+      "title": "STORM",
+      "reference_state": "STALE",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-state-edit-pending",
+      "title": "STORM",
+      "reference_state": "EDIT PENDING",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "gesture-gather",
+      "title": "GESTURES",
+      "reference_state": "GATHER",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "ge_draw",
+        "line": 109
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "gesture-scatter",
+      "title": "GESTURES",
+      "reference_state": "SCATTER",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "ge_draw",
+        "line": 109
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "gesture-rise",
+      "title": "GESTURES",
+      "reference_state": "RISE",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "ge_draw",
+        "line": 109
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "gesture-suspend",
+      "title": "GESTURES",
+      "reference_state": "SUSPEND",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "ge_draw",
+        "line": 109
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "gesture-break",
+      "title": "GESTURES",
+      "reference_state": "BREAK",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "ge_draw",
+        "line": 109
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "gesture-dissolve",
+      "title": "GESTURES",
+      "reference_state": "DISSOLVE",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "ge_draw",
+        "line": 109
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-memory-empty",
+      "title": "MEMORY",
+      "reference_state": "EMPTY",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gb_draw",
+        "line": 120
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-memory-clear-armed",
+      "title": "MEMORY",
+      "reference_state": "CLEAR ARMED",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gb_draw",
+        "line": 120
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-memory-busy-refused",
+      "title": "MEMORY",
+      "reference_state": "BUSY / REFUSED",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gb_draw",
+        "line": 120
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-morph-active",
+      "title": "MORPH",
+      "reference_state": "ACTIVE",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gx_draw",
+        "line": 135
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-morph-empty-endpoint",
+      "title": "MORPH",
+      "reference_state": "EMPTY ENDPOINT",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gx_draw",
+        "line": 135
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-sequence-once",
+      "title": "SEQUENCE",
+      "reference_state": "ONCE",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-sequence-loop",
+      "title": "SEQUENCE",
+      "reference_state": "LOOP",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-sequence-score-fault",
+      "title": "SEQUENCE",
+      "reference_state": "SCORE FAULT",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-storm-info-hold-pending",
+      "title": "STORM INFO",
+      "reference_state": "HOLD PENDING",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-storm-info-release-pending",
+      "title": "STORM INFO",
+      "reference_state": "RELEASE PENDING",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "g2_draw",
+        "line": 268
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-step-empty",
+      "title": "STEP EDIT",
+      "reference_state": "EMPTY",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-step-wait",
+      "title": "STEP EDIT",
+      "reference_state": "WAIT",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-step-recall",
+      "title": "STEP EDIT",
+      "reference_state": "RECALL",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-step-morph",
+      "title": "STEP EDIT",
+      "reference_state": "MORPH",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "storm-step-gesture",
+      "title": "STEP EDIT",
+      "reference_state": "GESTURE",
+      "priority": 5,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_grainstorm_draw.c",
+        "symbol": "gy_draw",
+        "line": 152
+      },
+      "required_data": "Existing coherent g2_ui.view snapshot, freshness, command/result and draft-vs-confirmed state; never read ga/gx/gy directly from foreground.",
+      "method": "Reuse g2_graph caching, finished-canvas blit and existing acknowledged controls. Static diagram states must become actual state-driven UI; no simulated activity.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "home-idle",
+      "title": "HOME",
+      "reference_state": "IDLE",
+      "priority": 2,
+      "classifications": [
+        "illustrative_only",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/home_scientists.c",
+        "symbol": "draw_scientists_home",
+        "line": 123
+      },
+      "required_data": "Existing home_level_read after post-join publication; per-track type and sequencer status with defined freshness. Artwork rights are a separate gate.",
+      "method": "Current sprites/render lifecycle can be retained; proposed vial/particle/steam study is not native code. Dirty rectangles, lcd_sync and bounded foreground-only cadence required.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "home-active",
+      "title": "HOME",
+      "reference_state": "ACTIVE",
+      "priority": 2,
+      "classifications": [
+        "illustrative_only",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/home_scientists.c",
+        "symbol": "draw_scientists_home",
+        "line": 123
+      },
+      "required_data": "Existing home_level_read after post-join publication; per-track type and sequencer status with defined freshness. Artwork rights are a separate gate.",
+      "method": "Current sprites/render lifecycle can be retained; proposed vial/particle/steam study is not native code. Dirty rectangles, lcd_sync and bounded foreground-only cadence required.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "home-energetic",
+      "title": "HOME",
+      "reference_state": "ENERGETIC",
+      "priority": 2,
+      "classifications": [
+        "illustrative_only",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/home_scientists.c",
+        "symbol": "draw_scientists_home",
+        "line": 123
+      },
+      "required_data": "Existing home_level_read after post-join publication; per-track type and sequencer status with defined freshness. Artwork rights are a separate gate.",
+      "method": "Current sprites/render lifecycle can be retained; proposed vial/particle/steam study is not native code. Dirty rectangles, lcd_sync and bounded foreground-only cadence required.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "boot",
+      "title": "COFFEE GRAINS",
+      "reference_state": "BOOT",
+      "priority": 2,
+      "classifications": [
+        "illustrative_only",
+        "requires_new_native_rendering_logic",
+        "requires_target_resource_qualification"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_splash",
+        "line": 1460
+      },
+      "required_data": "Existing startup state and splash assets; no new animation data.",
+      "method": "Current sprites/render lifecycle can be retained; proposed vial/particle/steam study is not native code. Dirty rectangles, lcd_sync and bounded foreground-only cadence required.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "sample-source",
+      "title": "SAMPLE SOURCE",
+      "reference_state": "REFERENCE",
+      "priority": 3,
+      "classifications": [
+        "immediately_reusable_existing_renderer",
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/grain_edit_grid.c",
+        "symbol": "draw_grain_grid",
+        "line": 13
+      },
+      "required_data": "page_param_id, grain_edit_row, param_desc_of; TYPE103, B104, C105, D118; actual selected track.",
+      "method": "Retain two GRAIN pages/three rows, ENV two rows, LFO three rows and physical assignments; adapt well colors and value hierarchy using existing AF_S/AF_M.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "project-confirm",
+      "title": "PROJECT CONFIRM",
+      "reference_state": "REFERENCE",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "save-confirm",
+      "title": "SAVE CONFIRM",
+      "reference_state": "REFERENCE",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "layer-fx",
+      "title": "FX HOLD",
+      "reference_state": "HELD LAYER",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_layer.c",
+        "symbol": "draw_layer",
+        "line": 1289
+      },
+      "required_data": "Existing held/latch layer, key map and context-dependent layer_knob.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "layer-global",
+      "title": "GLO SET",
+      "reference_state": "HELD LAYER",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_layer.c",
+        "symbol": "draw_layer",
+        "line": 1289
+      },
+      "required_data": "Existing held/latch layer, key map and context-dependent layer_knob.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "layer-scale",
+      "title": "SCL SET",
+      "reference_state": "HELD LAYER",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_layer.c",
+        "symbol": "draw_layer",
+        "line": 1289
+      },
+      "required_data": "Existing held/latch layer, key map and context-dependent layer_knob.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "layer-edit",
+      "title": "EDIT SET",
+      "reference_state": "HELD LAYER",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_layer.c",
+        "symbol": "draw_layer",
+        "line": 1289
+      },
+      "required_data": "Existing held/latch layer, key map and context-dependent layer_knob.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "layer-sequence",
+      "title": "SEQ TOOLS",
+      "reference_state": "HELD LAYER",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_layer.c",
+        "symbol": "draw_layer",
+        "line": 1289
+      },
+      "required_data": "Existing held/latch layer, key map and context-dependent layer_knob.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "layer-record",
+      "title": "REC SET",
+      "reference_state": "HELD LAYER",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_layer.c",
+        "symbol": "draw_layer",
+        "line": 1289
+      },
+      "required_data": "Existing held/latch layer, key map and context-dependent layer_knob.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-clear-track",
+      "title": "CLEAR TRACK 1?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-overwrite-project",
+      "title": "OVERWRITE PROJECT A?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-delete-section",
+      "title": "DELETE SECTION?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-clear-song",
+      "title": "CLEAR SONG ORDER?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-init",
+      "title": "INITIALIZE SOUND?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-clean",
+      "title": "CLEAN INIT SOUND?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-motion",
+      "title": "CLEAR T1 AUTOMATION?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-overwrite-user",
+      "title": "OVERWRITE USER 1?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-erase-project",
+      "title": "ERASE PROJECT A?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-erase-user",
+      "title": "ERASE USER 1?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-phrase",
+      "title": "REPLACE T1 SEQUENCE?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "confirm-sequence",
+      "title": "CLEAR T1 SEQUENCE?",
+      "reference_state": "CONFIRMATION",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_draw.c",
+        "symbol": "draw_confirm",
+        "line": 1617
+      },
+      "required_data": "ui.confirm and confirm_text; existing OCT\u2212/OCT+ workflow.",
+      "method": "Preserve action wording, cancellation, stopped-only writes and source-backed button assignments.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "sequence-euclid",
+      "title": "EUCLID",
+      "reference_state": "SEQ TOOL",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_layer.c",
+        "symbol": "draw_layer",
+        "line": 1289
+      },
+      "required_data": "Existing held/latch layer, key map and context-dependent layer_knob.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "user-name",
+      "title": "USER NAME",
+      "reference_state": "NAME",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_name.c",
+        "symbol": "name_draw",
+        "line": 446
+      },
+      "required_data": "Existing nm edit buffer, 12-char limit, save/rename and stopped-only commits.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "project-name",
+      "title": "PROJECT NAME",
+      "reference_state": "NAME",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_name.c",
+        "symbol": "name_draw",
+        "line": 446
+      },
+      "required_data": "Existing nm edit buffer, 12-char limit, save/rename and stopped-only commits.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "diagnostic-t3-1",
+      "title": "T3 1/3 STATE",
+      "reference_state": "UNAVAILABLE",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/grainstorm_t3_view.h",
+        "symbol": "draw_t3_home",
+        "line": 5
+      },
+      "required_data": "fm1_t3_view via t3_line: unavailable/invalid/fresh semantics, calibrated-bound gate.",
+      "method": "Keep engineering readout separate from musical HOME. Preserve numerical safety meanings and default-off gate.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "diagnostic-t3-2",
+      "title": "T3 2/3 IRQ",
+      "reference_state": "UNAVAILABLE",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/grainstorm_t3_view.h",
+        "symbol": "draw_t3_home",
+        "line": 5
+      },
+      "required_data": "fm1_t3_view via t3_line: unavailable/invalid/fresh semantics, calibrated-bound gate.",
+      "method": "Keep engineering readout separate from musical HOME. Preserve numerical safety meanings and default-off gate.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "diagnostic-t3-3",
+      "title": "T3 3/3 CPU2",
+      "reference_state": "UNAVAILABLE",
+      "priority": 6,
+      "classifications": [
+        "immediately_reusable_existing_renderer"
+      ],
+      "renderer": {
+        "file": "firmware/src/grainstorm_t3_view.h",
+        "symbol": "draw_t3_home",
+        "line": 5
+      },
+      "required_data": "fm1_t3_view via t3_line: unavailable/invalid/fresh semantics, calibrated-bound gate.",
+      "method": "Keep engineering readout separate from musical HOME. Preserve numerical safety meanings and default-off gate.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    },
+    {
+      "concept": "system-calibration-turn",
+      "title": "CALIBRATION",
+      "reference_state": "TURN RIGHT",
+      "priority": 6,
+      "classifications": [
+        "safe_visual_adaptation"
+      ],
+      "renderer": {
+        "file": "firmware/src/ui_input.c",
+        "symbol": "setup_show",
+        "line": 1870
+      },
+      "required_data": "panel_setup PRESS/TURN RIGHT; timeout and key-cancel restore existing mapping.",
+      "method": "Restyle existing foreground renderer with native canvas/font primitives; do not install SVG/PNG.",
+      "target_resource_cost": "UNMEASURED; link after each native slice",
+      "firmware_changed_in_U1": false
+    }
+  ]
+}

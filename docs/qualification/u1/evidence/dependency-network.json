@@ -1,0 +1,12 @@
+{
+  "compiler-endpoint": {
+    "url": "https://pkgman.jieliapp.com/s/linux-toolchain",
+    "exit": 22,
+    "tail": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Thu, 10 Dec 2026 14:18:22 GMT\nserver: envoy\nconnection: close\n\n  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (22) The requested URL returned error: 403\n"
+  },
+  "sdk-endpoint": {
+    "url": "https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git",
+    "exit": 22,
+    "tail": "HTTP/1.1 403 Forbidden\ncontent-length: 16\ncontent-type: text/plain\ndate: Thu, 10 Dec 2026 14:18:22 GMT\nserver: envoy\nconnection: close\n\n  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\ncurl: (22) The requested URL returned error: 403\n"
+  }
+}

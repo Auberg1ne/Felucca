@@ -1,0 +1,9 @@
+{
+  "build/gen/felucca_fm6.h": "d1859b8194443ecbe099505909d6ea4db866d919100c81d738bb06d56004f791",
+  "build/gen/felucca_samples.h": "9643f0d8d1ed7c5d0b07dafa1013634ec172120393804858561b201bc0c755c4",
+  "build/gen/felucca_tables.h": "a975289289c52b9f9fd2ff985a147b199f8a3afa9fb416e95f99cb83131993cb",
+  "build/gen/ui_fonts.h": "ed8e12f573182d37c31f7bd87c67d505226ebf481123ada1da338b8d0b5375c1",
+  "build/gen/ui_icons.h": "85947fe4a0307f806613870ad117c1fe4d4c7256786843ea88d14d104c7687aa",
+  "build/gen/ui_keycaps.h": "ed629fcccd0b84da40f46b23989ebbb838858eee06ecbf872c183be5244d82b8",
+  "build/gen/ui_palettes.h": "3ab9b774ff6e5582470e5f11af467d9b3d4b2861a70a26f25bcdc2ca8f3c22fa"
+}

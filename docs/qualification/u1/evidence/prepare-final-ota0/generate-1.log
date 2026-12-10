@@ -1,0 +1,17 @@
+face S: InterTight[wght].ttf@400 12px h15 base12  105 glyphs x 1  data 2840 B + table 840 B + kern 2757 B (919 pairs) = 6447 B   digit adv 7.00px
+face M: InterTight[wght].ttf@500 15px h19 base15  105 glyphs x 1  data 3626 B + table 840 B + kern 2976 B (992 pairs) = 7452 B   digit adv 9.00px
+face L: InterTight[wght].ttf@600 28px h35 base28  41 glyphs x 2  data 5761 B + table 656 B + kern 369 B (123 pairs) = 6826 B   digit adv 18.00px
+fonts total 20725 B  -> /workspace/work/coffee-grains-unified-firmware/build/gen/ui_fonts.h
+2 extra bytes in post.stringData array
+2 extra bytes in post.stringData array
+icons: x_oct_up: symbol_pitch_up not in the font yet, using control_arrow_up
+icons: x_oct_dn: symbol_pitch_down not in the font yet, using control_arrow_down
+icons 12px: 105 cells, 4237 B
+icons 16px: 39 cells, 2590 B
+icons 24px: 6 cells, 667 B
+icons code: 57 B
+icons total 7551 B -> /workspace/work/coffee-grains-unified-firmware/build/gen/ui_icons.h   (87 legacy names + 36 new)
+keycaps: 29 pills, data 4948 B + table 232 B; knob arcs 584 B = 5764 B -> /workspace/work/coffee-grains-unified-firmware/build/gen/ui_keycaps.h
+fm6 patches: 8 -> /workspace/work/coffee-grains-unified-firmware/build/gen/felucca_fm6.h
+generated waves into /workspace/work/coffee-grains-unified-firmware/build/genwav
+samples: 7 sets, 5 zones, 113468 B ADPCM (cached)

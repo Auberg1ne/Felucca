@@ -1,0 +1,816 @@
+{
+  "kind": "host evidence only; not target fit/timing",
+  "records": [
+    {
+      "name": "runtime",
+      "status": "PASS",
+      "seconds": 148.129,
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "tests/run_grainstorm_sequence.py",
+            "--out",
+            "/workspace/artifacts/coffee-grains-u1/host/runtime-raw"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/runtime/0.log",
+          "sha256": "c1c31adf674828235017a2a7b57404b2e6497cc3fafee6ce117b51b170548b59"
+        }
+      ]
+    },
+    {
+      "name": "sequence-ui",
+      "status": "PASS",
+      "seconds": 44.854,
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "tests/run_grainstorm_sequence_ui.py",
+            "--out",
+            "/workspace/artifacts/coffee-grains-u1/host/sequence-ui-raw"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/sequence-ui/0.log",
+          "sha256": "c0065719717a4430a16aa6d7f16c5ca7a4309f5ba37d87b7417a27f64504bfff"
+        }
+      ]
+    },
+    {
+      "name": "cpu2",
+      "status": "PASS",
+      "seconds": 78.803,
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "tests/run_grainstorm_sequence_cpu2.py",
+            "--out",
+            "/workspace/artifacts/coffee-grains-u1/host/cpu2-raw"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/cpu2/0.log",
+          "sha256": "d2f0679b41c4c77489272c40de22dea8c0c588fd590fa9490ca54a453322a29e"
+        }
+      ]
+    },
+    {
+      "name": "cpu2-midpoint",
+      "status": "PASS",
+      "seconds": 40.83,
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "tests/run_grainstorm_sequence_cpu2.py",
+            "--midpoint",
+            "--out",
+            "/workspace/artifacts/coffee-grains-u1/host/cpu2-midpoint-raw"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/cpu2-midpoint/0.log",
+          "sha256": "f9a43088d3fab5fec47bab5171a716ca951e12c80251ef27118a365d8fd2a344"
+        }
+      ]
+    },
+    {
+      "name": "existing-t1-t2-t3-filter",
+      "status": "PASS",
+      "seconds": 72.483,
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "tests/run_grainstorm_hold_regressions.py",
+            "--out",
+            "/workspace/artifacts/coffee-grains-u1/host/existing-t1-t2-t3-filter-raw"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/existing-t1-t2-t3-filter/0.log",
+          "sha256": "05dd63a456bed51d8f355e96a2371f332dd84b549a8a0d27170f7a7195cc2f75"
+        }
+      ]
+    },
+    {
+      "name": "matrix",
+      "status": "PASS",
+      "seconds": 85.205,
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "tests/run_grain_mod_dest.py",
+            "--out",
+            "/workspace/artifacts/coffee-grains-u1/host/matrix-raw"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/matrix/0.log",
+          "sha256": "fe8cb96913fea7277fa2060fac1435127b3a998481b9ee9caba7e6c85047e4fe"
+        }
+      ]
+    },
+    {
+      "name": "navigation",
+      "status": "REVIEW_FAILURE",
+      "seconds": 0.064,
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "tests/run_grainstorm_a42.py",
+            "--out",
+            "/workspace/artifacts/coffee-grains-u1/host/navigation-raw"
+          ],
+          "exit": 2,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/navigation/0.log",
+          "sha256": "51ec36084903597652d288bf2252e0e01e769d6f3395cdd2f9f507648e3bf719"
+        }
+      ]
+    },
+    {
+      "name": "frozen-historical",
+      "status": "REVIEW_FAILURE",
+      "seconds": 18.824,
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "tests/run_granular_quality.py",
+            "--sanitize",
+            "--out",
+            "/workspace/artifacts/coffee-grains-u1/host/frozen-historical-raw"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/frozen-historical/0.log",
+          "sha256": "8fbe0c5dcb1e787b0386752b37570b272f98140740cdda36fc614805b89063a2"
+        }
+      ]
+    },
+    {
+      "name": "web-protocol",
+      "status": "REVIEW_FAILURE",
+      "seconds": 29.536,
+      "steps": [
+        {
+          "command": [
+            "node",
+            "web/test_web.mjs"
+          ],
+          "exit": 13,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/web-protocol/0.log",
+          "sha256": "845812636418339978e83f24745b8518d331e566eabac5eb35ee6f3bc1da4428"
+        }
+      ]
+    },
+    {
+      "name": "web-backup",
+      "status": "PASS",
+      "seconds": 0.215,
+      "steps": [
+        {
+          "command": [
+            "node",
+            "web/test_backup.mjs"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/web-backup/0.log",
+          "sha256": "0491a732e0bf16b81339fc0dc4836e89715b4eac573121fcc39b8de384a1b43c"
+        }
+      ]
+    },
+    {
+      "name": "grc_model_standalone",
+      "status": "PASS",
+      "seconds": 0.122,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/grc_model_standalone.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/grc_model_standalone-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_model_standalone/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/grc_model_standalone-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_model_standalone/1.log",
+          "sha256": "c862f71204f7f6ae7f9b8453d5174825c4d9e27eb07d6178476d1546f5059226"
+        }
+      ]
+    },
+    {
+      "name": "grc_win_compat_test",
+      "status": "PASS",
+      "seconds": 11.669,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/grc_win_compat_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/grc_win_compat_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_win_compat_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/grc_win_compat_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_win_compat_test/1.log",
+          "sha256": "74d3f4c8b483a01e7666e6e95f07b67fc5c992deb7451ea47a7b208d7f42e7fc"
+        }
+      ]
+    },
+    {
+      "name": "grc_persistence_test",
+      "status": "PASS",
+      "seconds": 10.914,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/grc_persistence_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/grc_persistence_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_persistence_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/grc_persistence_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_persistence_test/1.log",
+          "sha256": "2394eacb1f3be47b2a23a946a559622ed4771cd6c40f7a4e60934134389bc57c"
+        }
+      ]
+    },
+    {
+      "name": "grc_backup_safety_test",
+      "status": "PASS",
+      "seconds": 11.446,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/grc_backup_safety_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/grc_backup_safety_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_backup_safety_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/grc_backup_safety_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_backup_safety_test/1.log",
+          "sha256": "49bf8b927dddd3b9260c6d07ba88b33624fe9c3c4959fb2927797a44164ae087"
+        }
+      ]
+    },
+    {
+      "name": "preset_bank_ownership_test",
+      "status": "PASS",
+      "seconds": 11.29,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/preset_bank_ownership_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/preset_bank_ownership_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/preset_bank_ownership_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/preset_bank_ownership_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/preset_bank_ownership_test/1.log",
+          "sha256": "20a3a69392920cf3cd54514d3a906acfe87065519df8b158927663c176d3488e"
+        }
+      ]
+    },
+    {
+      "name": "grc_editor_test",
+      "status": "PASS",
+      "seconds": 13.401,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/grc_editor_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/grc_editor_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_editor_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/grc_editor_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grc_editor_test/1.log",
+          "sha256": "044f7dc04e3b3aae759249ee4313b105ab20eaf62ad8f0eeb7a76f6dbe5cfd27"
+        }
+      ]
+    },
+    {
+      "name": "grain_win_persistence_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 9.275,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/grain_win_persistence_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/grain_win_persistence_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grain_win_persistence_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/grain_win_persistence_test-exe"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grain_win_persistence_test/1.log",
+          "sha256": "15102972a553a0a0137ffe9e937a3a567c3fc47588af4ac219ff1292ab66b1e2"
+        }
+      ]
+    },
+    {
+      "name": "grain_only_persistence_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 11.183,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/grain_only_persistence_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/grain_only_persistence_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grain_only_persistence_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/grain_only_persistence_test-exe"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/grain_only_persistence_test/1.log",
+          "sha256": "120bb3fffeada241daff3b4c19d07d3e8cec2e739aedf051155e012b088751eb"
+        }
+      ]
+    },
+    {
+      "name": "sample_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 8.772,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/sample_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/sample_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/sample_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/sample_test-exe"
+          ],
+          "exit": 2,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/sample_test/1.log",
+          "sha256": "c4e05753ce84391c3b955df271d2dd922edef39e8518375c6bea827c013179b9"
+        }
+      ]
+    },
+    {
+      "name": "sample_delete_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 14.28,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/sample_delete_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/sample_delete_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/sample_delete_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/sample_delete_test-exe"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/sample_delete_test/1.log",
+          "sha256": "da294d603b569bc7186f1f6d78c5a684c704aa1ab06eae8accbd1080acddd2ec"
+        }
+      ]
+    },
+    {
+      "name": "sample_order_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 28.478,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/sample_order_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/sample_order_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/sample_order_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/sample_order_test-exe"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/sample_order_test/1.log",
+          "sha256": "868c9779b07d67c51ad38df153234136ef8ed17e85d25ab2d53afeda52f8efa7"
+        }
+      ]
+    },
+    {
+      "name": "factory_sample_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 18.156,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/factory_sample_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/factory_sample_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/factory_sample_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/factory_sample_test-exe"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/factory_sample_test/1.log",
+          "sha256": "e729f46aa3754f339e6ff8c4e40688cdfd719a115153d08f97a0d37328edb54d"
+        }
+      ]
+    },
+    {
+      "name": "persistence_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 19.467,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/persistence_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/persistence_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/persistence_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/persistence_test-exe"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/persistence_test/1.log",
+          "sha256": "a4fc09fb70767207b39c1cf3642dc717cd5070bbb7daa5e9afdc30ab04d90626"
+        }
+      ]
+    },
+    {
+      "name": "backup_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 21.353,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/backup_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/backup_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/backup_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/backup_test-exe"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/backup_test/1.log",
+          "sha256": "8aa91ff11cad3597a17ba71872aabaa50fdba1ece92b92653fde6f8ccb2ded05"
+        }
+      ]
+    },
+    {
+      "name": "insert_test",
+      "status": "REVIEW_FAILURE",
+      "seconds": 13.107,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/insert_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/insert_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/insert_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/insert_test-exe"
+          ],
+          "exit": 1,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/insert_test/1.log",
+          "sha256": "9ccbe341e0f40370e340ad97805b3de235e65aaf8f76df760f6dc9c8a6a66369"
+        }
+      ]
+    },
+    {
+      "name": "mod_filter_smoothing_test",
+      "status": "PASS",
+      "seconds": 12.178,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/mod_filter_smoothing_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/mod_filter_smoothing_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/mod_filter_smoothing_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/mod_filter_smoothing_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/mod_filter_smoothing_test/1.log",
+          "sha256": "f8ec39d59b2d04503d3ad5258f755f5ecd4f103aed91ea2c41abeb9d563703ed"
+        }
+      ]
+    },
+    {
+      "name": "cloud_width_test",
+      "status": "PASS",
+      "seconds": 9.48,
+      "steps": [
+        {
+          "command": [
+            "cc",
+            "-O1",
+            "-g",
+            "-w",
+            "-Wno-implicit-function-declaration",
+            "-ffp-contract=off",
+            "-Ibuild/gen",
+            "-Ifirmware/src",
+            "-Itests",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "/workspace/work/coffee-grains-unified-firmware/tests/cloud_width_test.c",
+            "-lm",
+            "-o",
+            "/workspace/artifacts/coffee-grains-u1/host/cloud_width_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/cloud_width_test/0.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/artifacts/coffee-grains-u1/host/cloud_width_test-exe"
+          ],
+          "exit": 0,
+          "log": "/workspace/artifacts/coffee-grains-u1/host/cloud_width_test/1.log",
+          "sha256": "4ce1f307669b668b4307e4870b164e26970b890e634a5b22f073453013d3d2f7"
+        }
+      ]
+    }
+  ],
+  "passes": 15,
+  "review_failures": 12,
+  "fixture_files_unchanged": 50,
+  "sanitizer_policy": "direct tests strict ASan/UBSan; existing suites retain their published policies; no new exclusions"
+}

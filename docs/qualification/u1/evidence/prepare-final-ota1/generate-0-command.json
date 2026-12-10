@@ -1,0 +1,5 @@
+[
+  "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "-c",
+  "import runpy;runpy.run_path(\"tools/build.py\")[\"generate\"]()"
+]

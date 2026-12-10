@@ -1,0 +1,34 @@
+{
+  "status": "PARTIAL_NO_GO_TARGET",
+  "firmware_parent": "3d4ef1b5067a6444a0bf8f864bb9f620ccb49edb",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "production_changes": false,
+  "target_binary_tested": false,
+  "target_blockers": [
+    "PI32V2 compiler/linker absent",
+    "AC79 SDK absent",
+    "vendor endpoints HTTP403",
+    "approved installed binary hashes and exact SDK commit unavailable"
+  ],
+  "initial_host_records": {
+    "PASS": 15,
+    "REVIEW_FAILURE": 12
+  },
+  "supplemental_passes": [
+    "96 PCM/state/RNG/decoder compatibility pairs against P5.2 oracle",
+    "three default-off native assembly profiles",
+    "matched disabled native UI ELF identity",
+    "five-source strict decoding: 226929 frames",
+    "20 direct/HOLD source-personality cases: 339540 checks",
+    "historical ALPHA-only navigation and editor tests",
+    "289 U1 tool checks"
+  ],
+  "review_exit_classification": "See report; includes inherited fixtures, invocation/configuration gaps, unresolved legacy persistence/FX/browser failures. No clean full-suite claim.",
+  "native_concepts": 128,
+  "target_resources": {
+    "ota0": null,
+    "ota1": null
+  },
+  "historical_protected_manifest": "unavailable; not verified",
+  "raw_evidence_files": 4793
+}

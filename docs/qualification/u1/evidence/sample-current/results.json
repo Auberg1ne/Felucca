@@ -1,0 +1,18 @@
+{
+  "decode-build": {
+    "exit": 0,
+    "tail": ""
+  },
+  "decode": {
+    "exit": 0,
+    "tail": "S1 actual gr_dec/sample_next: 226929 complete decoded frames, 5 zones; aliases and eight user IDs unchanged\n"
+  },
+  "browser": {
+    "exit": 0,
+    "tail": "web sample order: 48 checks passed\nS1 mock descriptors and public raw IDs match the new factory labels\n"
+  },
+  "legacy-order": {
+    "exit": 0,
+    "tail": "web sample order: 48 checks passed\n"
+  }
+}

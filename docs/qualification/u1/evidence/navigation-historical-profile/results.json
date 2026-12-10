@@ -1,0 +1,5 @@
+{
+  "profile": "historical ALPHA-only four-page UI; complete P5.3 navigation is tested by run_grainstorm_sequence_ui.py",
+  "navigation": "A2 UI/integration checks=479468 runtime=160 bridge=92 fg=84\nA4.2 navigation/recovery/project/preset/initial-state checks=905256; legacy pages=40,41 STORM=47; capacities=96/288/32\n",
+  "editor": "A4.2 unchanged actual SET/GET/TRACK_PARAM legacy IDs17/23: 30 wire assertions PASS\n"
+}
