@@ -1,0 +1,65 @@
+backup: numbers and CRC-32                                               ok
+backup: 7-bit pack / unpack round trip                                   ok
+backup: trailing bytes refused                                           ok
+backup: capture lists every object, empty ones as 0                      ok
+backup: capture -> file -> bytes round trip                              ok
+backup: a device that changes during capture fails the capture           ok
+backup: a damaged file is refused                                        ok
+backup: a file without the current music is refused                      ok
+backup: a short manifest is refused                                      ok
+backup: restore validates every byte before the first write              ok
+backup: restore order: projects, banks, samples, settings, live music last ok
+backup: restored objects equal the source                                ok
+backup: 18 objects: id 8 (the retired FM6 bank, empty) and id 9 (the user presets' FM6 patches) ok
+backup: an archive of 1.0..1.0.2 (12 objects, the bank as id 8) still reads ok
+backup: an archive of the 11 objects before FM6 still reads              ok
+backup: an archive missing another object is refused                     ok
+backup: a 1.0.2 archive (id 8, the bank) restores, its bank after the user presets ok
+backup: a 1.0.3 archive onto older firmware: id 9 skipped, the rest restored ok
+backup: a 1.0.3 archive restores id 9                                    ok
+backup: a refused chunk aborts that object and stops before the live music ok
+S3 exact 11-object manifest and file profile                             ok
+S3 11-object restore preflights first and leaves absent high slots alone ok
+S3 11-object legacy restore preserves populated USR4–8                   ok
+S3 11-object legacy restore works on three-slot destination              ok
+S3 exact 12-object manifest and file profile                             ok
+S3 12-object restore preflights first and leaves absent high slots alone ok
+S3 12-object legacy restore preserves populated USR4–8                   ok
+S3 12-object legacy restore works on three-slot destination              ok
+S3 exact 13-object manifest and file profile                             ok
+S3 13-object restore preflights first and leaves absent high slots alone ok
+S3 13-object legacy restore preserves populated USR4–8                   ok
+S3 13-object legacy restore works on three-slot destination              ok
+S3 exact 18-object manifest and file profile                             ok
+S3 18-object restore preflights first and leaves absent high slots alone ok
+S3 duplicate archive rejected before all requests                        ok
+S3 unsupported archive rejected before all requests                      ok
+S3 missing archive rejected before all requests                          ok
+S3 reordered archive rejected before all requests                        ok
+S3 eight-slot archive rejected on three-slot destination before any mutation, including empty high slots ok
+S3 malformed destination INFO fails closed before any mutation           ok
+S3 malformed destination INFO fails closed before any mutation           ok
+S3 malformed destination INFO fails closed before any mutation           ok
+S3 malformed destination INFO fails closed before any mutation           ok
+S3 malformed destination INFO fails closed before any mutation           ok
+S3 unavailable capability read never falls back to assumed slots         ok
+S3 USR1 exact BEGIN length, sequential WRITE, END header and sample byte round trip ok
+S3 USR2 exact BEGIN length, sequential WRITE, END header and sample byte round trip ok
+S3 USR3 exact BEGIN length, sequential WRITE, END header and sample byte round trip ok
+S3 USR4 exact BEGIN length, sequential WRITE, END header and sample byte round trip ok
+S3 USR5 exact BEGIN length, sequential WRITE, END header and sample byte round trip ok
+S3 USR6 exact BEGIN length, sequential WRITE, END header and sample byte round trip ok
+S3 USR7 exact BEGIN length, sequential WRITE, END header and sample byte round trip ok
+S3 USR8 exact BEGIN length, sequential WRITE, END header and sample byte round trip ok
+S3 lost acknowledgement at 11 stops restore without destructive retries  ok
+S3 lost acknowledgement at 12 stops restore without destructive retries  ok
+S3 lost acknowledgement at 13 stops restore without destructive retries  ok
+S3 restore wrong slot WRITE reply stops before END                       ok
+S3 restore wrong offset WRITE reply stops before END                     ok
+S3 restore wrong short WRITE reply stops before END                      ok
+S3 restore wrong rc WRITE reply stops before END                         ok
+S3 unavailable/quarantined sample failure is not bypassed                ok
+S3 invalid sample metadata rejected before any restore mutation          ok
+S3 applied 11 with lost acknowledgement is unresolved, never automatically retried ok
+S3 applied 13 with lost acknowledgement is unresolved, never automatically retried ok
+backup web tests passed

@@ -1,0 +1,104 @@
+[
+  {
+    "file": "01-connected-read-only.png",
+    "bytes": 121681,
+    "sha256": "3a4194c1595aa54dc7f180f7ee5e844943d2f6dcb649a309a5d06d8a3ef5e117",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "02-explicit-editing.png",
+    "bytes": 124143,
+    "sha256": "0cbd961a7fe45341b4e29f227333f66d0a1f02383ae37517d7eef90c2f54ee32",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "03-edit-pending.png",
+    "bytes": 124871,
+    "sha256": "f929aaeb86659dd2158c19d4a90ad4cc0b2d972654e90404d0830868807af36e",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "04-confirmed-device-readback.png",
+    "bytes": 124740,
+    "sha256": "55bd22b2a531ea274063da4c2309685955c23612bd2131e2808384d6bd79ccc1",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "05-rapid-edit-coalescing.png",
+    "bytes": 124450,
+    "sha256": "c478285328e741d2e5a4b18836fb1903fa6c00d4f6cfb1536bc9f9afd75a6f1d",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "06-device-rejected.png",
+    "bytes": 122681,
+    "sha256": "93b84772c238c2ee2e69ed77c79917cd7a8823a908132eb3db7e06a9eaddc4d3",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "07-uncertain-no-retry.png",
+    "bytes": 122288,
+    "sha256": "5c3714e1e4431dff771f09825e2d4282187a3f4af34b42993ea09ebe702ba993",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "08-explicit-resynchronization.png",
+    "bytes": 121253,
+    "sha256": "3ffa5d0e371203b507978fa54afad45e75bc0c182dd2b73bb7243260d096b209",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "09-track-context-barrier.png",
+    "bytes": 121695,
+    "sha256": "e8fe9327321c19a383c15c9840fbc89e601cf9b2f2f1b58b1f9ebbfa8ce9e6d0",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "10-grain-filter-supported.png",
+    "bytes": 117016,
+    "sha256": "fdae7666be44c98c04e3fe811ce5a8ef99500d8b8bba7fe1b3dd3c8b79f3a34b",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "11-global-fx-supported.png",
+    "bytes": 124127,
+    "sha256": "e55ad9dc00bd46ac5d97c4edc13f9516e2defeef260176da95160544395f2b4b",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "12-external-context-suspended.png",
+    "bytes": 125003,
+    "sha256": "aaffdd44b23441ff32b6d906a2c17ef97ae0d4fcb55d87987a5bf044c7f350ba",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "13-sequencer-storm-unavailable.png",
+    "bytes": 92603,
+    "sha256": "e7201727a8052cedc5454a8bf742d87e9e50c1c2c10752f437736436ccf3ad97",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "14-sample-upload-blocked.png",
+    "bytes": 127031,
+    "sha256": "dd41d088bd194855042a2e6ce6f68c8b6e975b635eb3292218ef17edd34deb5b",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "15-disconnected-stale.png",
+    "bytes": 84011,
+    "sha256": "4cb7875f2ddaebd65ebe35ddca6a8f4728a1fe893d784a9e2cc79bd35fc2896c",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "16-mobile-read-only.png",
+    "bytes": 74365,
+    "sha256": "372a5016447714af7715b3072f784c8c4471b0a80f49753372932eb9c3492d54",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  },
+  {
+    "file": "17-existing-mock-independent.png",
+    "bytes": 54586,
+    "sha256": "82644865ca84f4d8c7ca901d9d79ba4616feaa658eb942ca92c52922f3044179",
+    "scope": "actual browser with SIMULATED MIDI, not physical FM1"
+  }
+]

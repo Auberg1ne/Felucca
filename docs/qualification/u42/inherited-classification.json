@@ -1,0 +1,28 @@
+{
+  "legacy-web-before.log": {
+    "classification": "CONFIRMED_INHERITED",
+    "parent_normalized_equal": true
+  },
+  "win-controls-actual.log": {
+    "classification": "CONFIRMED_INHERITED",
+    "parent_normalized_equal": true
+  },
+  "test_stretch_descriptor.log": {
+    "classification": "CONFIRMED_INHERITED",
+    "parent_normalized_equal": true
+  },
+  "editorSessions": {
+    "classification": "CONFIRMED_INHERITED_TEST_FIXTURE_UNSETTLED_AWAIT",
+    "parent_exit": 13,
+    "candidate_exit": 13,
+    "cause": "isolated VM lacks negotiateStable; load rejects before reaching awaited libAdopt. Production function exists. No production correction needed."
+  },
+  "missing_gateway_arguments": {
+    "classification": "UNAVAILABLE_INVOCATION",
+    "detail": "initial no-argument stable/WIN commands require historical gateway binaries; actual native stable C and U4 read-only gateway tests run separately"
+  },
+  "emu_wasm": {
+    "classification": "UNAVAILABLE_ARTIFACT",
+    "detail": "build/emu/felucca.wasm absent; source identity/start guard preserved. No new WASM build or audio qualification claimed."
+  }
+}

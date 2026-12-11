@@ -1,0 +1,36 @@
+{
+  "browserSourceBytes": [
+    {
+      "file": "web/editor.html",
+      "parentBytes": 319630,
+      "candidateBytes": 325092,
+      "deltaBytes": 5462
+    },
+    {
+      "file": "web/physical_connection.js",
+      "parentBytes": 6603,
+      "candidateBytes": 7396,
+      "deltaBytes": 793
+    },
+    {
+      "file": "web/physical_parameters.js",
+      "parentBytes": 0,
+      "candidateBytes": 7257,
+      "deltaBytes": 7257
+    },
+    {
+      "file": "web/make_site.py",
+      "parentBytes": 4628,
+      "candidateBytes": 4654,
+      "deltaBytes": 26
+    }
+  ],
+  "firmware": {
+    "applicationDelta": 0,
+    "staticRAMDelta": 0,
+    "poolDelta": 0,
+    "basis": "unchanged source/build inputs; no new target link"
+  },
+  "nativeCallbackStackDelta": "no firmware code changed",
+  "physicalUSBTiming": "unqualified"
+}

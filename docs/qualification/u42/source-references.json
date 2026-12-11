@@ -1,0 +1,89 @@
+{
+  "firmware/src/editor.c": {
+    "static void ed_handle": [
+      643
+    ],
+    "case ED_GET:": [
+      607,
+      720
+    ],
+    "case ED_DESC:": [
+      607,
+      760
+    ],
+    "case ED_TRACK:": [
+      624,
+      1029
+    ],
+    "case ED_WATCH:": [
+      613,
+      1010
+    ],
+    "static void ed_service": [
+      1154
+    ]
+  },
+  "firmware/src/editor_stable.c": {
+    "static int ed_stable_handle": [
+      33
+    ],
+    "static void ed_stable_expire": [
+      28
+    ]
+  },
+  "firmware/src/ui.c": {
+    "static void track_select": [
+      1851
+    ]
+  },
+  "firmware/src/grainstorm_mailbox.h": {
+    "static void g2_poll": [
+      231
+    ],
+    "static void g2_status_publish": [
+      154
+    ]
+  },
+  "web/editor.html": {
+    "function physicalControls": [
+      3202
+    ],
+    "function physicalInstall": [
+      3225
+    ],
+    "async function physicalResync": [
+      3260
+    ],
+    "async function physicalDiscover": [
+      3250
+    ],
+    "function physicalSync": [
+      3265
+    ],
+    "function selectTrack": [
+      3438
+    ],
+    "function userSet": [
+      3618
+    ]
+  },
+  "web/physical_parameters.js": {
+    "function create": [
+      11
+    ],
+    "function wireIO": [
+      64
+    ]
+  },
+  "web/physical_connection.js": {
+    "function allowed": [
+      6
+    ],
+    "function mutationShape": [
+      18
+    ],
+    "function readOnlyLink": [
+      24
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+["cc", "-O1", "-g", "-w", "-Wno-implicit-function-declaration", "-fno-omit-frame-pointer", "-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-Ibuild/gen", "-Ifirmware/src", "tests/descdump.c", "-lm", "-o", "/workspace/artifacts/u42-focused/audited/descdump"]

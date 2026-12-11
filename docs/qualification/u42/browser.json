@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": 35,
+  "errors": [],
+  "screens": [
+    "01-connected-read-only.png",
+    "02-explicit-editing.png",
+    "03-edit-pending.png",
+    "04-confirmed-device-readback.png",
+    "05-rapid-edit-coalescing.png",
+    "06-device-rejected.png",
+    "07-uncertain-no-retry.png",
+    "08-explicit-resynchronization.png",
+    "09-track-context-barrier.png",
+    "10-grain-filter-supported.png",
+    "11-global-fx-supported.png",
+    "12-external-context-suspended.png",
+    "13-sequencer-storm-unavailable.png",
+    "14-sample-upload-blocked.png",
+    "15-disconnected-stale.png",
+    "16-mobile-read-only.png",
+    "17-existing-mock-independent.png"
+  ],
+  "rapidInputEvents": 1000,
+  "rapidEndToEndMs": 1022,
+  "rapid": {
+    "frames": 11,
+    "mutations": 1,
+    "queuePeak": 1,
+    "coalesced": 999
+  },
+  "simulatedFramesPerSecond": 10.76320939334638,
+  "scope": "actual browser DOM, SIMULATED MIDI adapter; NOT physical FM1"
+}
