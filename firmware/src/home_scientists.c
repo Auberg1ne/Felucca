@@ -35,6 +35,9 @@ static void scientists_hide(void)
 }
 static void scientist_sprite(uint32_t channel,uint32_t pose,uint32_t dx,uint32_t dy)
 {
+#if FELUCCA_NATIVE_LAB
+    if(ui_lab_body()){ui_lab_home_field(channel,dx,dy);return;}
+#endif
     uint32_t frame=channel*3u+pose,p=HOME_SPRITE_OFFSETS[frame],end=HOME_SPRITE_OFFSETS[frame+1],out=0;
     while(p<end) {
         uint32_t token=HOME_SPRITE_DATA[p++],n=(token&127u)+1u;
@@ -49,6 +52,10 @@ static uint32_t scientist_x(uint32_t c){return 2u+(c&1u)*120u;}
 static uint32_t scientist_y(uint32_t c){return 54u+(c>>1u)*74u;}
 static uint16_t scientist_frame_color(uint32_t c,int selected)
 {
+#if FELUCCA_NATIVE_LAB
+    if(ui_lab_body())return selected?ui_lab_personality(ui_lab_type(&trk[c])):
+        ux_mix(T_BG,ui_lab_personality(ui_lab_type(&trk[c])),45);
+#endif
     return selected?HOME_ACCENT[c]:(HOME_ACCENT[c]&0xf7deu)>>1;
 }
 static void scientist_border(uint32_t c,int selected)
@@ -60,28 +67,28 @@ static void scientist_border(uint32_t c,int selected)
 static void scientist_panel(uint32_t c)
 {
     char label[]="CH1";label[2]+=(char)c;
-    cv_begin(HOME_PANEL_W,HOME_PANEL_H,0);
+    cv_begin(HOME_PANEL_W,HOME_PANEL_H,ui_lab_body()?T_BG:0);
     scientist_sprite(c,scientist_home.pose[c],8,14);
-    cv_text(6,2,&AF_S,label,0xffff);
-    for(unsigned i=0;i<8;i++)cv_rect(104,64-(int32_t)i*6,5,4,i<scientist_home.meter[c]?HOME_ACCENT[c]:0x2104);
+    cv_text(6,2,&AF_S,label,ui_lab_body()?T_TEXT:0xffff);
+    for(unsigned i=0;i<8;i++)cv_rect(104,64-(int32_t)i*6,5,4,i<scientist_home.meter[c]?(ui_lab_body()?scientist_frame_color(c,1):HOME_ACCENT[c]):(ui_lab_body()?T_LINE:0x2104));
     uint16_t edge=scientist_frame_color(c,c==(song.sel&3u));
     cv_frame(0,0,HOME_PANEL_W,HOME_PANEL_H,edge);cv_frame(1,1,HOME_PANEL_W-2,HOME_PANEL_H-2,edge);
     cv_blit(scientist_x(c),scientist_y(c));
 }
 static void scientist_pose_draw(uint32_t c)
 {
-    cv_begin(HOME_SPRITE_W,HOME_SPRITE_H,0);scientist_sprite(c,scientist_home.pose[c],0,0);
+    cv_begin(HOME_SPRITE_W,HOME_SPRITE_H,ui_lab_body()?T_BG:0);scientist_sprite(c,scientist_home.pose[c],0,0);
     cv_blit(scientist_x(c)+8,scientist_y(c)+14);
 }
 static void scientist_meter_draw(uint32_t c)
 {
-    cv_begin(5,46,0);
-    for(unsigned i=0;i<8;i++)cv_rect(0,42-(int32_t)i*6,5,4,i<scientist_home.meter[c]?HOME_ACCENT[c]:0x2104);
+    cv_begin(5,46,ui_lab_body()?T_BG:0);
+    for(unsigned i=0;i<8;i++)cv_rect(0,42-(int32_t)i*6,5,4,i<scientist_home.meter[c]?(ui_lab_body()?scientist_frame_color(c,1):HOME_ACCENT[c]):(ui_lab_body()?T_LINE:0x2104));
     cv_blit(scientist_x(c)+104,scientist_y(c)+22);
 }
 static void scientist_knobs(void)
 {
-    cv_begin(240,28,0);
+    cv_begin(240,28,ui_lab_body()?T_BG:0);
     for(unsigned c=0;c<4;c++) {
         int x=12+(int)c*60;char label[]="K1";label[1]+=(char)c;
         /* Neutral fixed indicator, deliberately not a value or parameter mapping. */
@@ -119,7 +126,7 @@ static void scientist_header(int force)
     text[0]='O';fmt_int(text+1,song.octave);cv_text(161,4,&AF_S,text,T_MID);
     text[0]='C';text[1]='H';text[2]=(char)('1'+(song.sel&3u));text[3]=0;
     cv_text(201,4,&AF_S,text,T_TEXT);
-    cv_rect(201,18,24,2,T_BG==LAB_ROAST?ui_lab_personality((unsigned)TSEL->p[P_GTYPE]):T_THEME);
+    cv_rect(201,18,24,2,T_BG==LAB_ROAST?ui_lab_header_personality((unsigned)TSEL->p[P_GTYPE]):T_THEME);
     cv_frame(231,7,7,10,T_MID);cv_rect(233,9,3,batt_level()*2,T_TEXT);
     if(batt_shown()==4)cv_line(235,8,233,15,T_TEXT);
     ui_lab_header_rule();
@@ -145,7 +152,7 @@ static void draw_scientists_home(void)
     (void)home_levels_poll(&scientist_home.levels,fm1_ms);
     int tick=scientist_home.levels.valid && (!was_valid || old_time!=scientist_home.levels.last_ms);
     int full=!scientist_home.valid || (ui.force && scientist_home.selected==(song.sel&3u));
-    if(full){lcd_fill(0,0,240,Y_FOOT,0);scientist_knobs();}
+    if(full){lcd_fill(0,0,240,Y_FOOT,ui_lab_body()?T_BG:0);scientist_knobs();}
     for(unsigned c=0;c<4;c++) {
         uint8_t pose=scientist_home.pose[c],meter=scientist_home.meter[c];
         if(tick || !scientist_home.valid) {

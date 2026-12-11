@@ -1,0 +1,2021 @@
+{
+  "pcm_pairs": {
+    "0/0/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "497cfd6ceb1eab85",
+        "rng_draws": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "admitted": 5,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 9309,
+        "rms": 988.230857,
+        "nonzero": 69302
+      },
+      "sha256": "5e32547645301ca98866d914ff3c5b65ec339da7ca9554de27a3224267d13373"
+    },
+    "0/0/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "61c4bf5285af06a4",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 489856,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 8421,
+        "rms": 1933.144797,
+        "nonzero": 130804
+      },
+      "sha256": "bbeece42afb27bfff1e5a957cd40979bf803be9d00123868dabef22802bbf7c2"
+    },
+    "0/0/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "98e0445a725b291c",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 100864,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 12646,
+        "rms": 1712.407174,
+        "nonzero": 130618
+      },
+      "sha256": "d055eb7752d4da33111561c12dd37568c752d50b4d4dd1da2ec102e3a730a26b"
+    },
+    "0/0/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "08e6a5e12b83fdb5",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 132,
+        "reverse_admitted": 60,
+        "max_load_q16": 524160,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 9113,
+        "rms": 1708.63042,
+        "nonzero": 130704
+      },
+      "sha256": "b0d2899b814e7d7e6ce69262e8f55112d5f5bee089f9b5ee4e6b36245e26d471"
+    },
+    "0/0/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "6de4a35d40325e32",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 489856,
+        "max_active": 11,
+        "filter_changes": 970,
+        "peak": 14417,
+        "rms": 2441.21883,
+        "nonzero": 130180
+      },
+      "sha256": "a47fe5144076dba6bd26c328c485491ccf26d727a179cc717cf40ebc0ce49e0b"
+    },
+    "0/0/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "26792ed856a4fef5",
+        "rng_draws": [
+          444,
+          319,
+          614,
+          725
+        ],
+        "admitted": 501,
+        "reverse_admitted": 36,
+        "max_load_q16": 523136,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17534,
+        "rms": 4612.117914,
+        "nonzero": 130744
+      },
+      "sha256": "0893c5569305b2edf4cc03f114473891603aa2ca988c60b016c4fa10d905216b"
+    },
+    "0/1/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "d7c6a55dfb10d65f",
+        "rng_draws": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "admitted": 5,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 13133,
+        "rms": 2572.35864,
+        "nonzero": 117360
+      },
+      "sha256": "e47dd5fea2ac57658244fb83b5b572fd53fbce1a42f10a087b025bb12a8c155e"
+    },
+    "0/1/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "de1d76791a14b913",
+        "rng_draws": [
+          291,
+          0,
+          0,
+          0
+        ],
+        "admitted": 72,
+        "reverse_admitted": 10,
+        "max_load_q16": 491136,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 10182,
+        "rms": 2684.293016,
+        "nonzero": 130546
+      },
+      "sha256": "b5a1ae54e1a9f301af1bcb18660a1814a8d90d91f32cbef25c69df1962936e44"
+    },
+    "0/1/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "2b4e50ba93f91568",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 166144,
+        "max_active": 3,
+        "filter_changes": 0,
+        "peak": 10481,
+        "rms": 3069.948927,
+        "nonzero": 130940
+      },
+      "sha256": "0e505f67697e02b0536c45c7347e52ad8448909c8f62dc3e1ca705c27415ee32"
+    },
+    "0/1/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "60b1c5c89ab9a24a",
+        "rng_draws": [
+          410,
+          0,
+          0,
+          0
+        ],
+        "admitted": 67,
+        "reverse_admitted": 28,
+        "max_load_q16": 520704,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 11489,
+        "rms": 2790.875797,
+        "nonzero": 130712
+      },
+      "sha256": "7032493efdd64777da26965fc4093349105c9a6f337487bd6b37d41c4f8999dd"
+    },
+    "0/1/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "4dfa140702236b9a",
+        "rng_draws": [
+          291,
+          0,
+          0,
+          0
+        ],
+        "admitted": 72,
+        "reverse_admitted": 10,
+        "max_load_q16": 491136,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 17022,
+        "rms": 3280.925343,
+        "nonzero": 127048
+      },
+      "sha256": "2ff24f088900c2ccb69948608a7b7f1c984a3a455e1ac914b4ee6d7d821721bd"
+    },
+    "0/1/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "eb408cb12760634a",
+        "rng_draws": [
+          291,
+          597,
+          730,
+          441
+        ],
+        "admitted": 503,
+        "reverse_admitted": 48,
+        "max_load_q16": 518016,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17706,
+        "rms": 4380.995835,
+        "nonzero": 130632
+      },
+      "sha256": "b336c29d840ed33402657d5d0135b0c2b7c5d36a438824d99767a20e9123d14f"
+    },
+    "0/2/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "1bdeaf8c18215888",
+        "rng_draws": [
+          24,
+          0,
+          0,
+          0
+        ],
+        "admitted": 8,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 14389,
+        "rms": 1153.83583,
+        "nonzero": 114854
+      },
+      "sha256": "a3627eb7d9baf56198a33209a66b645d1688d5fd6707d681b9ae5852dc81fa61"
+    },
+    "0/2/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "b597d070c41f0a5c",
+        "rng_draws": [
+          585,
+          0,
+          0,
+          0
+        ],
+        "admitted": 173,
+        "reverse_admitted": 27,
+        "max_load_q16": 521984,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 10010,
+        "rms": 1457.739746,
+        "nonzero": 123818
+      },
+      "sha256": "6fd468b3dffb42690ffa762dc9640cfa56de05038978529987fe335db984a346"
+    },
+    "0/2/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "29ff80e5eeaad7d0",
+        "rng_draws": [
+          708,
+          0,
+          0,
+          0
+        ],
+        "admitted": 236,
+        "reverse_admitted": 31,
+        "max_load_q16": 132608,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 13256,
+        "rms": 1954.28479,
+        "nonzero": 130924
+      },
+      "sha256": "1ebbdb8db01df6dca8f2d94a88cfe1838de5989bab7e3b813bb04be99ad452e6"
+    },
+    "0/2/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "5c2cfe91312bf628",
+        "rng_draws": [
+          663,
+          0,
+          0,
+          0
+        ],
+        "admitted": 156,
+        "reverse_admitted": 68,
+        "max_load_q16": 523904,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 10797,
+        "rms": 1517.144851,
+        "nonzero": 127330
+      },
+      "sha256": "fbb9ea093ffc2ef7f060e7366e0bda73fd324b11139413f92fce4044acd5c4b9"
+    },
+    "0/2/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "3fbb63cb5437f508",
+        "rng_draws": [
+          585,
+          0,
+          0,
+          0
+        ],
+        "admitted": 173,
+        "reverse_admitted": 27,
+        "max_load_q16": 521984,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 14655,
+        "rms": 2145.93122,
+        "nonzero": 127228
+      },
+      "sha256": "9b509b1ef63f70fd9620fb953569913708ec36f5eacbb29c96ea20ed62b87b84"
+    },
+    "0/2/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "4d3d600a8d97d18c",
+        "rng_draws": [
+          585,
+          735,
+          441,
+          441
+        ],
+        "admitted": 519,
+        "reverse_admitted": 54,
+        "max_load_q16": 524160,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17483,
+        "rms": 4368.95164,
+        "nonzero": 130728
+      },
+      "sha256": "61b6113aa5e6fa1110ba567ab0259679fe25edeb1d3b0354623fd38ad739d7e6"
+    },
+    "0/3/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "d48215cd12cff9ef",
+        "rng_draws": [
+          25,
+          0,
+          0,
+          0
+        ],
+        "admitted": 10,
+        "reverse_admitted": 1,
+        "max_load_q16": 134912,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 7306,
+        "rms": 689.751939,
+        "nonzero": 64634
+      },
+      "sha256": "bf3f6198531581387329b993543033455d4d7062f7da69ce1353339409e39e66"
+    },
+    "0/3/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "ec7ae7d401bc4f96",
+        "rng_draws": [
+          710,
+          0,
+          0,
+          0
+        ],
+        "admitted": 161,
+        "reverse_admitted": 10,
+        "max_load_q16": 517504,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 5008,
+        "rms": 1126.57682,
+        "nonzero": 130692
+      },
+      "sha256": "aff6f79198b8063a32bbfb969d8c3aa9d1a66686db4e67ac36337ed672afec5f"
+    },
+    "0/3/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "e7d8160dda74d42a",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 296,
+        "reverse_admitted": 34,
+        "max_load_q16": 342784,
+        "max_active": 4,
+        "filter_changes": 0,
+        "peak": 8611,
+        "rms": 1303.586316,
+        "nonzero": 129638
+      },
+      "sha256": "7ff29959c38c601c22e3ebcc27097a54befd8a710eee894dbce0183267f9a784"
+    },
+    "0/3/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "9264f7124dfd0976",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 134,
+        "reverse_admitted": 52,
+        "max_load_q16": 523904,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 4701,
+        "rms": 1057.613073,
+        "nonzero": 130672
+      },
+      "sha256": "5fa83ac272fbeca18eb0f30687a56877088936b2c6168f791dae57fc84b02fae"
+    },
+    "0/3/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "4380e53ac34fd725",
+        "rng_draws": [
+          710,
+          0,
+          0,
+          0
+        ],
+        "admitted": 161,
+        "reverse_admitted": 10,
+        "max_load_q16": 517504,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 12837,
+        "rms": 1875.244944,
+        "nonzero": 130586
+      },
+      "sha256": "7ed084839941e722d5db00c0e11841fbf5cdfad2e79fbe743b3f347f24335549"
+    },
+    "0/3/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "13a8891e10c32b9c",
+        "rng_draws": [
+          710,
+          441,
+          374,
+          702
+        ],
+        "admitted": 521,
+        "reverse_admitted": 37,
+        "max_load_q16": 518656,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17618,
+        "rms": 4796.127205,
+        "nonzero": 130704
+      },
+      "sha256": "dc231ab20c367e7ef6f44c6f70656762b134a692a61cea3168caf55f2938c40f"
+    },
+    "25/0/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "497cfd6ceb1eab85",
+        "rng_draws": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "admitted": 5,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 9558,
+        "rms": 990.110586,
+        "nonzero": 69478
+      },
+      "sha256": "df83d0401a5af608bda3b02130f78380ca5f469ea9eb48485a6a718781a724cb"
+    },
+    "25/0/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "61c4bf5285af06a4",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 489856,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 8813,
+        "rms": 1936.578462,
+        "nonzero": 130797
+      },
+      "sha256": "13d48ab8c3eec0744bd7e4686ebafb857505b698a222baead3ad31df0aaf0cc6"
+    },
+    "25/0/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "98e0445a725b291c",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 100864,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 12996,
+        "rms": 1715.052324,
+        "nonzero": 130545
+      },
+      "sha256": "41895a8fbe0bc1312ac0fab41f4c41758257d089d13a2915527f99edddc9e932"
+    },
+    "25/0/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "08e6a5e12b83fdb5",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 132,
+        "reverse_admitted": 60,
+        "max_load_q16": 524160,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 9442,
+        "rms": 1711.512924,
+        "nonzero": 130729
+      },
+      "sha256": "fdd2d20c8531952f608917dce7827996471e394fa062242443805c9066803fc5"
+    },
+    "25/0/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "6de4a35d40325e32",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 489856,
+        "max_active": 11,
+        "filter_changes": 970,
+        "peak": 14861,
+        "rms": 2445.288863,
+        "nonzero": 130239
+      },
+      "sha256": "bf247dff99a6e18148d973e42f13c9efe9b9c992949fec04cd7ef57fe67014ce"
+    },
+    "25/0/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "ab4c272c9d9bcb5d",
+        "rng_draws": [
+          444,
+          319,
+          614,
+          725
+        ],
+        "admitted": 497,
+        "reverse_admitted": 32,
+        "max_load_q16": 523904,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17645,
+        "rms": 4534.928593,
+        "nonzero": 130745
+      },
+      "sha256": "3a1a2161c1bf6f72431aded32e80563a6afe9f2f71c59ca3a61b996267aa2f74"
+    },
+    "25/1/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "6fc55bdc7cfc6412",
+        "rng_draws": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "admitted": 5,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 13133,
+        "rms": 2578.792395,
+        "nonzero": 117504
+      },
+      "sha256": "6992c00716564fc3de800cd76739028b70e5d5da9bba40b78e26e26734f29842"
+    },
+    "25/1/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "2a6dceef8749e3b3",
+        "rng_draws": [
+          291,
+          0,
+          0,
+          0
+        ],
+        "admitted": 72,
+        "reverse_admitted": 10,
+        "max_load_q16": 491136,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 11424,
+        "rms": 2791.269004,
+        "nonzero": 130556
+      },
+      "sha256": "518cc138a047c3cc29ad234e1e823bb1ff2b33c7d1f1ae4e271d612bbddf017b"
+    },
+    "25/1/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "a6030284fc923926",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 166144,
+        "max_active": 3,
+        "filter_changes": 0,
+        "peak": 10938,
+        "rms": 3009.319339,
+        "nonzero": 130962
+      },
+      "sha256": "b350bfd6d2b10b47c32f69ed0778bdc6125fb0058d907d70974a0a565ed091c4"
+    },
+    "25/1/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "3c16fc2ce505bfa7",
+        "rng_draws": [
+          410,
+          0,
+          0,
+          0
+        ],
+        "admitted": 67,
+        "reverse_admitted": 28,
+        "max_load_q16": 520704,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 11293,
+        "rms": 2759.627166,
+        "nonzero": 130726
+      },
+      "sha256": "ba7fada41274199647c8158cf287c92cd515e25204851018908c0e44419099b2"
+    },
+    "25/1/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "e07b47b3cc1946d1",
+        "rng_draws": [
+          291,
+          0,
+          0,
+          0
+        ],
+        "admitted": 72,
+        "reverse_admitted": 10,
+        "max_load_q16": 491136,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 16977,
+        "rms": 3342.975813,
+        "nonzero": 127780
+      },
+      "sha256": "3e6e1e675f6f7b100426bdb06f6c5584f2e0dda7ecf2c4a9e9094d9e37d6c14a"
+    },
+    "25/1/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "7407cd560022e3a7",
+        "rng_draws": [
+          291,
+          597,
+          730,
+          441
+        ],
+        "admitted": 495,
+        "reverse_admitted": 48,
+        "max_load_q16": 518016,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17838,
+        "rms": 4422.481079,
+        "nonzero": 130686
+      },
+      "sha256": "2db9c413c78baaa794904eeb3f5e5576a90dfaa42ff1b6422598639b5b9b9c8f"
+    },
+    "25/2/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "ac6a7e4ef111d951",
+        "rng_draws": [
+          24,
+          0,
+          0,
+          0
+        ],
+        "admitted": 8,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 14685,
+        "rms": 1340.652324,
+        "nonzero": 101750
+      },
+      "sha256": "0d8feece17aada70bc28488c537ba6b05d197a42b3fafeb52eb99b05e6771531"
+    },
+    "25/2/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "216b13913e8157d9",
+        "rng_draws": [
+          585,
+          0,
+          0,
+          0
+        ],
+        "admitted": 173,
+        "reverse_admitted": 27,
+        "max_load_q16": 521984,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 9208,
+        "rms": 1485.769884,
+        "nonzero": 124602
+      },
+      "sha256": "3d3c14a3977562e6c7b4f020b11dfd0bb507ed83088905a4f24906cf64194fda"
+    },
+    "25/2/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "49a5014739794131",
+        "rng_draws": [
+          708,
+          0,
+          0,
+          0
+        ],
+        "admitted": 236,
+        "reverse_admitted": 31,
+        "max_load_q16": 132608,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 13411,
+        "rms": 1967.266248,
+        "nonzero": 128282
+      },
+      "sha256": "0978e7649818b887614cc5071d8111f533294fc5d0ccf84c779e5a67360be5c8"
+    },
+    "25/2/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "a390402ab342799f",
+        "rng_draws": [
+          663,
+          0,
+          0,
+          0
+        ],
+        "admitted": 156,
+        "reverse_admitted": 68,
+        "max_load_q16": 523904,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 11217,
+        "rms": 1504.30801,
+        "nonzero": 127014
+      },
+      "sha256": "cd2c2f8c5ae8a60b7dab415483e882a132d921be5535c2673137822f89c54f82"
+    },
+    "25/2/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "bbeb978d44d72ba1",
+        "rng_draws": [
+          585,
+          0,
+          0,
+          0
+        ],
+        "admitted": 173,
+        "reverse_admitted": 27,
+        "max_load_q16": 521984,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 17559,
+        "rms": 2323.895511,
+        "nonzero": 127852
+      },
+      "sha256": "dc3e515a1015e4cd6c5e067a941d176bec4d1466a61e0e4f5591a69c1374aa56"
+    },
+    "25/2/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "552a3a9069c97f91",
+        "rng_draws": [
+          585,
+          735,
+          441,
+          441
+        ],
+        "admitted": 514,
+        "reverse_admitted": 52,
+        "max_load_q16": 524288,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17310,
+        "rms": 4520.413071,
+        "nonzero": 130705
+      },
+      "sha256": "23761146459d7755fefaa0358b1a2788f763a0b668b3bc9139c76e88f35bc4b0"
+    },
+    "25/3/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "d48215cd12cff9ef",
+        "rng_draws": [
+          25,
+          0,
+          0,
+          0
+        ],
+        "admitted": 10,
+        "reverse_admitted": 1,
+        "max_load_q16": 134912,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 7306,
+        "rms": 689.751939,
+        "nonzero": 64634
+      },
+      "sha256": "bf3f6198531581387329b993543033455d4d7062f7da69ce1353339409e39e66"
+    },
+    "25/3/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "c8052a95280169fd",
+        "rng_draws": [
+          727,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 9,
+        "max_load_q16": 515072,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 5508,
+        "rms": 1024.977273,
+        "nonzero": 130702
+      },
+      "sha256": "78eca72ed91f82f49f8080dbc19dc25b8c7c06dcc1d9fa89896a2156688e78c9"
+    },
+    "25/3/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "20e53c365dd8e8ca",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 296,
+        "reverse_admitted": 34,
+        "max_load_q16": 376320,
+        "max_active": 4,
+        "filter_changes": 0,
+        "peak": 8615,
+        "rms": 1316.996981,
+        "nonzero": 129682
+      },
+      "sha256": "c9c2b7a9183bd875c637668b7baea142070c137e86ca2550f4357a43e188202d"
+    },
+    "25/3/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "b3a8e8939adbd315",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 129,
+        "reverse_admitted": 51,
+        "max_load_q16": 523904,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 5241,
+        "rms": 1034.495304,
+        "nonzero": 130654
+      },
+      "sha256": "fbc90cdeaa65fd3b9716d1a9c2893f493f95c7ff306d2e880d704395b33a98df"
+    },
+    "25/3/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "5ec5a3544ce4e53c",
+        "rng_draws": [
+          727,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 9,
+        "max_load_q16": 515072,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 11767,
+        "rms": 1903.37106,
+        "nonzero": 130630
+      },
+      "sha256": "fe3cc466ba69f5dd80e358fc4971b22bbdf70f181b0d45731019f74c368d3457"
+    },
+    "25/3/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "9ec02a6aeb874558",
+        "rng_draws": [
+          727,
+          441,
+          374,
+          702
+        ],
+        "admitted": 508,
+        "reverse_admitted": 36,
+        "max_load_q16": 518656,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17401,
+        "rms": 4732.734652,
+        "nonzero": 130686
+      },
+      "sha256": "a32c51028a142d009c49d91933cb3524b11ba2c496b4057baba54ffabfc47848"
+    },
+    "50/0/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "497cfd6ceb1eab85",
+        "rng_draws": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "admitted": 5,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 10011,
+        "rms": 995.710229,
+        "nonzero": 69798
+      },
+      "sha256": "98ec0aac3627104f5453eb635b6cce8c5217a5bdf9fecdcfdaf6d0307ecf8bca"
+    },
+    "50/0/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "61c4bf5285af06a4",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 489856,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 9207,
+        "rms": 1946.892941,
+        "nonzero": 130786
+      },
+      "sha256": "65ef57a78f3698fd2dc488b483a06ae131814557504c69486cab88e76244d612"
+    },
+    "50/0/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "98e0445a725b291c",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 100864,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 13347,
+        "rms": 1723.026069,
+        "nonzero": 130518
+      },
+      "sha256": "7b7e985e9465f5be3df4d76feab49a58f6196c27195d466241299a0d16486814"
+    },
+    "50/0/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "08e6a5e12b83fdb5",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 132,
+        "reverse_admitted": 60,
+        "max_load_q16": 524160,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 9770,
+        "rms": 1720.197971,
+        "nonzero": 130710
+      },
+      "sha256": "0f26ab920057fd12ec348228e72e89a55669d9b31b3f158bbf1688a17462f9d2"
+    },
+    "50/0/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "6de4a35d40325e32",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 489856,
+        "max_active": 11,
+        "filter_changes": 970,
+        "peak": 15322,
+        "rms": 2457.520892,
+        "nonzero": 130270
+      },
+      "sha256": "1c0c6aacdc468d97fa80f873cb035df8ebcea3a34b5586cb5ac02c5076ae0026"
+    },
+    "50/0/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "b446ef2b3d4c2896",
+        "rng_draws": [
+          444,
+          319,
+          614,
+          725
+        ],
+        "admitted": 489,
+        "reverse_admitted": 31,
+        "max_load_q16": 523648,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17799,
+        "rms": 4616.367933,
+        "nonzero": 130652
+      },
+      "sha256": "2e8d9f4ee95a087e9ed4c49b491f40101511826fd5dc853119bd51a8d843bffb"
+    },
+    "50/1/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "ca8b9c5b61f21fdb",
+        "rng_draws": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "admitted": 5,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 13481,
+        "rms": 2641.555913,
+        "nonzero": 117454
+      },
+      "sha256": "8c5a775ba8790f929ca3e4bbbaecf2dd5e3834ef395ed183e9db76db03629c7f"
+    },
+    "50/1/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "556b76bfa1f14b0d",
+        "rng_draws": [
+          291,
+          0,
+          0,
+          0
+        ],
+        "admitted": 72,
+        "reverse_admitted": 10,
+        "max_load_q16": 491136,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 12070,
+        "rms": 2797.682557,
+        "nonzero": 130552
+      },
+      "sha256": "d097847b106d6a026e8a012915e10e1ca37c72a6a41fbc75ae40ddbee6da4129"
+    },
+    "50/1/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "001ef759d03ebac4",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 166144,
+        "max_active": 3,
+        "filter_changes": 0,
+        "peak": 10909,
+        "rms": 3083.25251,
+        "nonzero": 130950
+      },
+      "sha256": "c8d1ab50dd747dd3edde7eb0e40785075b879eccd433bcf591f834f4a93a6c41"
+    },
+    "50/1/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "b8cf619c50cb7209",
+        "rng_draws": [
+          410,
+          0,
+          0,
+          0
+        ],
+        "admitted": 67,
+        "reverse_admitted": 28,
+        "max_load_q16": 520704,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 10403,
+        "rms": 2673.83808,
+        "nonzero": 130718
+      },
+      "sha256": "b635dbe98ddbb6c7476ba89676f52e378a10b4a02a05d21cbe26474e1c450800"
+    },
+    "50/1/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "c53b1943f312aaae",
+        "rng_draws": [
+          291,
+          0,
+          0,
+          0
+        ],
+        "admitted": 72,
+        "reverse_admitted": 10,
+        "max_load_q16": 491136,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 16867,
+        "rms": 3409.685016,
+        "nonzero": 128214
+      },
+      "sha256": "08890e4a74e70d06f401163937b2560d0407b7e16f8aca21f7419635cd807ef6"
+    },
+    "50/1/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "8e81661998c18921",
+        "rng_draws": [
+          291,
+          597,
+          730,
+          441
+        ],
+        "admitted": 488,
+        "reverse_admitted": 44,
+        "max_load_q16": 518016,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17436,
+        "rms": 4471.875941,
+        "nonzero": 130666
+      },
+      "sha256": "2cd429ae185e91b4d5a182cffecad2336c2331eabac2ee5c56804a7554f7729a"
+    },
+    "50/2/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "70cd0a2113bfddc2",
+        "rng_draws": [
+          24,
+          0,
+          0,
+          0
+        ],
+        "admitted": 8,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 14630,
+        "rms": 1394.800084,
+        "nonzero": 101692
+      },
+      "sha256": "dd31a229858cc9ea5846d09d5ad6bd3442da654cb5d0d42841548427644a3e68"
+    },
+    "50/2/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "39702d7280d16b52",
+        "rng_draws": [
+          585,
+          0,
+          0,
+          0
+        ],
+        "admitted": 173,
+        "reverse_admitted": 27,
+        "max_load_q16": 521984,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 11258,
+        "rms": 1600.217655,
+        "nonzero": 127364
+      },
+      "sha256": "1f673a9efc7c28d94bc179bc2548376d52d82ccfe1a8687dc6b5eb90af4634a0"
+    },
+    "50/2/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "ab718ea93a61ab47",
+        "rng_draws": [
+          708,
+          0,
+          0,
+          0
+        ],
+        "admitted": 236,
+        "reverse_admitted": 31,
+        "max_load_q16": 132608,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 14581,
+        "rms": 1947.326212,
+        "nonzero": 128316
+      },
+      "sha256": "9e8e968afbffce113f092081cfc38efa799b317dc4e4fc215ac07b1a3dcc8808"
+    },
+    "50/2/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "5b705542a13440eb",
+        "rng_draws": [
+          663,
+          0,
+          0,
+          0
+        ],
+        "admitted": 156,
+        "reverse_admitted": 68,
+        "max_load_q16": 523904,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 11147,
+        "rms": 1491.78224,
+        "nonzero": 124704
+      },
+      "sha256": "191945c5107b35c5f3dae639539df4f1d8cce33328c181b1febc04ada6f4a310"
+    },
+    "50/2/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "101299dfc47a9725",
+        "rng_draws": [
+          585,
+          0,
+          0,
+          0
+        ],
+        "admitted": 173,
+        "reverse_admitted": 27,
+        "max_load_q16": 521984,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 15921,
+        "rms": 2148.733238,
+        "nonzero": 125088
+      },
+      "sha256": "56ed8d202846b5f8350fcd305d0931eb9298ed12d2abef578a6605b0f81396bc"
+    },
+    "50/2/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "c8dbfcc3aaffe55b",
+        "rng_draws": [
+          585,
+          735,
+          441,
+          441
+        ],
+        "admitted": 504,
+        "reverse_admitted": 53,
+        "max_load_q16": 524288,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17770,
+        "rms": 4696.089817,
+        "nonzero": 130673
+      },
+      "sha256": "6d3a7ab1320f86d09e55b6716a6007f1174d2f5f7cd4c82a2dc5b2937d70d17c"
+    },
+    "50/3/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "125f817841d10825",
+        "rng_draws": [
+          25,
+          0,
+          0,
+          0
+        ],
+        "admitted": 10,
+        "reverse_admitted": 1,
+        "max_load_q16": 135424,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 7306,
+        "rms": 693.569845,
+        "nonzero": 64604
+      },
+      "sha256": "0d6b71c8b82a3182ef6041dfe0f1df5da1d8620d8d31ceaa7e937cc9f1fd39df"
+    },
+    "50/3/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "03b5ab7a7e6e1e90",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 134,
+        "reverse_admitted": 9,
+        "max_load_q16": 518272,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 5521,
+        "rms": 1000.194129,
+        "nonzero": 130684
+      },
+      "sha256": "89b1999a9ac3bd1a114ff0041870dffeefaf9d3778c1a83d0aa8ebdc2204c0aa"
+    },
+    "50/3/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "fda4530717799c55",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 296,
+        "reverse_admitted": 34,
+        "max_load_q16": 376320,
+        "max_active": 4,
+        "filter_changes": 0,
+        "peak": 9020,
+        "rms": 1308.387701,
+        "nonzero": 129424
+      },
+      "sha256": "af5672f86bf0d1e1938170ccbd5db4122451730ccd693777672083889acc9c5a"
+    },
+    "50/3/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "a9dc4c8854670dce",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 123,
+        "reverse_admitted": 49,
+        "max_load_q16": 523392,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 4701,
+        "rms": 1016.310447,
+        "nonzero": 130630
+      },
+      "sha256": "d32865fa1b19db91f61040c6f8f2315921de1376668640c8adc134f2c8f7d976"
+    },
+    "50/3/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "5154a2a4bf9a6ec4",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 134,
+        "reverse_admitted": 9,
+        "max_load_q16": 518272,
+        "max_active": 11,
+        "filter_changes": 970,
+        "peak": 9777,
+        "rms": 1569.21421,
+        "nonzero": 130588
+      },
+      "sha256": "5b210bc8a07d507719a562886f3244d02cf8f3db8a81949ca2d03064ce61df2a"
+    },
+    "50/3/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "cb92b40d541e980e",
+        "rng_draws": [
+          740,
+          441,
+          374,
+          702
+        ],
+        "admitted": 494,
+        "reverse_admitted": 36,
+        "max_load_q16": 518656,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17896,
+        "rms": 4704.90022,
+        "nonzero": 130627
+      },
+      "sha256": "a87173fd3a345098eeb83ee0586d07c84462a293fb48059d49ad504a0a5a72ca"
+    },
+    "100/0/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "497cfd6ceb1eab85",
+        "rng_draws": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "admitted": 5,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 11020,
+        "rms": 1017.806267,
+        "nonzero": 70095
+      },
+      "sha256": "d2622c4d3ccca21a4eceb5375f55b161ec4f403a173f10fe0bd5cd5d998a8e28"
+    },
+    "100/0/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "61c4bf5285af06a4",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 489856,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 9980,
+        "rms": 1987.656729,
+        "nonzero": 130818
+      },
+      "sha256": "193e97182d1d39741902247e7bcecb6fe70bca238cb6a389034b4ce6e95d34b4"
+    },
+    "100/0/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "98e0445a725b291c",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 100864,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 14067,
+        "rms": 1754.587653,
+        "nonzero": 130626
+      },
+      "sha256": "d52d307ef8efb90266a782130c45b0a174b9ec977f88c4d9225e2d9de780aafc"
+    },
+    "100/0/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "08e6a5e12b83fdb5",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 132,
+        "reverse_admitted": 60,
+        "max_load_q16": 524160,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 10424,
+        "rms": 1754.560786,
+        "nonzero": 130717
+      },
+      "sha256": "882e7a9c0d36aae6cc7a47e8c58d7484da879548d7010bd870bde931087e07fb"
+    },
+    "100/0/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "6de4a35d40325e32",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 489856,
+        "max_active": 11,
+        "filter_changes": 970,
+        "peak": 16267,
+        "rms": 2505.889577,
+        "nonzero": 130270
+      },
+      "sha256": "72f60a9144ddeb3cb924f5894f5861c3e6c0c3dd9c741027f7e366c23576f1d1"
+    },
+    "100/0/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "b71dd8009ae67445",
+        "rng_draws": [
+          444,
+          319,
+          614,
+          725
+        ],
+        "admitted": 479,
+        "reverse_admitted": 33,
+        "max_load_q16": 523776,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17531,
+        "rms": 4550.496344,
+        "nonzero": 130723
+      },
+      "sha256": "6d618d4c6fad030197ad9572a6fba498c2d6f91e33b650553e4c3a1eb8eb94c3"
+    },
+    "100/1/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "1899a1497a0c302d",
+        "rng_draws": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "admitted": 5,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 15670,
+        "rms": 2749.160565,
+        "nonzero": 117124
+      },
+      "sha256": "2c484edcc379295f3973b2a18bc2f31eccd1be5df4136ac4fe83bb833ee7d74f"
+    },
+    "100/1/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "4cb704ad8ca48474",
+        "rng_draws": [
+          291,
+          0,
+          0,
+          0
+        ],
+        "admitted": 72,
+        "reverse_admitted": 10,
+        "max_load_q16": 491136,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 10776,
+        "rms": 2742.902965,
+        "nonzero": 130532
+      },
+      "sha256": "bf48e8ec95425c3f86e42f32a02e3af8414ba3b611f8d157b486e01e2fd95c84"
+    },
+    "100/1/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "c92964c0e80249cf",
+        "rng_draws": [
+          444,
+          0,
+          0,
+          0
+        ],
+        "admitted": 148,
+        "reverse_admitted": 18,
+        "max_load_q16": 166144,
+        "max_active": 3,
+        "filter_changes": 0,
+        "peak": 10802,
+        "rms": 3052.697365,
+        "nonzero": 130938
+      },
+      "sha256": "9ff61b44e39e9572c5943cff43ac46edb438dfbe4bd099203fb49a80a62f47a2"
+    },
+    "100/1/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "cab8595c5ac552e5",
+        "rng_draws": [
+          410,
+          0,
+          0,
+          0
+        ],
+        "admitted": 67,
+        "reverse_admitted": 28,
+        "max_load_q16": 520704,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 11442,
+        "rms": 2665.727093,
+        "nonzero": 130724
+      },
+      "sha256": "9c28a48d8214ff8ad04380252f29c38efada0837ca0721edb51813fed4bec1bc"
+    },
+    "100/1/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "f5448fe49c517fd4",
+        "rng_draws": [
+          291,
+          0,
+          0,
+          0
+        ],
+        "admitted": 72,
+        "reverse_admitted": 10,
+        "max_load_q16": 491136,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 16980,
+        "rms": 3445.150718,
+        "nonzero": 127764
+      },
+      "sha256": "010b4be84099df7575def8a606cd147bbd5830d58c0b20e98aa584de4b544e97"
+    },
+    "100/1/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "2d9e2ea57dc85bf9",
+        "rng_draws": [
+          291,
+          597,
+          730,
+          441
+        ],
+        "admitted": 482,
+        "reverse_admitted": 50,
+        "max_load_q16": 518016,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17616,
+        "rms": 4571.383952,
+        "nonzero": 130672
+      },
+      "sha256": "4b733705c3598c8ecdf5738775dbb96eca4f86fa9503d5febfa36c35d5f7473e"
+    },
+    "100/2/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "1dabe8bcea83807b",
+        "rng_draws": [
+          24,
+          0,
+          0,
+          0
+        ],
+        "admitted": 8,
+        "reverse_admitted": 1,
+        "max_load_q16": 65024,
+        "max_active": 1,
+        "filter_changes": 0,
+        "peak": 11448,
+        "rms": 967.414535,
+        "nonzero": 97146
+      },
+      "sha256": "e6ec1467782dabeccc6c873d7f6314ded23930af9373c148da9539b3916169aa"
+    },
+    "100/2/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "a9d428836f0c26f6",
+        "rng_draws": [
+          585,
+          0,
+          0,
+          0
+        ],
+        "admitted": 173,
+        "reverse_admitted": 27,
+        "max_load_q16": 521984,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 10830,
+        "rms": 1494.543217,
+        "nonzero": 123798
+      },
+      "sha256": "008f6f88d3bd305151772cb7ada56712e55387eae8f9e3ea84fa25db983b0c46"
+    },
+    "100/2/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "38fd20bd38d7d2b5",
+        "rng_draws": [
+          708,
+          0,
+          0,
+          0
+        ],
+        "admitted": 236,
+        "reverse_admitted": 31,
+        "max_load_q16": 132608,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 13330,
+        "rms": 1942.616707,
+        "nonzero": 126808
+      },
+      "sha256": "8ab630038399d54a6c8d99b0bd48f7d16a64931318f8a4666ba1d02ff761af72"
+    },
+    "100/2/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "08743053a4f137fe",
+        "rng_draws": [
+          663,
+          0,
+          0,
+          0
+        ],
+        "admitted": 156,
+        "reverse_admitted": 68,
+        "max_load_q16": 523904,
+        "max_active": 12,
+        "filter_changes": 0,
+        "peak": 7319,
+        "rms": 1394.16239,
+        "nonzero": 125976
+      },
+      "sha256": "726203897a6d7022c3cf2867cdfca290abf0174acfb099f3ab2d503a00db5c8c"
+    },
+    "100/2/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "acc19cd6246f2b27",
+        "rng_draws": [
+          585,
+          0,
+          0,
+          0
+        ],
+        "admitted": 173,
+        "reverse_admitted": 27,
+        "max_load_q16": 521984,
+        "max_active": 12,
+        "filter_changes": 970,
+        "peak": 15041,
+        "rms": 2302.678487,
+        "nonzero": 128358
+      },
+      "sha256": "e1b735e49e49fbbd22ce6af70a2168fbd106243c384bf942816ef0793047ed10"
+    },
+    "100/2/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "04617297c978e832",
+        "rng_draws": [
+          585,
+          735,
+          441,
+          441
+        ],
+        "admitted": 485,
+        "reverse_admitted": 54,
+        "max_load_q16": 524288,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 17565,
+        "rms": 4736.829563,
+        "nonzero": 130694
+      },
+      "sha256": "480036e63977e9d0698db8c289494784e0a6877b3418e6ae9f7ecd9af46f8233"
+    },
+    "100/3/0": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "a6c0f4adec25cf22",
+        "rng_draws": [
+          25,
+          0,
+          0,
+          0
+        ],
+        "admitted": 10,
+        "reverse_admitted": 1,
+        "max_load_q16": 135424,
+        "max_active": 2,
+        "filter_changes": 0,
+        "peak": 5496,
+        "rms": 669.283826,
+        "nonzero": 66652
+      },
+      "sha256": "c9a89c3c36ad82412e714e5906a69ce086afe4188627e7d8a8520887c946cade"
+    },
+    "100/3/1": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "8bd80124e18bdfb6",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 135,
+        "reverse_admitted": 7,
+        "max_load_q16": 523776,
+        "max_active": 11,
+        "filter_changes": 0,
+        "peak": 4548,
+        "rms": 984.43949,
+        "nonzero": 130662
+      },
+      "sha256": "f7caad0e8b455636a56ea081b1b0566b54cabaa272d9c4b9c38546d5a470e0ec"
+    },
+    "100/3/2": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "d513147a5ba45575",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 296,
+        "reverse_admitted": 34,
+        "max_load_q16": 376320,
+        "max_active": 4,
+        "filter_changes": 0,
+        "peak": 9020,
+        "rms": 1313.090591,
+        "nonzero": 129192
+      },
+      "sha256": "b299e16cf592441de9aa514f3bc2b50cda44428515781b83c0ccdf6d1c2abf51"
+    },
+    "100/3/3": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "cf782a012d78d726",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 106,
+        "reverse_admitted": 44,
+        "max_load_q16": 523776,
+        "max_active": 10,
+        "filter_changes": 0,
+        "peak": 5185,
+        "rms": 915.858885,
+        "nonzero": 130686
+      },
+      "sha256": "6b91c4f3004973d3f58ca2d2ae840976fe22243ceccdc9d36661d6cfabf7469a"
+    },
+    "100/3/4": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "460f1a571a72fb72",
+        "rng_draws": [
+          740,
+          0,
+          0,
+          0
+        ],
+        "admitted": 135,
+        "reverse_admitted": 7,
+        "max_load_q16": 523776,
+        "max_active": 11,
+        "filter_changes": 970,
+        "peak": 9300,
+        "rms": 1619.859763,
+        "nonzero": 130682
+      },
+      "sha256": "7324248961aab4caebd0c3bbd8ce161163ce151b3dffb1cd74b1d4780f3fde30"
+    },
+    "100/3/5": {
+      "record": {
+        "short_silent": 306,
+        "state_fnv64": "b20f28664550f586",
+        "rng_draws": [
+          740,
+          441,
+          374,
+          702
+        ],
+        "admitted": 495,
+        "reverse_admitted": 34,
+        "max_load_q16": 523776,
+        "max_active": 12,
+        "filter_changes": 252,
+        "peak": 18175,
+        "rms": 4746.703054,
+        "nonzero": 130737
+      },
+      "sha256": "0c32499df446f2d09e65c87543103437cdb7f949d04c6002df8f854339f935b1"
+    }
+  },
+  "default_off_tu": "IDENTICAL ordinary, ALPHA, and ALPHA+T2+T3 profiles"
+}

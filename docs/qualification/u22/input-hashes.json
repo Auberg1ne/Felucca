@@ -1,0 +1,8 @@
+{
+  "firmware/src/ui_draw.c": "68268708dae90a58108aca552b9d6651455e8b175a66eeffa8846d429f021b75",
+  "firmware/src/ui_laboratory.h": "76091ff01ee9201c19c45ab28d1caf8fcbd9857224754d2521c488c2ab3b20b1",
+  "firmware/src/ui_laboratory_body.h": "9bf5d1c68e0a2f832a8978635233eeaa50147031d08c2b4495a7c7f2e9a52214",
+  "firmware/src/grain_edit_grid.c": "99c715d0ccbadda5f7688af1692ac368275fd80383ac74b75f80674d5fd0f5fe",
+  "firmware/src/home_scientists.c": "af09c3b02b86dac7c43d7c3861b92a9a254cf41d588de64dd5b7b37ce8694df6",
+  "tests/u22_native_ui_test.c": "c0f26c6ff036dc643d73b1f86e841f70b2e947953fb299265629af5d03e34caa"
+}

@@ -1,0 +1,47 @@
+{
+  "provenance": "user-reported actual Codespaces results; no independent access to private artifacts in this Codex environment",
+  "u21_enabled": {
+    "OTA0": {
+      "application": 518304,
+      "static_ram": 53336,
+      "pool": 333096
+    },
+    "OTA1": {
+      "application": 541944,
+      "static_ram": 55848,
+      "pool": 337552
+    }
+  },
+  "repeats": "U1 OTA1 and U2.1 enabled OTA1 BIN/ELF/FWSC identical within each fresh pair",
+  "default_off_OTA1": "BIN/ELF/FWSC byte-identical to U1 OTA1",
+  "default_off_OTA0": {
+    "bin_bytes": 517992,
+    "elf_bytes": 570024,
+    "one_based_bin_offset": 506302,
+    "one_based_elf_offset": 507102,
+    "difference": "ASCII 0 to 1: Dec 10 to Dec 11 2026"
+  },
+  "original_comparator_status": "FAIL_OR_UNRESOLVED retained, not retroactively converted to PASS",
+  "explanation": {
+    "OTA0": {
+      "IR_lines": 223095,
+      "single_integer_srcloc_nodes": 54,
+      "shift_2597": 5,
+      "shift_1165": 49,
+      "paired_integer_nodes": 2,
+      "paired_values_shift": 2597,
+      "other_change": "one date constant"
+    },
+    "OTA1": {
+      "IR_lines": 243269,
+      "single_integer_srcloc_nodes": 58,
+      "shift_2597": 5,
+      "shift_1165": 53,
+      "paired_integer_nodes": 2,
+      "paired_values_shift": 2597,
+      "other_change": "none"
+    }
+  },
+  "comparison_policy": "No original comparator change or blanket LLVM-metadata masking",
+  "physical_qualified": false
+}

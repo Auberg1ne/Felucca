@@ -13,9 +13,9 @@
 #define LAB_AMBER RGB(0xe5,0xb7,0x5d)
 static uint16_t ui_lab_personality(unsigned type)
 {
-    /* GTYPE order is CLOUD, STUTTER, FROZEN, SHIMMER, not the concept order. */
-    static const uint16_t colors[4] = {RGB(0x83,0xb6,0xa3), RGB(0xde,0x9c,0x60),
-                                     RGB(0x9e,0xc8,0xde), RGB(0xc3,0xa4,0xdf)};
+    /* GTYPE order follows N_GTYPE and DSP: CLOUD, FROZEN, STUTTER, SHIMMER. */
+    static const uint16_t colors[4] = {RGB(0x83,0xb6,0xa3), RGB(0x9e,0xc8,0xde),
+                                     RGB(0xde,0x9c,0x60), RGB(0xc3,0xa4,0xdf)};
     return colors[type & 3u];
 }
 #endif

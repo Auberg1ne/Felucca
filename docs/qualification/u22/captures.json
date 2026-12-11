@@ -1,0 +1,51 @@
+{
+  "kind": "actual native firmware renderer captures, not concepts",
+  "resolution": [
+    240,
+    240
+  ],
+  "source_parent": "ae7bd855266b0923029c4b10c7041e4d7d2fbd04",
+  "gate": "NATIVE_LAB=1, COFFEE id10, HOME_ART=1, T3=0 for musical HOME",
+  "personality_order": [
+    "CLOUD",
+    "FROZEN",
+    "STUTTER",
+    "SHIMMER"
+  ],
+  "models": "static TYPE/parameter schematics, not live grains; original real activity meter retained",
+  "capture_conditions": "type0 starts at fixture defaults; later representative types inherit max-value stress settings; comparison is visual/function qualification, not audio audition",
+  "png_count": 25,
+  "files": {
+    "type1-lfo.png": "eca269af1ddc1c3c344287cd26f71fbfd2affacec4e0d3199d85319004e2c2d3",
+    "type2-lfo.png": "432f6f178bf930a97c5a501d2570bd4bb8799a2d6302ff9b9b6b5cdad25a18bb",
+    "stutter-contact.jpg": "5acae179f34aa832ce2a3306bdcc68321d8c2adfa479b053477d8811eeb2a219",
+    "type2-env.png": "594b7d13e43a0cfad8d6d465b522fba72b1a86bc3abe83fc6fb1de7ca6f525f6",
+    "type0-lfo.png": "b377d89f882247552b26d94eae35b1197f7cfae92dc7f97c598396e8e17173c4",
+    "extreme-type0-p1-r2-e1.png": "4712c0cc2197e4476f35ef1fa679455a3acde4d23dccfba84363e393d6d16227",
+    "cross-personality.jpg": "53b41db0266eff27e49db000fc3fd219eff9895fefd8e8c6eef823e676fd640d",
+    "extreme-type2-p1-r2-e1.png": "e641d6190a8406fb744673b8c0028cded383af7615d8eb1525984de93f6413d3",
+    "type3-grain.png": "e8946c2a513270cd41b9cad1ee1226d7ad2401c981a02811d9ce52e7a874c06c",
+    "type3-home.png": "71094812bd913b77630041456d12d0805d9f3e6ea73a4ce562f812b58ac23ff3",
+    "type1-home.png": "97d24fad7dd9a28ffaf75a06a8145e27c420b71c812850c87a0b4cd4519de629",
+    "extreme-type3-p1-r2-e1.png": "991d62f7eb52eac894e8ab7121923a80c8565e50a4262296a56fe47969f2d116",
+    "type1-mod.png": "d99ca8d6dc6d9f7ebe3938ebfb91a0772bd598658ce90c5a52f19a6544dd07b6",
+    "type2-grain.png": "979ea260b56eb96f362daecae9196065426abfcc1a53593a060942f4f3d2ed9e",
+    "type3-mod.png": "4bd77a7b2f66cd55cb21593e009400a38443175e36e6f208cd0d4634d54fcd2a",
+    "type2-mod.png": "365280a6cbb60a3648a99768b7328717ec64f2b7f5bc6d53d55b4f276d5f7bf4",
+    "frozen-contact.jpg": "5063146f6193914111a7aeb41b5aa829c17cd47963964ec0f4aa65a01f571746",
+    "type0-home.png": "a9be76112de208727f930ab1b829178a6477190e76e9608578321af17ccbaf0f",
+    "extreme-type1-p1-r2-e1.png": "eb1ba9db037ea3086ad51ac3b6715a95d29af42d3c862d0be2fa63eebea9021b",
+    "type3-lfo.png": "f0a497bbd0230a737276b93e42df177fa3dfbf888495dc6ddbcf55c9221da47f",
+    "type1-env.png": "ee100677c8d96b19cd206325ed6223760fd23242979071a3b6b9410943d45327",
+    "type0-grain.png": "1e519b41e2fa0bc988f70c1f35a6fb0e8abad4a062205fe0abf66724af30ceb9",
+    "cloud-contact.jpg": "30ba885a0d6444b748d09ecfcc73649af983ac9da6b64cff177b28b2816527f2",
+    "type1-grain.png": "6263bb17628a034d24dedef423dc91fb240653cd7a534b7d9b5e77811ad24169",
+    "type2-home.png": "fa7977f0ff7bfc27c5a4a3f2106e37852d054c55f65741f10dd15cc955f6a19c",
+    "type0-mod.png": "931f4b93a96b7643bef609c79be31f207c965dc00af10d12b5006620a50b2dd2",
+    "shimmer-contact.jpg": "9d7fc3025b6968a4831d7fc0d8b220d3e7254c959de375b0dd1c34cbef96b391",
+    "type3-env.png": "7bdf7700a4812cb3c6c18cc5aed3dd4b464115b1e7ec5935003fbed28809ae45",
+    "type0-env.png": "7e7c04d0c0a191147a985464735fbd0c9613aa2061821705a06daacf7f0a6d93",
+    "diagnostic-home-unavailable.png": "355ca87239d15abfbcc0fa09e86940ad6bec5f8fb594b18f3adb24dfb21bcd94"
+  },
+  "diagnostic_capture": "actual T3 renderer, unavailable-measurement fixture; no physical telemetry claim"
+}

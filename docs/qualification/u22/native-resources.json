@@ -1,0 +1,47 @@
+{
+  "parent": {
+    "sections": "/workspace/artifacts/u22-final/parent/mapped-native  :\nsection                 size     addr\n.note.gnu.property        32      848\n.note.gnu.build-id        36      880\n.interp                   28      916\n.gnu.hash                 48      944\n.dynsym                  792      992\n.dynstr                  332     1784\n.gnu.version              66     2116\n.gnu.version_r            80     2184\n.rela.dyn              38256     2264\n.rela.plt                600    40520\n.init                     23    45056\n.plt                     416    45088\n.plt.got                   8    45504\n.text                 250161    45520\n.fini                      9   295684\n.rodata               206040   299008\n.eh_frame_hdr           5004   505048\n.eh_frame              28868   510056\n.note.ABI-tag             32   538924\n.init_array                8   542064\n.fini_array                8   542072\n.data.rel.ro           26712   542080\n.dynamic                 480   568792\n.got                      40   569272\n.got.plt                 224   569320\n.data                    488   569568\n.bss                  505824   570080\n.comment                  31        0\nTotal                1064646\n\n\n",
+    "section_sha256": {
+      ".text": "306255c9034757a31f3b44c2aca61e9cde44f1c9fecb23b1b3bc6dd7fa6c113d",
+      ".rodata": "f11982b196a2ff06e9676c2bb0b0e33db622137b3f124c17746d6ef78567a9e9",
+      ".data": "f1b51018ad6dd4b28373c3be31901cd2f49eaf7419723edef0bfe9f1e9aca8ee",
+      ".data.rel.ro": "fc7270841942e5d4cf4870a9db45e5e3a5536c4d3a871b64606ba7a9c57a71a3"
+    }
+  },
+  "off-parent": {
+    "sections": "/workspace/artifacts/u22-final/off-parent/mapped-native  :\nsection                 size     addr\n.note.gnu.property        32      848\n.note.gnu.build-id        36      880\n.interp                   28      916\n.gnu.hash                 48      944\n.dynsym                  792      992\n.dynstr                  332     1784\n.gnu.version              66     2116\n.gnu.version_r            80     2184\n.rela.dyn              38232     2264\n.rela.plt                600    40496\n.init                     23    45056\n.plt                     416    45088\n.plt.got                   8    45504\n.text                 249852    45520\n.fini                      9   295372\n.rodata               206040   299008\n.eh_frame_hdr           4996   505048\n.eh_frame              28840   510048\n.note.ABI-tag             32   538888\n.init_array                8   542096\n.fini_array                8   542104\n.data.rel.ro           26680   542112\n.dynamic                 480   568792\n.got                      40   569272\n.got.plt                 224   569320\n.data                    488   569568\n.bss                  505824   570080\n.comment                  31        0\nTotal                1064245\n\n\n",
+    "section_sha256": {
+      ".text": "6ac51c6489ddfdc84e487eed4b7ace49e3476f91d0c676f240465f54831f84f9",
+      ".rodata": "05befae7ea01545d3d145f1e2b8643f119ef97d38fdbbf03c57c32c832a22c09",
+      ".data": "f1b51018ad6dd4b28373c3be31901cd2f49eaf7419723edef0bfe9f1e9aca8ee",
+      ".data.rel.ro": "b4b14f32ba64a0f700968eb9dcb5ccfab736f207fdb40b82e6cdce05e0aa59a4"
+    }
+  },
+  "off": {
+    "sections": "/workspace/artifacts/u22-final/off/mapped-native  :\nsection                 size     addr\n.note.gnu.property        32      848\n.note.gnu.build-id        36      880\n.interp                   28      916\n.gnu.hash                 48      944\n.dynsym                  792      992\n.dynstr                  332     1784\n.gnu.version              66     2116\n.gnu.version_r            80     2184\n.rela.dyn              38232     2264\n.rela.plt                600    40496\n.init                     23    45056\n.plt                     416    45088\n.plt.got                   8    45504\n.text                 249852    45520\n.fini                      9   295372\n.rodata               206040   299008\n.eh_frame_hdr           4996   505048\n.eh_frame              28840   510048\n.note.ABI-tag             32   538888\n.init_array                8   542096\n.fini_array                8   542104\n.data.rel.ro           26680   542112\n.dynamic                 480   568792\n.got                      40   569272\n.got.plt                 224   569320\n.data                    488   569568\n.bss                  505824   570080\n.comment                  31        0\nTotal                1064245\n\n\n",
+    "section_sha256": {
+      ".text": "6ac51c6489ddfdc84e487eed4b7ace49e3476f91d0c676f240465f54831f84f9",
+      ".rodata": "05befae7ea01545d3d145f1e2b8643f119ef97d38fdbbf03c57c32c832a22c09",
+      ".data": "f1b51018ad6dd4b28373c3be31901cd2f49eaf7419723edef0bfe9f1e9aca8ee",
+      ".data.rel.ro": "b4b14f32ba64a0f700968eb9dcb5ccfab736f207fdb40b82e6cdce05e0aa59a4"
+    }
+  },
+  "on": {
+    "sections": "/workspace/artifacts/u22-final/on/mapped-native  :\nsection                 size     addr\n.note.gnu.property        32      848\n.note.gnu.build-id        36      880\n.interp                   28      916\n.gnu.hash                 48      944\n.dynsym                  792      992\n.dynstr                  332     1784\n.gnu.version              66     2116\n.gnu.version_r            80     2184\n.rela.dyn              38256     2264\n.rela.plt                600    40520\n.init                     23    45056\n.plt                     416    45088\n.plt.got                   8    45504\n.text                 252376    45520\n.fini                      9   297896\n.rodata               206040   299008\n.eh_frame_hdr           5044   505048\n.eh_frame              29148   510096\n.note.ABI-tag             32   539244\n.init_array                8   542064\n.fini_array                8   542072\n.data.rel.ro           26712   542080\n.dynamic                 480   568792\n.got                      40   569272\n.got.plt                 224   569320\n.data                    488   569568\n.bss                  505824   570080\n.comment                  31        0\nTotal                1067181\n\n\n",
+    "section_sha256": {
+      ".text": "e02c0dd9049a4a96d95034299f7c8cf36c47ae2ca03883b5b695e1373f9483c3",
+      ".rodata": "7c788801d07ae1e8d45f057ff56da5e97d6550961cef24d94fd52e198262ceef",
+      ".data": "f1b51018ad6dd4b28373c3be31901cd2f49eaf7419723edef0bfe9f1e9aca8ee",
+      ".data.rel.ro": "78c2f561e9a201ac754af643b232b87ccac99a6fc0c1a86341e63360fc865799"
+    }
+  },
+  "enabled_delta": {
+    ".text": 2215,
+    ".rodata": 0,
+    ".data.rel.ro": 0,
+    ".data": 0,
+    ".bss": 0,
+    ".pool": 0
+  },
+  "disabled_identity": "Exact text/rodata/data/readonly relocation sections and all section sizes"
+}

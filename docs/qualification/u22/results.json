@@ -1,0 +1,39 @@
+{
+  "status": "PASS_HOST_PENDING_TARGET_PHYSICAL",
+  "parent": "ae7bd855266b0923029c4b10c7041e4d7d2fbd04",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "strict_ui_checks": 10436,
+  "exact_noncoffee_scenes": 220,
+  "new_capture_pngs": 25,
+  "representative_scenes": 20,
+  "stress_captures": 4,
+  "diagnostic_capture": 1,
+  "exact_audio_state_pairs": 96,
+  "sequence_ui_checks": 2930933,
+  "lcd_counts_and_pixels": "IDENTICAL to parent for all tested scenes",
+  "default_off": "identical native executable sections, screenshots and production TU assembly",
+  "t3": "15 diagnostic images and HOME precedence identical",
+  "native_delta": {
+    ".text": 2215,
+    ".rodata": 0,
+    ".data.rel.ro": 0,
+    ".data": 0,
+    ".bss": 0,
+    ".pool": 0
+  },
+  "target_u22_resources": null,
+  "target_limits": {
+    "OTA0": {
+      "app": 522400,
+      "ram": 53336,
+      "pool": 333096
+    },
+    "OTA1": {
+      "app": 546040,
+      "ram": 55848,
+      "pool": 337552
+    }
+  },
+  "target_u21_evidence": "USER_REPORTED; original comparator FAIL_OR_UNRESOLVED retained with exact srcloc/date explanation",
+  "physical_qualified": false
+}

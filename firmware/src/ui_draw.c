@@ -324,12 +324,18 @@ static void head_group(void)
 #include "ui_grainstorm_draw.c"
 
 #if FELUCCA_NATIVE_LAB
+/* U2.1 custom-color headers keep their historical accents; only COFFEE changes. */
+static uint16_t ui_lab_header_personality(unsigned type)
+{
+    if(palette_cur()!=10u && type>0u && type<3u)type=3u-type;
+    return ui_lab_personality(type);
+}
 /* All ink fits the existing header canvas; no extra blit or refresh cadence. */
 static void ui_lab_header_rule(void)
 {
     uint16_t ink = T_THEME;
     if (T_BG == LAB_ROAST && TSEL->eng_req == ENGI_GRAIN)
-        ink = ui_lab_personality((unsigned)TSEL->p[P_GTYPE]);
+        ink = ui_lab_header_personality((unsigned)TSEL->p[P_GTYPE]);
     cv_rect(0, H_HEAD - 1, 240, 1, T_LINE);
     cv_rect(4, H_HEAD - 1, 24, 1, ink);
 }
@@ -1689,6 +1695,7 @@ static uint32_t home_levels_poll(home_level_view_t *view, uint32_t now)
     return home_level_frame(view, now, visible);
 }
 
+#include "ui_laboratory_body.h"
 #include "home_scientists.c"
 #include "ui_knob_motion.c"
 #include "mixer_visuals.c"
