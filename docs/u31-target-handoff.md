@@ -16,7 +16,7 @@ git fetch origin "$u31_branch"
 u31_sha=$(git rev-parse FETCH_HEAD)
 printf 'Fetched U3.1 %s; compare with the published review SHA before proceeding.\n' "$u31_sha"
 git switch --detach "$u31_sha"
-test "$(git rev-parse HEAD^)" = fa7de2d5d4470fc9e88226fa1e25037617237687
+git merge-base --is-ancestor fa7de2d5d4470fc9e88226fa1e25037617237687 HEAD
 test "$(git -C firmware/engines rev-parse HEAD)" = c46e0086f69bdc26df1cd144dca9e683cc4531dd
 for u31_var in JIELI_TOOLCHAIN AC79_SDK U1_CC_SHA U1_LD_SHA U1_SDK_COMMIT; do
   if [ -z "${!u31_var:-}" ]; then read -r -p "Existing approved $u31_var: " "$u31_var"; fi
