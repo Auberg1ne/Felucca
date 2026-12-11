@@ -1,0 +1,34 @@
+{
+  "source": "User-reported actual Codespaces evidence; local private binaries unavailable",
+  "directory": "/workspaces/u22-target-results.xa2PYf",
+  "collector_exit": 0,
+  "status": "LINKED_REQUIRES_BINARY_REVIEW",
+  "target_qualified": false,
+  "OTA0": {
+    "application": 519976,
+    "growth_from_U21": 1672,
+    "static_ram": 53336,
+    "pool": 333096,
+    "xip_margin": 61588,
+    "BIN": "8a7af8eae9bfda5d8253829fa2c447f8262d360197230a3cc2c8ae162665edd3",
+    "ELF": "a4e2bf673b2839cd5046b660b536d871d79997b40a0742d65bf9810c5cf18284",
+    "FWSC": "662a99241ed90453ec9555f19809e89d132d80d8862acaf15eed376519f46ce9"
+  },
+  "OTA1": {
+    "application": 543824,
+    "growth_from_U21": 1880,
+    "static_ram": 55848,
+    "pool": 337552,
+    "xip_margin": 37740,
+    "BIN": "b6179fc33a35f0eaa4e2c6a762effa04a14dfd4cea9f27aa9486b27cd6f692d4",
+    "ELF": "41543c29d876dccdd36a5953e1c0898cdf972676f2c913dc657cbdda07cb1413",
+    "FWSC": "3a741924719b0edafb56a52cdf0aadd5f4c7a20a012e2791d7c6ec39471f0e3e"
+  },
+  "common": {
+    "loader": "d578658e22250ad9c1616fe082671c2fec115e84f249b9e75973895270746203",
+    "matching_generated_headers": 7,
+    "linked_feature_anchors": 7,
+    "warnings_per_profile": 7,
+    "warnings": "five inherited missing-braces in input_observer.h/counterpoint/mailbox; two inherited implicit graph_wheel/graph_fm6 declarations; none attributed to U2.2 production changes"
+  }
+}

@@ -2274,6 +2274,8 @@ static void graph_song(void)
                      i < 4u ? "[K3] ADD SECTION" : "[SAVE] PROJECT A-D", T_MID, T_SURF, x0 - 10 - SG_X0);
     }
 }
+#include "ui_fx_laboratory.h"
+
 static void draw_graph(void)
 {
     const page_t *pg = cur_page();
@@ -2306,7 +2308,11 @@ static void draw_graph(void)
         else if (k == SK_LFO) graph_lfo(t, c);
         else graph_title();
         graph_ht = 100;
-    } else if (ui.home) {
+    }
+#if FELUCCA_NATIVE_LAB
+    else if(fx_lab_page()) {cv_oy=0;graph_fx_lab(pg,t);}
+#endif
+    else if (ui.home) {
         cv_oy = 0;
         graph_scope(c);
     } else {

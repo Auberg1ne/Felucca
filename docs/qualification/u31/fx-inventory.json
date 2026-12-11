@@ -1,0 +1,114 @@
+{
+  "track_effects": [
+    {
+      "effect": "DIST",
+      "parameter_ids": {
+        "P_DIST": 33
+      },
+      "scope": "selected-track local",
+      "page": "FX",
+      "processing": "fx.c track_dist"
+    },
+    {
+      "effect": "CHORUS SEND",
+      "parameter_ids": {
+        "P_CHOR": 34
+      },
+      "scope": "selected-track send into shared chorus",
+      "page": "FX",
+      "processing": "fx.c mix_part/mix_spread"
+    },
+    {
+      "effect": "DELAY SEND",
+      "parameter_ids": {
+        "P_DLY": 35
+      },
+      "scope": "selected-track send into shared delay",
+      "page": "FX",
+      "processing": "fx.c mix_part/mix_spread"
+    },
+    {
+      "effect": "REVERB SEND",
+      "parameter_ids": {
+        "P_REV": 36
+      },
+      "scope": "selected-track send into shared reverb",
+      "page": "FX",
+      "processing": "fx.c mix_part/mix_spread"
+    },
+    {
+      "effect": "SLICER",
+      "parameter_ids": {
+        "P_SLCR": 45,
+        "P_SLPAT": 46,
+        "P_SLRATE": 47,
+        "P_SLDEPTH": 48
+      },
+      "scope": "selected track; OFF/GATE/STUT",
+      "page": "SLICER",
+      "processing": "slicer.c slicer_track"
+    },
+    {
+      "effect": "INSERT",
+      "parameter_ids": {
+        "P_ITYPE": 96,
+        "P_IA": 97,
+        "P_IB": 98,
+        "P_IC": 99
+      },
+      "scope": "selected track; nine types including OFF",
+      "page": "INSERT",
+      "processing": "fx.c track_insert"
+    },
+    {
+      "effect": "INSERT MIX",
+      "parameter_ids": {
+        "P_IMIX": 100
+      },
+      "scope": "selected-track insert dry/wet",
+      "page": "INSERT 2",
+      "processing": "fx.c track_insert"
+    }
+  ],
+  "global_effects": {
+    "DLY": [
+      "G_DTIME",
+      "G_DFDBK",
+      "G_DCOLOR",
+      "G_DMIX"
+    ],
+    "REVERB": [
+      "G_RTYPE",
+      "G_RSIZE",
+      "G_RDAMP"
+    ],
+    "CHORUS": [
+      "G_CRATE",
+      "G_CDEPTH"
+    ]
+  },
+  "grain_filter": {
+    "cutoff_id": 106,
+    "resonance_id": 107,
+    "cutoff_range": [
+      -50,
+      50
+    ],
+    "default": 0,
+    "path": "eng_grain.c gr_filter -> engine output -> track DIST/INSERT/SLICER -> sends/dry mix -> shared returns -> master",
+    "independent": true
+  },
+  "insert_types": [
+    "OFF",
+    "SOFT",
+    "HARD",
+    "FOLD",
+    "FUZZ",
+    "CRUSH",
+    "PHASR",
+    "FLANG",
+    "CHOR"
+  ],
+  "insert_filters": "drive TONE P_IB and CRUSH LPF P_IC: two one-pole LP stages inside INSERT, independent of GRAIN",
+  "other_existing_processing": "FX hold layer repeat/reverse/LPF/HPF/tape/freeze/octaves/flange/phaser/throws/mutes, master limiter/SPEAKER EQ/BASS+ remain unchanged; no new regular FILTER page"
+}

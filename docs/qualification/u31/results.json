@@ -1,0 +1,25 @@
+{
+  "parent": "fa7de2d5d4470fc9e88226fa1e25037617237687",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "new_renderer_strict": "PASS_ASAN_UBSAN_NO_EXCLUSIONS",
+  "checks": 10443,
+  "audio_pairs": {
+    "baseline": 96,
+    "combined": 27
+  },
+  "preserved_u22_checks": 10436,
+  "sequence_ui_checks": 2930933,
+  "actual_pngs": 29,
+  "inherited_failure": "parent CRUSH drawing fx.c:680 negative left shift; DSP remains not strict UBSan-qualified",
+  "native_delta": {
+    ".text": 1584,
+    ".rodata": 416,
+    ".data.rel.ro": 0,
+    ".data": 0,
+    ".bss": 0,
+    ".pool": 0
+  },
+  "target_qualified": false,
+  "target_status": "PENDING_JIELI_BUILD",
+  "physical_qualified": false
+}
