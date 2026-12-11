@@ -1,0 +1,41 @@
+/workspace/artifacts/u43b-qualified/stable-candidate  :
+section                 size      addr
+.note.gnu.property        32   4195152
+.note.gnu.build-id        36   4195184
+.interp                   28   4195220
+.gnu.hash                 48   4195248
+.dynsym                 1800   4195296
+.dynstr                 1448   4197096
+.gnu.version             150   4198544
+.gnu.version_r            48   4198696
+.rela.dyn                144   4198744
+.rela.plt               1584   4198888
+.init                     23   4202496
+.plt                    1072   4202528
+.text                 789316   4203648
+.fini                      9   4992964
+.rodata               387496   4993024
+.eh_frame_hdr           3172   5380520
+.eh_frame              19996   5383696
+.note.ABI-tag             32   5403692
+.preinit_array             8   5406840
+.init_array               16   5406848
+.fini_array               16   5406864
+.data.rel.ro           19712   5406880
+.dynamic                 544   5426592
+.got                      16   5427136
+.got.plt                 552   5427176
+.data                1460704   5427744
+.bss                 1401608   6888448
+.comment                  31         0
+.debug_aranges            80         0
+.debug_info           788827         0
+.debug_abbrev           3405         0
+.debug_line           292597         0
+.debug_str             29587         0
+.debug_line_str         1618         0
+.debug_loclists       658716         0
+.debug_rnglists        16652         0
+Total                5881123
+
+

@@ -92,9 +92,15 @@ static void ed_smp_inval_phys(uint32_t phys, uint32_t size)
 
 static int ed_flash_stop(void);
 
+/* U4.3b fail-closed checkpoint: deliberately no successful grant yet.
+ * Joined-C0 acquisition, producer fencing and client/generation binding must
+ * be qualified together. A foreground idle check or stable119 nonce is not
+ * a maintenance lease. No stop, cancellation, stage abort or chip operation. */
+static int ed_smp_maintenance_permitted(void) { return 0; }
+
 static int ed_smp_blocked(uint32_t k)
 {
-    return k >= SMP_USER_LOGICAL_SLOTS || !flash_ok || smp_user_io_blocked || smp_user_unresolved[k] ||
+    return !ed_smp_maintenance_permitted() || k >= SMP_USER_LOGICAL_SLOTS || !flash_ok || smp_user_io_blocked || smp_user_unresolved[k] ||
         (smp_journal_state != SMP_JOURNAL_READY && smp_journal_state != SMP_JOURNAL_BLANK);
 }
 
@@ -136,7 +142,7 @@ static int ed_smp_journal_write(uint32_t off, const smp_alloc_desc_t *entry)
 {
     smp_alloc_desc_t d = *entry;
     uint32_t commit = SMP_ALLOC_COMMITTED;
-    if (!flash_ok || smp_user_io_blocked ||
+    if (!ed_smp_maintenance_permitted() || !flash_ok || smp_user_io_blocked ||
         (off == 0u ? smp_journal_state != SMP_JOURNAL_BLANK : smp_journal_state != SMP_JOURNAL_READY) ||
         off > SMP_USER_SECTOR_SIZE - SMP_ALLOC_SIZE || (off % SMP_ALLOC_SIZE))
         return 1;

@@ -1,0 +1,1 @@
+["cc", "-O1", "-g", "-w", "-Wno-implicit-function-declaration", "-fno-sanitize-recover=all", "-fsanitize=address,undefined", "-no-pie", "-fstack-usage", "-Ibuild/gen", "-Ifirmware/src", "tests/editor_stable_test.c", "-lm", "-o", "/workspace/artifacts/u43b-qualified/stable-candidate"]

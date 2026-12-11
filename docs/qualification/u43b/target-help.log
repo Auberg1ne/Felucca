@@ -1,0 +1,25 @@
+usage: target.py [-h] [--native-lab {0,1}] --ota {0,1} --out OUT
+                 [--compiler-sha256 COMPILER_SHA256]
+                 [--linker-sha256 LINKER_SHA256] [--sdk-commit SDK_COMMIT]
+                 {prepare,target}
+
+U3.2 allowlisted evidence collector. Uses the unchanged builder; never
+installs, flashes or publishes. All outputs must be outside the source tree.
+No release-mode packaging.
+
+positional arguments:
+  {prepare,target}
+
+options:
+  -h, --help            show this help message and exit
+  --native-lab {0,1}
+  --ota {0,1}
+  --out OUT
+  --compiler-sha256 COMPILER_SHA256
+                        expected clang binary SHA256 from the approved
+                        toolchain
+  --linker-sha256 LINKER_SHA256
+                        expected ld binary SHA256 from the approved toolchain
+  --sdk-commit SDK_COMMIT
+                        expected full SDK Git commit; caller must use an
+                        independently approved pin

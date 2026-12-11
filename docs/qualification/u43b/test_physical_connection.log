@@ -1,0 +1,1 @@
+{"status":"PASS","checks":305,"scope":"simulated transport/policy/port lifecycle; no physical FM1","bounds":{"queued":4,"replyBytes":664,"requestMs":800,"openMs":2000}}

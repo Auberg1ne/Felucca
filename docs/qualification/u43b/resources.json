@@ -1,0 +1,13 @@
+{
+  "measurement": "native ASan stable-test TU, not target",
+  "deltas": {
+    ".text": -992,
+    ".rodata": -120,
+    ".data": -704,
+    ".bss": 0,
+    ".pool": 0
+  },
+  "explicitNewWritableStateBytes": 0,
+  "fullLeaseState": "not allocated/not implemented",
+  "target": "UNMEASURED"
+}

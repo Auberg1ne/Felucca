@@ -1,0 +1,11 @@
+{
+  "status": "PASS_CLOSED_GATE_ONLY",
+  "fullU43b": "INCOMPLETE",
+  "newNativeChecks": 124,
+  "strictStableChecksPerTree": 2909,
+  "outsideMaintenancePCMStatePairs": 16,
+  "nativeAcquisition": "UNAVAILABLE",
+  "browserUpload": "BLOCKED_UNCHANGED",
+  "publication": "WITHHELD_FULL_LEASE_GATES_NOT_PASSED",
+  "parentCounterexample": "docs/qualification/u43/native.log retained unchanged"
+}

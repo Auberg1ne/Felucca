@@ -1,0 +1,41 @@
+/workspace/artifacts/u43b-qualified/stable-parent  :
+section                 size      addr
+.note.gnu.property        32   4195152
+.note.gnu.build-id        36   4195184
+.interp                   28   4195220
+.gnu.hash                 48   4195248
+.dynsym                 1800   4195296
+.dynstr                 1448   4197096
+.gnu.version             150   4198544
+.gnu.version_r            48   4198696
+.rela.dyn                144   4198744
+.rela.plt               1584   4198888
+.init                     23   4202496
+.plt                    1072   4202528
+.text                 790308   4203648
+.fini                      9   4993956
+.rodata               387616   4997120
+.eh_frame_hdr           3172   5384736
+.eh_frame              20032   5387912
+.note.ABI-tag             32   5407944
+.preinit_array             8   5410936
+.init_array               16   5410944
+.fini_array               16   5410960
+.data.rel.ro           19712   5410976
+.dynamic                 544   5430688
+.got                      16   5431232
+.got.plt                 552   5431272
+.data                1461408   5431840
+.bss                 1401608   6893248
+.comment                  31         0
+.debug_aranges            80         0
+.debug_info           789815         0
+.debug_abbrev           3405         0
+.debug_line           293151         0
+.debug_str             29558         0
+.debug_line_str         1618         0
+.debug_loclists       659138         0
+.debug_rnglists        16652         0
+Total                5884910
+
+
