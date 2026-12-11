@@ -2,7 +2,6 @@
   "parent": "fa7de2d5d4470fc9e88226fa1e25037617237687",
   "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
   "new_renderer_strict": "PASS_ASAN_UBSAN_NO_EXCLUSIONS",
-  "checks": 10443,
   "audio_pairs": {
     "baseline": 96,
     "combined": 27
@@ -21,5 +20,7 @@
   },
   "target_qualified": false,
   "target_status": "PENDING_JIELI_BUILD",
-  "physical_qualified": false
+  "physical_qualified": false,
+  "strict_renderer_checks": 10244,
+  "full_native_checks": 10443
 }

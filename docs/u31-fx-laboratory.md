@@ -36,7 +36,7 @@ INSERT types: OFF, SOFT, HARD, FOLD, FUZZ, CRUSH, PHASR, FLANG, CHOR. Drive mode
 
 Machine-readable results and logs: `docs/qualification/u31/`.
 
-- New LAB FX renderer: strict ASan/UBSan, no sanitizer exclusions; 10,443 assertions, limits/focus/bypass/navigation/filter independence and replay pass.
+- New LAB FX renderer: strict ASan/UBSan, no sanitizer exclusions; 10,244 assertions (10,443 in the full native fixture including legacy comparisons), limits/focus/bypass/navigation/filter independence and replay pass.
 - 29 actual lossless captures, four contact sheets, consistent fixture; explicit extremes separate. All nine insert types, slicer modes, shared buses, preserved GRAIN page and large strip included.
 - Default-off pixels and native text/rodata/data sections match parent exactly. Complete production-TU assembly matches for ordinary, ALPHA, ALPHA+T2+T3 profiles.
 - 99 non-COFFEE/CUSTOM INSERT scene comparisons match exactly. Tested redraw call counts and transferred pixels match; unchanged idle scenes perform no transfers. This does not claim exhaustive every-palette/every-page cross-product coverage.
