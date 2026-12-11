@@ -1,0 +1,39 @@
+{
+  "origin": "user-reported actual target evidence; raw binaries not independently inspected",
+  "directory": "/workspaces/u32-target-results.DPg5qR",
+  "collector_exit": 0,
+  "build_exit": 0,
+  "status": "LINKED_REQUIRES_BINARY_REVIEW",
+  "target_qualified": false,
+  "OTA0": {
+    "application": 524788,
+    "growth_from_U31": 2824,
+    "static_ram": 53336,
+    "pool": 333096,
+    "xip_margin": 56776,
+    "BIN": "e20bde622d413d17fa75c6caf6050df61eab910f0f8e740992903affab31598d",
+    "ELF": "eb65a80427e657d7bcad9b4263d2704f618741f489b3c723a8b0bdb9a2bc934a",
+    "FWSC": "9c5d25b450b098b5e318d1607c24265e8a5b15cac8e881c0d4a9f117b230f02b"
+  },
+  "OTA1": {
+    "application": 548400,
+    "growth_from_U31": 2716,
+    "static_ram": 55848,
+    "pool": 337552,
+    "xip_margin": 33164,
+    "BIN": "31e95fd9b3ff84cec2ccfc3f71f6140e7248b14c0047f0124ac4ee6ca4aae5e8",
+    "ELF": "26571ffd0a71603229c2557e433ebd83b8b55803644e18ec31f25a5d726001fa",
+    "FWSC": "37f9a6f287f3af827c523e7c9dd109dc6f4de044ea895e96827837d01f7fe35e"
+  },
+  "common": {
+    "budget_pass": true,
+    "static_ram_pool_growth": 0,
+    "unchanged_generated_headers": 7,
+    "binary_anchors": 7,
+    "loader": "d578658e22250ad9c1616fe082671c2fec115e84f249b9e75973895270746203",
+    "warnings": 7,
+    "warnings_note": "same inherited types as U3.1",
+    "clean_target_checkout": true,
+    "evidence_MB_approx": 78
+  }
+}

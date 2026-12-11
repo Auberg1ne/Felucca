@@ -1,0 +1,11 @@
+evalmachine.<anonymous>:2269
+const rq=async(bytes,opt)=>unframe(await transport(bytes,opt)).a;
+                                                              ^
+
+TypeError: Cannot read properties of null (reading 'a')
+    at rq (evalmachine.<anonymous>:2269:63)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Object.engine (evalmachine.<anonymous>:2422:84)
+    at async file:///workspace/work/coffee-grains-u32-grainstorm-laboratory/web/test_win_controls.mjs:56:20
+
+Node.js v24.22.1

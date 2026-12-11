@@ -1,0 +1,21 @@
+{
+  "parent": "1f30fc1a8d21a9f0f253cf2f766a1a95a262838f",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "new_policy_checks": 305,
+  "browser_checks": 26,
+  "browser_captures": 13,
+  "native_stable_strict_checks": 2909,
+  "native_guarded_gateway": "PASS existing C command82 + eight-slot metadata; two writes blocked before send",
+  "firmware_changes": false,
+  "firmware_resource_delta": {
+    "application": 0,
+    "static_ram": 0,
+    "pool": 0
+  },
+  "physical_connection_qualified": false,
+  "sample_upload": "UNAVAILABLE_U41",
+  "legacy_failures": "see inherited-classification.json",
+  "target_rebuild": "NOT_NEEDED_BROWSER_ONLY",
+  "emulator_WASM": "UNAVAILABLE; unchanged source and Start guard",
+  "physical_profile": "existing qualified OTA1 with advertised stable119 required; installed firmware unknown"
+}

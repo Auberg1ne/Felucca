@@ -1,0 +1,16 @@
+node:child_process:585
+  validateString(file, 'file');
+  ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "file" argument must be of type string. Received undefined
+    at normalizeSpawnArguments (node:child_process:585:3)
+    at spawn (node:child_process:806:13)
+    at start (file:///workspace/work/coffee-grains-u41-connected-editor-foundation/web/test_win_controls.mjs:8:35)
+    at file:///workspace/work/coffee-grains-u41-connected-editor-foundation/web/test_win_controls.mjs:10:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.22.1

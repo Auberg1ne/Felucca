@@ -1,0 +1,11 @@
+editor: old completion cannot release new connection's busy count
+editor: operation release is idempotent and never goes negative
+editor: late reply from an unplugged device is rejected
+editor: captured request cannot write through a replacement connection
+editor: interrupted initial load cannot paint or unlock a new session
+Warning: Detected unsettled top-level await at file:///workspace/artifacts/u41-tests/session-probe.mjs:76
+;await editorSessions();console.log(count);
+ ^
+
+
+

@@ -1,0 +1,9 @@
+{
+  "web/emu/prepare_worker.js": "HTTP Error 404: Not Found",
+  "web/emu/startup.js": "HTTP Error 404: Not Found",
+  "web/emu/editor_transport_test.mjs": 17410,
+  "web/emu/startup_test.mjs": "HTTP Error 404: Not Found",
+  "web/emu/editor_transport.js": 10370,
+  "web/emu/prepare_worker.mjs": "HTTP Error 404: Not Found",
+  "web/emu/startup.mjs": "HTTP Error 404: Not Found"
+}

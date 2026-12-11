@@ -1,0 +1,35 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    108,
++   109,
+    110,
+    111,
+    112,
+    113,
+    114,
+
+    at deep (file:///workspace/work/coffee-grains-u41-connected-editor-foundation/web/test_stretch_descriptor.mjs:9:40)
+    at file:///workspace/work/coffee-grains-u41-connected-editor-foundation/web/test_stretch_descriptor.mjs:17:24 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    108, 109, 110, 111,
+    112, 113, 114, 115,
+    116, 117
+  ],
+  expected: [
+    108, 110, 111,
+    112, 113, 114,
+    115, 116, 117
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

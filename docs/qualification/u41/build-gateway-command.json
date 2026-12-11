@@ -1,0 +1,1 @@
+["cc", "-O1", "-g", "-w", "-Wno-implicit-function-declaration", "-Ibuild/gen", "-Ifirmware/src", "tests/grain_win_i3a_gateway.c", "-lm", "-o", "/workspace/artifacts/u41-focused/gateway"]

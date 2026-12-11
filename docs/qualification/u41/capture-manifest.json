@@ -1,0 +1,22 @@
+{
+  "scope": "Actual Chromium captures of editor with injected deterministic simulated MIDI; no physical FM1. Emulator frame is unstarted shell, not connected playback.",
+  "viewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "files": {
+    "01-disconnected.png": "86f8e7a63394a0c96502dbe1ce7272e7ece2b468d1746f05830953add1161a4b",
+    "02-permission-simulated.png": "8a18c3ff97b79f837eb37041464b9cef76f09bc70a68014c6c0e285afc889d5d",
+    "03-permission-denied.png": "a4bd0256d4c01b29888c16038cb7dc8c030c6ddba5f1ec11c907e82d4b3ba06f",
+    "04-unsupported-simulated.png": "4ce895b65a2b6dbd9763d2d80b1001830175aab94a282c78bd426f954aef9edf",
+    "05-synchronizing-simulated.png": "c3b71085189c0cd0ba9ba7a878f1aa801d6f02ab4dad8ebe71810aa8d66ee018",
+    "06-readonly-ready-simulated.png": "70b131f54b915fd488f7b021050637a142bf6d08b299097726b180369a2c13e6",
+    "07-samples-upload-unavailable.png": "f9ac8e79dbe15f47cc7041d3608d2141f5643437fb03b6f43ab7065e3b193eb6",
+    "08-disconnected-stale.png": "379771523109b066d0bdf1463a88d15bef08b2690af82c6c4224b0859d837b98",
+    "09-mobile-readonly-simulated.png": "1b52cdd5c6771de27eaae88841fec3c0963d7a342d62d15b1058338f02f11089",
+    "10-existing-mock-editor.png": "977e97e523f210f63e79226f4050a788381fbde51b78b5e973b9779f5b389a4f",
+    "11-identifying-simulated.png": "00da82bc13a105b4c55b7c3713e5ae505358967b2c8fc9157d076b36f5103231",
+    "12-unsupported-browser.png": "a52e216c7d9e804924ac2f5b0f8f18d7fdd3d2645ff3ee38671b491a80541578",
+    "13-emulator-start-not-connected.png": "f20bb33477a314166e5ec3a0cf006d7a2503b97a1d5acba45763a3f3c8a0c3fb"
+  }
+}

@@ -1,0 +1,136 @@
+S3 3-slot mock INFO                                              ok
+S3 3-slot engine 4 source IDs                                    ok
+S3 3-slot engine 8 source IDs                                    ok
+S3 3-slot engine 13 source IDs                                   FAIL
+S3 3-slot USR1: upload, failed replacement preservation, replacement and erase ok
+S3 3-slot USR2: upload, failed replacement preservation, replacement and erase ok
+S3 3-slot USR3: upload, failed replacement preservation, replacement and erase ok
+S3 3-slot out-of-range command rejected                          ok
+S3 8-slot mock INFO                                              ok
+S3 8-slot engine 4 source IDs                                    FAIL
+S3 8-slot engine 8 source IDs                                    FAIL
+S3 8-slot engine 13 source IDs                                   FAIL
+S3 8-slot USR1: upload, failed replacement preservation, replacement and erase ok
+S3 8-slot USR2: upload, failed replacement preservation, replacement and erase ok
+S3 8-slot USR3: upload, failed replacement preservation, replacement and erase ok
+S3 8-slot USR4: upload, failed replacement preservation, replacement and erase ok
+S3 8-slot USR5: upload, failed replacement preservation, replacement and erase ok
+S3 8-slot USR6: upload, failed replacement preservation, replacement and erase ok
+S3 8-slot USR7: upload, failed replacement preservation, replacement and erase ok
+S3 8-slot USR8: upload, failed replacement preservation, replacement and erase ok
+S3 8-slot out-of-range command rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 malformed or truncated INFO rejected                          ok
+S3 independent drafts and zero-based capability bounds           ok
+S3 actual sample UI renders eight cards without absent drafts    ok
+S3 UI USR1 recording, trimming, file import, upload and erase isolation ok
+S3 UI USR2 recording, trimming, file import, upload and erase isolation ok
+S3 UI USR3 recording, trimming, file import, upload and erase isolation ok
+S3 UI USR4 recording, trimming, file import, upload and erase isolation ok
+S3 UI USR5 recording, trimming, file import, upload and erase isolation ok
+S3 UI USR6 recording, trimming, file import, upload and erase isolation ok
+S3 UI USR7 recording, trimming, file import, upload and erase isolation ok
+S3 UI USR8 recording, trimming, file import, upload and erase isolation ok
+S3 invalid UI slot produces no requests                          ok
+S3 reconnect to three slots preserves drafts but hides unsupported controls ok
+S3 malformed refresh clears capabilities and blocks UI writes    ok
+S3 UI failed 11 stops without retry or false success             ok
+S3 UI failed 12 stops without retry or false success             ok
+S3 UI failed 13 stops without retry or false success             ok
+S3 UI failed 14 stops without retry or false success             ok
+S3 wrong slot WRITE acknowledgement cannot publish               ok
+S3 wrong offset WRITE acknowledgement cannot publish             ok
+S3 wrong short WRITE acknowledgement cannot publish              ok
+S3 unavailable/quarantined mutation failure never proceeds to WRITE or END ok
+S3 pending replacement preserves the INFO view of running sample A ok
+S3 disconnect mid-upload cannot send END to a new connection     ok
+S3 UI describes reboot activation and shared non-reclaiming capacity ok
+editor: INFO                                                     ok
+editor: DESC for every parameter                                 ok
+editor: SLICER parameters 45..48 over DESC                       ok
+editor: a factory preset keeps the SLICER (the track's)          ok
+editor: matrix parameters 49..60 over DESC (23 DST names: DEPTH, 1.5.6 VEL TIME appended; S&H SLEW) FAIL
+editor: a factory preset turns every matrix slot off             ok
+editor: the chord keys 81, 82 over DESC                          ok
+editor: a factory preset keeps CHRD and VOIC (the track's)       ok
+editor: the DRUM lane levels 83..90 over DESC (percent, 100 % default) ok
+editor: a lane level is the sound's: a factory preset sets it back to 100 % ok
+editor: preferences preserve the existing SONG command           ok
+editor: an untagged PR capability cannot masquerade as SONG or preferences ok
+editor: existing SONG firmware remains compatible without preference probes ok
+editor: tagged preference extension advertises its supported controls ok
+editor: queued favorite response is applied while waiting for STOP ok
+editor: preference capabilities (palette, favorites) and palette names ok
+editor: display preference 0 (palette) round trip                ok
+editor: out-of-range palette refused                             ok
+editor: the retired font weight answers not supported            ok
+editor: empty user slot cannot be favorited                      ok
+editor: favorites filter follows device state                    ok
+editor: panel-side favorite changes refresh                      ok
+editor: saved user slot appears as favorite                      ok
+editor: overwrite retains star and refreshes name                ok
+editor: erased slot disappears and loses star                    ok
+editor: engines listed FM6 second, DRUM last (indices kept)      ok
+editor: an unknown engine follows the known ones                 ok
+editor: device presets in the device's engine order              ok
+editor: old firmware receives no unsupported preference requests ok
+editor: MENU settings (this editor has none)                     skip
+editor: all 16 scale names exposed                               ok
+editor: new scale selection is not clamped to the old range      ok
+editor: DUMP                                                     ok
+editor: SET clamps to the range                                  ok
+editor: MIDI IN routing (ROUT CH1-4 / SEL / CH5-8 / CH9-12 / CH13-16 / 1.5.5 TRACK, global id 14) ok
+editor: REVERB TYPE (ROOM / SPRING / HALL, global id 24; 25, 26 still inert) ok
+editor: STEP_SET                                                 ok
+editor: PROJECT save                                             ok
+editor: sample upload (CRC checked by the mock)                  ok
+editor: no reply -> timeout after the retries                    ok
+SAMPLE: TRANH and PERC removed, SET 1 and 4 kept as PIANO aliases, indices unchanged FAIL
+SAMPLE: an entry named like an earlier one is an alias of it     ok
+SAMPLE: preset 1 and SET 1 / 4 (once TRANH, PERC) land on PIANO  ok
+DRUM: KIT 1..3 (once HAND CYM H+CYM) named 66 10 77, aliases of 6 5 8: hidden, a SET lands there ok
+SAMPLE: factory preset 4 (once PERC) loads DRUM's kit            ok
+SAMPLE: old PERC project loads as DRUM's kit, the rest of the sound and the steps kept ok
+editor: PHYS models MODAL STRNG MEMB SYMP (no DUST, no DRUM), 9 presets ok
+editor: DRUM engine 10 (KIT TUNE TONE DECY SNAP ACC KICK DRV), four kits (1.5.6: DEEP TIGHT PERC) suggesting BEAT ok
+  P_COUNT: mock 111 != firmware 119
+  P_E0: mock 103 != firmware 110
+  TP length: mock 103 != firmware 110
+  TP[103]: mock undefined != firmware {"label":"TYPE","fmt":8,"min":0,"max":3,"def":0,"names":["CLOUD","FREEZE","STUTTER","SHIMMER"],"unit":""}
+  TP[104]: mock undefined != firmware {"label":"DRIFT","fmt":1,"min":0,"max":127,"def":64,"names":null,"unit":""}
+  TP[105]: mock undefined != firmware {"label":"WIDTH","fmt":1,"min":0,"max":127,"def":64,"names":null,"unit":""}
+  TP[106]: mock undefined != firmware {"label":"CUTOFF","fmt":0,"min":-50,"max":50,"def":0,"names":null,"unit":""}
+  TP[107]: mock undefined != firmware {"label":"RESONANCE","fmt":1,"min":0,"max":127,"def":0,"names":null,"unit":""}
+  TP[108]: mock undefined != firmware {"label":"G-F RSV1","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+  TP[109]: mock undefined != firmware {"label":"G-F RSV2","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+  engines: mock ["ANALOG","-","PHASE","LOFI","SAMPLE","VOICE","TRIO","WHEEL","GRAIN","PHYS","DRUM","NOISE","FM6","SLICE"] != firmware ["ANALOG","-","PHASE","LOFI","SAMPLE","FORMANT","TRIO","WHEEL","GRAIN","PHYS","DRUM","NOISE","FM6","SLICE"]
+  engine order (ENGINE_ORDER): mock ["ANALOG","FM6","PHASE","LOFI","SAMPLE","TRIO","WHEEL","GRAIN","PHYS","NOISE","SLICE","DRUM"] != firmware ["GRAIN"]
+  ANALOG titles: mock ["OSC","FLT"] != firmware ["",""]
+  ANALOG edit[0]: mock {"label":"WAVE","fmt":8,"min":0,"max":6,"def":0,"names":["SAW","SQR","TRI","SIN","PWM","SYNC","SUB"],"unit":""} != firmware {"label":"","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+  ANALOG edit[1]: mock {"label":"DTN","fmt":0,"min":0,"max":127,"def":10,"names":null,"unit":"ct"} != firmware {"label":"","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+  ANALOG edit[2]: mock {"label":"MIX","fmt":1,"min":0,"max":127,"def":64,"names":null,"unit":""} != firmware {"label":"","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+  ANALOG edit[3]: mock {"label":"NOIS","fmt":1,"min":0,"max":127,"def":0,"names":null,"unit":""} != firmware {"label":"","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+  ANALOG edit[4]: mock {"label":"CUT","fmt":5,"min":0,"max":127,"def":90,"names":null,"unit":""} != firmware {"label":"","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+  ANALOG edit[5]: mock {"label":"RES","fmt":1,"min":0,"max":127,"def":30,"names":null,"unit":""} != firmware {"label":"","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+  ANALOG edit[6]: mock {"label":"DRV","fmt":1,"min":0,"max":127,"def":0,"names":null,"unit":""} != firmware {"label":"","fmt":0,"min":0,"max":0,"def":0,"names":null,"unit":""}
+editor: mock tables == firmware (108 differences)                FAIL
+evalmachine.<anonymous>:536
+  switch (d.fmt) {
+            ^
+
+TypeError: Cannot read properties of undefined (reading 'fmt')
+    at Object.fmtValue (evalmachine.<anonymous>:536:13)
+    at file:///workspace/work/coffee-grains-u41-connected-editor-foundation/web/test_web.mjs:577:61
+    at Array.filter (<anonymous>)
+    at mockTables (file:///workspace/work/coffee-grains-u41-connected-editor-foundation/web/test_web.mjs:577:29)
+    at file:///workspace/work/coffee-grains-u41-connected-editor-foundation/web/test_web.mjs:1858:1
+
+Node.js v24.22.1

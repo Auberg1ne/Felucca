@@ -1,0 +1,1 @@
+["cc", "-O1", "-g", "-w", "-Wno-implicit-function-declaration", "-Ibuild/gen", "-Ifirmware/src", "-fsanitize=address,undefined", "-fno-sanitize-recover=all", "tests/editor_stable_test.c", "-lm", "-o", "/workspace/artifacts/u41-focused/stable"]
