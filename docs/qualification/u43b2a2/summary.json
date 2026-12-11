@@ -1,0 +1,23 @@
+{
+  "parent": "872b84f9fc4d215e7a4dcce3707f98edf3e45925",
+  "rendezvous": "COMPLETE_FOR_CURRENT_CPU0_FOREGROUND_DOMAIN_HOST_SOURCE_QUALIFIED",
+  "operationalSampleLease": false,
+  "sampleWrites": "UNCONDITIONALLY_REFUSED",
+  "strictStorageChecks": 101,
+  "strictJoinedChecks": 60152,
+  "strictSampleRefusalChecks": 124,
+  "strictOwnershipChecks": 51,
+  "repeatEachStrictExecutable": 2,
+  "newExplicitStateBytes": 5,
+  "cumulativeMaintenanceBytes": 8,
+  "plainNativeFixtureDelta": {
+    "text": 448,
+    "rodata": 0,
+    "data": 0,
+    "bss": 0,
+    "pool": 0
+  },
+  "defaultOffNativeTextRodataDataIdentity": true,
+  "targetHALAndMainLoopExecution": "NOT_QUALIFIED",
+  "publication": "WITHHELD"
+}

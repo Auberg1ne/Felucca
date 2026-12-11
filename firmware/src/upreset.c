@@ -605,7 +605,11 @@ static int up_rename(uint32_t k, const char *name) { return up_rename_cat(k, nam
 /* slot k -> the selected part's sound: engine and every parameter except the track's own (param_kept:
  * the mix, ARP, SCL, the pattern parameters, the SLICER). The steps stay: the record's pattern is
  * loaded only from SAVE > PHRASES (up_pat_load). 0 ok, 1 empty */
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int up_load_fg(uint32_t k)
+#else
 static int up_load(uint32_t k)
+#endif
 {
     const up_rec_t *r;
     int16_t v[P_COUNT];
@@ -645,6 +649,16 @@ static int up_load(uint32_t k)
     ui.force = 1;
     return 0;
 }
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int up_load(uint32_t k)
+{
+    if (!FSR_ENTER()) return 1;
+    int rc = up_load_fg(k);
+    FSR_LEAVE(0);
+    return rc;
+}
+#endif
+
 
 /* the patterns of the user presets (SAVE > PHRASES lists them after the factory ones, ui.c pat_count) */
 static int up_has_pat(uint32_t k) { return up_used(k) && !up_pat_empty(up_rec(k)); }

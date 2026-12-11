@@ -1,0 +1,12 @@
+{
+  "storage": "U43b2a2 checks=101 storage-only rendezvous; no sample-flash lease",
+  "joined": "U43b2a checks=60152 joined refusal mailbox PASS; acquisition/fence INCOMPLETE",
+  "gate": "U43b checks=124 sample writes fail closed; no lease acquisition; musical ownership preserved",
+  "ownership": "strict lifecycle: 51 checks; no DSP rendering",
+  "status": "PASS_FOREGROUND_STORAGE_RENDEZVOUS_HOST_SOURCE",
+  "explicitMaintenanceBytes": 8,
+  "sampleFlashLease": false,
+  "targetRun": false,
+  "outerEnvelope": "source-checked; target execution outstanding",
+  "storageRepeatMatches": true
+}

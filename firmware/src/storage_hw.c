@@ -6,14 +6,13 @@
 static uint8_t flash_ok;                 /* JEDEC id matched at boot (persist_boot) */
 static int st_read(uint32_t off, void *dst, uint32_t n)   /* 256-byte IRQ-off windows: audio keeps up */
 {
-    if (!flash_ok) return -8;                   /* includes unresolved sample I/O: the chip may still be busy */
+    if (!flash_ok) { FSR_UNCERTAIN(); return -8; }                   /* includes unresolved sample I/O: the chip may still be busy */
     uint8_t *d = dst;
     while (n) {
         uint32_t k = n > 256u ? 256u : n, f = irq_save();
         int rc = FL_FAR(fl_read_ram)(off, d, k);
         irq_restore(f);
-        if (rc)
-            return rc;
+        if (rc) { FSR_UNCERTAIN(); return rc; }
         off += k;
         d += k;
         n -= k;
@@ -30,18 +29,23 @@ static int st_erase(uint32_t off)
 {
     uint32_t took, f;
     int rc;
-    if (!flash_ok || !FL_STORE_OK(off, 0x1000u))
+    if (!flash_ok) { FSR_UNCERTAIN(); return -8; }
+    if (!FL_STORE_OK(off, 0x1000u))
         return -8;
     f = irq_save();
     audio_silence();
     fm1__led_lines(0);                          /* (#236) the erase stops the LED scan for ~17 ms (the IRQs are off and its code */
     rc = FL_FAR(fl_erase4k_ram)(off, &took);    /* is in the flash): one column would stay lit at full duty and the rest dark, a */
     irq_restore(f);                             /* flash of the whole panel. Dark rows: the panel just drops out; the tick lights */
+    if (rc) FSR_UNCERTAIN();
     return rc;                                  /* the rows again at its next pass */
 }
 static int st_prog(uint32_t off, const void *src, uint32_t n)
 {
-    if (!flash_ok || !FL_STORE_OK(off, n))      /* fault latch also blocks already-active transfers */
+    if (!flash_ok) { FSR_UNCERTAIN(); return -8; } /* fault latch also blocks active transfers */
+    if (!FL_STORE_OK(off, n))
         return -8;
-    return fl_write(off, src, n);
+    int rc = fl_write(off, src, n);
+    if (rc) FSR_UNCERTAIN();
+    return rc;
 }

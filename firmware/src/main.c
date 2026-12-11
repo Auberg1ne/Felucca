@@ -213,8 +213,17 @@ static void fm1_main(void)
         settings_save();
     }
     autosave_boot(boot_clean);                /* (1.2) the last session's music, under the splash */
+#if FELUCCA_FLASH
+    if (!flash_ok) FSR_UNCERTAIN();
+#endif
+    FSR_ARM(); /* boot foreground work complete; no external maintenance command */
 
     for (;;) {
+        if (!FSR_ENTER()) {
+            fm1_wdt_feed();
+            fm1_delay_ms(15); /* bounded foreground deferral; audio continues */
+            continue;
+        }
 #if FELUCCA_TARGET_T2
         {
             extern char _ustack_top[];
@@ -334,6 +343,7 @@ static void fm1_main(void)
             ed_service();                       /* editor replies without waiting for the next frame */
 #endif
         }
+        FSR_LEAVE(0); /* final mutation/completion boundary of this iteration */
     }
 }
 

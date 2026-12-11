@@ -1,0 +1,17 @@
+{
+  "firmware/src/core.h": "36c2f47b9d8fbca03a9a6343616bc200e202de61ffca9cfc624e0205a417c0d3",
+  "firmware/src/editor.c": "824213039a5ca4acb9d1667b97fe3337c30b900346d6884928057e212e3ca5d8",
+  "firmware/src/editor_backup.c": "d1c2e180ef203ed52eb3db301d56bb9ff746fcff9a3409cf32a99604da3d9aa6",
+  "firmware/src/main.c": "02d16de01c8957b3c7da62bf5049b65104e4bcd75538804f60ed1dee94906e04",
+  "firmware/src/ota_hw.c": "6440967da02905dd0ab4f04e297760fba9b5dc81abc117c66f0b72a479bff481",
+  "firmware/src/project.c": "2b23c16dbcf23de37819ec82439e87520ff6a0c3531babf4d2e59f2a3dcdbe40",
+  "firmware/src/sample_maintenance.h": "f116b8c53dfa983e049f1ef91b98f213906a88be0ec4793ea8c74141a5a82143",
+  "firmware/src/sample_maintenance_mailbox.h": "5b87a8e44fc1e69349b1fdc8955e22854696fe7607a4c433f93336dc36e0082f",
+  "firmware/src/storage.c": "7e984b59ceab4538a5d9c390325a2d6de6ecd29de7d7ec77a80b6a52ac9da8b4",
+  "firmware/src/storage_hw.c": "07dbde979667cfe4122b90fce82ebaed3f0dbbe3cc590066672c35f8da9955ee",
+  "firmware/src/upreset.c": "95d61ee206eb5b511a5190a0a224656d24f93d80cd35834984718a0bd7e180d4",
+  "firmware/src/sample_storage_rendezvous.h": "04ae7ede5f65ab8246bf5b798d8b921a8795d9d366a364b042a002502d792f64",
+  "tests/u43b2a2_storage_test.c": "ad8767da24478edbdadc600631c7227dc599744a99a029f7106e8ddf6e3719e4",
+  "tools/u43b/qualify_2a2.py": "d41787850bc713c08355502c3a01ea9f6a994c1a53f03adfec8ad41f25695d01",
+  "tools/u43b/resources_2a2.py": "a3d545719533879a445f56d204c7274c6f845df2d53db4b758cca63ad1d6aa5e"
+}

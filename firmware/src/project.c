@@ -1110,7 +1110,11 @@ static void project_readonly_message(uint32_t slot)
 }
 /* the music as it is now -> slot, named `name` (0: the current name; "" none); 0 saved, nonzero refused or failed.
  * The current name becomes the saved one */
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int project_save_as_fg(uint32_t slot, const char *name)
+#else
 static int project_save_as(uint32_t slot, const char *name)
+#endif
 {
     project_t *p = &proj_scratch;
     if (grain_slot_readonly(slot)) {
@@ -1154,6 +1158,16 @@ static int project_save_as(uint32_t slot, const char *name)
     ui_message("SAVED (RAM)");
     return 0;
 }
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int project_save_as(uint32_t slot, const char *name)
+{
+    if (!FSR_ENTER()) return 1;
+    int rc = project_save_as_fg(slot, name);
+    FSR_LEAVE(0);
+    return rc;
+}
+#endif
+
 static int project_save(uint32_t slot) { return project_save_as(slot, 0); }
 static void project_cur_name(char *b) { str_cpy(b, proj_name, PROJ_NAME_LEN + 1u); }   /* b: 13 bytes */
 
@@ -1303,7 +1317,11 @@ static int project_erase(uint32_t slot)
     return 0;
 }
 
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int project_restore_runtime_fg(const project_t *input)
+#else
 static int project_restore_runtime(const project_t *input)
+#endif
 {
     project_t *p = &proj_scratch;
     uint32_t i, k;
@@ -1398,7 +1416,21 @@ static int project_restore_runtime(const project_t *input)
     memset(snd_said, 0, sizeof snd_said);               /* a missing sample is said again, after LOADED */
     return 0;
 }
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int project_restore_runtime(const project_t *input)
+{
+    if (!FSR_ENTER()) return 1;
+    int rc = project_restore_runtime_fg(input);
+    FSR_LEAVE(0);
+    return rc;
+}
+#endif
+
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int project_load_fg(uint32_t slot)
+#else
 static int project_load(uint32_t slot)
+#endif
 {
     int state = project_slot_state(slot);
     if (state >= PS_UNSUPPORTED) { ui_message("PROJECT READ ONLY"); return 1; }
@@ -1414,6 +1446,16 @@ static int project_load(uint32_t slot)
     }
     return 1;
 }
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int project_load(uint32_t slot)
+{
+    if (!FSR_ENTER()) return 1;
+    int rc = project_load_fg(slot);
+    FSR_LEAVE(0);
+    return rc;
+}
+#endif
+
 
 /* settings + learned panel table: one flash object. The flash copy wins at
  * boot (the .noinit copies are garbage after a power-off). */

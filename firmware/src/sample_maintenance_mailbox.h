@@ -6,7 +6,7 @@
  * occur. BUSY leaves every byte untouched. No externally usable command. */
 enum {SM_EMPTY,SM_REQUEST,SM_RESULT};
 enum {SM_ACQUIRE=1,SM_RELEASE};
-enum {SM_JOIN_FAILED=1,SM_MUSIC_BUSY,SM_FENCE_UNAVAILABLE,SM_ALREADY_OFF};
+enum {SM_JOIN_FAILED=1,SM_MUSIC_BUSY,SM_FENCE_UNAVAILABLE,SM_ALREADY_OFF,SM_STORAGE_RESERVED,SM_STORAGE_RELEASED,SM_STORAGE_BUSY,SM_STORAGE_UNCERTAIN};
 typedef struct {volatile uint8_t phase;uint8_t command,result;} sm_mailbox_t;
 _Static_assert(sizeof(sm_mailbox_t)==3,"maintenance mailbox budget");
 static int sm_submit(sm_mailbox_t*m,unsigned command)

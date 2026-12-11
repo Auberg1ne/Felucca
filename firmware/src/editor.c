@@ -646,7 +646,11 @@ static int ed_args_ok(uint32_t cmd, const uint8_t *a, uint32_t n)
     }
 }
 
-static void ed_handle(const uint8_t *f, uint32_t n)   /* f: the bytes between F0 and F7 */
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static void ed_handle_fg(const uint8_t *f, uint32_t n)
+#else
+static void ed_handle(const uint8_t *f, uint32_t n)
+#endif   /* f: the bytes between F0 and F7 */
 {
     if (n < 4u)
         return;
@@ -1155,6 +1159,17 @@ static void ed_handle(const uint8_t *f, uint32_t n)   /* f: the bytes between F0
     }
     ed_send();
 }
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static void ed_handle(const uint8_t *f, uint32_t n)
+{
+    if (!FSR_ENTER()) return;
+    ed_handle_fg(f, n);
+    FSR_PIN(1, ed_bk_put);
+    FSR_PIN(2, fvb_tx.on);
+    FSR_LEAVE(0);
+}
+#endif
+
 
 /* main loop: editor frames first; anything else stays for ota_service() */
 static void ed_service(void)

@@ -30,10 +30,20 @@ static void sm_joined_poll(unsigned joined)
 {
  if(sm_mail.phase!=SM_REQUEST)return;
  RING_PUBLISH();
- /* No foreground/storage rendezvous, input quarantine or CPU2 dispatch fence
-  * is established yet. Even a joined, musically quiet block MUST refuse. */
- unsigned result=!joined?SM_JOIN_FAILED:!sm_music_quiet()?SM_MUSIC_BUSY:SM_FENCE_UNAVAILABLE;
- if(sm_mail.command==SM_RELEASE)result=SM_ALREADY_OFF; /* no lease can exist */
+ /* Storage-only exclusion. It never authorizes sample flash access. */
+ unsigned result;
+ if(!joined)result=SM_JOIN_FAILED;
+ else if(sm_mail.command==SM_RELEASE){
+  if(fsr.mode==FSR_OPEN&&!fsr.fault)result=SM_ALREADY_OFF;
+  else result=fsr_release()?SM_STORAGE_RELEASED:SM_STORAGE_UNCERTAIN;
+ }else if(!sm_music_quiet()){
+  if(fsr.mode==FSR_CLOSING&&!fsr.fault)fsr.mode=FSR_OPEN;
+  result=SM_MUSIC_BUSY;
+ }else{
+  unsigned r=fsr_reserve();
+  if(!r)return; /* bounded poll, keep request; no wait in the IRQ */
+  result=r==1?SM_STORAGE_RESERVED:r==2?SM_FENCE_UNAVAILABLE:r==3?SM_STORAGE_UNCERTAIN:SM_STORAGE_BUSY;
+ }
  sm_mail.result=(uint8_t)result;RING_PUBLISH();sm_mail.phase=SM_RESULT;
 }
 #endif

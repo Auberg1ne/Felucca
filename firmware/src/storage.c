@@ -28,6 +28,9 @@
  * copy (st_save_to), so a power cut never loses both.
  * The FM6 voice bank (1.4.1, fm6_vbank.c): 0xE7000, the sector above the autosave, with a commit record of the same
  * kind (type OBJ_FM6VB, not an st_load object); a new bank is first staged in the autosave's older copy (fm6_vbank.c). */
+
+#include "sample_storage_rendezvous.h"
+
 enum { OBJ_SETTINGS, OBJ_PROJECT0, OBJ_UPRESET0 = OBJ_PROJECT0 + 4, OBJ_FM6BANK = OBJ_UPRESET0 + 2, OBJ_UPFM6,
        OBJ_AUTOSAVE, OBJ_COUNT };
 #define OBJ_FM6VB 32u                          /* the voice bank's commit records (fm6_vbank.c; >= OBJ_COUNT: st_load
@@ -173,7 +176,11 @@ static int st_load(uint32_t obj, void *dst, uint32_t max)
 #if FELUCCA_FLASH && defined(NTRK) && !defined(UP_HOST)
 static int up_bank_inspect(uint32_t bank, st_hdr_t *selected, int *current); /* upreset.c */
 #endif
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int st_save_to_fg(uint32_t obj, const void *src, uint32_t len, int to)
+#else
 static int st_save_to(uint32_t obj, const void *src, uint32_t len, int to)
+#endif
 {
     uint32_t seq, base, off;
     int cur, rc;
@@ -219,5 +226,15 @@ static int st_save_to(uint32_t obj, const void *src, uint32_t len, int to)
     }
     return 0;
 }
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static int st_save_to(uint32_t obj, const void *src, uint32_t len, int to)
+{
+    if (!FSR_ENTER()) return -8;
+    int rc = st_save_to_fg(obj, src, len, to);
+    FSR_LEAVE(rc != 0);
+    return rc;
+}
+#endif
+
 
 static int st_save(uint32_t obj, const void *src, uint32_t len) { return st_save_to(obj, src, len, -1); }

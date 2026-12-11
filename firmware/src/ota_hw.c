@@ -12,13 +12,17 @@ static int ota_erase(uint32_t off)
     if (!ota_in_area(off, 0x1000u) || (off & 0xFFFu))
         return -8;
     audio_silence();
-    return fl_erase4k(off, &took);
+    int rc = fl_erase4k(off, &took);
+    if (rc) FSR_UNCERTAIN();
+    return rc;
 }
 static int ota_prog(uint32_t off, const void *p, uint32_t n)
 {
     if (!ota_in_area(off, n))
         return -8;
-    return fl_write(off, p, n);
+    int rc = fl_write(off, p, n);
+    if (rc) FSR_UNCERTAIN();
+    return rc;
 }
 static int ota_fread(uint32_t off, void *p, uint32_t n) { return st_read(off, p, n); }
 static void ota_show(uint32_t step, int32_t code)

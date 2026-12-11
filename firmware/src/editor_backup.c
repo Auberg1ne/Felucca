@@ -234,7 +234,11 @@ static int proj_store_len(uint32_t len)
 {
     return len == sizeof(project_store_t) || len == PROJ_STORE_V9 || len == PROJ_STORE_V8 || len == PROJ_STORE_V7;
 }
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static uint32_t ed_bk_write_fg(const uint8_t *a, uint32_t n)
+#else
 static uint32_t ed_bk_write(const uint8_t *a, uint32_t n)
+#endif
 {
     /* the arguments first: a malformed request never stops the transport */
     if (n < 2u || a[0] > 3u || a[1] > 9u) return 1;
@@ -270,6 +274,17 @@ static uint32_t ed_bk_write(const uint8_t *a, uint32_t n)
     memcpy(ED_BK_RAW + ed_bk_pos, ed_smp_buf, count); ed_bk_pos += count;
     return 0;
 }
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static uint32_t ed_bk_write(const uint8_t *a, uint32_t n)
+{
+    if (!FSR_ENTER()) return 3;
+    uint32_t rc = ed_bk_write_fg(a, n);
+    FSR_PIN(1, ed_bk_put);
+    FSR_LEAVE(0);
+    return rc;
+}
+#endif
+
 static int ed_backup_handle(uint32_t cmd, const uint8_t *a, uint32_t n)
 {
     if (cmd == ED_BACKUP_LIST) {
