@@ -1,0 +1,46 @@
+{
+  "scope": "native complete UI fixture incl output/file I/O; not isolated graphics or target timing",
+  "repeats": 3,
+  "profiles": {
+    "parent": {
+      "runs": [
+        {
+          "wall_seconds": 0.04851947299903259,
+          "child_user_seconds": 0.032234,
+          "child_system_seconds": 0.016026
+        },
+        {
+          "wall_seconds": 0.051840223000908736,
+          "child_user_seconds": 0.031455,
+          "child_system_seconds": 0.019826999999999997
+        },
+        {
+          "wall_seconds": 0.05982401000073878,
+          "child_user_seconds": 0.027836,
+          "child_system_seconds": 0.031694
+        }
+      ],
+      "median_wall_seconds": 0.051840223000908736
+    },
+    "on": {
+      "runs": [
+        {
+          "wall_seconds": 0.06443244500042056,
+          "child_user_seconds": 0.027777999999999997,
+          "child_system_seconds": 0.036132
+        },
+        {
+          "wall_seconds": 0.06488933400032693,
+          "child_user_seconds": 0.026637999999999995,
+          "child_system_seconds": 0.03801299999999999
+        },
+        {
+          "wall_seconds": 0.064674951001507,
+          "child_user_seconds": 0.03576699999999999,
+          "child_system_seconds": 0.028311000000000003
+        }
+      ],
+      "median_wall_seconds": 0.064674951001507
+    }
+  }
+}

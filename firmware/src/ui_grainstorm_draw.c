@@ -265,6 +265,8 @@ static void g2_controls(const page_t*p)
   cv_text_in(x,72,57,&AF_S,value,T_TEXT,T_SURF);
  }
 }
+
+#include "ui_storm_laboratory.h"
 static void g2_draw(void)
 {
  const page_t*p=cur_page();g2_init(&g2_ui);unsigned state=g2_status_code(fm1_ms);
@@ -364,8 +366,14 @@ static void g2_draw(void)
 #endif
     }else g2_line(p,row,fm1_ms,l,v);
     int y=pass?(int)(row-8)*15:(int)row*15;
+#if FELUCCA_NATIVE_LAB
+    if(storm_lab_active())cv_rect(4,y,232,15,row&1u?T_SURF:T_BG);
+#endif
     cv_text(8,y,&AF_S,l,T_TEXT);cv_text_r(232,y,&AF_S,v,T_THEME,T_BG);
    }
+#if FELUCCA_NATIVE_LAB
+  }else if(!pass&&storm_lab_active()){storm_lab_draw(p,state);
+#endif
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
   }else if(!pass&&p->graph==GR_STORM_REL){g2_relation_draw(state);
 #if FELUCCA_GRAINSTORM_CONDUCTOR

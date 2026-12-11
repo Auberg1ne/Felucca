@@ -1,0 +1,43 @@
+{
+  "source": "User-reported actual target evidence; private Codespaces raw binaries not independently inspected",
+  "directory": "/workspaces/u31-target-results.85KDGG",
+  "collector_exit": 0,
+  "status": "LINKED_REQUIRES_BINARY_REVIEW",
+  "target_qualified": false,
+  "OTA0": {
+    "application": 521964,
+    "growth_from_U22": 1988,
+    "static_ram": 53336,
+    "pool": 333096,
+    "xip_margin": 59600,
+    "BIN": "9b9f7977c4360eca2ced7acbde57568a7db34ae929583008f09fe91ab3699c6f",
+    "ELF": "ff52e6ebaeff23148a0de6cea9de957f63e8f9700f528adda8b513a649334b8f",
+    "FWSC": "fa094e1e35c5a1d4581b8edbe74138119635b70c6a234d9d05d1c1d9d5a1ee33"
+  },
+  "OTA1": {
+    "application": 545684,
+    "growth_from_U22": 1860,
+    "static_ram": 55848,
+    "pool": 337552,
+    "xip_margin": 35880,
+    "BIN": "49c59bc6858d6e0f6f054e51496133c5104405c0d841c32fb2c472544b1ded1e",
+    "ELF": "3e5f7ab0946f0307dd35bb81c788a3a16392c856b7f603cb264625969613a915",
+    "FWSC": "d4e06235978e282efd0d27b11c1dbeb7bc65684a9fe8dd7d6325b58c1d4f921a"
+  },
+  "common": {
+    "loader": "d578658e22250ad9c1616fe082671c2fec115e84f249b9e75973895270746203",
+    "unchanged_generated_headers": 7,
+    "binary_anchors": [
+      "STORM",
+      "MEMORY",
+      "MORPH",
+      "SEQUENCE",
+      "STEP EDIT",
+      "CONDUCTOR",
+      "GESTURES"
+    ],
+    "warnings_per_profile": 7,
+    "warnings": "existing five missing-braces and graph_wheel/graph_fm6 implicit declarations now ui_graph.c:2402/2404",
+    "static_RAM_and_POOL_growth": 0
+  }
+}

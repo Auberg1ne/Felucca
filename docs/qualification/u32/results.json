@@ -1,0 +1,34 @@
+{
+  "parent": "2e0613c99fe4f59141b4a02e2486036f289e85c2",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "strict_renderer_checks": 8484,
+  "native_full_checks": 9013,
+  "noncoffee_custom_scene_pairs": 132,
+  "selected_track_masks": 4,
+  "pages": 12,
+  "actual_PNGs": 49,
+  "contact_sheets": 5,
+  "pcm_state_pairs": 96,
+  "sequence_ui_checks": 2930933,
+  "morph_ui_checks": 11732455,
+  "cpu2_history_cases": 32,
+  "cpu2_replay": true,
+  "native_delta": {
+    ".text": 4166,
+    ".rodata": 320,
+    ".data.rel.ro": 0,
+    ".data": 0,
+    ".bss": 0,
+    ".pool": 0
+  },
+  "default_off": "PIXEL_SECTION_TU_IDENTITY_PASS",
+  "target_qualified": false,
+  "target_status": "PENDING_JIELI_BUILD",
+  "physical_qualified": false,
+  "inherited_limitations": [
+    "existing audio/CPU2 harness shift/overflow exclusions unchanged",
+    "CRUSH signed-shift DSP issue unchanged",
+    "unsupported ALPHA-without-ownership compile attempt rejected; 12 supported feature configurations pass",
+    "historical 24-file manifest unavailable"
+  ]
+}
