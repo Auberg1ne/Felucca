@@ -809,6 +809,9 @@ static __attribute__((noinline)) void track_insert(track_t *t, int32_t *b, uint3
 /* one block of the whole mix (shared with hostsim.c): events -> each part (with its modulation matrix)
  * -> dist -> INSERT -> SLICER -> level / pan / sends -> buses -> master; out: stereo Q15 */
 static void events_block(uint32_t n);                    /* seq.c */
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static void sm_joined_poll(unsigned joined);             /* sample_maintenance.h */
+#endif
 #if FELUCCA_CPU2
 static int32_t wet[CTL];                                 /* (the dry mix and the sends: mx[0], above) */
 #else
@@ -1144,6 +1147,9 @@ static void mix_block(int32_t *out, uint32_t n)
 {
     uint32_t i;
     int perf;
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+    unsigned sm_joined = 1;
+#endif
     int32_t mg = fx_usb_fixed ? MASTER_FULL : (int32_t)song.master_q12;   /* (USB LEVEL FIXED: MASTER after) */
     for (i = 0; i < n; i++)
         send_c[i] = send_d[i] = send_r[i] = mix_l[i] = mix_r[i] = 0;
@@ -1154,8 +1160,12 @@ static void mix_block(int32_t *out, uint32_t n)
     perf = perf_begin(n);                               /* the FX hold layer at work (perform.c) */
 #if FELUCCA_CPU2
     uint32_t m = C1_ON() ? C1_SPLIT() & ((1u << NPART) - 1u) : 0u;
-    if (m && !C1_RUN(c1_parts, m | n << 8))
+    if (m && !C1_RUN(c1_parts, m | n << 8)) {
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+        sm_joined = 0; /* conservative refusal on dispatch rejection */
+#endif
         m = 0;
+    }
     c1_blocks += m != 0;
     for (i = 0; i < NPART; i++)
         if (!(m >> i & 1u))
@@ -1163,6 +1173,9 @@ static void mix_block(int32_t *out, uint32_t n)
     if (m) {
         const mixsum_t *sm = &mx[1];
         if (C1_WAIT()) {                                /* it stopped answering (held from now on): its parts here */
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+            sm_joined = 0; /* fallback is not maintenance authorization */
+#endif
             VL_FALLBACK(m);
             c1_parts(m | n << 8);
         }
@@ -1188,6 +1201,9 @@ static void mix_block(int32_t *out, uint32_t n)
     GA_AFTER();
     G2_PUBLISH();
     VO_RECONCILE(); /* observers only: all C1 writes have joined */
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+    sm_joined_poll(sm_joined); /* after OW_POLL/GA_AFTER and completion reconciliation */
+#endif
     home_level_publish(n); /* core 0 only, after C1_WAIT and all part writes */
     if (perf)
         perf_pre(mix_l, mix_r, send_d, send_r, n);

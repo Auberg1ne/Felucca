@@ -1,0 +1,33 @@
+/workspace/artifacts/u43b2a-resources/off-candidate  :
+section                 size     addr
+.note.gnu.property        32      848
+.note.gnu.build-id        36      880
+.interp                   28      916
+.gnu.hash                 48      944
+.dynsym                  816      992
+.dynstr                  359     1808
+.gnu.version              68     2168
+.gnu.version_r            96     2240
+.rela.dyn              19392     2336
+.rela.plt                624    21728
+.init                     23    24576
+.plt                     432    24608
+.plt.got                   8    25040
+.text                 175257    25088
+.fini                      9   200348
+.rodata               132808   200704
+.eh_frame_hdr           2908   333512
+.eh_frame              14520   336424
+.note.ABI-tag             32   350944
+.init_array                8   356176
+.fini_array                8   356184
+.data.rel.ro           15992   356192
+.dynamic                 480   372184
+.got                      40   372664
+.got.plt                 232   372712
+.data                    520   372960
+.bss                 2429440   373504
+.comment                  31        0
+Total                2794247
+
+

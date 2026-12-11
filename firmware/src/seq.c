@@ -1456,6 +1456,7 @@ static int32_t click_beat_now(void)
 #include "grainstorm_t1.h"
 #include "grainstorm_alpha.h"
 #include "grainstorm_control.h"
+#include "sample_maintenance.h"
 
 /* everything that happens between two rendered blocks */
 static void events_block(uint32_t n)

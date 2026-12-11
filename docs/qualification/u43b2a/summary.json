@@ -1,0 +1,26 @@
+{
+  "parent": "35b720b53fd77674486d046e2dc7d0b71cc56127",
+  "status": "INCOMPLETE_SAFE_REFUSAL_CHECKPOINT",
+  "newStrictChecks": 60152,
+  "retainedGateChecks": 124,
+  "strictOwnershipChecks": 51,
+  "repeatEachStrictExecutable": 2,
+  "pcmStateRngDecoderPairs": 16,
+  "pcmParentEvidence": "docs/qualification/u43b/results.json",
+  "operationalLease": false,
+  "producerAdmissionFence": false,
+  "publication": "NOT_AUTHORIZED_FOR_INCOMPLETE_FEATURE",
+  "hostPlainOwnedDelta": {
+    "text": 640,
+    "rodata": 0,
+    "data": 0,
+    "bss": 0,
+    "pool": 0
+  },
+  "explicitNewWritableBytes": 3,
+  "hostMixBlockFrame": {
+    "parent": 464,
+    "candidate": 480
+  },
+  "target": "NOT_RUN"
+}

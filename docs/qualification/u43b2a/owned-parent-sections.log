@@ -1,0 +1,33 @@
+/workspace/artifacts/u43b2a-resources/owned-parent  :
+section                 size     addr
+.note.gnu.property        32      848
+.note.gnu.build-id        36      880
+.interp                   28      916
+.gnu.hash                 48      944
+.dynsym                  816      992
+.dynstr                  359     1808
+.gnu.version              68     2168
+.gnu.version_r            96     2240
+.rela.dyn              19392     2336
+.rela.plt                624    21728
+.init                     23    24576
+.plt                     432    24608
+.plt.got                   8    25040
+.text                 203922    25088
+.fini                      9   229012
+.rodata               132888   229376
+.eh_frame_hdr           3420   362264
+.eh_frame              17328   365688
+.note.ABI-tag             32   383016
+.init_array                8   388944
+.fini_array                8   388952
+.data.rel.ro           15992   388960
+.dynamic                 480   404952
+.got                      40   405432
+.got.plt                 232   405480
+.data                    520   405728
+.bss                 2437632   406272
+.comment                  31        0
+Total                2834504
+
+
