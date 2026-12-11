@@ -1,0 +1,56 @@
+[
+  {
+    "file": "01-disconnected-local-lab.png",
+    "bytes": 146828,
+    "sha256": "d34e4c35fa857d88d790e8dd36e629280c1281ee22115dc230ea60132e738cbc",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  },
+  {
+    "file": "02-local-wav-import.png",
+    "bytes": 176055,
+    "sha256": "4a346b1b9e0dd908dd3b9f2c036370a6ae515cde931757f840ee745783579d25",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  },
+  {
+    "file": "03-trim-validated-fsmp.png",
+    "bytes": 194598,
+    "sha256": "9b6674ce1c9379dc1c25bf285660bc8a035fa98a283738d1095ebbf51696f876",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  },
+  {
+    "file": "04-invalid-trim-refused.png",
+    "bytes": 172619,
+    "sha256": "3aa31fb38bd485ddf88aa6f4148385de7c167302e4732757879ff6fbd145198d",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  },
+  {
+    "file": "05-connected-readonly-metadata.png",
+    "bytes": 269763,
+    "sha256": "c832fe5163051783b21859b204ad6e2c63cb9859d9c0ec4a15cfab0b8693cac6",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  },
+  {
+    "file": "06-occupied-slot-still-safety-gated.png",
+    "bytes": 271594,
+    "sha256": "34a33c55f48c3e14d31c1d649a6ed9502a71109f6fe7e63785e76eb9cd6adf55",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  },
+  {
+    "file": "07-malformed-file-rejected.png",
+    "bytes": 216076,
+    "sha256": "6de78470aa44287d0b7c36ca6a8600860cb1a493aa84cf0d9c370ab1c3411c4f",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  },
+  {
+    "file": "08-disconnected-stale-recovery.png",
+    "bytes": 189137,
+    "sha256": "3b2227100b57233e2c6d98d07e332b8832ee292853527942ab18138fb13b8e92",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  },
+  {
+    "file": "09-mobile-local-lab.png",
+    "bytes": 200987,
+    "sha256": "e96de2729c996cb3b36c9dc7e1b6fd5d3de0045c655e7acccc26a56bd478ce57",
+    "scope": "actual browser with SIMULATED transport; no physical upload"
+  }
+]

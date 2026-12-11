@@ -1,0 +1,261 @@
+sample delete: S2 command upload, reboot, INFO and stable backup IDs expose all eight slots ok
+sample delete: S2 slot eight and backup ID forty rejected without flash writes ok
+sample delete: S2 all eight running readers survive pending replacements and deletion ok
+sample delete: S2 all eight durable deletes survive reboot ok
+sample delete: ERASE before reboot deletes the pending replacement ok
+sample delete: deletion never erases audio or changes retained zones ok
+sample delete: original C2 failure 1 is prevented ok
+sample delete: deletion survives repeated reboots ok
+sample delete: repeated ERASE is idempotent ok
+sample delete: new publication supersedes deletion through journal order ok
+sample delete: original C2 failure 2 is prevented ok
+sample delete: all old extents remain reserved after delete and reboot ok
+sample delete: ERASE cancels staging and END cannot revive it ok
+sample delete: deletion of an unfinished slot is durable ok
+sample delete: unfinished slot-1 tombstone-like page is accepted only as audio ok
+sample delete: reboot never deletes or releases committed slot 0 ok
+sample delete: cross-slot sample and unfinished ownership remain protected ok
+sample delete: unfinished claims are not recycled on reboot ok
+sample delete: unfinished slot-1 tombstone-like page is accepted only as audio ok
+sample delete: reboot never deletes or releases committed slot 0 ok
+sample delete: cross-slot sample and unfinished ownership remain protected ok
+sample delete: unfinished claims are not recycled on reboot ok
+sample delete: unfinished slot-1 tombstone-like page is accepted only as audio ok
+sample delete: reboot never deletes or releases committed slot 0 ok
+sample delete: cross-slot sample and unfinished ownership remain protected ok
+sample delete: unfinished claims are not recycled on reboot ok
+sample delete: unfinished slot-1 tombstone-like page is accepted only as audio ok
+sample delete: reboot never deletes or releases committed slot 0 ok
+sample delete: cross-slot sample and unfinished ownership remain protected ok
+sample delete: unfinished claims are not recycled on reboot ok
+sample delete: H2 nested counterfeit v2 descriptor and header are internally CRC-valid ok
+sample delete: complete SMA1 header embedded in unfinished audio has no authority ok
+sample delete: SMJD bytes outside the protected root cannot delete a sample ok
+sample delete: SMJ1-shaped audio cannot replace the fixed root ok
+sample delete: published audio still grants no authority to its nested tombstone ok
+sample delete: client cannot address the journal through WRITE ok
+sample delete: allocator cannot return the root even if its bitmap bit is cleared ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: torn journal tail is quarantined without any sector reuse ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: torn journal tail is quarantined without any sector reuse ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: recovered claim never publishes payload ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: recovered claim never publishes payload ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: recovered claim never publishes payload ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: torn journal tail is quarantined without any sector reuse ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: torn journal tail is quarantined without any sector reuse ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: reboot reconciles a committed but unacknowledged publish ok
+sample delete: ERASE after publish reconciliation stays durable ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: reboot reconciles a committed but unacknowledged publish ok
+sample delete: ERASE after publish reconciliation stays durable ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: reboot reconciles a committed but unacknowledged publish ok
+sample delete: ERASE after publish reconciliation stays durable ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: torn journal tail is quarantined without any sector reuse ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: torn journal tail is quarantined without any sector reuse ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: reboot reconciles a committed but unacknowledged deletion ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: reboot reconciles a committed but unacknowledged deletion ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: uncertain journal operation fails and disables storage ok
+sample delete: repeated ERASE, WRITE, abort and allocations retain uncertainty ok
+sample delete: reboot reconciles a committed but unacknowledged deletion ok
+sample delete: original sample bytes survive the failed operation ok
+sample delete: payload I/O errors retain claim and block further mutation ok
+sample delete: 33 deletion power cuts preserve data and never reuse old extents ok
+sample delete: 4129 claim/erase power cuts never expose uncommitted audio ok
+sample delete: 545 publish power cuts never authorize SMA1 without journal commit ok
+sample delete: 33 anchor power cuts cannot manufacture a sample or free occupied data ok
+sample delete: C3 genuine legacy images quarantined without publication ok
+sample delete: C3 INFO and backup expose no quarantined content ok
+sample delete: C3 repeated boots and stale-handle mutations never write ok
+sample delete: C3 project restore cannot authorize quarantined engine sources FAIL
+sample delete: C3 all legacy boundaries and 513 header/descriptor cuts fail closed ok
+sample delete: C3 counterfeit committed SMA1 across slots and sector offsets stays quarantined ok
+sample delete: C3 export guards reject stale published metadata ok
+sample delete: C3 scan clears stale SAMPLE GRAIN and SLICE publication ok
+sample delete: C3 anchored publication for all eight slots retains engine and backup access ok
+sample delete: duplicate, skipped, half-range or wrapped journal generations fail closed ok
+sample delete: duplicate, skipped, half-range or wrapped journal generations fail closed ok
+sample delete: duplicate, skipped, half-range or wrapped journal generations fail closed ok
+sample delete: duplicate, skipped, half-range or wrapped journal generations fail closed ok
+sample delete: duplicate, skipped, half-range or wrapped journal generations fail closed ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: rejected metadata never releases any previously occupied sector ok
+sample delete: invalid anchor hides samples and quarantines entire pool ok
+sample delete: aborted claims exhaust space safely without recycling it ok
+sample delete: deletion works with no free audio sector ok
+sample delete: full-pool deletion remains durable ok
+sample delete: journal capacity refuses a new upload without programming ok
+sample delete: full journal refuses deletion without erasing data ok
+sample delete: full journal remains readable with durable deletions ok
+sample delete: H1 invalid magic value 0x00000000 never publishes or replaces old audio ok
+sample delete: H1 recovery and playback reject magic value 0x00000000 without fallback or reuse ok
+sample delete: H1 invalid version value 0x00000002 never publishes or replaces old audio ok
+sample delete: H1 recovery and playback reject version value 0x00000002 without fallback or reuse ok
+sample delete: H1 invalid nz value 0x00000000 never publishes or replaces old audio ok
+sample delete: H1 recovery and playback reject nz value 0x00000000 without fallback or reuse ok
+sample delete: H1 invalid nz value 0x00000011 never publishes or replaces old audio ok
+sample delete: H1 recovery and playback reject nz value 0x00000011 without fallback or reuse ok
+sample delete: H1 invalid data_len value 0x00001000 never publishes or replaces old audio ok
+sample delete: H1 recovery and playback reject data_len value 0x00001000 without fallback or reuse ok
+sample delete: H1 invalid data_len value 0x00000000 never publishes or replaces old audio ok
+sample delete: H1 recovery and playback reject data_len value 0x00000000 without fallback or reuse ok
+sample delete: H1 invalid n value 0x00000000 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone n value 0x00000000 rejects entire replacement ok
+sample delete: H1 recovery and playback reject n value 0x00000000 without fallback or reuse ok
+sample delete: H1 invalid n value 0x00000201 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone n value 0x00000201 rejects entire replacement ok
+sample delete: H1 recovery and playback reject n value 0x00000201 without fallback or reuse ok
+sample delete: H1 invalid n value 0xffffffff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone n value 0xffffffff rejects entire replacement ok
+sample delete: H1 recovery and playback reject n value 0xffffffff without fallback or reuse ok
+sample delete: H1 invalid off value 0x00000100 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone off value 0x00000100 rejects entire replacement ok
+sample delete: H1 recovery and playback reject off value 0x00000100 without fallback or reuse ok
+sample delete: H1 invalid off value 0x00000101 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone off value 0x00000101 rejects entire replacement ok
+sample delete: H1 recovery and playback reject off value 0x00000101 without fallback or reuse ok
+sample delete: H1 invalid off value 0xffffffff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone off value 0xffffffff rejects entire replacement ok
+sample delete: H1 recovery and playback reject off value 0xffffffff without fallback or reuse ok
+sample delete: H1 invalid off value 0xffffff00 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone off value 0xffffff00 rejects entire replacement ok
+sample delete: H1 recovery and playback reject off value 0xffffff00 without fallback or reuse ok
+sample delete: H1 invalid idx value 0x00000059 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone idx value 0x00000059 rejects entire replacement ok
+sample delete: H1 recovery and playback reject idx value 0x00000059 without fallback or reuse ok
+sample delete: H1 invalid idx value 0x000000ff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone idx value 0x000000ff rejects entire replacement ok
+sample delete: H1 recovery and playback reject idx value 0x000000ff without fallback or reuse ok
+sample delete: H1 invalid rate value 0x00000000 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone rate value 0x00000000 rejects entire replacement ok
+sample delete: H1 recovery and playback reject rate value 0x00000000 without fallback or reuse ok
+sample delete: H1 invalid rate value 0x00040001 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone rate value 0x00040001 rejects entire replacement ok
+sample delete: H1 recovery and playback reject rate value 0x00040001 without fallback or reuse ok
+sample delete: H1 invalid rate value 0xffffffff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone rate value 0xffffffff rejects entire replacement ok
+sample delete: H1 recovery and playback reject rate value 0xffffffff without fallback or reuse ok
+sample delete: H1 invalid root16 value 0xffffffff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone root16 value 0xffffffff rejects entire replacement ok
+sample delete: H1 recovery and playback reject root16 value 0xffffffff without fallback or reuse ok
+sample delete: H1 invalid root16 value 0x000007f1 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone root16 value 0x000007f1 rejects entire replacement ok
+sample delete: H1 recovery and playback reject root16 value 0x000007f1 without fallback or reuse ok
+sample delete: H1 invalid root16 value 0xffff8000 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone root16 value 0xffff8000 rejects entire replacement ok
+sample delete: H1 recovery and playback reject root16 value 0xffff8000 without fallback or reuse ok
+sample delete: H1 invalid root16 value 0x00007fff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone root16 value 0x00007fff rejects entire replacement ok
+sample delete: H1 recovery and playback reject root16 value 0x00007fff without fallback or reuse ok
+sample delete: H1 invalid lo value 0x00000080 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone lo value 0x00000080 rejects entire replacement ok
+sample delete: H1 recovery and playback reject lo value 0x00000080 without fallback or reuse ok
+sample delete: H1 invalid hi value 0x00000080 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone hi value 0x00000080 rejects entire replacement ok
+sample delete: H1 recovery and playback reject hi value 0x00000080 without fallback or reuse ok
+sample delete: H1 invalid hi value 0x000000ff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone hi value 0x000000ff rejects entire replacement ok
+sample delete: H1 recovery and playback reject hi value 0x000000ff without fallback or reuse ok
+sample delete: H1 invalid ls value 0x00000200 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone ls value 0x00000200 rejects entire replacement ok
+sample delete: H1 recovery and playback reject ls value 0x00000200 without fallback or reuse ok
+sample delete: H1 invalid ls value 0xffffffff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone ls value 0xffffffff rejects entire replacement ok
+sample delete: H1 recovery and playback reject ls value 0xffffffff without fallback or reuse ok
+sample delete: H1 invalid le value 0x00000200 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone le value 0x00000200 rejects entire replacement ok
+sample delete: H1 recovery and playback reject le value 0x00000200 without fallback or reuse ok
+sample delete: H1 invalid le value 0xffffffff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone le value 0xffffffff rejects entire replacement ok
+sample delete: H1 recovery and playback reject le value 0xffffffff without fallback or reuse ok
+sample delete: H1 invalid looped value 0x00000002 never publishes or replaces old audio ok
+sample delete: H1 invalid final zone looped value 0x00000002 rejects entire replacement ok
+sample delete: H1 recovery and playback reject looped value 0x00000002 without fallback or reuse ok
+sample delete: H1 invalid looped value 0x000000ff never publishes or replaces old audio ok
+sample delete: H1 invalid final zone looped value 0x000000ff rejects entire replacement ok
+sample delete: H1 recovery and playback reject looped value 0x000000ff without fallback or reuse ok
+sample delete: H1 reversed key range rejects replacement ok
+sample delete: H1 reversed in-range loop boundaries reject replacement ok
+sample delete: H1 semantic validity does not bypass BEGIN length agreement ok
+sample delete: H1 valid boundary variant 0 accepted consistently by END recovery and playback ok
+sample delete: H1 valid boundary variant 1 accepted consistently by END recovery and playback ok
+sample delete: H1 valid boundary variant 2 accepted consistently by END recovery and playback ok
+sample delete: H1 valid boundary variant 3 accepted consistently by END recovery and playback ok
+sample delete: H1 valid boundary variant 4 accepted consistently by END recovery and playback ok
+sample delete: H1 valid boundary variant 5 accepted consistently by END recovery and playback ok
+sample delete: H1 valid boundary variant 6 accepted consistently by END recovery and playback ok
+sample delete: H1 invalid upload preserves pending committed replacement and running readers ok
+sample delete: H1 invalid replacement cannot clear a committed deletion barrier ok
+sample delete: H1 wrapped off plus bytes is not a valid extent ok
+sample delete: H1 full dynamic audio capacity is valid but one extra nibble is not ok
+sample delete: H2 all eight v2 publications bind descriptor journal and running CRC ok
+sample delete: H2 CRC zero and FFFFFFFF are valid protected publications ok
+sample delete: H2 CRC zero and FFFFFFFF are valid protected publications ok
+sample delete: H2 all 3840 single-bit header mutations block exposure recovery and sector reuse ok
+sample delete: H2 valid tuning corruption passes H1 but fails publication integrity ok
+sample delete: H2 tuning corruption never falls back to original audio ok
+sample delete: H2 descriptor journal disagreement or non-v2 descriptor hides only affected slot ok
+sample delete: H2 descriptor journal disagreement or non-v2 descriptor hides only affected slot ok
+sample delete: H2 descriptor journal disagreement or non-v2 descriptor hides only affected slot ok
+sample delete: H2 descriptor journal disagreement or non-v2 descriptor hides only affected slot ok
+sample delete: H2 descriptor journal disagreement or non-v2 descriptor hides only affected slot ok
+sample delete: H2 mixed journals quarantine all v1 history including deleted and superseded records ok
+sample delete: H2 mixed journals quarantine all v1 history including deleted and superseded records ok
+sample delete: H2 mixed journals quarantine all v1 history including deleted and superseded records ok
+sample delete: H2 v1 CLAIM DELETE and anchor without old PUBLISH remain usable ok
+sample delete: H2 unknown PUBLISH CLAIM DELETE or anchor versions lock all sectors ok
+sample delete: H2 unknown PUBLISH CLAIM DELETE or anchor versions lock all sectors ok
+sample delete: H2 unknown PUBLISH CLAIM DELETE or anchor versions lock all sectors ok
+sample delete: H2 unknown PUBLISH CLAIM DELETE or anchor versions lock all sectors ok
+sample delete: H2 pending B never replaces running A CRC map zones or backup ok
+sample delete: H2 uncertain I/O hides metadata without XIP reads or invalidating running A ok
+sample delete: H2 B activates with its own expected CRC after reboot ok
+sample delete: H2 corrupted replacement preserves deletion barrier with no historical fallback ok
+sample delete: H2 physical header readback failure preserves old publication and reservation ok

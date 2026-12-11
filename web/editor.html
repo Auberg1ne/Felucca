@@ -186,7 +186,7 @@ body.physical-readonly .panel {outline:1px solid var(--lab-teal);}body.physical-
       <button id="physical-disable" disabled>Return to read-only</button>
       <div id="physical-edit" role="status">READ ONLY · no editing authorization</div>
       <div id="physical-state" role="status">Disconnected · no device opened</div>
-      <div id="physical-capabilities">OTA1 editor protocol required. OTA0 has no editor replies. Sample upload remains unavailable until U4.3.</div>
+      <div id="physical-capabilities">OTA1 editor protocol required. OTA0 has no editor replies. Physical upload blocked pending native safety qualification; local Sample LAB available.</div>
     </div>
     <nav class="tabs" id="tabs" role="tablist">
       <button role="tab" data-tab="sound" data-t="sound" data-ic="symbol_audio"></button>
@@ -325,9 +325,10 @@ body.physical-readonly .panel {outline:1px solid var(--lab-teal);}body.physical-
     </div>
   </section>
 
-  <section class="panel" id="p-samples" data-tab="samples" data-dev hidden>
+  <section class="panel" id="p-samples" data-tab="samples" hidden>
     <h2 data-t="samples" data-ic="symbol_waves"></h2>
     <p class="dim" data-t="smpHelp"></p>
+    <div id="local-sample-lab"></div>
     <div id="smpslots"></div>
   </section>
 
@@ -367,6 +368,8 @@ body.physical-readonly .panel {outline:1px solid var(--lab-teal);}body.physical-
     <span data-t="foot"></span> M-VAVE and FM-1 are trademarks of their respective owners.<br>
     <a href="FUKIAI-LICENSE.txt" data-t="iconsCredit"></a></footer>
 </main>
+<script src="sample_laboratory.js"></script>
+<script src="sample_laboratory_ui.js"></script>
 <script src="physical_parameters.js"></script>
 <script src="physical_connection.js"></script>
 <script>
@@ -2960,7 +2963,7 @@ function renderPanels() {
     let show = mine && (!("dev" in p.dataset) || ready);
     if (mine && "dev" in p.dataset && !dev) hint = want === "fm6" ? "fm6NeedDevice" : "needDevice";   /* (while connecting the status line says it) */
     if (show && want === "fm6" && fm6Off) { show = false; hint = "fm6NoFw"; }
-    if (show && want === "samples" && !dev.smp) { show = false; hint = "smpNone"; }
+    // Local sample preparation remains available without a physical device.
     p.hidden = !show;
   }
   $("hint").hidden = !hint;
@@ -2969,6 +2972,7 @@ function renderPanels() {
     document.querySelectorAll('section.panel').forEach(p=>{p.hidden=true;});
     $('hint').hidden=false;$('hint').textContent='Unavailable in physical U4.2: no synchronized sequencer/GRAINSTORM state or approved storage action. No empty or active state is inferred.';
   }
+  localSampleLab?.refresh();
   $("trackbar").hidden = !(ready && hasTracks() && TRACK_TABS.has(want));
   /* the FM6 slot names: listed once the tab shows with a device (also when it was already open at connect) */
   if (!dev?.physical && ready && want === "fm6" && dev.info.fm6 && !fm6List && !fm6Asked) { fm6Asked = true; op(fm6Refresh); }
@@ -3011,6 +3015,7 @@ function resetBusy() { busyEpoch++; busy = 0; }
 let dragging = null;   /* key of the slider being dragged */
 let wantConnected = false;
 const ctl = new Map(); /* key "s:id" -> {input, out, desc, scope, id, row} */
+let localSampleLab=null;
 const sets = new Map(); /* key -> {last: time of the user's last change, sent: the value last requested} */
 let needReload = false; /* a RELOAD push came: re-read DESC, DUMP and steps when free */
 let lastDump = 0;      /* Date.now() of the last DUMP */
@@ -3214,6 +3219,7 @@ function physicalControls(){
     c.input.disabled=!editing||!CGParameters.supported(c.scope,c.id,c.desc);
     c.input.title=c.input.disabled?'READ ONLY / unsupported physical operation':c.desc.label+' · explicit physical edit';
   }
+  $('p-samples').inert=false;$('smpslots').inert=true;localSampleLab?.localControls();localSampleLab?.refresh();
   $('trackbar').inert=!editing;
   $('status').textContent='Physical FM1 / '+(editing?'EDITING ENABLED':'READ ONLY')+' / track '+((d.sel??0)+1)+' / GRAINSTORM status unknown';
 }
@@ -3273,7 +3279,7 @@ async function physicalSync(d) {
   d.dump=dump;d.mix=mix;d.sel=mix.sel;
   d.mix.tracks.forEach((v,i)=>{v.pan=i===d.sel?d.dump.p[pPan()]:null;});
   // Each response is a foreground snapshot, not an atomic multi-track instant.
-  try{d.smp=parse[CMD.SMP_INFO](await request(req.smpInfo()));}catch(e){assertSession(d);d.smp=null;}
+  try{d.smp=parse[CMD.SMP_INFO](await request(req.smpInfo()));d.sampleInfoAt=Date.now();}catch(e){assertSession(d);d.smp=null;}
   for(let k=0;k<4;k++){
     try{const p=parse[CMD.PROJECT](await request(req.project(2,k)));if(p.op!==2||p.slot!==k||![0,1].includes(p.used))throw new Error('Invalid project metadata');d.slotUsed[k]=!!p.used;}
     catch(e){assertSession(d);d.slotUsed[k]=null;}
@@ -3281,7 +3287,7 @@ async function physicalSync(d) {
   d.confirmedAt=Date.now();assertSession(d);buildUI();renderPanels();renderMixer();renderSamples();renderSysinfo();
   physicalInstall(d);physicalInert(true);physicalStage('ready',d.info.version+' · READ ONLY · snapshot '+new Date(d.confirmedAt).toLocaleTimeString());
   const c=CGPhysical.capabilities(d.info,d.smp);
-  $('physical-capabilities').textContent=`${c.transport} · ${c.parameters} parameters · ${c.tracks} tracks · user slots ${c.userSlots??'unknown'} · effect ID118 ${d.dump.personalityC??"unknown"} · GRAINSTORM unknown (not exposed) · sample upload UNAVAILABLE until U4.3 · ID118 read-only (no descriptor) · engine/personality/INSERT type/voice mode changes: hardware + resynchronize · projects ${d.slotUsed.map(v=>v==null?"?":v?"used":"empty").join("/")} · free pool/journal capacity unknown`;
+  $('physical-capabilities').textContent=`${c.transport} · ${c.parameters} parameters · ${c.tracks} tracks · user slots ${c.userSlots??'unknown'} · effect ID118 ${d.dump.personalityC??"unknown"} · GRAINSTORM unknown (not exposed) · sample upload SAFETY-GATED in U4.3 · ID118 read-only (no descriptor) · engine/personality/INSERT type/voice mode changes: hardware + resynchronize · projects ${d.slotUsed.map(v=>v==null?"?":v?"used":"empty").join("/")} · free pool/journal capacity unknown`;
 }
 function physicalFailure(d,e){
   if(d!==dev)return;
@@ -4263,6 +4269,7 @@ function trimCanvas(f) {
 /* leaving the Samples tab or disconnecting: a recording is stopped (it stays in the draft), the
  * preview stops and its audio context closes */
 function samplesLeave() {
+  localSampleLab?.leave();
   ++recEpoch;
   recStarting = false;
   if (rec) recStop();
@@ -5489,6 +5496,7 @@ $("fm6export").addEventListener("click", () => downloadBytes(`${fileSlug(FM6.nam
 $("connect").addEventListener("click", () => {
   if (dev) { wantConnected = false; disconnect(); } else connect();
 });
+localSampleLab=CGSampleLabUI.mount($('local-sample-lab'),{parseWav,resample,buildSlot,crc32,IMA_STEP,IMA_IDX},()=>dev);
 applyLang();
 showTab(tab);
 libInit();

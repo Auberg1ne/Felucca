@@ -1,0 +1,43 @@
+{
+  "nativeCount": 119,
+  "factoryRawIDs": {
+    "0": "CELLO",
+    "2": "GTR",
+    "3": "HIT",
+    "13": "ORCH",
+    "14": "PIANO"
+  },
+  "aliases": {
+    "1": 0,
+    "4": 0
+  },
+  "userRawIDs": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "wireSlots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "poolBytes": 245760,
+  "eraseSectorBytes": 4096,
+  "nativePayloadOffset": 512,
+  "nativeHeaderBytes": 480,
+  "sampleMutationAuthorization": false,
+  "nativeSafety": "BLOCKED_GRAINSTORM_LIVE_QUIESCENCE_UNENFORCED",
+  "newPublicationRunningMetadata": "requires reboot",
+  "freeCapacity": "not exposed",
+  "physicalPersistence": "NOT_TESTED"
+}

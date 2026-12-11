@@ -1,0 +1,1 @@
+Before the new single-object test XIP adapter, the inherited flat rebase tripped UBSan: eng_slice.c:158 index4557120 outside uint8_t[113468]. No exclusion was added. The new test representation keeps both sample namespaces in one host backing object. This is not target XIP qualification.

@@ -1,0 +1,25 @@
+{
+  "softwarePreparation": "QUALIFIED_HOST",
+  "physicalUpload": "BLOCKED_NATIVE_SAFETY",
+  "nativeSyntheticTransferChecks": 4222,
+  "conversionChecks": 38,
+  "transferInfrastructureChecks": 35,
+  "browserNewChecks": 15,
+  "retainedBrowserChecks": 61,
+  "retainedPolicyChecks": 305,
+  "retainedQueueChecks": 46,
+  "retainedNativeStableChecks": 2909,
+  "retainedU42NativeChecks": 7752,
+  "sampleRecovery": {
+    "pass": 260,
+    "fail": 1,
+    "inheritedParentExactOutput": true
+  },
+  "physicalPersistence": "NOT_TESTED",
+  "firmwareGrowthBytes": {
+    "application": 0,
+    "staticRAM": 0,
+    "pool": 0
+  },
+  "manifest24": "UNAVAILABLE"
+}

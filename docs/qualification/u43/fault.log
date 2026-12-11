@@ -1,0 +1,6 @@
+storage fault gate: ready backend reads in bounded chunks ok
+storage fault gate: ready backend erases ok
+storage fault gate: ready backend programs ok
+storage fault gate: latched fault blocks reads without changing destination ok
+storage fault gate: latched fault blocks erase from an active caller ok
+storage fault gate: latched fault blocks program from an active caller ok

@@ -1,0 +1,179 @@
+{
+  "firmware/src/editor.c": {
+    "ed_smp_blocked": [
+      95,
+      124,
+      183,
+      199,
+      237,
+      859
+    ],
+    "ed_smp_begin": [
+      196,
+      844
+    ],
+    "ed_smp_end": [
+      229,
+      881
+    ],
+    "ed_smp_erase": [
+      113,
+      144,
+      161,
+      181,
+      224,
+      851
+    ],
+    "ed_flash_stop": [
+      93,
+      183,
+      200,
+      247,
+      552,
+      819,
+      864,
+      966,
+      991,
+      1008
+    ],
+    "case ED_SMP_WRITE": [
+      853
+    ],
+    "case ED_SMP_INFO": [
+      604,
+      883
+    ],
+    "ed_service": [
+      1154
+    ]
+  },
+  "firmware/src/eng_sample.c": {
+    "smp_user_header_valid": [
+      172,
+      198
+    ],
+    "smp_user_stage_begin": [
+      324
+    ],
+    "smp_user_scan": [
+      409
+    ],
+    "smp_generation_committed": [
+      369
+    ],
+    "sample_next": [
+      475,
+      550,
+      566
+    ]
+  },
+  "firmware/src/sample_journal.c": {
+    "smp_journal_header": [
+      9,
+      52
+    ],
+    "smp_journal_recover": []
+  },
+  "firmware/src/ownership_lifecycle.h": {
+    "ow_packet_idle": [
+      9,
+      38,
+      113
+    ],
+    "ow_quiet": [
+      36,
+      116,
+      130
+    ]
+  },
+  "firmware/src/ui.c": {
+    "transport_busy": [
+      501
+    ]
+  },
+  "firmware/hal/fm1_flash.h": {
+    "fl_enter": [
+      101,
+      154,
+      165,
+      176,
+      193,
+      210
+    ],
+    "fl_erase4k": [
+      171,
+      236,
+      239
+    ],
+    "fl_write": [
+      244
+    ]
+  },
+  "firmware/src/storage_hw.c": {
+    "audio_silence": [
+      23,
+      36
+    ]
+  },
+  "firmware/src/editor_backup.c": {
+    "ed_bk_capture": [
+      98,
+      276
+    ],
+    "ED_BACKUP_GET": [
+      290
+    ]
+  },
+  "web/fm1backup.js": {
+    "restoreBackup": [
+      114
+    ]
+  },
+  "web/editor.html": {
+    "sampleLab": [],
+    "localSampleLab": [
+      2975,
+      3018,
+      3222,
+      4272,
+      5499
+    ],
+    "physicalControls": [
+      3177,
+      3207,
+      3241
+    ],
+    "samplesLeave": [
+      2943,
+      3121,
+      4271
+    ]
+  },
+  "web/sample_laboratory.js": {
+    "function wavMeta": [
+      7
+    ],
+    "function prepare": [
+      30
+    ],
+    "function validate": [
+      40
+    ],
+    "function decodePCM": [
+      48
+    ]
+  },
+  "web/sample_laboratory_ui.js": {
+    "function mount": [
+      4
+    ],
+    "function halt": [
+      15
+    ]
+  },
+  "tools/u43/reply_paced_transfer.mjs": {
+    "function transfer": [
+      3
+    ]
+  }
+}

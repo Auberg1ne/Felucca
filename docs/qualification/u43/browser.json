@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": 15,
+  "errors": [],
+  "screens": [
+    "01-disconnected-local-lab.png",
+    "02-local-wav-import.png",
+    "03-trim-validated-fsmp.png",
+    "04-invalid-trim-refused.png",
+    "05-connected-readonly-metadata.png",
+    "06-occupied-slot-still-safety-gated.png",
+    "07-malformed-file-rejected.png",
+    "08-disconnected-stale-recovery.png",
+    "09-mobile-local-lab.png"
+  ],
+  "physicalMutationCommands": 0,
+  "scope": "actual browser with SIMULATED transport; local synthetic audio; physical upload SAFETY-GATED",
+  "unavailableCaptures": [
+    "physical progress",
+    "successful live metadata verification",
+    "physical persistent upload: not enabled, not fabricated"
+  ]
+}

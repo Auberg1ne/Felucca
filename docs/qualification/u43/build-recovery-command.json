@@ -1,0 +1,1 @@
+["cc", "-Itests/u43_xip", "-O1", "-g", "-w", "-Wno-implicit-function-declaration", "-fno-omit-frame-pointer", "-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie", "-Ibuild/gen", "-Ifirmware/src", "tests/u43_sample_recovery_test.c", "-lm", "-o", "/workspace/artifacts/u43-qualified/recovery"]

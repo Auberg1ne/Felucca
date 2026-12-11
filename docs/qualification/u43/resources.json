@@ -1,0 +1,34 @@
+{
+  "webSourceBytes": [
+    {
+      "file": "web/editor.html",
+      "parentBytes": 325092,
+      "candidateBytes": 325588,
+      "deltaBytes": 496
+    },
+    {
+      "file": "web/make_site.py",
+      "parentBytes": 4654,
+      "candidateBytes": 4705,
+      "deltaBytes": 51
+    },
+    {
+      "file": "web/sample_laboratory.js",
+      "parentBytes": 0,
+      "candidateBytes": 5205,
+      "deltaBytes": 5205
+    },
+    {
+      "file": "web/sample_laboratory_ui.js",
+      "parentBytes": 0,
+      "candidateBytes": 7575,
+      "deltaBytes": 7575
+    }
+  ],
+  "firmwareApplicationDelta": 0,
+  "staticRAMDelta": 0,
+  "poolDelta": 0,
+  "basis": "unchanged firmware and build inputs; no new target link",
+  "browserTransientMemory": "conservative estimate below100MiB, not heap high-water measured",
+  "targetFlashTimingStacksCPU2": "UNQUALIFIED"
+}

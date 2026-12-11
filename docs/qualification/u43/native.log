@@ -1,0 +1,2 @@
+U43 UNSAFE BASELINE OBSERVED: BEGIN writes while GA_PLAYING/OW_OWNED and LIVE voice active
+U43 native checks=4222 eight-slot reboot/decoder parity passed; physical safety gate REQUIRED

@@ -1,0 +1,13 @@
+{
+  "server": "python3 -m http.server 8873 --bind 127.0.0.1",
+  "new": [
+    "node",
+    "tools/u43/browser.mjs",
+    "/workspace/work/coffee-grains-u43-physical-sample-laboratory",
+    "/workspace/artifacts/u42-focused/audited/browser-tables.json",
+    "/workspace/artifacts/u43-fixtures/source.wav",
+    "/workspace/artifacts/u43-focused/browser-qualified"
+  ],
+  "retainedBrowserTests": "tools/u41/browser.mjs and tools/u42/browser.mjs unchanged assertions; temporary private copies substitute only loopback URL8765 with8873 to preserve an existing unrelated listener",
+  "nativeDescriptorTables": "generate with tools/u42/qualify.py --out NEW_PRIVATE_OUT; that runner creates browser-tables.json and desc.json"
+}

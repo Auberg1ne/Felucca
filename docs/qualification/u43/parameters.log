@@ -1,0 +1,1 @@
+{"status":"PASS","checks":46,"bounds":{"pendingKeys":8,"inFlight":1},"rapidInputs":10000,"scope":"deterministic controller tests; simulated IO, not physical"}

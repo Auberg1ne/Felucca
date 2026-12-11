@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync('web/editor.html','utf8'),ctx=vm.createContext({ArrayBuffer,Uint8Array,Int16Array,Float64Array,DataView,console,setTimeout,clearTimeout,setInterval,clearInterval});
+vm.runInContext(fs.readFileSync('web/sample_laboratory.js','utf8'),ctx);const E=vm.runInContext(html.slice(html.indexOf('/*PROTO-BEGIN*/'),html.indexOf('/*PROTO-END*/'))+';({parseWav,resample,buildSlot,crc32,IMA_STEP,IMA_IDX,pack7})',ctx),L=ctx.CGSampleLab.make(E);let checks=0;
+const ok=v=>{assert(v);checks++;},bad=fn=>{assert.throws(fn);checks++;};
+function wav(rate=44100,ch=2,n=4410){const b=new ArrayBuffer(44+n*ch*2),v=new DataView(b);for(const [o,s] of [[0,'RIFF'],[8,'WAVE'],[12,'fmt '],[36,'data']])for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));v.setUint32(4,b.byteLength-8,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,rate,true);v.setUint32(28,rate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);v.setUint32(40,n*ch*2,true);for(let i=0;i<n;i++)for(let c=0;c<ch;c++)v.setInt16(44+2*(i*ch+c),Math.trunc(Math.sin(i*.17)*12000*(c?0.5:1)),true);return b;}
+const b=wav(),d=L.decode(b);ok(d.meta.channels===2&&d.meta.rate===44100&&d.raw.length===2205);ok(!ctx.CGSampleLab.physicalUploadAvailable);
+for(const [name,raw] of [['SILENCE',new Float64Array(1)],['IMPULSE',Float64Array.from([0,1,0,-1,0])],['SINE',Float64Array.from({length:515},(_,i)=>Math.sin(i*.31)*.4)],['TRANSNT',Float64Array.from({length:516},(_,i)=>(i<20?.8:0))],['MAXIMUM',new Float64Array(162816)]]){const a=L.prepare(raw,0,raw.length,name);ok(L.validate(a.hdr,a.data));ok(a.decoded.length===raw.length);ok(a.data.length===Math.ceil(raw.length/2));const z=L.prepare(raw,0,raw.length,name);ok(Buffer.from(a.data).equals(Buffer.from(z.data)));}
+for(const n of [0,162817])bad(()=>L.prepare(new Float64Array(n),0,n,'BAD'));
+for(const x of [NaN,Infinity,1.1])bad(()=>L.prepare(Float64Array.of(x),0,1,'BAD'));
+for(const x of [b.slice(0,30),b.slice(0,-1),new ArrayBuffer(17*1024*1024)])bad(()=>L.decode(x));
+let x=b.slice(0);new DataView(x).setUint16(20,6,true);bad(()=>L.decode(x));x=b.slice(0);new DataView(x).setUint16(22,0,true);bad(()=>L.decode(x));
+const p=L.prepare(d.raw,1,516,'U43',60,false);ok(!p.normalization&&!p.fade&&p.pcm[0]===Math.trunc(d.raw[1]*32768));
+for(const kind of ['crc','header','short','zone','encoding']){const h=p.hdr.slice(),a=p.data.slice();if(kind==='crc')a[0]^=1;if(kind==='header')h[0]=0;if(kind==='zone')new DataView(h.buffer).setUint32(36,0xffffffff,true);if(kind==='encoding')h[7]=1;bad(()=>L.validate(kind==='short'?h.subarray(0,479):h,a));}
+const out=process.argv[2];if(out){fs.mkdirSync(out,{recursive:true});for(const [f,a] of [['fixture.hdr',p.hdr],['fixture.adp',p.data],['fixture.pcm',new Uint8Array(p.pcm.buffer)],['fixture.decoded',new Uint8Array(p.decoded.buffer)],['source.wav',new Uint8Array(b)]])fs.writeFileSync(out+'/'+f,a);fs.writeFileSync(out+'/resampled.json',JSON.stringify([...d.raw]));}
+console.log(JSON.stringify({status:'PASS',checks,format:'FSMP v1 IMA4 existing buildSlot, no implicit gain/fade',fixtureSamples:p.samples,maxPayload:81408,physicalMutations:'DISABLED'}));

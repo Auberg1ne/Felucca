@@ -1,0 +1,22 @@
+[
+  {
+    "checks": 26,
+    "errors": [],
+    "screens": [
+      "01-disconnected.png",
+      "02-permission-simulated.png",
+      "03-permission-denied.png",
+      "04-unsupported-simulated.png",
+      "05-synchronizing-simulated.png",
+      "06-readonly-ready-simulated.png",
+      "07-samples-upload-unavailable.png",
+      "08-disconnected-stale.png",
+      "09-mobile-readonly-simulated.png",
+      "11-identifying-simulated.png",
+      "12-unsupported-browser.png",
+      "10-existing-mock-editor.png",
+      "13-emulator-start-not-connected.png"
+    ],
+    "scope": "actual browser with deterministic SIMULATED MIDI adapter; no hardware connection"
+  }
+]
