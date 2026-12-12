@@ -1,0 +1,9 @@
+{
+  "command": [
+    "python3",
+    "tests/u43b2a6_compare_test.py"
+  ],
+  "exit": 0,
+  "output": "Comparator: exact/byte/length/header scenarios PASS; no date masking or target qualification\n",
+  "scope": "synthetic files only; not target repetition"
+}

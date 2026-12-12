@@ -1,0 +1,32 @@
+SOURCE LINE COUNTS ONLY; NOT TARGET BYTE ATTRIBUTION
+ firmware/hal/fm1_cpu1.h                   |  17 ++++
+ firmware/hal/fm1_nor_containment.h        |  81 ++++++++++++++++
+ firmware/hal/fm1_sample_maintenance.h     |  38 ++++++++
+ firmware/loader/loader.c                  |   4 +
+ firmware/src/core.h                       |   6 ++
+ firmware/src/editor.c                     |  27 +++++-
+ firmware/src/editor_backup.c              |  15 +++
+ firmware/src/felucca.c                    |   4 +
+ firmware/src/fx.c                         |  22 ++++-
+ firmware/src/grainstorm_alpha.h           |   6 +-
+ firmware/src/grainstorm_control.h         |   1 +
+ firmware/src/input_admission.h            |   1 +
+ firmware/src/input_observer.h             |   2 +-
+ firmware/src/main.c                       |  10 ++
+ firmware/src/midi_control.c               |   3 +
+ firmware/src/midi_uart.c                  |   3 +-
+ firmware/src/ota_hw.c                     |   8 +-
+ firmware/src/ownership_lifecycle.h        |   4 +-
+ firmware/src/project.c                    |  42 ++++++++
+ firmware/src/sample_lease.h               |  18 ++++
+ firmware/src/sample_maintenance.h         | 153 ++++++++++++++++++++++++++++++
+ firmware/src/sample_maintenance_mailbox.h |  22 +++++
+ firmware/src/sample_producer_fence.h      |  29 ++++++
+ firmware/src/sample_storage_rendezvous.h  |  70 ++++++++++++++
+ firmware/src/seq.c                        |  19 ++++
+ firmware/src/storage.c                    |  17 ++++
+ firmware/src/storage_hw.c                 |  16 ++--
+ firmware/src/upreset.c                    |  14 +++
+ firmware/src/usb.c                        |   1 +
+ firmware/src/voice.c                      |   7 +-
+ 30 files changed, 642 insertions(+), 18 deletions(-)

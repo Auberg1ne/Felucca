@@ -1,0 +1,354 @@
+Combined text view; trailing whitespace normalized. Exact original logs are fingerprinted in evidence-index.json.
+
+=== spi.log ===
+Checked SPI boundary: 105032 checks; simulated transport only; no physical adapter
+
+=== spi-replay.log ===
+Checked SPI boundary: 105032 checks; simulated transport only; no physical adapter
+
+=== spi-plain.log ===
+Checked SPI boundary: 105032 checks; simulated transport only; no physical adapter
+
+=== containment.log ===
+NOR containment policy: 128212 checks; no device I/O; no recovery permission
+
+=== capacity.log ===
+Capacity contract: 16146 checks; bitmap/journal resources distinct; no NOR mutations
+
+=== sample-contract.log ===
+{"status":"PASS_PREPARATION_ONLY","checks":20,"sessionBoundProtocol":"MISSING; stale matching ACK counterexample retained","capacityAuthority":"MISSING in SMP_INFO; eight logical slots is not free space","retries":0,"physicalMutations":"DISABLED"}
+
+=== transfer-legacy-fixture.log ===
+{"status":"PASS","checks":35,"scope":"isolated test-only transfer engine, never physical authorization","retries":0,"chunk":256}
+
+=== browser-policy.log ===
+{"status":"PASS","checks":305,"scope":"simulated transport/policy/port lifecycle; no physical FM1","bounds":{"queued":4,"replyBytes":664,"requestMs":800,"openMs":2000}}
+
+=== browser-samples.log ===
+{"status":"PASS","checks":38,"format":"FSMP v1 IMA4 existing buildSlot, no implicit gain/fade","fixtureSamples":515,"maxPayload":81408,"physicalMutations":"DISABLED"}
+
+=== native-ram-disassembly.log ===
+
+/workspace/artifacts/u43b2a6-qualified/spi-plain:     file format elf64-x86-64
+
+
+Disassembly of section .ram_text:
+
+000000000000171b <checked_status_ram>:
+    171b:	41 55                	push   %r13
+    171d:	41 89 d2             	mov    %edx,%r10d
+    1720:	48 89 f8             	mov    %rdi,%rax
+    1723:	41 89 f0             	mov    %esi,%r8d
+    1726:	41 54                	push   %r12
+    1728:	55                   	push   %rbp
+    1729:	53                   	push   %rbx
+    172a:	8b 57 04             	mov    0x4(%rdi),%edx
+    172d:	66 83 fa 01          	cmp    $0x1,%dx
+    1731:	75 22                	jne    1755 <checked_status_ram+0x3a>
+    1733:	66 83 7f 06 00       	cmpw   $0x0,0x6(%rdi)
+    1738:	75 1b                	jne    1755 <checked_status_ram+0x3a>
+    173a:	85 c9                	test   %ecx,%ecx
+    173c:	41 0f 94 c4          	sete   %r12b
+    1740:	85 f6                	test   %esi,%esi
+    1742:	40 0f 9e c6          	setle  %sil
+    1746:	41 08 f4             	or     %sil,%r12b
+    1749:	75 0a                	jne    1755 <checked_status_ram+0x3a>
+    174b:	45 85 d2             	test   %r10d,%r10d
+    174e:	75 65                	jne    17b5 <checked_status_ram+0x9a>
+    1750:	e9 46 02 00 00       	jmp    199b <checked_status_ram+0x280>
+    1755:	80 78 04 03          	cmpb   $0x3,0x4(%rax)
+    1759:	0f 84 67 02 00 00    	je     19c6 <checked_status_ram+0x2ab>
+    175f:	66 ff ca             	dec    %dx
+    1762:	75 07                	jne    176b <checked_status_ram+0x50>
+    1764:	66 83 78 06 00       	cmpw   $0x0,0x6(%rax)
+    1769:	74 09                	je     1774 <checked_status_ram+0x59>
+    176b:	80 48 05 04          	orb    $0x4,0x5(%rax)
+    176f:	e9 4e 02 00 00       	jmp    19c2 <checked_status_ram+0x2a7>
+    1774:	85 c9                	test   %ecx,%ecx
+    1776:	75 11                	jne    1789 <checked_status_ram+0x6e>
+    1778:	45 85 c0             	test   %r8d,%r8d
+    177b:	8a 48 05             	mov    0x5(%rax),%cl
+    177e:	40 b6 02             	mov    $0x2,%sil
+    1781:	0f 9e c2             	setle  %dl
+    1784:	c1 e2 03             	shl    $0x3,%edx
+    1787:	eb 0c                	jmp    1795 <checked_status_ram+0x7a>
+    1789:	45 85 c0             	test   %r8d,%r8d
+    178c:	7f 13                	jg     17a1 <checked_status_ram+0x86>
+    178e:	8a 48 05             	mov    0x5(%rax),%cl
+    1791:	31 f6                	xor    %esi,%esi
+    1793:	b2 08                	mov    $0x8,%dl
+    1795:	09 f2                	or     %esi,%edx
+    1797:	09 ca                	or     %ecx,%edx
+    1799:	88 50 05             	mov    %dl,0x5(%rax)
+    179c:	e9 21 02 00 00       	jmp    19c2 <checked_status_ram+0x2a7>
+    17a1:	8b 10                	mov    (%rax),%edx
+    17a3:	f7 da                	neg    %edx
+    17a5:	44 39 c2             	cmp    %r8d,%edx
+    17a8:	0f 83 10 02 00 00    	jae    19be <checked_status_ram+0x2a3>
+    17ae:	31 c0                	xor    %eax,%eax
+    17b0:	e9 2a 02 00 00       	jmp    19df <checked_status_ram+0x2c4>
+    17b5:	8b 3d a9 28 00 00    	mov    0x28a9(%rip),%edi        # 4064 <bus+0x4>
+    17bb:	8b 0d 9f 28 00 00    	mov    0x289f(%rip),%ecx        # 4060 <bus>
+    17c1:	ff 05 ad 28 00 00    	incl   0x28ad(%rip)        # 4074 <bus+0x14>
+    17c7:	8d 57 01             	lea    0x1(%rdi),%edx
+    17ca:	89 15 94 28 00 00    	mov    %edx,0x2894(%rip)        # 4064 <bus+0x4>
+    17d0:	83 f9 01             	cmp    $0x1,%ecx
+    17d3:	0f 84 c2 01 00 00    	je     199b <checked_status_ram+0x280>
+    17d9:	45 31 c9             	xor    %r9d,%r9d
+    17dc:	8b 1d 8a 28 00 00    	mov    0x288a(%rip),%ebx        # 406c <bus+0xc>
+    17e2:	83 c7 02             	add    $0x2,%edi
+    17e5:	44 89 0d 90 28 00 00 	mov    %r9d,0x2890(%rip)        # 407c <bus+0x1c>
+    17ec:	44 89 0d 91 28 00 00 	mov    %r9d,0x2891(%rip)        # 4084 <bus+0x24>
+    17f3:	44 8b 0d 8e 28 00 00 	mov    0x288e(%rip),%r9d        # 4088 <bus+0x28>
+    17fa:	8d 53 01             	lea    0x1(%rbx),%edx
+    17fd:	89 3d 61 28 00 00    	mov    %edi,0x2861(%rip)        # 4064 <bus+0x4>
+    1803:	89 15 63 28 00 00    	mov    %edx,0x2863(%rip)        # 406c <bus+0xc>
+    1809:	45 85 c9             	test   %r9d,%r9d
+    180c:	0f 85 89 01 00 00    	jne    199b <checked_status_ram+0x280>
+    1812:	83 f9 0e             	cmp    $0xe,%ecx
+    1815:	77 0f                	ja     1826 <checked_status_ram+0x10b>
+    1817:	ba 04 48 00 00       	mov    $0x4804,%edx
+    181c:	48 0f a3 ca          	bt     %rcx,%rdx
+    1820:	0f 82 75 01 00 00    	jb     199b <checked_status_ram+0x280>
+    1826:	8b 15 3c 28 00 00    	mov    0x283c(%rip),%edx        # 4068 <bus+0x8>
+    182c:	8b 2d 4e 28 00 00    	mov    0x284e(%rip),%ebp        # 4080 <bus+0x20>
+    1832:	45 31 db             	xor    %r11d,%r11d
+    1835:	c7 05 49 28 00 00 01 	movl   $0x1,0x2849(%rip)        # 4088 <bus+0x28>
+    183c:	00 00 00
+    183f:	45 8d 2c 12          	lea    (%r10,%rdx,1),%r13d
+    1843:	89 fe                	mov    %edi,%esi
+    1845:	ff c2                	inc    %edx
+    1847:	ff c7                	inc    %edi
+    1849:	83 f9 06             	cmp    $0x6,%ecx
+    184c:	0f 84 99 00 00 00    	je     18eb <checked_status_ram+0x1d0>
+    1852:	83 f9 04             	cmp    $0x4,%ecx
+    1855:	0f 84 87 00 00 00    	je     18e2 <checked_status_ram+0x1c7>
+    185b:	41 ff c3             	inc    %r11d
+    185e:	44 39 dd             	cmp    %r11d,%ebp
+    1861:	73 7c                	jae    18df <checked_status_ram+0x1c4>
+    1863:	44 8b 25 06 28 00 00 	mov    0x2806(%rip),%r12d        # 4070 <bus+0x10>
+    186a:	8d 7e 02             	lea    0x2(%rsi),%edi
+    186d:	89 15 f5 27 00 00    	mov    %edx,0x27f5(%rip)        # 4068 <bus+0x8>
+    1873:	89 3d eb 27 00 00    	mov    %edi,0x27eb(%rip)        # 4064 <bus+0x4>
+    1879:	41 8d 7c 24 01       	lea    0x1(%r12),%edi
+    187e:	44 89 1d ff 27 00 00 	mov    %r11d,0x27ff(%rip)        # 4084 <bus+0x24>
+    1885:	89 3d e5 27 00 00    	mov    %edi,0x27e5(%rip)        # 4070 <bus+0x10>
+    188b:	83 f9 08             	cmp    $0x8,%ecx
+    188e:	0f 84 07 01 00 00    	je     199b <checked_status_ram+0x280>
+    1894:	31 ff                	xor    %edi,%edi
+    1896:	83 c6 03             	add    $0x3,%esi
+    1899:	83 c3 02             	add    $0x2,%ebx
+    189c:	83 f9 03             	cmp    $0x3,%ecx
+    189f:	48 89 3d de 27 00 00 	mov    %rdi,0x27de(%rip)        # 4084 <bus+0x24>
+    18a6:	40 0f 94 c7          	sete   %dil
+    18aa:	83 f9 0c             	cmp    $0xc,%ecx
+    18ad:	41 0f 94 c3          	sete   %r11b
+    18b1:	89 35 ad 27 00 00    	mov    %esi,0x27ad(%rip)        # 4064 <bus+0x4>
+    18b7:	89 1d af 27 00 00    	mov    %ebx,0x27af(%rip)        # 406c <bus+0xc>
+    18bd:	c7 05 b5 27 00 00 01 	movl   $0x1,0x27b5(%rip)        # 407c <bus+0x1c>
+    18c4:	00 00 00
+    18c7:	44 08 df             	or     %r11b,%dil
+    18ca:	0f 85 cb 00 00 00    	jne    199b <checked_status_ram+0x280>
+    18d0:	c7 05 ae 27 00 00 01 	movl   $0x1,0x27ae(%rip)        # 4088 <bus+0x28>
+    18d7:	00 00 00
+    18da:	41 01 d2             	add    %edx,%r10d
+    18dd:	eb 37                	jmp    1916 <checked_status_ram+0x1fb>
+    18df:	41 b4 01             	mov    $0x1,%r12b
+    18e2:	44 39 ea             	cmp    %r13d,%edx
+    18e5:	0f 85 58 ff ff ff    	jne    1843 <checked_status_ram+0x128>
+    18eb:	89 15 77 27 00 00    	mov    %edx,0x2777(%rip)        # 4068 <bus+0x8>
+    18f1:	89 3d 6d 27 00 00    	mov    %edi,0x276d(%rip)        # 4064 <bus+0x4>
+    18f7:	45 84 e4             	test   %r12b,%r12b
+    18fa:	0f 84 9b 00 00 00    	je     199b <checked_status_ram+0x280>
+    1900:	44 89 1d 7d 27 00 00 	mov    %r11d,0x277d(%rip)        # 4084 <bus+0x24>
+    1907:	e9 8f 00 00 00       	jmp    199b <checked_status_ram+0x280>
+    190c:	83 f9 05             	cmp    $0x5,%ecx
+    190f:	75 13                	jne    1924 <checked_status_ram+0x209>
+    1911:	44 39 d2             	cmp    %r10d,%edx
+    1914:	74 6d                	je     1983 <checked_status_ram+0x268>
+    1916:	41 89 f3             	mov    %esi,%r11d
+    1919:	ff c2                	inc    %edx
+    191b:	ff c6                	inc    %esi
+    191d:	83 f9 07             	cmp    $0x7,%ecx
+    1920:	75 ea                	jne    190c <checked_status_ram+0x1f1>
+    1922:	eb 5f                	jmp    1983 <checked_status_ram+0x268>
+    1924:	41 ff c1             	inc    %r9d
+    1927:	44 39 cd             	cmp    %r9d,%ebp
+    192a:	73 52                	jae    197e <checked_status_ram+0x263>
+    192c:	89 15 36 27 00 00    	mov    %edx,0x2736(%rip)        # 4068 <bus+0x8>
+    1932:	41 8d 53 02          	lea    0x2(%r11),%edx
+    1936:	41 83 c4 02          	add    $0x2,%r12d
+    193a:	89 15 24 27 00 00    	mov    %edx,0x2724(%rip)        # 4064 <bus+0x4>
+    1940:	89 ca                	mov    %ecx,%edx
+    1942:	83 e2 fb             	and    $0xfffffffb,%edx
+    1945:	44 89 0d 38 27 00 00 	mov    %r9d,0x2738(%rip)        # 4084 <bus+0x24>
+    194c:	44 89 25 1d 27 00 00 	mov    %r12d,0x271d(%rip)        # 4070 <bus+0x10>
+    1953:	83 fa 09             	cmp    $0x9,%edx
+    1956:	74 43                	je     199b <checked_status_ram+0x280>
+    1958:	31 d2                	xor    %edx,%edx
+    195a:	ff 05 18 27 00 00    	incl   0x2718(%rip)        # 4078 <bus+0x18>
+    1960:	40 8a 35 29 27 00 00 	mov    0x2729(%rip),%sil        # 4090 <bus+0x30>
+    1967:	89 15 1b 27 00 00    	mov    %edx,0x271b(%rip)        # 4088 <bus+0x28>
+    196d:	41 8d 53 03          	lea    0x3(%r11),%edx
+    1971:	89 15 ed 26 00 00    	mov    %edx,0x26ed(%rip)        # 4064 <bus+0x4>
+    1977:	83 f9 0a             	cmp    $0xa,%ecx
+    197a:	75 25                	jne    19a1 <checked_status_ram+0x286>
+    197c:	eb 1d                	jmp    199b <checked_status_ram+0x280>
+    197e:	40 b7 01             	mov    $0x1,%dil
+    1981:	eb 8e                	jmp    1911 <checked_status_ram+0x1f6>
+    1983:	89 15 df 26 00 00    	mov    %edx,0x26df(%rip)        # 4068 <bus+0x8>
+    1989:	89 35 d5 26 00 00    	mov    %esi,0x26d5(%rip)        # 4064 <bus+0x4>
+    198f:	40 84 ff             	test   %dil,%dil
+    1992:	74 07                	je     199b <checked_status_ram+0x280>
+    1994:	44 89 0d e9 26 00 00 	mov    %r9d,0x26e9(%rip)        # 4084 <bus+0x24>
+    199b:	80 48 05 01          	orb    $0x1,0x5(%rax)
+    199f:	eb 21                	jmp    19c2 <checked_status_ram+0x2a7>
+    19a1:	41 8d 53 04          	lea    0x4(%r11),%edx
+    19a5:	80 78 04 03          	cmpb   $0x3,0x4(%rax)
+    19a9:	89 15 b5 26 00 00    	mov    %edx,0x26b5(%rip)        # 4064 <bus+0x4>
+    19af:	8b 15 d7 26 00 00    	mov    0x26d7(%rip),%edx        # 408c <bus+0x2c>
+    19b5:	74 0f                	je     19c6 <checked_status_ram+0x2ab>
+    19b7:	2b 10                	sub    (%rax),%edx
+    19b9:	44 39 c2             	cmp    %r8d,%edx
+    19bc:	72 0f                	jb     19cd <checked_status_ram+0x2b2>
+    19be:	80 48 05 02          	orb    $0x2,0x5(%rax)
+    19c2:	c6 40 04 03          	movb   $0x3,0x4(%rax)
+    19c6:	b8 02 00 00 00       	mov    $0x2,%eax
+    19cb:	eb 12                	jmp    19df <checked_status_ram+0x2c4>
+    19cd:	83 e6 01             	and    $0x1,%esi
+    19d0:	0f 85 d8 fd ff ff    	jne    17ae <checked_status_ram+0x93>
+    19d6:	c6 40 04 02          	movb   $0x2,0x4(%rax)
+    19da:	b8 01 00 00 00       	mov    $0x1,%eax
+    19df:	5b                   	pop    %rbx
+    19e0:	5d                   	pop    %rbp
+    19e1:	41 5c                	pop    %r12
+    19e3:	41 5d                	pop    %r13
+    19e5:	c3                   	ret
+
+=== native-ram-relocations.log ===
+
+/workspace/artifacts/u43b2a6-qualified/spi-plain:     file format elf64-x86-64
+
+
+=== native-sections.log ===
+/workspace/artifacts/u43b2a6-qualified/spi-plain  :
+section              size    addr
+.note.gnu.property     32     848
+.note.gnu.build-id     36     880
+.interp                28     916
+.gnu.hash              36     944
+.dynsym               192     984
+.dynstr               157    1176
+.gnu.version           16    1334
+.gnu.version_r         48    1352
+.rela.dyn             192    1400
+.rela.plt              48    1592
+.init                  23    4096
+.plt                   48    4128
+.plt.got                8    4176
+.text                1723    4192
+.ram_text             715    5915
+.fini                   9    6632
+.rodata               761    8192
+.eh_frame_hdr          60    8956
+.eh_frame             288    9016
+.note.ABI-tag          32    9304
+.init_array             8   15824
+.fini_array             8   15832
+.dynamic              480   15840
+.got                   40   16320
+.got.plt               40   16360
+.data                  16   16400
+.bss                  120   16416
+.comment               31       0
+Total                5195
+
+
+
+=== off-parent-sections.log ===
+/workspace/artifacts/u43b2a6-qualified/parent  :
+section                 size     addr
+.note.gnu.property        32      848
+.note.gnu.build-id        36      880
+.interp                   28      916
+.gnu.hash                 48      944
+.dynsym                  816      992
+.dynstr                  359     1808
+.gnu.version              68     2168
+.gnu.version_r            96     2240
+.rela.dyn              19392     2336
+.rela.plt                624    21728
+.init                     23    24576
+.plt                     432    24608
+.plt.got                   8    25040
+.text                 175257    25088
+.fini                      9   200348
+.rodata               132752   200704
+.eh_frame_hdr           2908   333456
+.eh_frame              14520   336368
+.note.ABI-tag             32   350888
+.init_array                8   356176
+.fini_array                8   356184
+.data.rel.ro           15992   356192
+.dynamic                 480   372184
+.got                      40   372664
+.got.plt                 232   372712
+.data                    520   372960
+.bss                 2429440   373504
+.comment                  31        0
+Total                2794191
+
+
+
+=== off-candidate-sections.log ===
+/workspace/artifacts/u43b2a6-qualified/candidate  :
+section                 size     addr
+.note.gnu.property        32      848
+.note.gnu.build-id        36      880
+.interp                   28      916
+.gnu.hash                 48      944
+.dynsym                  816      992
+.dynstr                  359     1808
+.gnu.version              68     2168
+.gnu.version_r            96     2240
+.rela.dyn              19392     2336
+.rela.plt                624    21728
+.init                     23    24576
+.plt                     432    24608
+.plt.got                   8    25040
+.text                 175257    25088
+.fini                      9   200348
+.rodata               132752   200704
+.eh_frame_hdr           2908   333456
+.eh_frame              14520   336368
+.note.ABI-tag             32   350888
+.init_array                8   356176
+.fini_array                8   356184
+.data.rel.ro           15992   356192
+.dynamic                 480   372184
+.got                      40   372664
+.got.plt                 232   372712
+.data                    520   372960
+.bss                 2429440   373504
+.comment                  31        0
+Total                2794191
+
+
+
+=== retained/lease.log ===
+U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED
+
+=== retained/producer.log ===
+U43b2a3 checks=20557 producer fencing; no sample-flash permission
+
+=== retained/gate.log ===
+U43b checks=124 sample writes fail closed; no lease acquisition; musical ownership preserved
+
+=== retained/storage.log ===
+U43b2a2 checks=101 storage-only rendezvous; no sample-flash lease
+
+=== retained/joined.log ===
+U43b2a checks=60152 joined refusal mailbox PASS; acquisition/fence INCOMPLETE
+
+=== retained/ownership.log ===
+strict lifecycle: 51 checks; no DSP rendering

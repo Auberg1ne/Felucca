@@ -1,0 +1,50 @@
+{
+  "status": "EXTERNAL_USER_REPORTED_TARGET_BUILD_PASS",
+  "evidence_review": "PENDING: actual logs, ELFs, symbols, disassembly, package and hashes not received in this task",
+  "source_sha": "a0e7a3df89d1fe4ace20057bae38f5b2efe53caa",
+  "profile": "complete feature OTA1, NATIVE_LAB=1, supplied recipe",
+  "engine": "c46e0086f69bdc26df1cd144dca9e683cc4531dd",
+  "sdk_commit": "d179b4484759423312073f5fbb232501aa491047",
+  "measurements": {
+    "loader_image": 8216,
+    "ota_loader": 6934,
+    "application": 556164,
+    "static_ram": 55688,
+    "static_ram_capacity": 73728,
+    "pool": 337544,
+    "pool_capacity": 368640,
+    "package": 610090,
+    "identity": "FM-1_900",
+    "ram_instructions": 953,
+    "ram_calls": 0,
+    "c1_instructions": 119,
+    "c1_calls": "job-only",
+    "register_validator": "PASS",
+    "warnings": 7
+  },
+  "u32_reference": {
+    "application": 548400,
+    "static_ram": 55848,
+    "pool": 337552
+  },
+  "delta_from_u32": {
+    "application": 7764,
+    "static_ram": -160,
+    "pool": -8
+  },
+  "planning": {
+    "application_growth_ceiling": 8192,
+    "remaining": 428,
+    "max_application": 556592,
+    "changed": false
+  },
+  "physical_headroom": {
+    "application": 25400,
+    "static_ram": 18040,
+    "pool": 31096
+  },
+  "complete_target_qualification": false,
+  "physical_qualification": false,
+  "sample_mutations_enabled": false,
+  "firmware_hashes": "NOT SUPPLIED"
+}

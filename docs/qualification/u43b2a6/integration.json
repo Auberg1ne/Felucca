@@ -1,0 +1,10 @@
+{
+  "before": "b97f506af9dfc0fc591dc65a53834a13a7b7748f",
+  "after": "a0e7a3df89d1fe4ace20057bae38f5b2efe53caa",
+  "mode": "cherry-pick --ff",
+  "partial_sha256": {
+    "firmware/hal/fm1_nor_checked_spi.h": "a7db9d7e889c271afb6b19877e404c0120a7461effb522760bdbfab76c9853c4",
+    "tests/u43b2a6_checked_spi_test.c": "040e40c13e8f2e81cde66444293d0328436a05713c0821d16dd2d7c35d75e9d4"
+  },
+  "verified_unchanged": true
+}
