@@ -59,6 +59,9 @@
 #define C1_ON() fm1_c1_on                    /* fx.c mix_block: a second core is answering */
 #define C1_RUN(fn, arg) fm1_cpu1_run(fn, arg)
 #define C1_WAIT() fm1_cpu1_wait()
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+#define C1_MAINTENANCE_IDLE(job) fm1_cpu1_maintenance_idle(job)
+#endif
 #endif
 #include "fm1_input.h"
 #include "fm1_timer.h"
@@ -105,6 +108,7 @@
 /* --------------------------------------------- storage, update, editor --- */
 #if FELUCCA_FLASH
 #include "fm1_flash.h"
+#include "fm1_sample_maintenance.h"
 #include "storage_hw.c"
 #include "storage.c"
 #endif

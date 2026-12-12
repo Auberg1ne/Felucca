@@ -1,0 +1,56 @@
+
+/workspace/artifacts/u43b2a4-final/lease-plain:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000408cf3 <sm_xip_probe_ram>:
+  408cf3:	0f b6 15 2a 5f 09 00 	movzbl 0x95f2a(%rip),%edx        # 49ec24 <sm_lease+0x4>
+  408cfa:	b8 01 00 00 00       	mov    $0x1,%eax
+  408cff:	80 fa 02             	cmp    $0x2,%dl
+  408d02:	0f 85 90 00 00 00    	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d08:	0f b6 15 16 5f 09 00 	movzbl 0x95f16(%rip),%edx        # 49ec25 <sm_lease+0x5>
+  408d0f:	84 d2                	test   %dl,%dl
+  408d11:	0f 84 81 00 00 00    	je     408d98 <sm_xip_probe_ram+0xa5>
+  408d17:	0f b6 15 0a 5f 09 00 	movzbl 0x95f0a(%rip),%edx        # 49ec28 <sm_producer_fenced>
+  408d1e:	84 d2                	test   %dl,%dl
+  408d20:	74 76                	je     408d98 <sm_xip_probe_ram+0xa5>
+  408d22:	0f b6 15 08 5f 09 00 	movzbl 0x95f08(%rip),%edx        # 49ec31 <fsr+0x1>
+  408d29:	80 fa 02             	cmp    $0x2,%dl
+  408d2c:	75 6a                	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d2e:	0f b6 15 fb 5e 09 00 	movzbl 0x95efb(%rip),%edx        # 49ec30 <fsr>
+  408d35:	84 d2                	test   %dl,%dl
+  408d37:	75 5f                	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d39:	0f b6 15 f2 5e 09 00 	movzbl 0x95ef2(%rip),%edx        # 49ec32 <fsr+0x2>
+  408d40:	84 d2                	test   %dl,%dl
+  408d42:	75 54                	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d44:	0f b6 15 e9 5e 09 00 	movzbl 0x95ee9(%rip),%edx        # 49ec34 <fsr+0x4>
+  408d4b:	84 d2                	test   %dl,%dl
+  408d4d:	75 49                	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d4f:	0f b6 15 aa a5 04 00 	movzbl 0x4a5aa(%rip),%edx        # 453300 <fm1_c1_on>
+  408d56:	84 d2                	test   %dl,%dl
+  408d58:	74 3e                	je     408d98 <sm_xip_probe_ram+0xa5>
+  408d5a:	8b 15 98 a5 04 00    	mov    0x4a598(%rip),%edx        # 4532f8 <fm1_c1_mb+0x8>
+  408d60:	85 d2                	test   %edx,%edx
+  408d62:	74 34                	je     408d98 <sm_xip_probe_ram+0xa5>
+  408d64:	0f b6 15 15 7c 19 00 	movzbl 0x197c15(%rip),%edx        # 5a0980 <fm1_c1_gave_up>
+  408d6b:	84 d2                	test   %dl,%dl
+  408d6d:	75 29                	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d6f:	8b 15 87 a5 04 00    	mov    0x4a587(%rip),%edx        # 4532fc <fm1_c1_mb+0xc>
+  408d75:	85 d2                	test   %edx,%edx
+  408d77:	75 1f                	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d79:	8b 0d 71 a5 04 00    	mov    0x4a571(%rip),%ecx        # 4532f0 <fm1_c1_mb>
+  408d7f:	8b 15 9b 5e 09 00    	mov    0x95e9b(%rip),%edx        # 49ec20 <sm_lease>
+  408d85:	39 d1                	cmp    %edx,%ecx
+  408d87:	75 0f                	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d89:	8b 0d 65 a5 04 00    	mov    0x4a565(%rip),%ecx        # 4532f4 <fm1_c1_mb+0x4>
+  408d8f:	39 ca                	cmp    %ecx,%edx
+  408d91:	75 05                	jne    408d98 <sm_xip_probe_ram+0xa5>
+  408d93:	b8 00 00 00 00       	mov    $0x0,%eax
+  408d98:	c3                   	ret
+
+Disassembly of section .fini:

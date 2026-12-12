@@ -70,21 +70,67 @@ static int sm_music_quiet(void)
  }
  return 1;
 }
+/* C0 owns phase/job except a probe failure while IRQs are masked. No
+ * automatic recovery/release and no writes to the C1-owned mailbox. */
+static int sm_lease_idle(void)
+{
+ uint32_t job=0;
+ return C1_MAINTENANCE_IDLE(&job)&&job==sm_lease.job;
+}
+static void sm_lease_boundary(unsigned joined,unsigned suppressed)
+{
+ if(sm_lease.phase==SML_OFF||sm_lease.window)return;
+ if(!joined||!suppressed||fsr.fault||fsr.depth||fsr.pins||fsr.mode!=FSR_RESERVED||!SM_BLOCKED()||!sm_lease_idle())sm_lease.phase=SML_FAULT;
+ else if(sm_lease.phase==SML_CLOSING)sm_lease.phase=SML_READY;
+}
+/* Return0 means one pending control frame, not permission or a spin loop. */
+static unsigned sm_lease_acquire(unsigned recover)
+{
+ if(sm_lease.window)return SM_WINDOW_BUSY;
+ /* No renderer/ownership-array reads until synchronized idle is proved.
+  * A fault/unexpected job may mean C1 is still writing those arrays. */
+ uint32_t job=0;
+ if(!C1_MAINTENANCE_IDLE(&job)){
+  if(sm_lease.phase==SML_OFF)return SM_CPU2_UNAVAILABLE;
+  sm_lease.phase=SML_FAULT;return SM_RESET_REQUIRED;
+ }
+ if(sm_lease.phase!=SML_OFF&&job!=sm_lease.job){sm_lease.phase=SML_FAULT;return SM_RESET_REQUIRED;}
+ if(fsr.fault)return SM_STORAGE_UNCERTAIN;
+ if(fsr.pins)return SM_STORAGE_BUSY;
+ if(!SM_BLOCKED()||fsr.mode!=FSR_RESERVED||fsr.depth||!sm_release_clean())return SM_MUSIC_BUSY;
+ if(sm_lease.phase==SML_READY)return SM_LEASE_READY;
+ if(sm_lease.phase==SML_CLOSING)return 0;
+ if(sm_lease.phase==SML_FAULT){
+  if(!recover)return SM_RESET_REQUIRED;
+  sm_lease.phase=SML_CLOSING;RING_PUBLISH();return 0;
+ }
+ if(recover)return SM_RESET_REQUIRED;
+ sm_lease.job=job;RING_PUBLISH();sm_lease.phase=SML_CLOSING;return 0;
+}
+
 static void sm_joined_poll(unsigned joined)
 {
  if(sm_mail.phase!=SM_REQUEST)return;
  RING_PUBLISH();
  /* Storage-only exclusion. It never authorizes sample flash access. */
  unsigned result;
- if(!joined)result=SM_JOIN_FAILED;
+ if(!joined){if(SM_C1_BLOCKED())sm_lease.phase=SML_FAULT;result=SM_JOIN_FAILED;}
+ else if(sm_mail.command==SM_LEASE_ACQUIRE||sm_mail.command==SM_LEASE_RECOVER){
+  result=sm_lease_acquire(sm_mail.command==SM_LEASE_RECOVER);if(!result)return;
+ }
  else if(sm_mail.command==SM_RELEASE){
+  if(sm_lease.window)result=SM_WINDOW_BUSY;
+  else if(sm_lease.phase==SML_FAULT)result=SM_RESET_REQUIRED;
+  else if(SM_C1_BLOCKED()&&!sm_lease_idle()){sm_lease.phase=SML_FAULT;result=SM_RESET_REQUIRED;}
+  else
   if(fsr.mode==FSR_OPEN&&!fsr.fault&&!SM_BLOCKED())result=SM_ALREADY_OFF;
   else if(SM_BLOCKED()&&!sm_release_clean())result=SM_MUSIC_BUSY;
   else {
    if(SM_BLOCKED())SM_REARM_KEYS(); /* all keys need a subsequent physical-UP observation */
-   if(fsr_release()){sm_producer_fenced=0;RING_PUBLISH();result=SM_STORAGE_RELEASED;}
+   if(fsr_release()){sm_producer_fenced=0;RING_PUBLISH();sm_lease.phase=SML_OFF;RING_PUBLISH();result=SM_STORAGE_RELEASED;}
    else result=SM_STORAGE_UNCERTAIN;
   }
+ }else if(SM_C1_BLOCKED()){result=sm_lease.phase==SML_FAULT?SM_RESET_REQUIRED:SM_MUSIC_BUSY;
  }else if(!sm_music_quiet()){
   if(fsr.mode==FSR_CLOSING&&!fsr.fault)fsr.mode=FSR_OPEN;
   result=SM_MUSIC_BUSY;

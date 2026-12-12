@@ -409,3 +409,5 @@ struct { uint32_t magic, failed, pending; } bootguard __attribute__((section(".n
 #include "sample_storage_rendezvous.h"
 
 #include "sample_producer_fence.h"
+
+#include "sample_lease.h"

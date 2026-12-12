@@ -810,6 +810,7 @@ static __attribute__((noinline)) void track_insert(track_t *t, int32_t *b, uint3
  * -> dist -> INSERT -> SLICER -> level / pan / sends -> buses -> master; out: stereo Q15 */
 static void events_block(uint32_t n);                    /* seq.c */
 #if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+static void sm_lease_boundary(unsigned joined,unsigned suppressed);
 static void sm_joined_poll(unsigned joined);             /* sample_maintenance.h */
 #endif
 #if FELUCCA_CPU2
@@ -1148,7 +1149,7 @@ static void mix_block(int32_t *out, uint32_t n)
     uint32_t i;
     int perf;
 #if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
-    unsigned sm_joined = 1;
+    unsigned sm_joined = 1, sm_suppressed = SM_C1_BLOCKED();
 #endif
     int32_t mg = fx_usb_fixed ? MASTER_FULL : (int32_t)song.master_q12;   /* (USB LEVEL FIXED: MASTER after) */
     for (i = 0; i < n; i++)
@@ -1159,7 +1160,7 @@ static void mix_block(int32_t *out, uint32_t n)
     GA_END_EVENTS();
     perf = perf_begin(n);                               /* the FX hold layer at work (perform.c) */
 #if FELUCCA_CPU2
-    uint32_t m = C1_ON() ? C1_SPLIT() & ((1u << NPART) - 1u) : 0u;
+    uint32_t m = (!SM_C1_BLOCKED() && C1_ON()) ? C1_SPLIT() & ((1u << NPART) - 1u) : 0u;
     if (m && !C1_RUN(c1_parts, m | n << 8)) {
 #if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
         sm_joined = 0; /* conservative refusal on dispatch rejection */
@@ -1202,6 +1203,7 @@ static void mix_block(int32_t *out, uint32_t n)
     G2_PUBLISH();
     VO_RECONCILE(); /* observers only: all C1 writes have joined */
 #if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+    sm_lease_boundary(sm_joined,sm_suppressed);
     sm_joined_poll(sm_joined); /* after OW_POLL/GA_AFTER and completion reconciliation */
 #endif
     home_level_publish(n); /* core 0 only, after C1_WAIT and all part writes */

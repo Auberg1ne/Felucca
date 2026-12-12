@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SOURCE_CONTRACTS_ONLY",
+  "norRecoveryBlocker": "ready timeout can restore XIP/return to flash without proving chip idle",
+  "targetRamLeaf": "UNQUALIFIED",
+  "physicalCpu2Idle": "UNQUALIFIED",
+  "hashes": {
+    "firmware/hal/fm1_cpu1.h": "d81e545ac3bcde0eefaff7d71d3b3c19dbe4b98c6e08872b19d5469c60f702f7",
+    "firmware/hal/fm1_sample_maintenance.h": "7670941559e5225c97a56e5f47b7f67fd476a975f59024d5c1cbee02e448b7ff",
+    "firmware/src/fx.c": "05d49d01da0a20c5de2b1f5e90e57078aab64c9fab11fd0c107cbc98832f9db0",
+    "firmware/src/sample_maintenance.h": "4dded65215be7f169a982bed89d1e1dff4f65f4a35132a3460c358f3488bd602",
+    "firmware/hal/fm1_flash.h": "b5d63acad1951bab0236991e56762c95c6eaf0ad94d1ea058cb9f0281059b693"
+  }
+}

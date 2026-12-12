@@ -141,6 +141,23 @@ static void fm1_cpu1_hold(void)
     fm1_c1_on = 0;
 }
 
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+/* Joined C0 only. No start, halt, fault clear or live multiword snapshot.
+ * DONE publication follows the job and all C1 diagnostics in .c1_text.
+ * A held/failed/off C1 is NOT assumed physically quiescent. */
+static int fm1_cpu1_maintenance_idle(uint32_t *job)
+{
+    FM1_C1_SYNC();
+    if (!fm1_c1_on || !fm1_c1_mb.alive || fm1_c1_gave_up || fm1_c1_mb.bad)
+        return 0;
+    uint32_t j = fm1_c1_mb.job;
+    if (fm1_c1_mb.done != j) return 0;
+    FM1_C1_SYNC();
+    *job = j;
+    return 1;
+}
+#endif
+
 /* 0 = core 1 runs and answered; else it is held again. The top of RAM must be writable
  * (fm1_guard_unlock_top) and the PC limits open (fm1_guard_pc_open): the caller's */
 static int fm1_cpu1_start(void)

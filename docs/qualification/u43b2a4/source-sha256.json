@@ -1,0 +1,14 @@
+{
+  "firmware/hal/fm1_cpu1.h": "d81e545ac3bcde0eefaff7d71d3b3c19dbe4b98c6e08872b19d5469c60f702f7",
+  "firmware/src/core.h": "5e097a8e6b23252db7e029f3f4aa6b9d42e0ae0d00b5926073569b5443b8ec78",
+  "firmware/src/felucca.c": "2896eca9799b676638614f9cd5de3d9ae66c680adf651d7a9ddd57e08f4bc9ae",
+  "firmware/src/fx.c": "05d49d01da0a20c5de2b1f5e90e57078aab64c9fab11fd0c107cbc98832f9db0",
+  "firmware/src/sample_maintenance.h": "4dded65215be7f169a982bed89d1e1dff4f65f4a35132a3460c358f3488bd602",
+  "firmware/src/sample_maintenance_mailbox.h": "c621e730885e3bd4bf9095c27933a4bdcb4e8064cd622b40e6db79947216c9e0",
+  "firmware/src/sample_lease.h": "56051d81ba8666a288e9f74fc97d72592418d1a29d66b2ca7de37c934530ac52",
+  "firmware/hal/fm1_sample_maintenance.h": "7670941559e5225c97a56e5f47b7f67fd476a975f59024d5c1cbee02e448b7ff",
+  "tests/u43b2a4_lease_test.c": "a7f33a69cd6f84800a55252db62d5fda16f6fbb4ef0b076f6bd29e8aa57ff3a0",
+  "tools/u43b/qualify_2a4.py": "9dd58c0320366cf10d3831c2324b62bea367b84bb4fced52fadb0b472e87ee00",
+  "tools/u43b/resources_2a4.py": "d54444330c697f7e2680619d2c39ed143604ac2b322e11095a004a0ab0267b80",
+  "tools/u43b/check_2a4_sources.py": "ee0b61d975926c0a19671e2c6f4d28978bf3a4af51a12d847d3935833e5cc3cd"
+}
