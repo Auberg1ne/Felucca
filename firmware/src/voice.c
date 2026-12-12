@@ -408,6 +408,7 @@ static void mono_remove(track_t *t, uint32_t note)
 
 static void trk_note_on_impl(track_t *t, uint32_t note, uint32_t vel)
 {
+    if (SM_BLOCKED()) { VL_REFUSE(); return; }
     uint32_t any = 0, i, mode = trk_vmode(t);
     VO_EVENT(t,VO_REQUEST,255,note,mode);
     if (t->p[P_MUTE]) { VO_EVENT(t,VO_REFUSED,255,note,1); VL_REFUSE(); return; }
@@ -460,10 +461,14 @@ static void trk_note_on_impl(track_t *t, uint32_t note, uint32_t vel)
 #if FELUCCA_VOICE_LIFECYCLE
 static vl_result_t trk_note_on(track_t *t, uint32_t note, uint32_t vel)
 {
+    vl_result_t result;
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+    if (SM_BLOCKED()) { result=(vl_result_t){0};result.track=(uint8_t)(t-trk);result.operation=VL_ON;result.note=(uint8_t)note;result.flags=VL_REFUSED;return result; }
+#endif
 #if FELUCCA_OWNED_RELEASE_TEST
     int permit=!or_enabled||or_before_on(t);
 #endif
-    vl_result_t result; vl_begin(&result,t,VL_ON,note);
+    vl_begin(&result,t,VL_ON,note);
 #if FELUCCA_OWNED_RELEASE_TEST
     if(!permit){VL_REFUSE();vl_end(&result,t);return result;}
 #endif

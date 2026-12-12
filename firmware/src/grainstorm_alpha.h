@@ -49,6 +49,7 @@ static void ga_count(uint32_t*p){if(*p!=UINT32_MAX)++*p;}
  * publish controls at that boundary. No new transport/lock is implied. */
 static int ga_configure(const ga_config_t*c)
 {
+ if(SM_BLOCKED())return 0;
  if(!c||c->mask&~15u||c->energy>127||c->duration<CTL||c->duration>4u*FS)return 0;
  for(unsigned t=0;t<4;t++)if(c->target[t]>3||c->link[t]>127)return 0;
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
@@ -84,9 +85,10 @@ static int ga_configure(const ga_config_t*c)
  return 1;
 }
 static int ga_seed(uint32_t seed)
-{if(ga.state!=GA_IDLE||ga.command||!seed)return 0;ga.rng=seed;ga.event_rng=seed^UINT32_C(0xa511e9b3);if(!ga.event_rng)ga.event_rng=1;return 1;}
+{if(SM_BLOCKED()||ga.state!=GA_IDLE||ga.command||!seed)return 0;ga.rng=seed;ga.event_rng=seed^UINT32_C(0xa511e9b3);if(!ga.event_rng)ga.event_rng=1;return 1;}
 static void ga_play(void)
 {
+ if(SM_BLOCKED())return;
  if(!ga.config.duration){ga_config_t c={FS/4u,15,64,{1,2,3,0},{64,64,64,64}
 #if FELUCCA_GRAINSTORM_COUNTERPOINT
  ,{0},{7,7,7,7}
@@ -192,6 +194,7 @@ static unsigned ga_admit(unsigned ti,unsigned pitch,unsigned velocity)
 #endif
 #endif
 {
+ if(SM_BLOCKED())return ga_skip(GA_SKIP_STATE,ti,pitch);
  if(!ga.window||ga.state!=GA_PLAYING||ow_state.state!=OW_OWNED)return ga_skip(GA_SKIP_STATE,ti,pitch);
  uint32_t ms=GA_MILLIS();
  if(ga.attempted||!ga_rate_ready(ga.now,ms))return ga_skip(GA_SKIP_RATE,ti,pitch);
@@ -248,6 +251,7 @@ static unsigned ga_admit(unsigned t,unsigned p,unsigned v){return ga_admit_pitch
  * select one response. Generated/SEQ/ARP events never enter this hook. */
 static void ga_live(uint64_t ticket)
 {
+ if(SM_BLOCKED())return;
  if(!ga.window||ga.state!=GA_PLAYING||ga.command||ow_state.state!=OW_OWNED)return;
  unsigned id=ga_request(ticket);if(!id)return;
  ol_request_t*r=&ol_state.request[id-1];

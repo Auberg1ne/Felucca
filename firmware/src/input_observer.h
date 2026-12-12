@@ -148,7 +148,7 @@ static void io_forget(track_t *t,unsigned producer,unsigned detail)
 #define IO_LOCAL_BEGIN(t,k,n,o) io_begin(IO_LOCAL,t,255,k,o,n)
 #define IO_NOTICE(t,p,c,k,d) io_notice(t,p,c,k,d)
 #define IO_FORGET(t,p,d) io_forget(t,p,d)
-#define IO_ON_(p,t,n,v) do{io_begin(p,t,255,n,IO_ON,n);uint8_t io_pitch=(uint8_t)(n);IO_PREPARE(1,&io_pitch);io_component(n,IO_DISPATCH);trk_note_on(t,n,v);io_end();}while(0)
+#define IO_ON_(p,t,n,v) do{if(SM_BLOCKED())break;io_begin(p,t,255,n,IO_ON,n);uint8_t io_pitch=(uint8_t)(n);IO_PREPARE(1,&io_pitch);io_component(n,IO_DISPATCH);trk_note_on(t,n,v);io_end();}while(0)
 #define IO_OFF_(p,t,n) do{io_begin(p,t,255,n,IO_OFF,n);io_component(n,IO_DISPATCH);trk_note_off(t,n);io_end();}while(0)
 #else
 #define IO_PREPARE(...) ((void)0)

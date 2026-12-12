@@ -38,6 +38,7 @@ static void ad_begin(track_t*t,unsigned producer,unsigned channel,unsigned key,u
  ad_state=(ad_state_t){0};ad_state.active=ad_state.depth=1;
  ad_state.producer=producer;ad_state.channel=channel;ad_state.key=key;ad_state.track=(unsigned)(t-trk);ad_state.root=root;ad_state.old_track=old_track;
  ad_state.n=n;ad_state.old_n=old_n>4?4:old_n;
+ if(SM_BLOCKED()){ad_refuse(AD_DRAIN);return;}
  for(unsigned i=0;i<ad_state.old_n;i++)ad_state.old_notes[i]=old_notes[i];
  unsigned found=0;
  for(unsigned i=0;i<OL_REQUESTS;i++){

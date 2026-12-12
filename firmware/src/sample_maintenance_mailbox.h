@@ -5,13 +5,13 @@
  * Thus wraparound, overwriting required work and stale result reuse cannot
  * occur. BUSY leaves every byte untouched. No externally usable command. */
 enum {SM_EMPTY,SM_REQUEST,SM_RESULT};
-enum {SM_ACQUIRE=1,SM_RELEASE};
-enum {SM_JOIN_FAILED=1,SM_MUSIC_BUSY,SM_FENCE_UNAVAILABLE,SM_ALREADY_OFF,SM_STORAGE_RESERVED,SM_STORAGE_RELEASED,SM_STORAGE_BUSY,SM_STORAGE_UNCERTAIN};
+enum {SM_ACQUIRE=1,SM_RELEASE,SM_PRODUCER_ACQUIRE};
+enum {SM_JOIN_FAILED=1,SM_MUSIC_BUSY,SM_FENCE_UNAVAILABLE,SM_ALREADY_OFF,SM_STORAGE_RESERVED,SM_STORAGE_RELEASED,SM_STORAGE_BUSY,SM_STORAGE_UNCERTAIN,SM_PRODUCER_RESERVED};
 typedef struct {volatile uint8_t phase;uint8_t command,result;} sm_mailbox_t;
 _Static_assert(sizeof(sm_mailbox_t)==3,"maintenance mailbox budget");
 static int sm_submit(sm_mailbox_t*m,unsigned command)
 {
- if((command!=SM_ACQUIRE&&command!=SM_RELEASE)||m->phase!=SM_EMPTY)return 0;
+ if((command!=SM_ACQUIRE&&command!=SM_RELEASE&&command!=SM_PRODUCER_ACQUIRE)||m->phase!=SM_EMPTY)return 0;
  m->command=(uint8_t)command;RING_PUBLISH();m->phase=SM_REQUEST;return 1;
 }
 static int sm_take_result(sm_mailbox_t*m,unsigned*result)

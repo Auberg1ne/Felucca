@@ -176,6 +176,7 @@ static volatile uint8_t midi_in_overflow;               /* audio ISR discards a 
 
 static int midi_enqueue(uint32_t pkt, uint32_t source)
 {
+    if (SM_MIDI_REJECT((pkt>>8)&255u,(pkt>>16)&127u,(pkt>>24)&127u)) return 0;
     uint32_t at = mi_w % MQ;
     if (midi_in_overflow)
         return 0;

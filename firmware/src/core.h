@@ -407,3 +407,5 @@ static volatile uint32_t fm1_ms;  /* milliseconds since boot (TIMER4-based, TIME
 struct { uint32_t magic, failed, pending; } bootguard __attribute__((section(".noinit")));
 
 #include "sample_storage_rendezvous.h"
+
+#include "sample_producer_fence.h"

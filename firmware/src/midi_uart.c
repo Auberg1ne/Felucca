@@ -58,10 +58,11 @@ static void um_byte(uint32_t b)
         uint32_t d1 = um.need == 2u ? um.d0 : b, d2 = um.need == 2u ? b : 0u;
         uint32_t pkt = (um.st >> 4) | (uint32_t)um.st << 8 | d1 << 16 | d2 << 24;
         um.got = 0;
+        if (SM_MIDI_REJECT(um.st,d1,d2)) { um.drops++; return; }
         if (midi_enqueue(pkt, 2u)) {
             um.msgs++;
         } else {
-            midi_in_overflow = 1;
+            if (!SM_MIDI_REJECT(um.st,d1,d2)) midi_in_overflow = 1;
             um.drops++;
         }
     }

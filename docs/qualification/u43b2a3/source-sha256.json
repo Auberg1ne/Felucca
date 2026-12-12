@@ -1,0 +1,19 @@
+{
+  "firmware/src/core.h": "6dbfc227bb945ee94e70f7a7df2cbdd1e18686917e012390d7667d8e50851064",
+  "firmware/src/grainstorm_alpha.h": "1c44c96700f12f45897d49049a4c50afd3463248723197dd2c6fd0903f40b3c6",
+  "firmware/src/grainstorm_control.h": "037742bf0bed5bfb854b8770d02a0bae2ed13d7d0cafc2e83be27dd4107cdf43",
+  "firmware/src/input_admission.h": "0ff07364f0aba9030676d4da5191d9fd78d2ac03d1c81c46cbb4968f30958069",
+  "firmware/src/input_observer.h": "bc619d0a328b6ab7d00afbe3c0016a95688ab84d0bdb1c049d7d05f81b12b31c",
+  "firmware/src/midi_control.c": "e9966d87766adcc131e6b21bece3a74d9c3c21890c400cffae3f1c9ce1d3b9be",
+  "firmware/src/midi_uart.c": "c1b911c8b021fc58d770ebf577f08f3407176076bb72e32e27558c65c6245a5d",
+  "firmware/src/ownership_lifecycle.h": "062ab83d8d9a2628c077108668bf3c0055fbc57bccb0b41a30996e4fe571f391",
+  "firmware/src/sample_maintenance.h": "9fe4cfd8328b56b445cde16728cc729d9507e07334079dca3d75ce4eee54ac09",
+  "firmware/src/sample_maintenance_mailbox.h": "5fd5d5f72bd50b49f5415a67fadde57869c960d154ed1709e1cf501ab2f58c25",
+  "firmware/src/seq.c": "dbc73db60996d0875219eed8eec2780485f7ad01eaf96811353d105bbc40d124",
+  "firmware/src/usb.c": "934197ece25f15a9bab7960bcda271a1a08693268032d61e753f592613b25c6d",
+  "firmware/src/voice.c": "5a0c20b29f774c1e6c6ef455f92f9dd72867885432dc598faa21245de3982717",
+  "firmware/src/sample_producer_fence.h": "2ae3b23f92860485ef37c5170c7eb0ddb7ab62adb349428eb27703a6a9519446",
+  "tests/u43b2a3_producer_test.c": "dac8b505362cef8996b272bedd583719ea14bf77083a327e6ceab8d336322bc4",
+  "tools/u43b/qualify_2a3.py": "50f6ec9553bce8d6fd90c0c262a032b4cf7872c1a3d9b626ddcf46eabe053b00",
+  "tools/u43b/resources_2a3.py": "83061a7bdbbfbf61064707b58c10051a04ffd16dcea21948bd67451b30865036"
+}

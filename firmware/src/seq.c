@@ -205,6 +205,7 @@ static unsigned or_cancel_storm(unsigned ti)
 /* ------------------------------------------------------------- arp --- */
 static void arp_add(track_t *t, uint32_t note)
 {
+    if (SM_BLOCKED()) return;
     uint32_t i, k = in_key - 1u;
     if (t->p[P_AHOLD] && t->arp_phys == 0u)
         t->nheld = 0;                               /* new chord replaces the latched one */
@@ -704,6 +705,7 @@ static __attribute__((noinline)) void cin_keep(track_t *t, uint32_t note, uint32
 
 static void input_on(track_t *t, uint32_t note, uint32_t vel)
 {
+    if (SM_BLOCKED()) return;
     last_note = (uint8_t)note;
     if (cin_left)
         cin_keep(t, note, vel);
@@ -795,6 +797,7 @@ static __attribute__((noinline)) void perf_key_remap(void)
  * holds already sounds: it is not started again (nor sent to MIDI OUT); the key keeps its notes */
 static void key_on(uint32_t k, track_t *t)
 {
+    if (SM_BLOCKED()) return;
     AD_KEY_BEGIN(k,t);
     uint32_t n = chord_build(t, kb_note[k], kb_chord[k]), i, mc = trk_midi_ch(trk_index(t)), vel = kb_vel;
     IO_LOCAL_BEGIN(t,k,kb_note[k],IO_ON);
@@ -823,6 +826,7 @@ static void key_on(uint32_t k, track_t *t)
 static void key_off(uint32_t,track_t*);
 static int ot_key_press(unsigned k,track_t*t,unsigned note)
 {
+    if (SM_BLOCKED()) return 0;
     ad_key_plan(k,t,note);
     if (ad_state.status==AD_ACCEPT && !!kb_chn[k]!=!!ad_state.old_ticket)
         ad_refuse(AD_FAULT);
@@ -887,6 +891,10 @@ static void keyboard_block(void)
 {
     uint32_t cur = fm1_in.notes, ch, k;
     uint32_t lay, fx, mute;
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+    sm_key_quarantine &= cur; /* only a physical UP rearms a quarantined key */
+    if (SM_BLOCKED()) sm_key_quarantine |= cur;
+#endif
     ch = cur ^ kb_prev;                          /* keys also sound while entering steps */
     if (perf_remap)
         perf_key_remap();
@@ -906,6 +914,12 @@ static void keyboard_block(void)
         if (!((ch >> k) & 1u))
             continue;
         if ((cur >> k) & 1u) {                    /* the selected track; the key-up goes to the same one */
+#if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
+            if (SM_BLOCKED() || (sm_key_quarantine>>k&1u)) {
+                if (!kb_chn[k]) kb_note[k]=KB_SILENT;
+                continue; /* don't replace a pre-existing accepted identity */
+            }
+#endif
 #if FELUCCA_OWNED_INPUT_TEST
             if (ot_enabled && !kb_asleep && !lay && !((mute >> k) & 1u)) {
                 track_t *t=&trk[song.sel];
@@ -962,6 +976,7 @@ static void keyboard_block(void)
 /* -------------------------------------------------------- sequencer --- */
 static void seq_start(void)
 {
+    if (SM_BLOCKED()) return;
     uint32_t i;
     midi_grid_reset();
     motion_begin();
@@ -1062,6 +1077,7 @@ static int seq_miss(const track_t *t, const step_t *s, uint32_t idx)
 #define SEQ_MISS (1u << 18)     /* .. it failed: nothing plays */
 static __attribute__((noinline)) void seq_step(track_t *t, const step_t *s, uint32_t idx, uint32_t period, uint32_t skip)
 {
+    if (SM_BLOCKED() && s->time==ST_NOTE) return;
 #if FELUCCA_OWNED_RELEASE_TEST
     /* Narrow qualification: notes/rests/ties, no drum-lane dispatch. Reserve a
      * conservative four single-note requests before any old SEQ release/RNG. */
@@ -1471,6 +1487,7 @@ static void events_block(uint32_t n)
     }
     if (cin_left && !clock_mode)
         cin_block(n);
+    if (SM_BLOCKED() && (transport_req==1u || transport_req==3u)) transport_req=0;
     if (transport_req == 1u) {
         if (clock_mode)
             midi_clock_transport(0xFAu, fm1_ms);
@@ -1583,6 +1600,7 @@ static void events_block(uint32_t n)
         uint32_t d1 = (pkt >> 16) & 0x7Fu, d2 = (pkt >> 24) & 0x7Fu;
         uint32_t source = midi_in_source[at] ? midi_in_source[at] : 1u, ms = midi_in_ms[at];
         mi_r++;
+        if (SM_MIDI_REJECT(status,d1,d2)) continue;
         if (status >= 0xF8u) {
             if (clock_mode == source) {
                 if (status == 0xF8u)

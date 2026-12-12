@@ -62,7 +62,7 @@ static int ow_quiet(int activation)
  return 1;
 }
 static int ow_live_allowed(void)
-{return ow_state.state!=OW_DRAIN&&ow_state.command!=OW_DEACTIVATE;}
+{return !SM_BLOCKED()&&ow_state.state!=OW_DRAIN&&ow_state.command!=OW_DEACTIVATE;}
 static int ow_prepare_allowed(unsigned producer,unsigned ti)
 {
  if(producer==IO_STORM)return ti<NTRK&&ow_state.state==OW_OWNED&&(ow_state.storm_open>>ti&1);
@@ -72,6 +72,7 @@ static int ow_prepare_allowed(unsigned producer,unsigned ti)
 }
 static int ow_replay_allowed(unsigned ti,uint64_t token)
 {
+ if(SM_BLOCKED())return 0;
  for(unsigned i=0;i<OL_COMPONENTS;i++){
   ol_component_t*c=&ol_state.component[i];
   if(or_eligible(c)&&ol_state.request[c->request-1].track==ti&&ol_pending_token(c)==token){
@@ -84,6 +85,7 @@ static int ow_replay_allowed(unsigned ti,uint64_t token)
  * overwrite required work. An accepted stop/deactivate fences STORM immediately. */
 static unsigned ow_request(unsigned command,unsigned mask)
 {
+ if(SM_BLOCKED()&&command==OW_ACTIVATE)return ow_state.status=OW_REJECTED;
  if(command<OW_ACTIVATE||command>OW_DEACTIVATE||(mask&~15u)||(command!=OW_STOP&&mask))return ow_state.status=OW_REJECTED;
  if(ow_state.command){
   if(ow_state.command==command&&ow_state.mask==mask)return ow_state.status=OW_PENDING;

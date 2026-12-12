@@ -143,6 +143,7 @@ static void midi_play(track_t *t, uint32_t ch, uint32_t note, uint32_t vel)
 
 static void midi_note_event(uint32_t ch, uint32_t note, uint32_t vel)
 {
+    if (vel && SM_BLOCKED()) return;
     uint32_t id = midi_notes[ch][note] & 0x7Fu;
 #if FELUCCA_OWNED_INPUT_TEST
     /* Refusal precedes even lazy channel initialization, expression and old OFF. */
@@ -337,6 +338,7 @@ static void __attribute__((noinline)) midi_cc_map(track_t *t, uint32_t cc, uint3
 
 static void midi_control(uint32_t ch, uint32_t cc, uint32_t value)
 {
+    if (SM_MIDI_REJECT(0xb0u,cc,value)) return;
     midi_channel_t *c = midi_channel(ch);
     uint32_t i, mask;
     IO_NOTICE(midi_track(ch),IO_MIDI,ch,cc,value);
@@ -455,6 +457,7 @@ static volatile uint8_t *const mpc_io;
  * channel aftertouch, Program Change, so they stay free for other instruments. */
 static void __attribute__((noinline)) midi_event(uint32_t st, uint32_t ch, uint32_t d1, uint32_t d2)
 {
+    if (SM_MIDI_REJECT(st,d1,d2)) return;
     if (song.g[G_ROUTE] != 1 && !midi_in_block(ch))
         return;
     if (st == 0x90u || st == 0x80u)

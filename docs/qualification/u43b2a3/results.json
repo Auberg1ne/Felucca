@@ -1,0 +1,79 @@
+{
+  "producer": "U43b2a3 checks=20557 producer fencing; no sample-flash permission",
+  "gate": "U43b checks=124 sample writes fail closed; no lease acquisition; musical ownership preserved",
+  "storage": "U43b2a2 checks=101 storage-only rendezvous; no sample-flash lease",
+  "joined": "U43b2a checks=60152 joined refusal mailbox PASS; acquisition/fence INCOMPLETE",
+  "ownership": "strict lifecycle: 51 checks; no DSP rendering",
+  "pcm": {
+    "0/0/0": [
+      "{\"short_silent\":306,\"state_fnv64\":\"497cfd6ceb1eab85\",\"rng_draws\":[15,0,0,0],\"admitted\":5,\"reverse_admitted\":1,\"max_load_q16\":65024,\"max_active\":1,\"filter_changes\":0,\"peak\":9309,\"rms\":988.230857,\"nonzero\":69302}",
+      "5e32547645301ca98866d914ff3c5b65ec339da7ca9554de27a3224267d13373"
+    ],
+    "0/0/5": [
+      "{\"short_silent\":306,\"state_fnv64\":\"26792ed856a4fef5\",\"rng_draws\":[444,319,614,725],\"admitted\":501,\"reverse_admitted\":36,\"max_load_q16\":523136,\"max_active\":12,\"filter_changes\":252,\"peak\":17534,\"rms\":4612.117914,\"nonzero\":130744}",
+      "0893c5569305b2edf4cc03f114473891603aa2ca988c60b016c4fa10d905216b"
+    ],
+    "0/1/0": [
+      "{\"short_silent\":306,\"state_fnv64\":\"d7c6a55dfb10d65f\",\"rng_draws\":[15,0,0,0],\"admitted\":5,\"reverse_admitted\":1,\"max_load_q16\":65024,\"max_active\":1,\"filter_changes\":0,\"peak\":13133,\"rms\":2572.358640,\"nonzero\":117360}",
+      "e47dd5fea2ac57658244fb83b5b572fd53fbce1a42f10a087b025bb12a8c155e"
+    ],
+    "0/1/5": [
+      "{\"short_silent\":306,\"state_fnv64\":\"eb408cb12760634a\",\"rng_draws\":[291,597,730,441],\"admitted\":503,\"reverse_admitted\":48,\"max_load_q16\":518016,\"max_active\":12,\"filter_changes\":252,\"peak\":17706,\"rms\":4380.995835,\"nonzero\":130632}",
+      "b336c29d840ed33402657d5d0135b0c2b7c5d36a438824d99767a20e9123d14f"
+    ],
+    "0/2/0": [
+      "{\"short_silent\":306,\"state_fnv64\":\"1bdeaf8c18215888\",\"rng_draws\":[24,0,0,0],\"admitted\":8,\"reverse_admitted\":1,\"max_load_q16\":65024,\"max_active\":1,\"filter_changes\":0,\"peak\":14389,\"rms\":1153.835830,\"nonzero\":114854}",
+      "a3627eb7d9baf56198a33209a66b645d1688d5fd6707d681b9ae5852dc81fa61"
+    ],
+    "0/2/5": [
+      "{\"short_silent\":306,\"state_fnv64\":\"4d3d600a8d97d18c\",\"rng_draws\":[585,735,441,441],\"admitted\":519,\"reverse_admitted\":54,\"max_load_q16\":524160,\"max_active\":12,\"filter_changes\":252,\"peak\":17483,\"rms\":4368.951640,\"nonzero\":130728}",
+      "61b6113aa5e6fa1110ba567ab0259679fe25edeb1d3b0354623fd38ad739d7e6"
+    ],
+    "0/3/0": [
+      "{\"short_silent\":306,\"state_fnv64\":\"d48215cd12cff9ef\",\"rng_draws\":[25,0,0,0],\"admitted\":10,\"reverse_admitted\":1,\"max_load_q16\":134912,\"max_active\":2,\"filter_changes\":0,\"peak\":7306,\"rms\":689.751939,\"nonzero\":64634}",
+      "bf3f6198531581387329b993543033455d4d7062f7da69ce1353339409e39e66"
+    ],
+    "0/3/5": [
+      "{\"short_silent\":306,\"state_fnv64\":\"13a8891e10c32b9c\",\"rng_draws\":[710,441,374,702],\"admitted\":521,\"reverse_admitted\":37,\"max_load_q16\":518656,\"max_active\":12,\"filter_changes\":252,\"peak\":17618,\"rms\":4796.127205,\"nonzero\":130704}",
+      "dc231ab20c367e7ef6f44c6f70656762b134a692a61cea3168caf55f2938c40f"
+    ],
+    "100/0/0": [
+      "{\"short_silent\":306,\"state_fnv64\":\"497cfd6ceb1eab85\",\"rng_draws\":[15,0,0,0],\"admitted\":5,\"reverse_admitted\":1,\"max_load_q16\":65024,\"max_active\":1,\"filter_changes\":0,\"peak\":11020,\"rms\":1017.806267,\"nonzero\":70095}",
+      "d2622c4d3ccca21a4eceb5375f55b161ec4f403a173f10fe0bd5cd5d998a8e28"
+    ],
+    "100/0/5": [
+      "{\"short_silent\":306,\"state_fnv64\":\"b71dd8009ae67445\",\"rng_draws\":[444,319,614,725],\"admitted\":479,\"reverse_admitted\":33,\"max_load_q16\":523776,\"max_active\":12,\"filter_changes\":252,\"peak\":17531,\"rms\":4550.496344,\"nonzero\":130723}",
+      "6d618d4c6fad030197ad9572a6fba498c2d6f91e33b650553e4c3a1eb8eb94c3"
+    ],
+    "100/1/0": [
+      "{\"short_silent\":306,\"state_fnv64\":\"1899a1497a0c302d\",\"rng_draws\":[15,0,0,0],\"admitted\":5,\"reverse_admitted\":1,\"max_load_q16\":65024,\"max_active\":1,\"filter_changes\":0,\"peak\":15670,\"rms\":2749.160565,\"nonzero\":117124}",
+      "2c484edcc379295f3973b2a18bc2f31eccd1be5df4136ac4fe83bb833ee7d74f"
+    ],
+    "100/1/5": [
+      "{\"short_silent\":306,\"state_fnv64\":\"2d9e2ea57dc85bf9\",\"rng_draws\":[291,597,730,441],\"admitted\":482,\"reverse_admitted\":50,\"max_load_q16\":518016,\"max_active\":12,\"filter_changes\":252,\"peak\":17616,\"rms\":4571.383952,\"nonzero\":130672}",
+      "4b733705c3598c8ecdf5738775dbb96eca4f86fa9503d5febfa36c35d5f7473e"
+    ],
+    "100/2/0": [
+      "{\"short_silent\":306,\"state_fnv64\":\"1dabe8bcea83807b\",\"rng_draws\":[24,0,0,0],\"admitted\":8,\"reverse_admitted\":1,\"max_load_q16\":65024,\"max_active\":1,\"filter_changes\":0,\"peak\":11448,\"rms\":967.414535,\"nonzero\":97146}",
+      "e6ec1467782dabeccc6c873d7f6314ded23930af9373c148da9539b3916169aa"
+    ],
+    "100/2/5": [
+      "{\"short_silent\":306,\"state_fnv64\":\"04617297c978e832\",\"rng_draws\":[585,735,441,441],\"admitted\":485,\"reverse_admitted\":54,\"max_load_q16\":524288,\"max_active\":12,\"filter_changes\":252,\"peak\":17565,\"rms\":4736.829563,\"nonzero\":130694}",
+      "480036e63977e9d0698db8c289494784e0a6877b3418e6ae9f7ecd9af46f8233"
+    ],
+    "100/3/0": [
+      "{\"short_silent\":306,\"state_fnv64\":\"a6c0f4adec25cf22\",\"rng_draws\":[25,0,0,0],\"admitted\":10,\"reverse_admitted\":1,\"max_load_q16\":135424,\"max_active\":2,\"filter_changes\":0,\"peak\":5496,\"rms\":669.283826,\"nonzero\":66652}",
+      "c9a89c3c36ad82412e714e5906a69ce086afe4188627e7d8a8520887c946cade"
+    ],
+    "100/3/5": [
+      "{\"short_silent\":306,\"state_fnv64\":\"b20f28664550f586\",\"rng_draws\":[740,441,374,702],\"admitted\":495,\"reverse_admitted\":34,\"max_load_q16\":523776,\"max_active\":12,\"filter_changes\":252,\"peak\":18175,\"rms\":4746.703054,\"nonzero\":130737}",
+      "0c32499df446f2d09e65c87543103437cdb7f949d04c6002df8f854339f935b1"
+    ]
+  },
+  "status": "PASS_HOST_PRODUCER_CHECKPOINT",
+  "explicitMaintenanceBytes": 13,
+  "sampleWrites": false,
+  "cpu2DispatchSuppression": false,
+  "targetRun": false,
+  "exactParent": "d942d79ef5f7691fe9832774a48d3f27d1fc9a21"
+}

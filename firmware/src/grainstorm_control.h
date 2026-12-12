@@ -24,6 +24,7 @@ static void ge_control(unsigned valid,unsigned tick){ge_block(valid,tick,g2_mail
 static void g2_consume(void)
 {
  g2_packet_t p;unsigned command=g2_take(&g2_mailbox,&p);
+ if(SM_BLOCKED()&&command!=G2_STOP)return; /* consume refused packets, never retain stale PLAY */
  if(command==G2_STOP)ga_stop();
 #if FELUCCA_GRAINSTORM_MEMORY
  else if(command==G2_MEMORY)gb_consume(&p);

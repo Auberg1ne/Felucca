@@ -1,0 +1,26 @@
+{
+  "parent": "d942d79ef5f7691fe9832774a48d3f27d1fc9a21",
+  "status": "HOST_QUALIFIED_PRODUCER_FENCE",
+  "producerStrictChecks": 20557,
+  "producerRepeated": 2,
+  "retainedSampleChecks": 124,
+  "retainedStorageChecks": 101,
+  "retainedJoinedChecks": 60152,
+  "ownershipStrictChecks": 51,
+  "exactParentCompiledInPcmPairs": 16,
+  "newExplicitStateBytes": 5,
+  "cumulativeMaintenanceBytes": 13,
+  "nativeFixtureDelta": {
+    "text": 1728,
+    "rodata": 0,
+    "data": 0,
+    "bss": 0,
+    "pool": 0
+  },
+  "historicalNativeFixtureIncrementSum": 2816,
+  "defaultOffNativeTextRodataDataIdentity": true,
+  "sampleFlashPermission": false,
+  "cpu2DispatchSuppression": false,
+  "targetQualification": false,
+  "publication": "NOT_AUTHORIZED"
+}
