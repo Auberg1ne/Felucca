@@ -17,6 +17,7 @@ static int fl_erase4k_ram(uint32_t off, uint32_t *took)
 { (void)off; calls++; *took = 0; return 0; }
 static int fl_write(uint32_t off, const void *p, uint32_t n)
 { (void)off; (void)p; (void)n; calls++; return 0; }
+#include "../firmware/src/sample_storage_rendezvous.h" /* explicit standalone backend context */
 #include "../firmware/src/storage_hw.c"
 static int failures;
 static void check(const char *s, int ok)

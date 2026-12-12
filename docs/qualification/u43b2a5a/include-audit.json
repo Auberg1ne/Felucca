@@ -1,0 +1,2755 @@
+{
+  "firmware/src/felucca.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/main.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/ota_hw.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/storage_hw.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "firmware/loader/loader.c": {
+    "shared_sources": [
+      "firmware/src/usb.c"
+    ],
+    "context_providers": [
+      "firmware/loader/loader.c"
+    ]
+  },
+  "web/emu/felucca_web.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/main.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/audio_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/backup_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/chord_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/click_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/cloud_width_probe.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/cloud_width_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/descdump.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/detail_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/digital_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/drum_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/drumfuzz_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/dualcore_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/editor_stable_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/editor_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/eight_slot_compat_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/main.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/env_grid_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/factory_sample_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fm4_div0_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fm4_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fm6_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fm6bank_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fold155_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fun10_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fuzz_ed.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fuzz_proj.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/fuzz_smp.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_chaos_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_drift_state_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_drift_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_dtune_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_effect_d_ui_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_fidelity_bench.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_fidelity_kernel_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_fidelity_latch_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_filter_mod_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_filter_response_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_frozen_drift_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_grid_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_headroom_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_hybrid_bench.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_hybrid_kernel_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_hybrid_latch_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_hybrid_load_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_hybrid_mix_bench.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_mod_dest_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_mod_editor_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_morph_kernel_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_morph_latch_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_morph_numeric_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_only_editor_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_only_persistence_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_only_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_position_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_short_envelope_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_sparkle_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stereo_filter_qualification_bench.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stereo_filter_qualification_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stereo_integrated_bench.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stereo_integrated_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stereo_prototype_bench.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stereo_prototype_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stereo_transport_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stretch_editor_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stretch_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_stutter_gate_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_theme_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_tone_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_win_editor_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_win_i2_latch_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_win_i2_roundtrip_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_win_i3a_gateway.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_win_i3a_ui_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_win_persistence_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_window_kernel_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grain_window_latch_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grainstorm_a41_draw_strict.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grainstorm_a42_editor_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grainstorm_alpha_bench.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grainstorm_p12_draw_strict.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grainstorm_t1_cpu2_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grc_backup_safety_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grc_editor_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grc_migration_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grc_persistence_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/grc_win_compat_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/home_levels_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/home_step_icons_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/home_visuals_navigation_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/hostsim.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/input_observer_cpu2_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/insert_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/lfo_mod_ui_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/long_edit_timing_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/midi_control_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/midi_drift_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/midi_uart_test.c": {
+    "shared_sources": [
+      "firmware/src/midi_uart.c",
+      "firmware/src/usb.c"
+    ],
+    "context_providers": [
+      "firmware/src/sample_producer_fence.h"
+    ]
+  },
+  "tests/mixer_navigation_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/mod_filter_smoothing_probe.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/mod_filter_smoothing_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/mod_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/motion_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/noise_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/owned_release_cpu2_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/ownership_lifecycle_cpu2_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/ownership_shadow_cpu2_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/perform_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/persistence_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/phys_fixed.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/phys_signed_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/phys_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/preset_bank_downgrade_feasibility_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/preset_bank_ownership_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/project_downgrade_bridge_test.c": {
+    "shared_sources": [
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/project_downgrade_retained_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/project_format_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/project_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/ratchet_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/regress.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/reverb_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/robust_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/s1_decode_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/sample_delete_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/sample_order_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/sample_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/scale_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/seq155_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/settings_menu_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/signed_audio_scaling_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/slice_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/slicer_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/sound14_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/sound15_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/speaker_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/step15_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/storage_fault_gate_test.c": {
+    "shared_sources": [
+      "firmware/src/storage_hw.c"
+    ],
+    "context_providers": [
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/storage_test.c": {
+    "shared_sources": [
+      "firmware/src/storage.c"
+    ],
+    "context_providers": [
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/swing_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/u43_sample_recovery_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/u43_sample_safety_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/u43b2a2_storage_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/u43b2a3_producer_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/u43b2a4_lease_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/u43b2a_maintenance_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/u43b_sample_gate_test.c": {
+    "shared_sources": [
+      "firmware/src/editor.c",
+      "firmware/src/editor_backup.c",
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/uac_test.c": {
+    "shared_sources": [
+      "firmware/src/usb.c"
+    ],
+    "context_providers": [
+      "firmware/src/sample_producer_fence.h"
+    ]
+  },
+  "tests/uart_dma_test.c": {
+    "shared_sources": [
+      "firmware/src/midi_uart.c",
+      "firmware/src/usb.c"
+    ],
+    "context_providers": [
+      "firmware/src/sample_producer_fence.h"
+    ]
+  },
+  "tests/ui155_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/ui_render.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/ui_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/union_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/upreset_test.c": {
+    "shared_sources": [
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/usb_desc_test.c": {
+    "shared_sources": [
+      "firmware/src/usb.c"
+    ],
+    "context_providers": [
+      "firmware/src/sample_producer_fence.h"
+    ]
+  },
+  "tests/v156_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/v16_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/voice_lifecycle_cpu2_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/voice_lifecycle_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/project.c",
+      "firmware/src/seq.c",
+      "firmware/src/storage.c",
+      "firmware/src/upreset.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  },
+  "tests/voice_observer_cpu2_test.c": {
+    "shared_sources": [
+      "firmware/src/fx.c",
+      "firmware/src/midi_control.c",
+      "firmware/src/midi_uart.c",
+      "firmware/src/seq.c",
+      "firmware/src/usb.c",
+      "firmware/src/voice.c"
+    ],
+    "context_providers": [
+      "firmware/src/core.h",
+      "firmware/src/sample_producer_fence.h",
+      "firmware/src/sample_storage_rendezvous.h"
+    ]
+  }
+}

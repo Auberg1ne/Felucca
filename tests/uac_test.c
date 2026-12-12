@@ -38,6 +38,7 @@
 #define FELUCCA_UAC 1
 static void fm1_delay_ms(uint32_t ms) { (void)ms; }
 #pragma GCC diagnostic ignored "-Wint-to-pointer-cast"   /* SIE register macros (never touched here) */
+#include "../firmware/src/sample_producer_fence.h" /* explicit standalone USB context */
 #include "../firmware/src/usb.c"
 
 static int fails;

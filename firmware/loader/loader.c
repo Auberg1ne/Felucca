@@ -21,7 +21,11 @@
 #define FL_RANGE_OK(off, n) (FL_IN(off, n, 0x4000u, 0x97000u) || FL_IN(off, n, 0xE0000u, 0xFC000u))
 #include "fm1_flash.h"
 #include "../src/libc.c"
+/* Independent update loader has no application producer/maintenance domain.
+ * Scope this hook to its USB include; never provide a fallback in usb.c. */
+#define SM_MIDI_REJECT(st, a, b) 0
 #include "../src/usb.c"
+#undef SM_MIDI_REJECT
 
 static uint32_t ldr_ms(void)   /* monotonic ms; survives the TIMER4 wrap (178.9 s) */
 {

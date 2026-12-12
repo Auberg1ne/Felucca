@@ -20,6 +20,7 @@ static void con_write(uint32_t v), sync_io(void);
 #define FM1_UART1_COUNT_READ() count_read()
 #define FM1_UART1_SYNC() sync_io()
 #pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#include "../firmware/src/sample_producer_fence.h" /* explicit standalone USB context */
 #include "../firmware/src/usb.c"
 #include "../firmware/src/midi_uart.c"
 /* Layout comes from the pinned wl82 SDK WL82.h, not a host register guess. */

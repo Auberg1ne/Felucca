@@ -1,0 +1,153 @@
+
+=== loader-fixed-syntax.log ===
+
+=== loader-parent-negative.log ===
+In file included from firmware/loader/loader.c:24:
+firmware/loader/../src/usb.c: In function ‘midi_enqueue’:
+firmware/loader/../src/usb.c:179:9: error: implicit declaration of function ‘SM_MIDI_REJECT’ [-Wimplicit-function-declaration]
+  179 |     if (SM_MIDI_REJECT((pkt>>8)&255u,(pkt>>16)&127u,(pkt>>24)&127u)) return 0;
+      |         ^~~~~~~~~~~~~~
+
+=== app-strict-audit-parent.log ===
+In file included from firmware/src/felucca.c:102:
+firmware/src/ui_graph.c: In function ‘draw_graph’:
+firmware/src/ui_graph.c:2402:17: error: implicit declaration of function ‘graph_wheel’ [-Wimplicit-function-declaration]
+ 2402 |                 graph_wheel(t, c);
+      |                 ^~~~~~~~~~~
+firmware/src/ui_graph.c:2404:106: error: implicit declaration of function ‘graph_fm6’; did you mean ‘graph_fx’? [-Wimplicit-function-declaration]
+ 2404 |             else if (!FELUCCA_GRAIN_ONLY && pg->scope == SC_ENGINE && t->eng_req % NENGINES == ENGI_FM6) graph_fm6(t, c, 6u);   /* EDIT 1 and 2 */
+      |                                                                                                          ^~~~~~~~~
+      |                                                                                                          graph_fx
+
+=== app-strict-audit-candidate.log ===
+In file included from firmware/src/felucca.c:102:
+firmware/src/ui_graph.c: In function ‘draw_graph’:
+firmware/src/ui_graph.c:2402:17: error: implicit declaration of function ‘graph_wheel’ [-Wimplicit-function-declaration]
+ 2402 |                 graph_wheel(t, c);
+      |                 ^~~~~~~~~~~
+firmware/src/ui_graph.c:2404:106: error: implicit declaration of function ‘graph_fm6’; did you mean ‘graph_fx’? [-Wimplicit-function-declaration]
+ 2404 |             else if (!FELUCCA_GRAIN_ONLY && pg->scope == SC_ENGINE && t->eng_req % NENGINES == ENGI_FM6) graph_fm6(t, c, 6u);   /* EDIT 1 and 2 */
+      |                                                                                                          ^~~~~~~~~
+      |                                                                                                          graph_fx
+
+=== midi.log ===
+uart: running status, realtime, SysEx, system common ok
+clock: timestamps and USB/TRS source, no active sensing ok
+uart: channels 1, 2, 3, 10, 16 -> USB-MIDI packets   ok
+usb: ota_wire_send packets (CIN 4.. then 5/6/7)      ok
+usb: received frame == the bytes between F0 and F7   ok
+usb: a frame while one is pending is dropped         ok
+usb: a truncated frame is replaced by the next one   ok
+usb: an oversized frame (698 B) is not taken         ok
+usb: soft key -> uboot_req, not a frame              ok
+usb: upgrade key -> ota_req, not a frame             ok
+usb: bytes outside F0..F7 are ignored                ok
+usb: send with a full ring and no host fails at once ok
+usb: send with a full ring times out (200 ms)        ok
+midi parser test passed
+
+=== uart.log ===
+no pending: stale count37 never advances cursor or emits MIDI       ok
+timeout pending with UART IRQ off: exact note-on and note-off       ok
+wl82 latch, barrier, combined acknowledge, count order              ok
+1000 empty polls never replay stale bytes as CC72=99                ok
+RX full pending without IRQ enable consumes exactly one batch       ok
+simultaneous RX+timeout flags consume batch once                    ok
+partial DMA without event stays untouched                           ok
+later timeout completes partial messages in order                   ok
+40000 NRPN+note-off streams:840000bytes, every packet exact         ok
+continuous MIDI + deferred polls:70000packets exact, no ring loss   ok
+DMA chunks preserve running status, realtime and program length     ok
+UART DMA EVENT TEST PASSED
+
+=== usb-compact.log ===
+-- USB descriptors: CDC 0 (not built), UAC 0, layout 0
+GET_DESCRIPTOR device                                                    ok
+GET_DESCRIPTOR configuration                                             ok
+no console: bcdUSB 1.10, class 00 00 00                                  ok
+VID 1209 PID 0001, strings 1 2, one configuration                        ok
+bcdDevice 3.00                                                           ok
+wTotalLength = the bytes sent                                            ok
+descriptor lengths add up to wTotalLength                                ok
+bNumInterfaces 2 = the interfaces, numbered 0..n-1 in order              ok
+each setting has bNumEndpoints endpoints, each on its interface          ok
+endpoint addresses unique (2: MIDI 01 81)                                ok
+no IAD, audio from IF 0                                                  ok
+audio function: AC, MIDI, AS in a row                                    ok
+AC header 1.00, collection = the MIDI (and audio streaming) interfaces   ok
+UAC_AS_IF (SET_INTERFACE / GET_INTERFACE) = the audio streaming interface ok
+CDC union and call management name the data interface                    ok
+without the console = a FELUCCA_CDC=0 build of 1.0 byte for byte         ok
+   macOS may attach: AppleUSBCDCCompositeDevice (Vendor)
+   macOS may attach: AppleUSBAudioComposite
+   macOS may attach: AppleUSBHostCompositeDevice
+update path (SysEx on EP1: soft key, M-UPGRADE, frames), console not presented ok
+usb_desc: all ok
+
+=== usb-composite.log ===
+-- USB descriptors: CDC 1 (presented), UAC 1 (44.1 / 48 kHz), AS first, layout 0
+GET_DESCRIPTOR device                                                    ok
+GET_DESCRIPTOR configuration                                             ok
+misc / IAD: bcdUSB 2.00, class EF 02 01                                  ok
+VID 1209 PID 0001, strings 1 2, one configuration                        ok
+bcdDevice 3.29                                                           ok
+wTotalLength = the bytes sent                                            ok
+descriptor lengths add up to wTotalLength                                ok
+bNumInterfaces 5 = the interfaces, numbered 0..n-1 in order              ok
+each setting has bNumEndpoints endpoints, each on its interface          ok
+endpoint addresses unique (6: MIDI 01 81, CDC 82 03 83, audio 84)        ok
+IADs: audio IF 0-2, CDC IF 3-4, before their first interface             ok
+audio from IF 0, CDC last                                                ok
+audio function: AC, MIDI, AS in a row                                    ok
+AC header 1.00, collection = the audio streaming, then the MIDI interface ok
+AppleUSBAudio (macOS <= 15) parser model reaches the audio streaming interface ok
+UAC_AS_IF (SET_INTERFACE / GET_INTERFACE) = the audio streaming interface ok
+CDC union and call management name the data interface                    ok
+layout 0 = Felucca 1.0 + the 48 kHz rate (if built) + the AC collection order, nothing else ok
+audio input: 2 rate(s) 44100 48000, EP 0x84 196 B                        ok
+   macOS may attach: AppleUSBCDCCompositeDevice (Misc)
+   macOS may attach: AppleUSBAudioComposite (InterfaceAssociationClass)
+   macOS may attach: AppleUSBHostCompositeDevice (InterfaceAssociationClass)
+update path (SysEx on EP1: soft key, M-UPGRADE, frames), console presented ok
+usb_desc: all ok
+
+=== storage-fault.log ===
+storage fault gate: ready backend reads in bounded chunks ok
+storage fault gate: ready backend erases ok
+storage fault gate: ready backend programs ok
+storage fault gate: latched fault blocks reads without changing destination ok
+storage fault gate: latched fault blocks erase from an active caller ok
+storage fault gate: latched fault blocks program from an active caller ok
+
+=== producer.log ===
+U43b2a3 checks=20557 producer fencing; no sample-flash permission
+
+=== containment.log ===
+NOR containment policy: 128212 checks; no device I/O; no recovery permission
+
+=== uac-independent-syntax-0.log ===
+
+=== uac-independent-syntax-1.log ===
+
+=== hostsim-independent-syntax.log ===
+In file included from tests/../firmware/src/engines.c:45,
+                 from tests/hostsim.c:32:
+tests/../firmware/src/eng_sample.c:48:17: warning: ‘st_crc32’ used but never defined
+   48 | static uint32_t st_crc32(const void *, uint32_t);
+      |                 ^~~~~~~~
+
+=== separately recorded loader-full-syntax.command.json ===
+["cc", "-std=gnu11", "-fno-builtin", "-fsyntax-only", "-Werror=implicit-function-declaration", "-Wno-int-to-pointer-cast", "-Wno-pointer-to-int-cast", "-Ifirmware/hal", "-Ifirmware/src", "-Ibuild/gen", "-DFELUCCA_GRAINSTORM_ALPHA=1", "-DFELUCCA_VOICE_LIFECYCLE=1", "-DFELUCCA_OWNERSHIP_SHADOW=1", "-DFELUCCA_STAGED_INPUT=1", "-DFELUCCA_OWNED_INPUT_TEST=1", "-DFELUCCA_OWNED_RELEASE_TEST=1", "-DFELUCCA_OWNERSHIP_LIFECYCLE_TEST=1", "-DFELUCCA_TARGET_T2=1", "-DFELUCCA_TARGET_T3=1", "-DFELUCCA_NATIVE_LAB=1", "-DFELUCCA_GRAINSTORM_HOLD=1", "-DFELUCCA_GRAINSTORM_RELEASE=1", "-DFELUCCA_GRAINSTORM_COUNTERPOINT=1", "-DFELUCCA_GRAINSTORM_CONDUCTOR=1", "-DFELUCCA_GRAINSTORM_MOTION=1", "-DFELUCCA_GRAINSTORM_CHAOS=1", "-DFELUCCA_GRAINSTORM_SPACE=1", "-DFELUCCA_GRAINSTORM_CONDUCTING=1", "-DFELUCCA_GRAINSTORM_MEMORY=1", "-DFELUCCA_GRAINSTORM_MORPH=1", "-DFELUCCA_GRAINSTORM_SEQUENCE=1", "firmware/loader/loader.c"]
+
+=== separately recorded loader-full-syntax.log ===
+
+=== separately recorded simulator-strict.log ===
+In file included from web/emu/felucca_web.c:177:
+web/emu/../../firmware/src/ui_graph.c: In function ‘draw_graph’:
+web/emu/../../firmware/src/ui_graph.c:2402:17: error: implicit declaration of function ‘graph_wheel’ [-Wimplicit-function-declaration]
+ 2402 |                 graph_wheel(t, c);
+      |                 ^~~~~~~~~~~
+web/emu/../../firmware/src/ui_graph.c:2404:106: error: implicit declaration of function ‘graph_fm6’; did you mean ‘graph_fx’? [-Wimplicit-function-declaration]
+ 2404 |             else if (!FELUCCA_GRAIN_ONLY && pg->scope == SC_ENGINE && t->eng_req % NENGINES == ENGI_FM6) graph_fm6(t, c, 6u);   /* EDIT 1 and 2 */
+      |                                                                                                          ^~~~~~~~~
+      |                                                                                                          graph_fx
