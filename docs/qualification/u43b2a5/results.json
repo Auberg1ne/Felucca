@@ -1,0 +1,65 @@
+{
+  "parent": "979937abdbc8e710e373fc1a9f7ca9bcd52bf4ff",
+  "status": "PASS_UNCONNECTED_POLICY_ONLY",
+  "strict_checks": "NOR containment policy: 128212 checks; no device I/O; no recovery permission",
+  "deterministic_replay": true,
+  "native_ram_leaf_bytes": 138,
+  "caller_record_bytes": 8,
+  "installed_state_bytes_added": 0,
+  "installed_application_delta": 0,
+  "installed_delta_basis": "All pre-existing tracked inputs unchanged; new header has no production includer. Native default-off sections compared.",
+  "future_state_budget": "21 + 8 = 29/32 bytes, conditional on static integration; not allocated",
+  "native_default_off_sections_identical": [
+    ".text",
+    ".rodata",
+    ".data"
+  ],
+  "native_default_off_bss_size_identical": true,
+  "retained_gates": {
+    "lease": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+    "producer": "U43b2a3 checks=20557 producer fencing; no sample-flash permission",
+    "gate": "U43b checks=124 sample writes fail closed; no lease acquisition; musical ownership preserved",
+    "storage": "U43b2a2 checks=101 storage-only rendezvous; no sample-flash lease",
+    "joined": "U43b2a checks=60152 joined refusal mailbox PASS; acquisition/fence INCOMPLETE",
+    "ownership": "strict lifecycle: 51 checks; no DSP rendering",
+    "leaseSplits": {
+      "1": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "2": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "3": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "4": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "5": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "6": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "7": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "8": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "9": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "10": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "11": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "12": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "13": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "14": "U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED",
+      "rot": "U43b2a4 checks=1103 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED"
+    },
+    "sourceContracts": "{\n  \"status\": \"PASS_SOURCE_CONTRACTS_ONLY\",\n  \"norRecoveryBlocker\": \"ready timeout can restore XIP/return to flash without proving chip idle\",\n  \"targetRamLeaf\": \"UNQUALIFIED\",\n  \"physicalCpu2Idle\": \"UNQUALIFIED\",\n  \"hashes\": {\n    \"firmware/hal/fm1_cpu1.h\": \"d81e545ac3bcde0eefaff7d71d3b3c19dbe4b98c6e08872b19d5469c60f702f7\",\n    \"firmware/hal/fm1_sample_maintenance.h\": \"7670941559e5225c97a56e5f47b7f67fd476a975f59024d5c1cbee02e448b7ff\",\n    \"firmware/src/fx.c\": \"05d49d01da0a20c5de2b1f5e90e57078aab64c9fab11fd0c107cbc98832f9db0\",\n    \"firmware/src/sample_maintenance.h\": \"4dded65215be7f169a982bed89d1e1dff4f65f4a35132a3460c358f3488bd602\",\n    \"firmware/hal/fm1_flash.h\": \"b5d63acad1951bab0236991e56762c95c6eaf0ad94d1ea058cb9f0281059b693\"\n  }\n}",
+    "status": "PASS_SOFTWARE_LEASE_NO_IO_WINDOW_ONLY",
+    "explicitMaintenanceBytes": 21,
+    "sampleWrites": false,
+    "cpu2DispatchSuppression": true,
+    "physicalXipNorRecovery": "UNQUALIFIED",
+    "targetRun": false
+  },
+  "pcm_pairs_matching_preserved_oracle": 16,
+  "exact_parent_musical_basis": "All production, fixture, and generated-input sources unchanged from 979937a; retained 16-pair oracle independently replayed.",
+  "sample_mutations_enabled": false,
+  "nor_operations": 0,
+  "physical_containment": "NO_GO: no checked status transport, watchdog-safe executor or target proof",
+  "target": "UNAVAILABLE: compiler/SDK not installed; no PI32V2 result",
+  "stack_evidence": {
+    "plain-u43b2a5_nor_containment_test.su": "tests/u43b2a5_nor_containment_test.c:14:10:containment_step_ram\t8\tstatic\ntests/u43b2a5_nor_containment_test.c:20:13:fault_stays\t16\tstatic\ntests/u43b2a5_nor_containment_test.c:32:5:main\t128\tstatic\n",
+    "strict-u43b2a5_nor_containment_test.su": "tests/u43b2a5_nor_containment_test.c:14:10:containment_step_ram\t16\tstatic\ntests/u43b2a5_nor_containment_test.c:20:13:fault_stays\t48\tstatic\ntests/u43b2a5_nor_containment_test.c:32:5:main\t336\tstatic\ntests/u43b2a5_nor_containment_test.c:98:1:_sub_D_00099_0\t8\tstatic\ntests/u43b2a5_nor_containment_test.c:98:1:_sub_I_00099_1\t16\tstatic\n"
+  },
+  "sources": {
+    "firmware/hal/fm1_nor_containment.h": "34f72bcbf62dc432dcca03bc71295969de7789aa070eacf56ff1060329c1f852",
+    "tests/u43b2a5_nor_containment_test.c": "76213390dde51cdb855c4fa3e51cdf86791bc1a9cb983bded8465278d7885f34",
+    "tools/u43b/qualify_2a5.py": "1f81e337bd1057ba4a67446434a4bad427267fa036477722544b10cc4f784e07"
+  }
+}

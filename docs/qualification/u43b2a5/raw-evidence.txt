@@ -1,0 +1,201 @@
+
+=== strict.log ===
+NOR containment policy: 128212 checks; no device I/O; no recovery permission
+
+=== strict-replay.log ===
+NOR containment policy: 128212 checks; no device I/O; no recovery permission
+
+=== plain.log ===
+NOR containment policy: 128212 checks; no device I/O; no recovery permission
+
+=== build-strict.log ===
+
+=== build-plain.log ===
+
+=== native-ram-disassembly.log ===
+
+/workspace/artifacts/u43b2a5-focus-final/plain:     file format elf64-x86-64
+
+
+Disassembly of section .ram_text:
+
+0000000000001a20 <containment_step_ram>:
+    1a20:	80 7f 04 03          	cmpb   $0x3,0x4(%rdi)
+    1a24:	48 89 f8             	mov    %rdi,%rax
+    1a27:	74 4f                	je     1a78 <containment_step_ram+0x58>
+    1a29:	66 83 7f 04 01       	cmpw   $0x1,0x4(%rdi)
+    1a2e:	75 40                	jne    1a70 <containment_step_ram+0x50>
+    1a30:	66 83 7f 06 00       	cmpw   $0x0,0x6(%rdi)
+    1a35:	75 39                	jne    1a70 <containment_step_ram+0x50>
+    1a37:	85 c9                	test   %ecx,%ecx
+    1a39:	40 0f 94 c7          	sete   %dil
+    1a3d:	45 85 c0             	test   %r8d,%r8d
+    1a40:	0f 94 c1             	sete   %cl
+    1a43:	40 84 ff             	test   %dil,%dil
+    1a46:	75 38                	jne    1a80 <containment_step_ram+0x60>
+    1a48:	84 c9                	test   %cl,%cl
+    1a4a:	75 34                	jne    1a80 <containment_step_ram+0x60>
+    1a4c:	85 d2                	test   %edx,%edx
+    1a4e:	7e 30                	jle    1a80 <containment_step_ram+0x60>
+    1a50:	2b 30                	sub    (%rax),%esi
+    1a52:	39 d6                	cmp    %edx,%esi
+    1a54:	73 4a                	jae    1aa0 <containment_step_ram+0x80>
+    1a56:	31 d2                	xor    %edx,%edx
+    1a58:	41 83 e1 01          	and    $0x1,%r9d
+    1a5c:	75 1f                	jne    1a7d <containment_step_ram+0x5d>
+    1a5e:	ba 01 00 00 00       	mov    $0x1,%edx
+    1a63:	c6 40 04 02          	movb   $0x2,0x4(%rax)
+    1a67:	89 d0                	mov    %edx,%eax
+    1a69:	c3                   	ret
+    1a6a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1a70:	80 48 05 04          	orb    $0x4,0x5(%rax)
+    1a74:	c6 40 04 03          	movb   $0x3,0x4(%rax)
+    1a78:	ba 02 00 00 00       	mov    $0x2,%edx
+    1a7d:	89 d0                	mov    %edx,%eax
+    1a7f:	c3                   	ret
+    1a80:	85 d2                	test   %edx,%edx
+    1a82:	0f b6 70 05          	movzbl 0x5(%rax),%esi
+    1a86:	c6 40 04 03          	movb   $0x3,0x4(%rax)
+    1a8a:	0f 9e c2             	setle  %dl
+    1a8d:	01 c9                	add    %ecx,%ecx
+    1a8f:	c1 e2 03             	shl    $0x3,%edx
+    1a92:	09 ca                	or     %ecx,%edx
+    1a94:	09 fa                	or     %edi,%edx
+    1a96:	09 f2                	or     %esi,%edx
+    1a98:	88 50 05             	mov    %dl,0x5(%rax)
+    1a9b:	eb db                	jmp    1a78 <containment_step_ram+0x58>
+    1a9d:	0f 1f 00             	nopl   (%rax)
+    1aa0:	80 48 05 02          	orb    $0x2,0x5(%rax)
+    1aa4:	c6 40 04 03          	movb   $0x3,0x4(%rax)
+    1aa8:	eb ce                	jmp    1a78 <containment_step_ram+0x58>
+
+=== native-linked-ram-relocations.log ===
+
+/workspace/artifacts/u43b2a5-focus-final/plain:     file format elf64-x86-64
+
+
+=== native-sections.log ===
+/workspace/artifacts/u43b2a5-focus-final/plain  :
+section              size    addr
+.note.gnu.property     32     848
+.note.gnu.build-id     36     880
+.interp                28     916
+.gnu.hash              36     944
+.dynsym               192     984
+.dynstr               157    1176
+.gnu.version           16    1334
+.gnu.version_r         48    1352
+.rela.dyn             192    1400
+.rela.plt              48    1592
+.init                  23    4096
+.plt                   48    4128
+.plt.got                8    4176
+.text                2492    4192
+.ram_text             138    6688
+.fini                   9    6828
+.rodata               864    8192
+.eh_frame_hdr          76    9056
+.eh_frame             328    9136
+.note.ABI-tag          32    9464
+.init_array             8   15824
+.fini_array             8   15832
+.dynamic              480   15840
+.got                   40   16320
+.got.plt               40   16360
+.data                  16   16400
+.bss                   16   16416
+.comment               31       0
+Total                5442
+
+
+
+=== off-parent-sections.log ===
+/workspace/artifacts/u43b2a5-focus-final/parent  :
+section                 size     addr
+.note.gnu.property        32      848
+.note.gnu.build-id        36      880
+.interp                   28      916
+.gnu.hash                 48      944
+.dynsym                  816      992
+.dynstr                  359     1808
+.gnu.version              68     2168
+.gnu.version_r            96     2240
+.rela.dyn              19392     2336
+.rela.plt                624    21728
+.init                     23    24576
+.plt                     432    24608
+.plt.got                   8    25040
+.text                 175257    25088
+.fini                      9   200348
+.rodata               132752   200704
+.eh_frame_hdr           2908   333456
+.eh_frame              14520   336368
+.note.ABI-tag             32   350888
+.init_array                8   356176
+.fini_array                8   356184
+.data.rel.ro           15992   356192
+.dynamic                 480   372184
+.got                      40   372664
+.got.plt                 232   372712
+.data                    520   372960
+.bss                 2429440   373504
+.comment                  31        0
+Total                2794191
+
+
+
+=== off-candidate-sections.log ===
+/workspace/artifacts/u43b2a5-focus-final/candidate  :
+section                 size     addr
+.note.gnu.property        32      848
+.note.gnu.build-id        36      880
+.interp                   28      916
+.gnu.hash                 48      944
+.dynsym                  816      992
+.dynstr                  359     1808
+.gnu.version              68     2168
+.gnu.version_r            96     2240
+.rela.dyn              19392     2336
+.rela.plt                624    21728
+.init                     23    24576
+.plt                     432    24608
+.plt.got                   8    25040
+.text                 175257    25088
+.fini                      9   200348
+.rodata               132752   200704
+.eh_frame_hdr           2908   333456
+.eh_frame              14520   336368
+.note.ABI-tag             32   350888
+.init_array                8   356176
+.fini_array                8   356184
+.data.rel.ro           15992   356192
+.dynamic                 480   372184
+.got                      40   372664
+.got.plt                 232   372712
+.data                    520   372960
+.bss                 2429440   373504
+.comment                  31        0
+Total                2794191
+
+
+
+=== mmio.json ===
+{"errors": []}
+
+=== retained/lease.log ===
+U43b2a4 checks=1104 dispatch/lease/no-I/O probe; physical XIP/NOR recovery UNQUALIFIED
+
+=== retained/producer.log ===
+U43b2a3 checks=20557 producer fencing; no sample-flash permission
+
+=== retained/gate.log ===
+U43b checks=124 sample writes fail closed; no lease acquisition; musical ownership preserved
+
+=== retained/storage.log ===
+U43b2a2 checks=101 storage-only rendezvous; no sample-flash lease
+
+=== retained/joined.log ===
+U43b2a checks=60152 joined refusal mailbox PASS; acquisition/fence INCOMPLETE
+
+=== retained/ownership.log ===
+strict lifecycle: 51 checks; no DSP rendering
