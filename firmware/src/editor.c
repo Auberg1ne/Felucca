@@ -648,10 +648,11 @@ static int ed_args_ok(uint32_t cmd, const uint8_t *a, uint32_t n)
 
 #if FELUCCA_OWNERSHIP_LIFECYCLE_TEST
 static void ed_handle_fg(const uint8_t *f, uint32_t n)
+{
 #else
 static void ed_handle(const uint8_t *f, uint32_t n)
-#endif   /* f: the bytes between F0 and F7 */
 {
+#endif   /* Keep each signature beside its brace for tools/size_fns.py. */
     if (n < 4u)
         return;
     uint32_t cmd = f[3], i;

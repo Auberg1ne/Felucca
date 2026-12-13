@@ -1,0 +1,49 @@
+Final host evidence. Target experiment not executed here.
+
+## scanner
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.201s
+
+OK
+
+## editor-stable
+Stable editor: 2909 checks passed; negotiated existing IDs only, malformed atomicity, C119 negotiated; no bulk advertisement
+
+## p33
+Checked P33/SFR: 32987 checks; abstract adapter only; no MMIO
+
+## spi
+Checked SPI boundary: 105032 checks; simulated transport only; no physical adapter
+
+## containment
+NOR containment policy: 128212 checks; no device I/O; no recovery permission
+
+## capacity
+Capacity contract: 16146 checks; bitmap/journal resources distinct; no NOR mutations
+
+## browser-policy
+{"status":"PASS","checks":305,"scope":"simulated transport/policy/port lifecycle; no physical FM1","bounds":{"queued":4,"replyBytes":664,"requestMs":800,"openMs":2000}}
+
+## browser-parameters
+{"status":"PASS","checks":46,"bounds":{"pendingKeys":8,"inFlight":1},"rapidInputs":10000,"scope":"deterministic controller tests; simulated IO, not physical"}
+
+## browser-samples
+{"status":"PASS","checks":38,"format":"FSMP v1 IMA4 existing buildSlot, no implicit gain/fade","fixtureSamples":515,"maxPayload":81408,"physicalMutations":"DISABLED"}
+
+## session-contract
+{"status":"PASS_HOST_SPECIFICATION_ONLY","checks":8719,"liveUpload":false,"automaticRetries":0,"wireProtocolAllocated":false}
+
+## transfer
+{"status":"PASS","checks":35,"scope":"isolated test-only transfer engine, never physical authorization","retries":0,"chunk":256}
+
+## old-contract
+{"status":"PASS_PREPARATION_ONLY","checks":20,"sessionBoundProtocol":"MISSING; stale matching ACK counterexample retained","capacityAuthority":"MISSING in SMP_INFO; eight logical slots is not free space","retries":0,"physicalMutations":"DISABLED"}
+
+## persistence
+WIN browser provenance: 11 checks passed; descriptor gating, no ambiguous non-Hann export or SET109 bulk audition
+
+## loader
+
+## Target tool
+Python AST syntax PASS; no PI32V2 execution.

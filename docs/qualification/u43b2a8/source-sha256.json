@@ -1,0 +1,7 @@
+{
+  "firmware/src/editor.c": "0ed81df1c6972a5dfc989c5a911df836c5c651314da5d49e14c035113670bb63",
+  "tools/size_fns.py": "20573a94488e39b4fadce444b184e2f522eb921635808e8b9b492676766a85ff",
+  "tests/test_u43b2a8_size.py": "9cbb18a5e856abc9b346ce39122d1b0cceba21587562d9a8564f10d9a3090768",
+  "tools/u43b/qualify_2a8.py": "41b93a3b155754f5b6bf16a6510ff4b22e9d275af399a7d2a0bc6221e079e76f",
+  "tools/u43b/target_2a8.py": "3b110e6242143bb297f1fdd68e1823615dbd652cf0592bf940f22f446f565f59"
+}
