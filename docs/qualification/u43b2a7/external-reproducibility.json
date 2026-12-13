@@ -1,0 +1,38 @@
+{
+  "classification": "EXTERNALLY_REPORTED_REPRODUCIBILITY_PASS",
+  "source_commit": "a0e7a3df89d1fe4ace20057bae38f5b2efe53caa",
+  "scope": "U4.3b.2a.5a only",
+  "report_date": "2026-12-13",
+  "report_source": "User-supplied Codespaces results",
+  "fresh_isolated_builds": 2,
+  "profile": "Full-feature PI32V2 OTA1",
+  "byte_identical": [
+    "felucca.bin",
+    "felucca.elf",
+    "felucca.fwsc",
+    "loader/ota.bin",
+    "loader/loader.elf"
+  ],
+  "masked_or_normalized_differences": false,
+  "reported_feature_anchors": [
+    "STORM",
+    "MEMORY",
+    "MORPH",
+    "SEQUENCE",
+    "STEP EDIT",
+    "CONDUCTOR",
+    "GESTURES"
+  ],
+  "application_bytes": 556164,
+  "physical_application_margin_bytes": 25400,
+  "planning_allowance_remaining_bytes": 428,
+  "private_codespaces_evidence": "/workspaces/CG-PRIVATE-OTA1-mn9sgm",
+  "archive_sha256": {
+    "build-A.tar.gz": "c18c7b7e57752ff3d1bb954d866f5ab7d81bf4be99ebd2f60accfa776498b420",
+    "build-B.tar.gz": "8313d5bb1125985d3f666dbc0fe36569b13cdac40552780f97aa4777385f7104"
+  },
+  "independent_artifact_inspection": false,
+  "complete_feature_dispatch_verified": false,
+  "physical_qualification": false,
+  "u43b2a6_target_qualification": false
+}

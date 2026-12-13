@@ -1,0 +1,8 @@
+{
+  "firmware/hal/fm1_checked_p33.h": "592a64f3f34ca76a1a66cf07ddec1f151bfe0aaba075ac8876668cd2cab03f9c",
+  "tests/u43b2a7_p33_test.c": "565ed1a4b1c956558fcf29d887bd793abfbcf8c89b674f3649fa7c93d70b8beb",
+  "tools/u43b/sample_contract_2a7.mjs": "64e3611a158dd269318de535668da347b4b17ce765746e32f8270108d9ab2922",
+  "tools/u43b/test_sample_contract_2a7.mjs": "d60dfb565de2123fbb1fe6bbf4687f03f077317f95e75a5e86ac07b5da6ad207",
+  "tools/u43b/qualify_2a7.py": "67b5960f67d48aea05a205fc75b6fb9f6375857b6a62e155444e3e776de5da6c",
+  "tools/u43b/analyze_2a7_codespaces.sh": "0cdfdf3bbeaf19930201e76837d52b8fada439a6fbe0b8b46e67b852dff88178"
+}
