@@ -453,6 +453,9 @@ static uint32_t menu_split(uint32_t n)
 #include "settings_visuals.c"
 static void draw_menu(void)
 {
+#if FELUCCA_SCIENTIST_HOME && FELUCCA_TARGET_T3
+    if(ui.menu==4){draw_t3_home(fm1_ms);return;}
+#endif
     static const khint_t KEYS[3][3] = {{{KC_ALGO, "TAB"}, {KC_PRESETS, "ROW"}, {KC_OCTPM, "VALUE"}},
                                        {{KC_ALGO, "TAB"}, {KC_PRESETS, "ROW"}, {KC_OCTUP, "OPEN"}},
                                        {{KC_ALGO, "TAB"}, {KC_PRESETS, "ROW"}, {KC_OCTUP, "CLEAR"}}};
@@ -495,6 +498,9 @@ static void draw_menu(void)
             cv_oy = -(int32_t)top_y;
             if (!pass)
                 info_rows();
+#if FELUCCA_SCIENTIST_HOME && FELUCCA_TARGET_T3
+            if(pass)cv_key_hint(8,214,KC_OCTUP,"DIAGNOSTICS",1,T_BG);
+#endif
             cv_oy = 0;
             cv_blit(0, top_y);
         }
@@ -579,6 +585,13 @@ static void menu_input(uint32_t oct)                  /* oct: ui_input.c oct_tap
     menu_normalize();
     int32_t s;
     uint32_t k, up = (oct >> 1) & 1u, dn = oct & 1u;
+#if FELUCCA_SCIENTIST_HOME && FELUCCA_TARGET_T3
+    if(ui.menu==4){
+        if(dn){ui.menu=3;t3_home_visible=0;ui.force=1;}
+        enc_drop();return;
+    }
+    if(ui.menu==3 && up && !dn){ui.menu=4;t3_home_visible=0;ui.force=1;enc_drop();return;}
+#endif
     if (ui.menu >= 2) {                                /* ABOUT: PRESETS scrolls (bounded); INFO, ABOUT: OCT- back to
                                                         * the tabs */
         if (dn)

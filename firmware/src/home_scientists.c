@@ -7,6 +7,9 @@
 #define COFFEE_HOME_VISUALS 0
 #endif
 #endif
+#ifndef FELUCCA_SCIENTIST_HOME
+#define FELUCCA_SCIENTIST_HOME 0 /* isolated visual prototype; target cost pending */
+#endif
 #if COFFEE_HOME_VISUALS
 #include "../../assets/home-scientists/home_sprites.h"
 #define HOME_PANEL_W 116u
@@ -36,7 +39,7 @@ static void scientists_hide(void)
 static void scientist_sprite(uint32_t channel,uint32_t pose,uint32_t dx,uint32_t dy)
 {
 #if FELUCCA_NATIVE_LAB
-    if(ui_lab_body()){ui_lab_home_field(channel,dx,dy);return;}
+    if(ui_lab_body() && !FELUCCA_SCIENTIST_HOME){ui_lab_home_field(channel,dx,dy);return;}
 #endif
     uint32_t frame=channel*3u+pose,p=HOME_SPRITE_OFFSETS[frame],end=HOME_SPRITE_OFFSETS[frame+1],out=0;
     while(p<end) {

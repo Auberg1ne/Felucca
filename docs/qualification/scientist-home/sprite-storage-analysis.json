@@ -1,0 +1,20 @@
+{
+  "kind": "asset byte analysis; NOT linked PI32V2 measurements",
+  "existing": {
+    "palette": 512,
+    "offsets": 52,
+    "stream": 29571,
+    "total": 30135
+  },
+  "unique_palette_rgb565": 175,
+  "lossless_delta_experiment": {
+    "streams": 32308,
+    "palette": 512,
+    "offsets": 52,
+    "total": 32872,
+    "decoder_implementation": "NOT INSTALLED; Python roundtrip only",
+    "rgb565_all_12_frames_exact": true
+  },
+  "zlib_stream_bytes_reference_only": 26921,
+  "target_retained_bytes": "UNKNOWN; obtain exact .5a symbols/linked image before integration"
+}

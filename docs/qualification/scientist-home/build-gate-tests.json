@@ -1,0 +1,33 @@
+{
+  "stock_mmio": "PASS",
+  "gate_cases": [
+    {
+      "gate": "0",
+      "home_art": "1",
+      "expected_success": true,
+      "exit": 0,
+      "message": ""
+    },
+    {
+      "gate": "1",
+      "home_art": "1",
+      "expected_success": true,
+      "exit": 0,
+      "message": ""
+    },
+    {
+      "gate": "1",
+      "home_art": "0",
+      "expected_success": false,
+      "exit": 1,
+      "message": "FELUCCA_SCIENTIST_HOME must be 0/1; 1 requires FELUCCA_HOME_ART=1"
+    },
+    {
+      "gate": "2",
+      "home_art": "1",
+      "expected_success": false,
+      "exit": 1,
+      "message": "FELUCCA_SCIENTIST_HOME must be 0/1; 1 requires FELUCCA_HOME_ART=1"
+    }
+  ]
+}

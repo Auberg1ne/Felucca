@@ -1,0 +1,18 @@
+{
+  "status": "LOSSLESS_DATA_INVESTIGATION_ONLY",
+  "existing_asset_bytes": 30135,
+  "existing_stream_bytes": 29571,
+  "unique_rgb565_colors": 175,
+  "candidate_same_RLE_format": {
+    "palette_bytes": 350,
+    "offset_bytes": 52,
+    "stream_bytes": 26591,
+    "total_data_bytes": 26993,
+    "all_12_RGB565_frames_exact": true,
+    "decoder_changes_required": false,
+    "installed": false
+  },
+  "source_header_sha256": "5b48f18f1436f6a818e5e15723c37510edb1151a06ada7e518912136f40f4782",
+  "measured_target_savings": null,
+  "note": "No originals replaced; payload totals exclude linker padding/code and are not linked FM1 costs."
+}

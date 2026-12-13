@@ -56,6 +56,11 @@ if NATIVE_LAB not in ("0", "1"):
     raise SystemExit("FELUCCA_NATIVE_LAB must be 0 or 1")
 if NATIVE_LAB == "1":
     CFLAGS.append("-DFELUCCA_NATIVE_LAB=1")
+SCIENTIST_HOME = os.environ.get("FELUCCA_SCIENTIST_HOME", "0")
+if SCIENTIST_HOME not in ("0", "1") or (SCIENTIST_HOME == "1" and os.environ.get("FELUCCA_HOME_ART") != "1"):
+    raise SystemExit("FELUCCA_SCIENTIST_HOME must be 0/1; 1 requires FELUCCA_HOME_ART=1")
+if SCIENTIST_HOME == "1":
+    CFLAGS.append("-DFELUCCA_SCIENTIST_HOME=1")
 ALPHA = os.environ.get("FELUCCA_GRAINSTORM_ALPHA", "0")
 if ALPHA not in ("0", "1"):
     raise SystemExit("FELUCCA_GRAINSTORM_ALPHA must be 0 or 1")

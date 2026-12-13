@@ -1720,7 +1720,11 @@ static void ui_draw(void)
     static uint8_t counting;
     style_apply();
 #if FELUCCA_TARGET_T3
+#if FELUCCA_SCIENTIST_HOME
+    if(ui.menu!=4||ui.layer||ui.confirm||ui.uboot||name_on()||seq_counting()||scrn.st!=SCR_ON||kb_boot_hold)
+#else
     if(!ui.home||ui.menu||ui.layer||ui.confirm||ui.uboot||name_on()||seq_counting()||scrn.st!=SCR_ON||kb_boot_hold)
+#endif
         t3_home_visible=0;
 #endif
 #if COFFEE_HOME_VISUALS
@@ -1796,6 +1800,7 @@ static void ui_draw_page(uint32_t counting)
         return;
     }
 #if FELUCCA_TARGET_T3
+#if !FELUCCA_SCIENTIST_HOME
     if(ui.home){
         draw_t3_home(fm1_ms);
         /* Preserve normal HOME notice/input timer decay while replacing only
@@ -1808,6 +1813,7 @@ static void ui_draw_page(uint32_t counting)
         if(ui.help_t)ui.help_t--;
         return;
     }
+#endif /* normal HOME uses existing scientists in the prototype */
     t3_home_visible=0;
 #endif
 

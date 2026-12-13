@@ -1,0 +1,146 @@
+Final host-only prototype evidence. No target execution.
+
+## parent-run
+HOME visual prototype: 5 checks; gate=0; activity injected into existing publications, not hardware audio evidence
+
+## off-run
+HOME visual prototype: 5 checks; gate=0; activity injected into existing publications, not hardware audio evidence
+
+## on-run
+HOME visual prototype: 59 checks; gate=1; activity injected into existing publications, not hardware audio evidence
+
+## parent-inherited-warning-probe
+In file included from /workspace/work/coffee-grains-scientist-home/tests/ui_test.c:162,
+                 from tests/scientist_home_prototype_test.c:6:
+/workspace/artifacts/scientist-home-reviewed/parent-view/tests/../firmware/src/ui_graph.c: In function ‘draw_graph’:
+/workspace/artifacts/scientist-home-reviewed/parent-view/tests/../firmware/src/ui_graph.c:2402:17: error: implicit declaration of function ‘graph_wheel’ [-Wimplicit-function-declaration]
+ 2402 |                 graph_wheel(t, c);
+      |                 ^~~~~~~~~~~
+/workspace/artifacts/scientist-home-reviewed/parent-view/tests/../firmware/src/ui_graph.c:2404:106: error: implicit declaration of function ‘graph_fm6’; did you mean ‘graph_fx’? [-Wimplicit-function-declaration]
+ 2404 |             else if (!FELUCCA_GRAIN_ONLY && pg->scope == SC_ENGINE && t->eng_req % NENGINES == ENGI_FM6) graph_fm6(t, c, 6u);   /* EDIT 1 and 2 */
+      |                                                                                                          ^~~~~~~~~
+      |                                                                                                          graph_fx
+
+## off-inherited-warning-probe
+In file included from /workspace/work/coffee-grains-scientist-home/tests/ui_test.c:162,
+                 from tests/scientist_home_prototype_test.c:6:
+/workspace/work/coffee-grains-scientist-home/tests/../firmware/src/ui_graph.c: In function ‘draw_graph’:
+/workspace/work/coffee-grains-scientist-home/tests/../firmware/src/ui_graph.c:2402:17: error: implicit declaration of function ‘graph_wheel’ [-Wimplicit-function-declaration]
+ 2402 |                 graph_wheel(t, c);
+      |                 ^~~~~~~~~~~
+/workspace/work/coffee-grains-scientist-home/tests/../firmware/src/ui_graph.c:2404:106: error: implicit declaration of function ‘graph_fm6’; did you mean ‘graph_fx’? [-Wimplicit-function-declaration]
+ 2404 |             else if (!FELUCCA_GRAIN_ONLY && pg->scope == SC_ENGINE && t->eng_req % NENGINES == ENGI_FM6) graph_fm6(t, c, 6u);   /* EDIT 1 and 2 */
+      |                                                                                                          ^~~~~~~~~
+      |                                                                                                          graph_fx
+
+## on-inherited-warning-probe
+In file included from /workspace/work/coffee-grains-scientist-home/tests/ui_test.c:162,
+                 from tests/scientist_home_prototype_test.c:6:
+/workspace/work/coffee-grains-scientist-home/tests/../firmware/src/ui_graph.c: In function ‘draw_graph’:
+/workspace/work/coffee-grains-scientist-home/tests/../firmware/src/ui_graph.c:2402:17: error: implicit declaration of function ‘graph_wheel’ [-Wimplicit-function-declaration]
+ 2402 |                 graph_wheel(t, c);
+      |                 ^~~~~~~~~~~
+/workspace/work/coffee-grains-scientist-home/tests/../firmware/src/ui_graph.c:2404:106: error: implicit declaration of function ‘graph_fm6’; did you mean ‘graph_fx’? [-Wimplicit-function-declaration]
+ 2404 |             else if (!FELUCCA_GRAIN_ONLY && pg->scope == SC_ENGINE && t->eng_req % NENGINES == ENGI_FM6) graph_fm6(t, c, 6u);   /* EDIT 1 and 2 */
+      |                                                                                                          ^~~~~~~~~
+      |                                                                                                          graph_fx
+
+## parent-sections
+/workspace/artifacts/scientist-home-reviewed/parent/plain  :
+section                 size      addr
+.note.gnu.property        32   4195152
+.note.gnu.build-id        36   4195184
+.interp                   28   4195220
+.gnu.hash                 40   4195248
+.dynsym                  696   4195288
+.dynstr                  254   4195984
+.gnu.version              58   4196238
+.gnu.version_r            80   4196296
+.rela.dyn                 96   4196376
+.rela.plt                576   4196472
+.init                     23   4198400
+.plt                     400   4198432
+.text                 255895   4198832
+.fini                      9   4454728
+.rodata               204760   4456448
+.eh_frame_hdr           5060   4661208
+.eh_frame              28564   4666272
+.note.ABI-tag             32   4694836
+.init_array                8   4699600
+.fini_array                8   4699608
+.data.rel.ro           26648   4699616
+.dynamic                 464   4726264
+.got                      16   4726728
+.got.plt                 216   4726760
+.data                    488   4726976
+.bss                  506256   4727488
+.comment                  31         0
+Total                1030774
+
+
+
+## off-sections
+/workspace/artifacts/scientist-home-reviewed/off/plain  :
+section                 size      addr
+.note.gnu.property        32   4195152
+.note.gnu.build-id        36   4195184
+.interp                   28   4195220
+.gnu.hash                 40   4195248
+.dynsym                  696   4195288
+.dynstr                  254   4195984
+.gnu.version              58   4196238
+.gnu.version_r            80   4196296
+.rela.dyn                 96   4196376
+.rela.plt                576   4196472
+.init                     23   4198400
+.plt                     400   4198432
+.text                 255895   4198832
+.fini                      9   4454728
+.rodata               204760   4456448
+.eh_frame_hdr           5060   4661208
+.eh_frame              28564   4666272
+.note.ABI-tag             32   4694836
+.init_array                8   4699600
+.fini_array                8   4699608
+.data.rel.ro           26648   4699616
+.dynamic                 464   4726264
+.got                      16   4726728
+.got.plt                 216   4726760
+.data                    488   4726976
+.bss                  506256   4727488
+.comment                  31         0
+Total                1030774
+
+
+
+## on-sections
+/workspace/artifacts/scientist-home-reviewed/on/plain  :
+section                 size      addr
+.note.gnu.property        32   4195152
+.note.gnu.build-id        36   4195184
+.interp                   28   4195220
+.gnu.hash                 40   4195248
+.dynsym                  696   4195288
+.dynstr                  254   4195984
+.gnu.version              58   4196238
+.gnu.version_r            80   4196296
+.rela.dyn                 96   4196376
+.rela.plt                576   4196472
+.init                     23   4198400
+.plt                     400   4198432
+.text                 255603   4198832
+.fini                      9   4454436
+.rodata               204760   4456448
+.eh_frame_hdr           5044   4661208
+.eh_frame              28496   4666256
+.note.ABI-tag             32   4694752
+.init_array                8   4699600
+.fini_array                8   4699608
+.data.rel.ro           26648   4699616
+.dynamic                 464   4726264
+.got                      16   4726728
+.got.plt                 216   4726760
+.data                    488   4726976
+.bss                  506256   4727488
+.comment                  31         0
+Total                1030398

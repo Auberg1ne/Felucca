@@ -1,0 +1,11 @@
+{
+  "firmware/src/home_scientists.c": "70984a07afc5c3106a037b97a6605698f0ce1d4d89f6b76a6bafb2fb18414b9d",
+  "firmware/src/ui_draw.c": "8c5f17aaefef40a1dbca91ce8311a123ea04eaa06c69d7449cf2bd3b6b05ec03",
+  "firmware/src/ui_menu.c": "67e8e69b964bf835b82e45c3f840b1c6e2c73d5885c30f495ffaa60663864e6a",
+  "tools/build.py": "851850867669b33b31134ddf364b83722020f672cb6c6f3f5c831926e8083315",
+  "tests/scientist_home_prototype_test.c": "a91647ad702aa498109c8f9857efd901c7bfdccc192a5d68240d9b50d29bf697",
+  "tools/home/qualify_prototype.py": "61869ef49c2bdcd026d4340577eba357394a2e1e59fc44d7dc8d86650275cfd7",
+  "tools/home/analyze_sprite_storage.py": "5da728bef61b2d2bef3f2a2314cea4a7bec16ba2ae2fca0f56c6a5db2dec958f",
+  "tools/home/captures.py": "757fd06b477a8199e088609056f4b47075133b8f0e3a98d32bd660c0b624a868",
+  "tools/home/target_sprite_inventory.py": "53a89a2cddef574d010dfa8d50b263574a48b4b8ce0604f5a47d31ef651efa6d"
+}

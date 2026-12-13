@@ -1,0 +1,38 @@
+{
+  "off": {
+    "scientist_sprite": {
+      "bytes": 80,
+      "kind": "dynamic,bounded"
+    },
+    "draw_scientists_home": {
+      "bytes": 80,
+      "kind": "static"
+    },
+    "draw_menu": {
+      "bytes": 240,
+      "kind": "dynamic,bounded"
+    },
+    "ui_draw": {
+      "bytes": 240,
+      "kind": "dynamic,bounded"
+    }
+  },
+  "on": {
+    "scientist_sprite": {
+      "bytes": 56,
+      "kind": "static"
+    },
+    "draw_scientists_home": {
+      "bytes": 80,
+      "kind": "static"
+    },
+    "draw_menu": {
+      "bytes": 256,
+      "kind": "dynamic,bounded"
+    },
+    "ui_draw": {
+      "bytes": 240,
+      "kind": "dynamic,bounded"
+    }
+  }
+}
